@@ -163,10 +163,16 @@ export function App() {
     [data, followedTeam]
   );
 
-  const divisionStandings = useMemo(
-    () => data?.standings.find((s) => s.divisionId === currentDivision?.id),
+  const divisionStandingsHistory = useMemo(
+    () =>
+      data && currentDivision
+        ? data.standings
+            .filter((s) => s.divisionId === currentDivision.id)
+            .sort((a, b) => a.tournamentNumber - b.tournamentNumber)
+        : [],
     [data, currentDivision]
   );
+  const divisionStandings = divisionStandingsHistory.at(-1);
 
   const divisionTournaments = useMemo(
     () =>
@@ -347,8 +353,10 @@ export function App() {
           />
         ) : activeTab === 'standings' ? (
           <StandingsView
+            key={currentDivision.id}
             division={currentDivision}
             standings={divisionStandings}
+            standingsHistory={divisionStandingsHistory}
             tournaments={divisionTournaments}
             teams={resolvedTeams}
             schools={data.schools}

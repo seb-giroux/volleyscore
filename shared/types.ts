@@ -184,9 +184,57 @@ export interface ImportRecord {
 }
 
 export interface AppConfig {
-  seasonName: string;
   regionName: string;
   adminPin: string;
+}
+
+export interface SeasonInfo {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+export interface SeasonSummary extends SeasonInfo {
+  active: boolean;
+  divisions: number;
+  teams: number;
+  tournaments: number;
+  standings: number;
+}
+
+export type SnapshotKind =
+  | 'initial'
+  | 'external'
+  | 'import'
+  | 'edit'
+  | 'season'
+  | 'restore'
+  | 'manual'
+  | 'system';
+
+export interface SnapshotStats {
+  seasonId?: string;
+  seasonName?: string;
+  seasons: number;
+  schools: number;
+  divisions: number;
+  teams: number;
+  tournaments: number;
+  standings: number;
+}
+
+/** One saved version of all data files (see server/history.ts). */
+export interface SnapshotInfo {
+  id: string;
+  seq: number;
+  createdAt: string;
+  label: string;
+  detail?: string;
+  kind: SnapshotKind;
+  /** Data files (relative to data/) added, modified or removed compared to the previous version. */
+  changedFiles: string[];
+  stats?: SnapshotStats;
+  restoredFrom?: string;
 }
 
 export interface ParsedCalendarDivision {
@@ -214,8 +262,15 @@ export type ParsedPdfPayload =
       tournament: TournamentResult;
     };
 
+export interface PublicConfig {
+  regionName: string;
+  seasonId: string;
+  seasonName: string;
+}
+
 export interface AppDataBundle {
-  config: Omit<AppConfig, 'adminPin'>;
+  config: PublicConfig;
+  seasons: SeasonInfo[];
   schools: School[];
   divisions: Division[];
   teams: Team[];

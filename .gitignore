@@ -3,4 +3,5 @@ dist/
 dist-server/
 .env
 data/config.json
+data/history/
 *.log

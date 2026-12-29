@@ -1,4 +1,12 @@
-import type { AppDataBundle, ParsedPdfPayload, School, Team } from '../shared/types.js';
+import type {
+  AppDataBundle,
+  ParsedPdfPayload,
+  PublicConfig,
+  School,
+  SeasonSummary,
+  SnapshotInfo,
+  Team,
+} from '../shared/types.js';
 
 const TOKEN_KEY = 'volleyscore_admin_token';
 
@@ -138,14 +146,66 @@ export async function deleteTournamentApi(id: string): Promise<void> {
 }
 
 export async function updateConfigApi(body: {
-  seasonName?: string;
   regionName?: string;
   newPin?: string;
-}): Promise<{ config: { seasonName: string; regionName: string } }> {
+}): Promise<{ config: PublicConfig }> {
   const res = await fetch('/api/admin/config', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...adminHeaders() },
     body: JSON.stringify(body),
   });
   return handleJson(res);
+}
+
+async function adminRequest<T>(method: string, url: string, body?: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method,
+    headers: body === undefined ? adminHeaders() : { 'Content-Type': 'application/json', ...adminHeaders() },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return handleJson<T>(res);
+}
+
+type SeasonsResponse = { seasons: SeasonSummary[]; data: AppDataBundle };
+
+export async function fetchSeasonsApi(): Promise<SeasonSummary[]> {
+  return (await adminRequest<{ seasons: SeasonSummary[] }>('GET', '/api/admin/seasons')).seasons;
+}
+
+export function createSeasonApi(name: string): Promise<SeasonsResponse> {
+  return adminRequest('POST', '/api/admin/seasons', { name });
+}
+
+export function renameSeasonApi(id: string, name: string): Promise<SeasonsResponse> {
+  return adminRequest('PUT', `/api/admin/seasons/${encodeURIComponent(id)}`, { name });
+}
+
+export function activateSeasonApi(id: string): Promise<SeasonsResponse> {
+  return adminRequest('POST', `/api/admin/seasons/${encodeURIComponent(id)}/activate`);
+}
+
+export function deleteSeasonApi(id: string): Promise<SeasonsResponse> {
+  return adminRequest('DELETE', `/api/admin/seasons/${encodeURIComponent(id)}`);
+}
+
+export interface HistoryListing {
+  snapshots: SnapshotInfo[];
+  /** Data files changed since the latest version (recorded automatically before the next change). */
+  unrecordedChanges: string[];
+}
+
+export function fetchHistoryApi(): Promise<HistoryListing> {
+  return adminRequest('GET', '/api/admin/history');
+}
+
+export function createCheckpointApi(
+  label: string
+): Promise<{ snapshot: SnapshotInfo; snapshots: SnapshotInfo[] }> {
+  return adminRequest('POST', '/api/admin/history', { label });
+}
+
+export function restoreVersionApi(
+  id: string
+): Promise<{ restored: SnapshotInfo; data: AppDataBundle; snapshots: SnapshotInfo[] }> {
+  return adminRequest('POST', `/api/admin/history/${encodeURIComponent(id)}/restore`);
 }

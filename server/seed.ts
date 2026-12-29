@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parsePdfBuffer } from './pdfParsers.js';
-import { commitParsedPayload, ensureInitialized } from './store.js';
+import { ensureInitialized, importPayload } from './store.js';
 
 async function seed() {
   await ensureInitialized();
@@ -60,7 +60,7 @@ async function seed() {
         }
       }
 
-      const res = await commitParsedPayload(parsed);
+      const res = await importPayload(parsed);
       console.log('  =>', res.summary);
     } catch (err) {
       console.error(`Failed processing ${fileName}:`, err);

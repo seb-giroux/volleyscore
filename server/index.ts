@@ -6,20 +6,35 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import multer from 'multer';
 import type { ParsedPdfPayload, School, Team } from '../shared/types.js';
 import { slugify } from '../shared/normalize.js';
+import { DataFileError } from './fsStore.js';
+import {
+  createCheckpoint,
+  getSnapshot,
+  getUnrecordedChanges,
+  listSnapshots,
+  withMutation,
+} from './history.js';
 import { parsePdfBuffer } from './pdfParsers.js';
 import {
-  commitParsedPayload,
+  activateSeason,
+  createSeason,
+  deleteSeason,
   ensureInitialized,
   getAllData,
   getConfig,
   getSchools,
+  getSeasonSummaries,
   getTeams,
   getTournaments,
+  importPayload,
   mergeTeams,
+  renameSeason,
+  restoreVersion,
   saveConfig,
   saveSchools,
   saveTeams,
   saveTournaments,
+  UserError,
 } from './store.js';
 
 const PORT = Number(process.env.PORT || 3001);
@@ -51,6 +66,16 @@ async function requireAdmin(req: Request, res: Response, next: NextFunction) {
   res.status(401).json({ error: 'Authentification administrateur requise.' });
 }
 
+/** Validation errors → 400 with their message; corrupt data files → 500 with a recovery hint. */
+function sendError(res: Response, err: unknown, fallback: string) {
+  if (err instanceof UserError) {
+    res.status(400).json({ error: err.message });
+    return;
+  }
+  console.error(`${fallback}`, err);
+  res.status(500).json({ error: err instanceof DataFileError ? err.message : fallback });
+}
+
 // --- Public API ---
 
 app.get('/api/health', (_req, res) => {
@@ -62,8 +87,7 @@ app.get('/api/data', async (_req, res) => {
     const bundle = await getAllData();
     res.json(bundle);
   } catch (err) {
-    console.error('GET /api/data error:', err);
-    res.status(500).json({ error: 'Impossible de charger les données locales.' });
+    sendError(res, err, 'Impossible de charger les données locales.');
   }
 });
 
@@ -98,17 +122,15 @@ app.get('/api/admin/verify', requireAdmin, (_req, res) => {
 
 app.put('/api/admin/config', requireAdmin, async (req, res) => {
   try {
-    const { seasonName, regionName, newPin } = req.body ?? {};
+    const { regionName, newPin } = req.body ?? {};
     const partial: Record<string, string> = {};
-    if (typeof seasonName === 'string' && seasonName.trim()) partial.seasonName = seasonName.trim();
     if (typeof regionName === 'string' && regionName.trim()) partial.regionName = regionName.trim();
     if (typeof newPin === 'string' && newPin.trim().length >= 4) partial.adminPin = newPin.trim();
-    const updated = await saveConfig(partial);
-    const { adminPin: _p, ...publicCfg } = updated;
-    res.json({ config: publicCfg });
+    await saveConfig(partial);
+    const data = await getAllData();
+    res.json({ config: data.config });
   } catch (err) {
-    console.error('Config update error:', err);
-    res.status(500).json({ error: 'Impossible de mettre à jour la configuration.' });
+    sendError(res, err, 'Impossible de mettre à jour la configuration.');
   }
 });
 
@@ -153,10 +175,14 @@ app.post('/api/admin/commit-import', requireAdmin, async (req, res) => {
       res.status(400).json({ error: 'Données d’import invalides.' });
       return;
     }
-    const result = await commitParsedPayload(payload);
+    const result = await importPayload(payload);
     const data = await getAllData();
     res.json({ ...result, data });
   } catch (err) {
+    if (err instanceof UserError) {
+      sendError(res, err, '');
+      return;
+    }
     console.error('Commit import error:', err);
     res.status(500).json({
       error:
@@ -176,7 +202,6 @@ app.post('/api/admin/schools', requireAdmin, async (req, res) => {
       res.status(400).json({ error: "Le nom de l'école est requis." });
       return;
     }
-    const schools = await getSchools();
     const id = body.id?.trim() || slugify(body.name);
     const school: School = {
       id,
@@ -191,27 +216,41 @@ app.post('/api/admin/schools', requireAdmin, async (req, res) => {
         ? body.aliases.map((a) => String(a).trim()).filter(Boolean)
         : [],
     };
-    const idx = schools.findIndex((s) => s.id === id);
-    if (idx >= 0) schools[idx] = school;
-    else schools.push(school);
-    schools.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-    await saveSchools(schools);
-    res.json({ school, schools });
+    const result = await withMutation(
+      (r) => `École « ${school.name} » ${r.created ? 'ajoutée' : 'modifiée'}`,
+      'edit',
+      async () => {
+        const schools = await getSchools();
+        const idx = schools.findIndex((s) => s.id === id);
+        if (idx >= 0) schools[idx] = school;
+        else schools.push(school);
+        schools.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+        await saveSchools(schools);
+        return { schools, created: idx < 0 };
+      }
+    );
+    res.json({ school, schools: result.schools });
   } catch (err) {
-    console.error('Save school error:', err);
-    res.status(500).json({ error: "Impossible de sauvegarder l'école." });
+    sendError(res, err, "Impossible de sauvegarder l'école.");
   }
 });
 
 app.delete('/api/admin/schools/:id', requireAdmin, async (req, res) => {
   try {
-    const schools = await getSchools();
-    const filtered = schools.filter((s) => s.id !== req.params.id);
-    await saveSchools(filtered);
-    res.json({ schools: filtered });
+    const result = await withMutation(
+      (r) => `École « ${r.removed?.name ?? String(req.params.id)} » supprimée`,
+      'edit',
+      async () => {
+        const schools = await getSchools();
+        const removed = schools.find((s) => s.id === String(req.params.id));
+        const filtered = schools.filter((s) => s.id !== String(req.params.id));
+        if (removed) await saveSchools(filtered);
+        return { schools: filtered, removed };
+      }
+    );
+    res.json({ schools: result.schools });
   } catch (err) {
-    console.error('Delete school error:', err);
-    res.status(500).json({ error: "Impossible de supprimer l'école." });
+    sendError(res, err, "Impossible de supprimer l'école.");
   }
 });
 
@@ -235,33 +274,44 @@ app.post('/api/admin/teams', requireAdmin, async (req, res) => {
       });
       return;
     }
+    const divisionId = body.divisionId.trim();
 
-    const [schools, teams] = await Promise.all([getSchools(), getTeams()]);
-    const school = schoolId ? schools.find((s) => s.id === schoolId) : undefined;
-    const id =
-      body.id?.trim() ||
-      `${body.divisionId}__${slugify(overrideName || school?.name || 'equipe')}`;
+    const result = await withMutation(
+      (r) => `Équipe « ${r.displayName} » ${r.created ? 'ajoutée' : 'modifiée'}`,
+      'edit',
+      async () => {
+        const [schools, teams] = await Promise.all([getSchools(), getTeams()]);
+        const school = schoolId ? schools.find((s) => s.id === schoolId) : undefined;
+        const id =
+          body.id?.trim() || `${divisionId}__${slugify(overrideName || school?.name || 'equipe')}`;
 
-    const team: Team = {
-      id,
-      divisionId: body.divisionId.trim(),
-      schoolId,
-      aliases: Array.isArray(body.aliases)
-        ? body.aliases.map((a) => String(a).trim()).filter(Boolean)
-        : [],
-    };
-    if (overrideName) team.name = overrideName;
-    if (overridePrimary) team.primaryColor = overridePrimary;
-    if (overrideSecondary) team.secondaryColor = overrideSecondary;
+        const team: Team = {
+          id,
+          divisionId,
+          schoolId,
+          aliases: Array.isArray(body.aliases)
+            ? body.aliases.map((a) => String(a).trim()).filter(Boolean)
+            : [],
+        };
+        if (overrideName) team.name = overrideName;
+        if (overridePrimary) team.primaryColor = overridePrimary;
+        if (overrideSecondary) team.secondaryColor = overrideSecondary;
 
-    const idx = teams.findIndex((t) => t.id === id);
-    if (idx >= 0) teams[idx] = team;
-    else teams.push(team);
-    await saveTeams(teams);
-    res.json({ team, teams });
+        const idx = teams.findIndex((t) => t.id === id);
+        if (idx >= 0) teams[idx] = team;
+        else teams.push(team);
+        await saveTeams(teams);
+        return {
+          team,
+          teams,
+          created: idx < 0,
+          displayName: overrideName || school?.nickname || school?.name || id,
+        };
+      }
+    );
+    res.json({ team: result.team, teams: result.teams });
   } catch (err) {
-    console.error('Save team error:', err);
-    res.status(500).json({ error: "Impossible de sauvegarder l'équipe." });
+    sendError(res, err, "Impossible de sauvegarder l'équipe.");
   }
 });
 
@@ -272,23 +322,142 @@ app.post('/api/admin/teams/merge', requireAdmin, async (req, res) => {
       res.status(400).json({ error: 'sourceId et targetId sont requis.' });
       return;
     }
-    const merged = await mergeTeams(String(sourceId), String(targetId));
+    const merged = await withMutation(
+      (r) => ({ label: "Fusion d'équipes", detail: `« ${r.sourceName} » fusionnée dans « ${r.targetName} »` }),
+      'edit',
+      () => mergeTeams(String(sourceId), String(targetId))
+    );
     const data = await getAllData();
-    res.json({ team: merged, data });
+    res.json({ team: merged.team, data });
   } catch (err) {
-    res.status(400).json({ error: err instanceof Error ? err.message : 'Erreur de fusion.' });
+    if (err instanceof UserError || !(err instanceof DataFileError)) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Erreur de fusion.' });
+      return;
+    }
+    sendError(res, err, 'Erreur de fusion.');
   }
 });
 
 app.delete('/api/admin/tournaments/:id', requireAdmin, async (req, res) => {
   try {
-    const tournaments = await getTournaments();
-    const filtered = tournaments.filter((t) => t.id !== req.params.id);
-    await saveTournaments(filtered);
-    res.json({ tournaments: filtered });
+    const result = await withMutation(
+      (r) => ({
+        label: 'Résultats de tournoi supprimés',
+        detail: r.removed ? `${r.removed.divisionName} — ${r.removed.dateLabel}` : String(req.params.id),
+      }),
+      'edit',
+      async () => {
+        const tournaments = await getTournaments();
+        const removed = tournaments.find((t) => t.id === String(req.params.id));
+        const filtered = tournaments.filter((t) => t.id !== String(req.params.id));
+        if (removed) await saveTournaments(filtered);
+        return { tournaments: filtered, removed };
+      }
+    );
+    res.json({ tournaments: result.tournaments });
   } catch (err) {
-    console.error('Delete tournament error:', err);
-    res.status(500).json({ error: 'Impossible de supprimer ce tournoi.' });
+    sendError(res, err, 'Impossible de supprimer ce tournoi.');
+  }
+});
+
+// --- Admin Seasons ---
+
+app.get('/api/admin/seasons', requireAdmin, async (_req, res) => {
+  try {
+    res.json({ seasons: await getSeasonSummaries() });
+  } catch (err) {
+    sendError(res, err, 'Impossible de lire les saisons.');
+  }
+});
+
+async function respondWithSeasons(res: Response) {
+  const [seasons, data] = await Promise.all([getSeasonSummaries(), getAllData()]);
+  res.json({ seasons, data });
+}
+
+app.post('/api/admin/seasons', requireAdmin, async (req, res) => {
+  try {
+    await withMutation(
+      (s) => ({ label: `Nouvelle saison « ${s.name} »`, detail: 'Saison créée et activée.' }),
+      'season',
+      () => createSeason(req.body?.name)
+    );
+    await respondWithSeasons(res);
+  } catch (err) {
+    sendError(res, err, 'Impossible de créer la saison.');
+  }
+});
+
+app.put('/api/admin/seasons/:id', requireAdmin, async (req, res) => {
+  try {
+    await withMutation(
+      (r) => ({ label: 'Saison renommée', detail: `« ${r.previousName} » → « ${r.season.name} »` }),
+      'season',
+      () => renameSeason(String(req.params.id), req.body?.name)
+    );
+    await respondWithSeasons(res);
+  } catch (err) {
+    sendError(res, err, 'Impossible de renommer la saison.');
+  }
+});
+
+app.post('/api/admin/seasons/:id/activate', requireAdmin, async (req, res) => {
+  try {
+    await withMutation(
+      (s) => `Saison active : « ${s.name} »`,
+      'season',
+      () => activateSeason(String(req.params.id))
+    );
+    await respondWithSeasons(res);
+  } catch (err) {
+    sendError(res, err, "Impossible d'activer la saison.");
+  }
+});
+
+app.delete('/api/admin/seasons/:id', requireAdmin, async (req, res) => {
+  try {
+    await withMutation(
+      (s) => `Saison « ${s.name} » supprimée`,
+      'season',
+      () => deleteSeason(String(req.params.id))
+    );
+    await respondWithSeasons(res);
+  } catch (err) {
+    sendError(res, err, 'Impossible de supprimer la saison.');
+  }
+});
+
+// --- Admin Version History ---
+
+app.get('/api/admin/history', requireAdmin, async (_req, res) => {
+  try {
+    const [snapshots, unrecordedChanges] = await Promise.all([listSnapshots(), getUnrecordedChanges()]);
+    res.json({ snapshots, unrecordedChanges });
+  } catch (err) {
+    sendError(res, err, "Impossible de lire l'historique des versions.");
+  }
+});
+
+app.post('/api/admin/history', requireAdmin, async (req, res) => {
+  try {
+    const raw = typeof req.body?.label === 'string' ? req.body.label.trim() : '';
+    const snapshot = await createCheckpoint(raw.slice(0, 120) || 'Point de sauvegarde manuel');
+    res.json({ snapshot, snapshots: await listSnapshots() });
+  } catch (err) {
+    sendError(res, err, 'Impossible de créer le point de sauvegarde.');
+  }
+});
+
+app.post('/api/admin/history/:id/restore', requireAdmin, async (req, res) => {
+  try {
+    await getSnapshot(String(req.params.id)).catch(() => {
+      throw new UserError('Version introuvable.');
+    });
+    const restored = await restoreVersion(String(req.params.id));
+    const [data, snapshots] = await Promise.all([getAllData(), listSnapshots()]);
+    res.json({ restored, data, snapshots });
+  } catch (err) {
+    sendError(res, err, 'Impossible de restaurer cette version.');
   }
 });
 
@@ -308,6 +477,6 @@ ensureInitialized()
     });
   })
   .catch((err) => {
-    console.error('Failed to start server:', err);
+    console.error('Failed to start server:', err instanceof DataFileError ? err.message : err);
     process.exit(1);
   });

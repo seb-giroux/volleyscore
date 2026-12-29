@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Building2,
   CheckCircle2,
+  Database,
   FileText,
   GitMerge,
   History,
@@ -36,6 +37,7 @@ import {
   updateConfigApi,
 } from '../api.js';
 import { TeamBadge } from './TeamBadge.js';
+import { DataManagementPanel } from './DataManagementPanel.js';
 
 interface AdminViewProps {
   data: AppDataBundle;
@@ -43,7 +45,7 @@ interface AdminViewProps {
   onRefresh: () => Promise<void>;
 }
 
-type AdminTab = 'import' | 'teams' | 'schools' | 'settings';
+type AdminTab = 'import' | 'teams' | 'schools' | 'data' | 'settings';
 
 export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
   const [authed, setAuthed] = useState(false);
@@ -74,7 +76,6 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
   const [editingSchool, setEditingSchool] = useState<Partial<School> | null>(null);
 
   // Settings state
-  const [seasonName, setSeasonName] = useState(data.config.seasonName);
   const [regionName, setRegionName] = useState(data.config.regionName);
   const [newPin, setNewPin] = useState('');
 
@@ -83,6 +84,14 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       .then((ok) => setAuthed(ok))
       .finally(() => setCheckingAuth(false));
   }, []);
+
+  // Switching or restoring a season replaces the divisions: keep the team filter valid
+  useEffect(() => {
+    if (data.divisions.some((d) => d.id === teamDivFilter)) return;
+    setTeamDivFilter(
+      data.divisions.find((d) => d.id === 'benjamin-feminin-d3')?.id || data.divisions[0]?.id || ''
+    );
+  }, [data.divisions, teamDivFilter]);
 
   const notify = (kind: 'success' | 'error', text: string) => {
     setToast({ kind, text });
@@ -192,7 +201,6 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
     e.preventDefault();
     try {
       await updateConfigApi({
-        seasonName,
         regionName,
         newPin: newPin.trim() || undefined,
       });
@@ -311,6 +319,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
             { id: 'import', label: 'Importer un PDF', icon: Upload },
             { id: 'teams', label: `Équipes (${data.teams.length})`, icon: Users },
             { id: 'schools', label: `Écoles (${data.schools.length})`, icon: Building2 },
+            { id: 'data', label: 'Saisons & versions', icon: Database },
             { id: 'settings', label: 'Paramètres', icon: Settings },
           ].map((item) => {
             const Icon = item.icon;
@@ -1435,7 +1444,12 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
         </div>
       )}
 
-      {/* TAB 4: SETTINGS */}
+      {/* TAB 4: SEASONS & VERSION HISTORY */}
+      {tab === 'data' && (
+        <DataManagementPanel data={data} onDataChange={onDataChange} notify={notify} />
+      )}
+
+      {/* TAB 5: SETTINGS */}
       {tab === 'settings' && (
         <form
           onSubmit={handleSaveConfig}
@@ -1446,14 +1460,18 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
             <h3 className="text-lg font-extrabold text-slate-900">Paramètres généraux</h3>
           </div>
 
-          <div>
-            <label className="text-xs font-bold text-slate-600">Nom de la saison</label>
-            <input
-              value={seasonName}
-              onChange={(e) => setSeasonName(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
-            />
-          </div>
+          <p className="text-xs text-slate-500">
+            Saison active : <strong className="text-slate-700">{data.config.seasonName}</strong>. Pour la
+            renommer ou commencer une nouvelle saison, utilisez l'onglet{' '}
+            <button
+              type="button"
+              onClick={() => setTab('data')}
+              className="font-bold text-sky-700 hover:underline"
+            >
+              Saisons &amp; versions
+            </button>
+            .
+          </p>
           <div>
             <label className="text-xs font-bold text-slate-600">Ligue / Région</label>
             <input

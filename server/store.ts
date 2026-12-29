@@ -8,6 +8,9 @@ import type {
   ImportRecord,
   ParsedPdfPayload,
   School,
+  SeasonInfo,
+  SeasonSummary,
+  SnapshotInfo,
   Team,
   TournamentResult,
 } from '../shared/types.js';
@@ -19,24 +22,35 @@ import {
   slugify,
 } from '../shared/normalize.js';
 import { DEFAULT_SCHOOLS } from './defaultSchools.js';
+import { DATA_DIR, fileExists, readJson, writeFileAtomic, writeJson } from './fsStore.js';
+import { applySnapshot, withMutation } from './history.js';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+/** Validation problem to report to the admin (HTTP 400) rather than as a server failure. */
+export class UserError extends Error {}
 
-const FILES = {
-  config: path.join(DATA_DIR, 'config.json'),
-  schools: path.join(DATA_DIR, 'schools.json'),
-  divisions: path.join(DATA_DIR, 'divisions.json'),
-  teams: path.join(DATA_DIR, 'teams.json'),
-  standings: path.join(DATA_DIR, 'standings.json'),
-  tournaments: path.join(DATA_DIR, 'tournaments.json'),
-  imports: path.join(DATA_DIR, 'imports.json'),
-};
+const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
+const SCHOOLS_FILE = path.join(DATA_DIR, 'schools.json');
+const SEASONS_DIR = path.join(DATA_DIR, 'seasons');
+const SEASONS_INDEX_FILE = path.join(SEASONS_DIR, 'index.json');
 
-const DEFAULT_CONFIG: AppConfig = {
-  seasonName: 'Saison 2026-2027',
-  regionName: "RSEQ Cantons-de-l'Est",
-  adminPin: process.env.ADMIN_PIN || '1234',
-};
+/** Data owned by a season, stored in data/seasons/<seasonId>/<key>.json. Schools are shared by all seasons. */
+const SEASON_FILE_KEYS = ['divisions', 'teams', 'standings', 'tournaments', 'imports'] as const;
+type SeasonFileKey = (typeof SEASON_FILE_KEYS)[number];
+
+const MAX_IMPORT_RECORDS = 200;
+const DEFAULT_REGION = "RSEQ Cantons-de-l'Est";
+
+interface SeasonsIndex {
+  activeSeasonId: string;
+  seasons: SeasonInfo[];
+}
+
+/** data/config.json — not versioned (holds the admin PIN). `seasonName` is legacy, only read by the migration. */
+interface StoredConfig {
+  regionName?: string;
+  adminPin?: string;
+  seasonName?: string;
+}
 
 const FALLBACK_PALETTE: Array<[string, string]> = [
   ['#1d4ed8', '#facc15'],
@@ -49,131 +63,207 @@ const FALLBACK_PALETTE: Array<[string, string]> = [
   ['#be123c', '#fecdd3'],
 ];
 
-async function ensureDir() {
+function seasonFile(seasonId: string, key: SeasonFileKey): string {
+  return path.join(SEASONS_DIR, seasonId, `${key}.json`);
+}
+
+function readSeason<T>(seasonId: string, key: SeasonFileKey): Promise<T[]> {
+  return readJson<T[]>(seasonFile(seasonId, key), []);
+}
+
+function writeSeason<T>(seasonId: string, key: SeasonFileKey, data: T[]): Promise<void> {
+  return writeJson(seasonFile(seasonId, key), data);
+}
+
+function defaultSeasonName(now = new Date()): string {
+  const start = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  return `Saison ${start}-${start + 1}`;
+}
+
+async function uniqueSeasonId(name: string, taken: string[]): Promise<string> {
+  const base = slugify(name).replace(/^saison-/, '') || 'saison';
+  let id = base;
+  for (let i = 2; taken.includes(id) || (await fileExists(path.join(SEASONS_DIR, id))); i++) {
+    id = `${base}-${i}`;
+  }
+  return id;
+}
+
+async function readSeasonsIndex(): Promise<SeasonsIndex> {
+  const index = await readJson<SeasonsIndex | null>(SEASONS_INDEX_FILE, null);
+  if (!index || !Array.isArray(index.seasons) || index.seasons.length === 0) {
+    throw new Error('Aucune saison configurée (data/seasons/index.json manquant ou vide).');
+  }
+  return index;
+}
+
+function writeSeasonsIndex(index: SeasonsIndex): Promise<void> {
+  return writeJson(SEASONS_INDEX_FILE, index);
+}
+
+function activeOf(index: SeasonsIndex): SeasonInfo {
+  return index.seasons.find((s) => s.id === index.activeSeasonId) ?? index.seasons[index.seasons.length - 1];
+}
+
+export async function getActiveSeason(): Promise<SeasonInfo> {
+  return activeOf(await readSeasonsIndex());
+}
+
+/** Results PDFs carry a date but no tournament number: take it from the division calendar. */
+function inferTournamentNumber(division: Division | undefined, date: string): number | undefined {
+  if (!date) return undefined;
+  return division?.schedule.find((ev) => ev.date === date && !ev.isCRS)?.tournamentNumber;
+}
+
+/**
+ * Brings data/ to the current layout. Idempotent; runs inside `withMutation` so every change it
+ * makes is versioned: default config and schools, seasons index (moving the legacy flat files
+ * into a first season), missing season files, tournament numbers on older results.
+ */
+async function ensureLayout(): Promise<string | undefined> {
+  const actions: string[] = [];
   await fs.mkdir(DATA_DIR, { recursive: true });
-}
 
-async function readJson<T>(filePath: string, fallback: T): Promise<T> {
-  try {
-    const raw = await fs.readFile(filePath, 'utf-8');
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
+  const config = await readJson<StoredConfig | null>(CONFIG_FILE, null);
+  if (!config) {
+    await writeJson(CONFIG_FILE, { regionName: DEFAULT_REGION, adminPin: process.env.ADMIN_PIN || '1234' });
   }
-}
+  if (!(await fileExists(SCHOOLS_FILE))) {
+    await writeJson(SCHOOLS_FILE, DEFAULT_SCHOOLS);
+    actions.push('écoles par défaut créées');
+  }
 
-async function writeJson<T>(filePath: string, data: T): Promise<void> {
-  await ensureDir();
-  const tmpPath = `${filePath}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-  await fs.rename(tmpPath, filePath);
-}
+  if (!(await fileExists(SEASONS_INDEX_FILE))) {
+    const name = config?.seasonName?.trim() || defaultSeasonName();
+    const id = await uniqueSeasonId(name, []);
+    const legacyFiles: Array<[SeasonFileKey, string]> = [];
+    for (const key of SEASON_FILE_KEYS) {
+      const legacy = path.join(DATA_DIR, `${key}.json`);
+      if (await fileExists(legacy)) {
+        await readJson(legacy, []); // Refuse to migrate a corrupt file.
+        legacyFiles.push([key, legacy]);
+      }
+    }
+    for (const [key, legacy] of legacyFiles) {
+      await writeFileAtomic(seasonFile(id, key), await fs.readFile(legacy));
+      await fs.rm(legacy);
+    }
+    await writeSeasonsIndex({
+      activeSeasonId: id,
+      seasons: [{ id, name, createdAt: new Date().toISOString() }],
+    });
+    actions.push(
+      legacyFiles.length
+        ? `migration vers le format multi-saisons (saison « ${name} »)`
+        : `saison « ${name} » créée`
+    );
+  }
 
-export async function ensureInitialized(): Promise<void> {
-  await ensureDir();
-  try {
-    await fs.access(FILES.config);
-  } catch {
-    await writeJson(FILES.config, DEFAULT_CONFIG);
-  }
-  try {
-    await fs.access(FILES.schools);
-  } catch {
-    await writeJson(FILES.schools, DEFAULT_SCHOOLS);
-  }
-  for (const key of ['divisions', 'teams', 'standings', 'tournaments', 'imports'] as const) {
-    try {
-      await fs.access(FILES[key]);
-    } catch {
-      await writeJson(FILES[key], []);
+  const index = await readSeasonsIndex();
+  for (const season of index.seasons) {
+    for (const key of SEASON_FILE_KEYS) {
+      if (!(await fileExists(seasonFile(season.id, key)))) await writeSeason(season.id, key, []);
+    }
+    const [divisions, tournaments] = await Promise.all([
+      readSeason<Division>(season.id, 'divisions'),
+      readSeason<TournamentResult>(season.id, 'tournaments'),
+    ]);
+    let filled = 0;
+    for (const t of tournaments) {
+      if (t.tournamentNumber == null) {
+        const n = inferTournamentNumber(divisions.find((d) => d.id === t.divisionId), t.date);
+        if (n) {
+          t.tournamentNumber = n;
+          filled++;
+        }
+      }
+    }
+    if (filled) {
+      await writeSeason(season.id, 'tournaments', tournaments);
+      actions.push(`numéro de tournoi ajouté à ${filled} résultat(s) (${season.name})`);
     }
   }
+
+  return actions.length ? actions.join(' · ') : undefined;
+}
+
+/** Prepares data/ at startup (migration, defaults) and makes sure the current state is versioned. */
+export async function ensureInitialized(): Promise<void> {
+  await withMutation(
+    (actions: string | undefined) => ({ label: 'Mise à niveau des données', detail: actions }),
+    'system',
+    ensureLayout
+  );
+}
+
+/** Puts back all data files as they were in a saved version. The current state stays in the history. */
+export function restoreVersion(ref: string): Promise<SnapshotInfo> {
+  return withMutation(
+    (target: SnapshotInfo) => ({
+      label: `Restauration de la version #${target.seq}`,
+      detail: target.label,
+      restoredFrom: target.id,
+    }),
+    'restore',
+    async () => {
+      const target = await applySnapshot(ref);
+      await ensureLayout();
+      return target;
+    }
+  );
 }
 
 export async function getConfig(): Promise<AppConfig> {
-  await ensureInitialized();
-  const cfg = await readJson<AppConfig>(FILES.config, DEFAULT_CONFIG);
+  const cfg = await readJson<StoredConfig>(CONFIG_FILE, {});
   return {
-    ...DEFAULT_CONFIG,
-    ...cfg,
+    regionName: cfg.regionName || DEFAULT_REGION,
     adminPin: process.env.ADMIN_PIN || cfg.adminPin || '1234',
   };
 }
 
 export async function saveConfig(partial: Partial<AppConfig>): Promise<AppConfig> {
-  const current = await getConfig();
-  const updated = { ...current, ...partial };
-  await writeJson(FILES.config, updated);
-  return updated;
+  const current = await readJson<StoredConfig>(CONFIG_FILE, {});
+  await writeJson(CONFIG_FILE, { ...current, ...partial });
+  return getConfig();
 }
 
 export async function getSchools(): Promise<School[]> {
-  await ensureInitialized();
-  return readJson<School[]>(FILES.schools, DEFAULT_SCHOOLS);
+  return readJson<School[]>(SCHOOLS_FILE, DEFAULT_SCHOOLS);
 }
 
 export async function saveSchools(schools: School[]): Promise<void> {
-  await writeJson(FILES.schools, schools);
-}
-
-export async function getDivisions(): Promise<Division[]> {
-  await ensureInitialized();
-  return readJson<Division[]>(FILES.divisions, []);
-}
-
-export async function saveDivisions(divisions: Division[]): Promise<void> {
-  await writeJson(FILES.divisions, divisions);
+  await writeJson(SCHOOLS_FILE, schools);
 }
 
 export async function getTeams(): Promise<Team[]> {
-  await ensureInitialized();
-  return readJson<Team[]>(FILES.teams, []);
+  return readSeason<Team>((await getActiveSeason()).id, 'teams');
 }
 
 export async function saveTeams(teams: Team[]): Promise<void> {
-  await writeJson(FILES.teams, teams);
-}
-
-export async function getStandings(): Promise<DivisionStandings[]> {
-  await ensureInitialized();
-  return readJson<DivisionStandings[]>(FILES.standings, []);
-}
-
-export async function saveStandings(standings: DivisionStandings[]): Promise<void> {
-  await writeJson(FILES.standings, standings);
+  await writeSeason((await getActiveSeason()).id, 'teams', teams);
 }
 
 export async function getTournaments(): Promise<TournamentResult[]> {
-  await ensureInitialized();
-  return readJson<TournamentResult[]>(FILES.tournaments, []);
+  return readSeason<TournamentResult>((await getActiveSeason()).id, 'tournaments');
 }
 
 export async function saveTournaments(tournaments: TournamentResult[]): Promise<void> {
-  await writeJson(FILES.tournaments, tournaments);
-}
-
-export async function getImports(): Promise<ImportRecord[]> {
-  await ensureInitialized();
-  return readJson<ImportRecord[]>(FILES.imports, []);
-}
-
-export async function saveImports(imports: ImportRecord[]): Promise<void> {
-  await writeJson(FILES.imports, imports);
+  await writeSeason((await getActiveSeason()).id, 'tournaments', tournaments);
 }
 
 export async function getAllData(): Promise<AppDataBundle> {
-  const [config, schools, divisions, teams, standings, tournaments, imports] = await Promise.all([
-    getConfig(),
-    getSchools(),
-    getDivisions(),
-    getTeams(),
-    getStandings(),
-    getTournaments(),
-    getImports(),
+  const [config, index, schools] = await Promise.all([getConfig(), readSeasonsIndex(), getSchools()]);
+  const season = activeOf(index);
+  const [divisions, teams, standings, tournaments, imports] = await Promise.all([
+    readSeason<Division>(season.id, 'divisions'),
+    readSeason<Team>(season.id, 'teams'),
+    readSeason<DivisionStandings>(season.id, 'standings'),
+    readSeason<TournamentResult>(season.id, 'tournaments'),
+    readSeason<ImportRecord>(season.id, 'imports'),
   ]);
-  const { adminPin: _pin, ...publicConfig } = config;
   return {
-    config: publicConfig,
+    config: { regionName: config.regionName, seasonId: season.id, seasonName: season.name },
+    seasons: index.seasons,
     schools,
     divisions,
     teams,
@@ -181,6 +271,95 @@ export async function getAllData(): Promise<AppDataBundle> {
     tournaments,
     imports,
   };
+}
+
+// --- Seasons -------------------------------------------------------------------
+
+export async function getSeasonSummaries(): Promise<SeasonSummary[]> {
+  const index = await readSeasonsIndex();
+  const activeId = activeOf(index).id;
+  return Promise.all(
+    index.seasons.map(async (season) => {
+      const [divisions, teams, tournaments, standings] = await Promise.all(
+        (['divisions', 'teams', 'tournaments', 'standings'] as const).map((key) =>
+          readSeason<unknown>(season.id, key)
+        )
+      );
+      return {
+        ...season,
+        active: season.id === activeId,
+        divisions: divisions.length,
+        teams: teams.length,
+        tournaments: tournaments.length,
+        standings: standings.length,
+      };
+    })
+  );
+}
+
+function findSeason(index: SeasonsIndex, id: string): SeasonInfo {
+  const season = index.seasons.find((s) => s.id === id);
+  if (!season) throw new UserError('Saison introuvable.');
+  return season;
+}
+
+function cleanSeasonName(name: unknown, index: SeasonsIndex, exceptId?: string): string {
+  const clean = typeof name === 'string' ? name.trim().replace(/\s+/g, ' ') : '';
+  if (!clean) throw new UserError('Le nom de la saison est requis.');
+  if (clean.length > 60) throw new UserError('Le nom de la saison est trop long (60 caractères max).');
+  if (index.seasons.some((s) => s.id !== exceptId && s.name.toLowerCase() === clean.toLowerCase())) {
+    throw new UserError(`Une saison s'appelle déjà « ${clean} ».`);
+  }
+  return clean;
+}
+
+/** Creates an empty season and makes it active. Other seasons are left untouched. */
+export async function createSeason(name: unknown): Promise<SeasonInfo> {
+  const index = await readSeasonsIndex();
+  const clean = cleanSeasonName(name, index);
+  const season: SeasonInfo = {
+    id: await uniqueSeasonId(clean, index.seasons.map((s) => s.id)),
+    name: clean,
+    createdAt: new Date().toISOString(),
+  };
+  for (const key of SEASON_FILE_KEYS) await writeSeason(season.id, key, []);
+  await writeSeasonsIndex({ activeSeasonId: season.id, seasons: [...index.seasons, season] });
+  return season;
+}
+
+export async function activateSeason(id: string): Promise<SeasonInfo> {
+  const index = await readSeasonsIndex();
+  const season = findSeason(index, id);
+  await writeSeasonsIndex({ ...index, activeSeasonId: season.id });
+  return season;
+}
+
+export async function renameSeason(
+  id: string,
+  name: unknown
+): Promise<{ season: SeasonInfo; previousName: string }> {
+  const index = await readSeasonsIndex();
+  const season = findSeason(index, id);
+  const updated = { ...season, name: cleanSeasonName(name, index, id) };
+  await writeSeasonsIndex({
+    ...index,
+    seasons: index.seasons.map((s) => (s.id === id ? updated : s)),
+  });
+  return { season: updated, previousName: season.name };
+}
+
+/** Only an empty, inactive season (e.g. created by mistake) can be deleted. */
+export async function deleteSeason(id: string): Promise<SeasonInfo> {
+  const index = await readSeasonsIndex();
+  const season = findSeason(index, id);
+  if (season.id === activeOf(index).id) throw new UserError('Impossible de supprimer la saison active.');
+  const summary = (await getSeasonSummaries()).find((s) => s.id === id);
+  if (summary && (summary.divisions || summary.teams || summary.tournaments || summary.standings)) {
+    throw new UserError('Seules les saisons vides peuvent être supprimées : celle-ci contient des données.');
+  }
+  await fs.rm(path.join(SEASONS_DIR, season.id), { recursive: true, force: true });
+  await writeSeasonsIndex({ ...index, seasons: index.seasons.filter((s) => s.id !== id) });
+  return season;
 }
 
 function createTeamRecord(
@@ -244,17 +423,37 @@ function ensureTeamInList(
   return created;
 }
 
-export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
+const IMPORT_LABELS: Record<ParsedPdfPayload['type'], string> = {
+  calendar: 'Import du calendrier',
+  standings: 'Import du classement',
+  results: 'Import des résultats',
+};
+
+/** Saves a reviewed PDF import into the active season, as one versioned change. */
+export function importPayload(payload: ParsedPdfPayload): Promise<{
   summary: string;
   importRecord: ImportRecord;
 }> {
+  if (!IMPORT_LABELS[payload.type]) throw new UserError("Type d'import invalide.");
+  return withMutation(
+    (r) => ({ label: `${IMPORT_LABELS[payload.type]} (${payload.fileName})`, detail: r.summary }),
+    'import',
+    () => commitParsedPayload(payload)
+  );
+}
+
+async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
+  summary: string;
+  importRecord: ImportRecord;
+}> {
+  const seasonId = (await getActiveSeason()).id;
   const [schools, divisions, teams, standings, tournaments, imports] = await Promise.all([
     getSchools(),
-    getDivisions(),
-    getTeams(),
-    getStandings(),
-    getTournaments(),
-    getImports(),
+    readSeason<Division>(seasonId, 'divisions'),
+    readSeason<Team>(seasonId, 'teams'),
+    readSeason<DivisionStandings>(seasonId, 'standings'),
+    readSeason<TournamentResult>(seasonId, 'tournaments'),
+    readSeason<ImportRecord>(seasonId, 'imports'),
   ]);
 
   let summary = '';
@@ -293,7 +492,10 @@ export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
       updatedDivs++;
     }
 
-    await Promise.all([saveDivisions(divisions), saveTeams(teams)]);
+    await Promise.all([
+      writeSeason(seasonId, 'divisions', divisions),
+      writeSeason(seasonId, 'teams', teams),
+    ]);
     summary = `${updatedDivs} catégories et ${totalTeamsAdded} nouvelles équipes importées depuis le calendrier maître.`;
   } else if (payload.type === 'standings') {
     const st = { ...payload.standings, updatedAt: new Date().toISOString() };
@@ -324,14 +526,25 @@ export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
       };
     });
 
-    const idx = standings.findIndex((s) => s.divisionId === st.divisionId);
+    // One standings table is kept per tournament ("après 1er tournoi", "après 2e tournoi"…);
+    // re-importing the same tournament replaces it.
+    const idx = standings.findIndex(
+      (s) => s.divisionId === st.divisionId && s.tournamentNumber === st.tournamentNumber
+    );
     if (idx >= 0) {
       standings[idx] = st;
     } else {
       standings.push(st);
     }
+    standings.sort(
+      (a, b) => a.divisionId.localeCompare(b.divisionId) || a.tournamentNumber - b.tournamentNumber
+    );
 
-    await Promise.all([saveDivisions(divisions), saveTeams(teams), saveStandings(standings)]);
+    await Promise.all([
+      writeSeason(seasonId, 'divisions', divisions),
+      writeSeason(seasonId, 'teams', teams),
+      writeSeason(seasonId, 'standings', standings),
+    ]);
     summary = `Classement ${st.divisionName} (${st.label}) mis à jour (${st.rows.length} équipes).`;
   } else if (payload.type === 'results') {
     const tr = { ...payload.tournament, importedAt: new Date().toISOString() };
@@ -353,6 +566,13 @@ export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
         initialSections: {},
         schedule: [],
       });
+    }
+
+    if (tr.tournamentNumber == null) {
+      tr.tournamentNumber = inferTournamentNumber(
+        divisions.find((d) => d.id === tr.divisionId),
+        tr.date
+      );
     }
 
     // Match all teams inside sections, matches, and finals
@@ -408,7 +628,11 @@ export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
     }
     tournaments.sort((a, b) => b.date.localeCompare(a.date));
 
-    await Promise.all([saveDivisions(divisions), saveTeams(teams), saveTournaments(tournaments)]);
+    await Promise.all([
+      writeSeason(seasonId, 'divisions', divisions),
+      writeSeason(seasonId, 'teams', teams),
+      writeSeason(seasonId, 'tournaments', tournaments),
+    ]);
     summary = `Résultats ${tr.divisionName} du ${tr.dateLabel} (${tr.sections.length} sections) sauvegardés.`;
   }
 
@@ -421,23 +645,27 @@ export async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
     importedAt: new Date().toISOString(),
   };
   imports.unshift(importRecord);
-  await saveImports(imports.slice(0, 50));
+  await writeSeason(seasonId, 'imports', imports.slice(0, MAX_IMPORT_RECORDS));
 
   return { summary, importRecord };
 }
 
-export async function mergeTeams(sourceId: string, targetId: string): Promise<Team> {
-  if (sourceId === targetId) throw new Error('Les deux équipes doivent être différentes.');
+export async function mergeTeams(
+  sourceId: string,
+  targetId: string
+): Promise<{ team: Team; sourceName: string; targetName: string }> {
+  if (sourceId === targetId) throw new UserError('Les deux équipes doivent être différentes.');
+  const seasonId = (await getActiveSeason()).id;
   const [schools, teams, standings, tournaments] = await Promise.all([
     getSchools(),
-    getTeams(),
-    getStandings(),
-    getTournaments(),
+    readSeason<Team>(seasonId, 'teams'),
+    readSeason<DivisionStandings>(seasonId, 'standings'),
+    readSeason<TournamentResult>(seasonId, 'tournaments'),
   ]);
 
   const source = teams.find((t) => t.id === sourceId);
   const target = teams.find((t) => t.id === targetId);
-  if (!source || !target) throw new Error('Équipe introuvable.');
+  if (!source || !target) throw new UserError('Équipe introuvable.');
 
   const sourceSchool = source.schoolId ? schools.find((s) => s.id === source.schoolId) : undefined;
   const targetSchool = target.schoolId ? schools.find((s) => s.id === target.schoolId) : undefined;
@@ -479,11 +707,11 @@ export async function mergeTeams(sourceId: string, targetId: string): Promise<Te
 
   const remainingTeams = teams.filter((t) => t.id !== sourceId);
   await Promise.all([
-    saveTeams(remainingTeams),
-    saveStandings(standings),
-    saveTournaments(tournaments),
+    writeSeason(seasonId, 'teams', remainingTeams),
+    writeSeason(seasonId, 'standings', standings),
+    writeSeason(seasonId, 'tournaments', tournaments),
   ]);
 
-  return target;
+  return { team: target, sourceName: sourceResolved.name, targetName: targetResolved.name };
 }
 

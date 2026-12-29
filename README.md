@@ -4,14 +4,15 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 
 ## Fonctionnalités
 
-- **Classement général** : Tableau complet (PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement, Total) avec démarcation visuelle de la zone de qualification (Top 8 / Top 4).
 - **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi et récapitulatif du dernier tournoi.
+- **Classement général** : Tableau complet (PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement, Total) avec démarcation visuelle de la zone de qualification (Top 8 / Top 4). Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent.
 - **Résultats des tournois** : Feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (filtrables par équipe) ou en grille matricielle RSEQ.
 - **Horaire des prochains tournois** : Calendrier complet de la saison et du CRS (Championnat régional scolaire), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
 - **Administration protégée par NIP** :
   - Importation locale de fichiers PDF (**Calendrier maître**, **Classement général**, **Résultats de tournoi**) via extraction par coordonnées (`pdfjs-dist`) avec **écran de révision et correction manuelle** avant sauvegarde.
   - Gestion des écoles (adresses, villes, couleurs, alias) et des équipes (noms, couleurs, écoles, fusion de variantes de noms RSEQ).
   - Sauvegarde locale en fichiers JSON dans le dossier `data/` (facile à lire et versionner avec Git).
+  - **Saisons & versions** : plusieurs saisons conservées (une seule active), classements gardés pour chaque tournoi, et historique complet des versions avec restauration en un clic (voir [Données](#données-saisons-et-historique)).
 - **Liens partageables** : chaque onglet a sa propre URL (boutons Précédent/Suivant, rechargement et partage de lien) :
   - `/{division}/equipe|classement|resultats|horaire?equipe={équipe}` — ex. `/benjamin-feminin-d3/resultats?equipe=c-mont-notre-dame`
   - `/ecoles`, `/admin`
@@ -21,13 +22,50 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 
 ```bash
 npm install
-npm run seed   # Importe les 3 PDF d'exemple dans data/*.json
+npm run seed   # Importe les 3 PDF d'exemple dans la saison active
 npm run dev    # Démarre l'API (port 3001) + le frontend Vite (port 5173)
 ```
 
 Ouvrez ensuite `http://localhost:5173`.
 
 - **NIP administrateur par défaut** : `1234` (modifiable dans **Admin → Paramètres** ou via la variable d'environnement `ADMIN_PIN`).
+
+## Données, saisons et historique
+
+Toutes les données sont des fichiers JSON dans `data/` :
+
+```text
+data/
+├── config.json                  # Région, NIP (non versionné dans Git)
+├── schools.json                 # Écoles (partagées par toutes les saisons)
+├── seasons/
+│   ├── index.json               # Liste des saisons + saison active
+│   └── 2026-2027/
+│       ├── divisions.json       # Calendrier maître (catégories, dates, sections)
+│       ├── teams.json
+│       ├── standings.json       # Un classement par catégorie ET par tournoi
+│       ├── tournaments.json     # Résultats de chaque tournoi
+│       └── imports.json         # Journal des PDF importés
+└── history/                     # Versions sauvegardées (non versionné dans Git)
+```
+
+- **Saisons** (*Admin → Saisons & versions*) : une seule saison est active (affichée sur le site, cible des imports). « Créer et activer » démarre une saison vide; les saisons précédentes restent intactes et peuvent être réactivées, renommées, ou supprimées si elles sont vides.
+- **Historique des versions** : chaque import, modification, changement de saison ou restauration enregistre automatiquement une version complète des données (fichiers compressés et dédupliqués dans `data/history/`). Une modification faite directement dans les fichiers est aussi détectée et enregistrée (« Modifications externes ») avant la prochaine écriture.
+  - **Restaurer** une version remet *toutes* les données dans cet état. L'état actuel reste dans l'historique : une restauration s'annule en restaurant la version précédente.
+  - **Point de sauvegarde** : crée une version nommée manuellement (ex. avant un gros import).
+  - Les écritures sont atomiques (fichier temporaire puis renommage) et une opération qui échoue à mi-chemin est annulée automatiquement.
+  - Les 500 dernières versions sont conservées (`VOLLEYSCORE_HISTORY_LIMIT`).
+- **En ligne de commande** (utile si l'application ne démarre plus, ex. fichier JSON corrompu) — arrêtez d'abord le serveur :
+
+  ```bash
+  npm run data -- list            # 30 dernières versions (list 100 pour plus)
+  npm run data -- restore 12      # Restaure la version #12
+  npm run data -- snapshot "Avant nettoyage"
+  ```
+
+- L'ancien format (fichiers directement dans `data/`) est migré automatiquement au démarrage vers `data/seasons/<saison>/`.
+- `VOLLEYSCORE_DATA_DIR` permet d'utiliser un autre dossier de données.
+- L'historique est sur le même disque que les données : copiez régulièrement le dossier `data/` ailleurs (clé USB, nuage) pour vous protéger d'une panne de disque.
 
 ## Production
 

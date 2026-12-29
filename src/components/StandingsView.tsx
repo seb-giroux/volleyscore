@@ -27,7 +27,10 @@ import { TeamBadge } from './TeamBadge.js';
 
 interface StandingsViewProps {
   division: Division;
+  /** Most recent standings of the division. */
   standings?: DivisionStandings;
+  /** Every standings kept for the division this season, oldest tournament first. */
+  standingsHistory?: DivisionStandings[];
   tournaments: TournamentResult[];
   teams: ResolvedTeam[];
   schools: School[];
@@ -83,7 +86,8 @@ function sectionPillColor(letter: string): string {
 
 export function StandingsView({
   division,
-  standings,
+  standings: latestStandings,
+  standingsHistory = [],
   tournaments,
   teams,
   schools,
@@ -92,6 +96,13 @@ export function StandingsView({
 }: StandingsViewProps) {
   const [sortKey, setSortKey] = useState<SortKey>('rank');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const [selectedTournament, setSelectedTournament] = useState<number | null>(null);
+
+  const standings =
+    (selectedTournament !== null &&
+      standingsHistory.find((s) => s.tournamentNumber === selectedTournament)) ||
+    latestStandings;
+  const isLatest = standings === latestStandings;
 
   const cutoff = getQualificationCutoff(division.format.regionalFinals);
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
@@ -101,7 +112,8 @@ export function StandingsView({
     [division, teams, tournaments]
   );
 
-  const hasSections = sectionMap.size > 0;
+  // Sections reflect the latest results, so they are meaningless next to an older standings
+  const hasSections = sectionMap.size > 0 && isLatest;
 
   const getRowSection = (row: StandingRow): TeamSectionInfo | undefined => {
     const teamObj = findTeamByIdOrName(teams, division.id, row.teamId, row.teamName);
@@ -208,9 +220,45 @@ export function StandingsView({
             Classement général — {division.name}
           </h2>
           <p className="text-sm text-slate-600">
-            {standings.label} · Tournoi #{standings.tournamentNumber}
+            {standingsHistory.length > 1 ? (
+              <select
+                value={standings.tournamentNumber}
+                onChange={(e) => {
+                  const n = Number(e.target.value);
+                  setSelectedTournament(n === latestStandings?.tournamentNumber ? null : n);
+                  if (sortKey === 'section') {
+                    setSortKey('rank');
+                    setSortDir('asc');
+                  }
+                }}
+                aria-label="Classement à afficher"
+                className="mr-1 rounded-lg border border-slate-300 bg-white py-1 pl-2 pr-7 text-sm font-semibold text-slate-800"
+              >
+                {[...standingsHistory].reverse().map((s) => (
+                  <option key={s.tournamentNumber} value={s.tournamentNumber}>
+                    {s.label} · Tournoi #{s.tournamentNumber}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <>
+                {standings.label} · Tournoi #{standings.tournamentNumber}
+              </>
+            )}
             {division.format.regionalFinals ? ` · ${division.format.regionalFinals}` : ''}
           </p>
+          {!isLatest && latestStandings && (
+            <p className="mt-1.5 inline-flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
+              Classement historique — ce n'est pas le plus récent.
+              <button
+                type="button"
+                onClick={() => setSelectedTournament(null)}
+                className="font-bold underline hover:text-amber-950"
+              >
+                Voir le classement après le tournoi #{latestStandings.tournamentNumber}
+              </button>
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
           {!isDefaultSort && (
