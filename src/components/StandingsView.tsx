@@ -223,7 +223,7 @@ export function StandingsView({
                   }
                 }}
                 aria-label="Classement à afficher"
-                className="mr-1 rounded-lg border border-slate-300 bg-surface py-1 pl-2 pr-7 text-sm font-semibold text-slate-800"
+                className="mr-1 rounded-lg border border-slate-300 bg-surface py-1 pl-3 text-sm font-semibold text-slate-800"
               >
                 {[...standingsHistory].reverse().map((s) => (
                   <option key={s.tournamentNumber} value={s.tournamentNumber}>
