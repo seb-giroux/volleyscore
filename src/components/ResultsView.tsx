@@ -1,0 +1,593 @@
+import { useEffect, useState } from 'react';
+import { Calendar, ExternalLink, Grid3X3, List, MapPin, Trophy } from 'lucide-react';
+import type { Division, ResolvedTeam, School, TournamentResult } from '../../shared/types.js';
+import {
+  buildGoogleMapsUrl,
+  findTeamByIdOrName,
+  formatRatio,
+  formatSchoolAddress,
+  hexToRgba,
+} from '../utils.js';
+import { TeamBadge } from './TeamBadge.js';
+
+interface ResultsViewProps {
+  division: Division;
+  tournaments: TournamentResult[];
+  teams: ResolvedTeam[];
+  schools: School[];
+  followedTeam?: ResolvedTeam;
+}
+
+export function ResultsView({
+  division,
+  tournaments,
+  teams,
+  schools,
+  followedTeam,
+}: ResultsViewProps) {
+  const [selectedTournamentId, setSelectedTournamentId] = useState<string>(
+    tournaments[0]?.id || ''
+  );
+  const [selectedSectionName, setSelectedSectionName] = useState<string>('');
+  const [viewMode, setViewMode] = useState<'cards' | 'matrix'>('cards');
+  const [onlyMyTeam, setOnlyMyTeam] = useState(false);
+
+  const schoolMap = new Map(schools.map((s) => [s.id, s]));
+
+  // Keep selectedTournamentId synced when division changes
+  useEffect(() => {
+    if (!tournaments.some((t) => t.id === selectedTournamentId)) {
+      setSelectedTournamentId(tournaments[0]?.id || '');
+    }
+  }, [tournaments, selectedTournamentId]);
+
+  const tournament = tournaments.find((t) => t.id === selectedTournamentId) ?? tournaments[0];
+
+  // Auto-select the followed team's section whenever tournament or team changes
+  useEffect(() => {
+    if (!tournament) return;
+    if (followedTeam) {
+      const mySec = tournament.sections.find((sec) =>
+        sec.teams.some(
+          (st) =>
+            st.teamId === followedTeam.id ||
+            st.teamName.toLowerCase() === followedTeam.name.toLowerCase() ||
+            followedTeam.aliases.some((a) => a.toLowerCase() === st.teamName.toLowerCase())
+        )
+      );
+      if (mySec) {
+        setSelectedSectionName(mySec.sectionName);
+        return;
+      }
+    }
+    setSelectedSectionName(tournament.sections[0]?.sectionName || '');
+  }, [tournament?.id, followedTeam?.id]);
+
+  if (!tournament) {
+    return (
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <Trophy className="mx-auto h-10 w-10 text-slate-300" />
+        <h3 className="mt-3 text-lg font-bold text-slate-900">
+          Aucun résultat de tournoi pour {division.name}
+        </h3>
+        <p className="mt-1 text-sm text-slate-500">
+          Téléversez un PDF de résultats de tournoi dans la section <strong>Admin</strong> pour
+          afficher les scores par section et les finales.
+        </p>
+      </div>
+    );
+  }
+
+  const section =
+    tournament.sections.find((s) => s.sectionName === selectedSectionName) ??
+    tournament.sections[0];
+  const venueSchool = tournament.venueSchoolId ? schoolMap.get(tournament.venueSchoolId) : undefined;
+
+  const isFollowedMatch = (teamId?: string, teamName?: string) => {
+    if (!followedTeam) return false;
+    if (teamId && teamId === followedTeam.id) return true;
+    if (teamName) {
+      const low = teamName.toLowerCase();
+      if (followedTeam.name.toLowerCase() === low) return true;
+      if (followedTeam.aliases.some((a) => a.toLowerCase() === low)) return true;
+    }
+    return false;
+  };
+
+  const displayedMatches = section
+    ? onlyMyTeam && followedTeam
+      ? section.matches.filter(
+          (m) =>
+            isFollowedMatch(m.teamAId, m.teamAName) || isFollowedMatch(m.teamBId, m.teamBName)
+        )
+      : section.matches
+    : [];
+
+  return (
+    <div className="space-y-6">
+      {/* Header & Tournament selector */}
+      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+              Résultats des tournois — {division.name}
+            </h2>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+                <Calendar className="h-4 w-4 text-sky-600" />
+                {tournament.dateLabel}
+              </span>
+              <a
+                href={buildGoogleMapsUrl(venueSchool, tournament.venueName)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sky-700 hover:underline"
+              >
+                <MapPin className="h-4 w-4" />
+                <span>{venueSchool ? `${venueSchool.name} (${formatSchoolAddress(venueSchool)})` : tournament.venueName}</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+            </div>
+          </div>
+
+          {tournaments.length > 1 && (
+            <select
+              value={tournament.id}
+              onChange={(e) => setSelectedTournamentId(e.target.value)}
+              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
+            >
+              {tournaments.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.dateLabel} — {t.venueName}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Section Tabs */}
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          {tournament.sections.map((sec) => {
+            const hasMyTeam = sec.teams.some((st) => isFollowedMatch(st.teamId, st.teamName));
+            const active = sec.sectionName === section?.sectionName;
+            return (
+              <button
+                key={sec.sectionName}
+                onClick={() => setSelectedSectionName(sec.sectionName)}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                  active
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                <span>Section {sec.sectionName}</span>
+                {hasMyTeam && (
+                  <span
+                    className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                    style={{ backgroundColor: followedTeam?.primaryColor || '#38bdf8' }}
+                    title="Votre équipe joue dans cette section"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {section && (
+        <>
+          {/* Section Finals */}
+          {section.finals.length > 0 && (
+            <div className="grid gap-4 md:grid-cols-2">
+              {section.finals.map((f) => {
+                const teamA = findTeamByIdOrName(teams, division.id, f.teamAId, f.teamAName);
+                const teamB = findTeamByIdOrName(teams, division.id, f.teamBId, f.teamBName);
+                const aWon = f.winnerSide === 'A';
+                const bWon = f.winnerSide === 'B';
+                return (
+                  <div
+                    key={f.id}
+                    className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+                        <Trophy className="h-3.5 w-3.5" />
+                        Section {section.sectionName} · {f.label}
+                      </span>
+                      <span className="text-xs font-medium text-slate-400">
+                        {f.sets.length} sets
+                      </span>
+                    </div>
+
+                    <div className="mt-4 space-y-2.5">
+                      {[
+                        {
+                          label: f.teamASeedLabel,
+                          name: teamA?.displayName || f.teamAName,
+                          sub: teamA && !teamA.hasNameOverride && teamA.nickname ? teamA.name : undefined,
+                          obj: teamA,
+                          won: aWon,
+                          scores: f.sets.map((s) => s.a),
+                        },
+                        {
+                          label: f.teamBSeedLabel,
+                          name: teamB?.displayName || f.teamBName,
+                          sub: teamB && !teamB.hasNameOverride && teamB.nickname ? teamB.name : undefined,
+                          obj: teamB,
+                          won: bWon,
+                          scores: f.sets.map((s) => s.b),
+                        },
+                      ].map((side, sIdx) => (
+                        <div
+                          key={sIdx}
+                          className={`flex items-center justify-between rounded-2xl px-3.5 py-2.5 ${
+                            side.won
+                              ? 'bg-emerald-50/80 border border-emerald-200'
+                              : 'bg-slate-50 border border-slate-100'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-7 text-xs font-bold text-slate-400">
+                              {side.label}
+                            </span>
+                            <TeamBadge
+                              name={side.name}
+                              primaryColor={side.obj?.primaryColor}
+                              secondaryColor={side.obj?.secondaryColor}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div
+                                className={`truncate text-sm ${
+                                  side.won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-600'
+                                }`}
+                              >
+                                {side.name}
+                              </div>
+                              {side.sub && (
+                                <div className="truncate text-[11px] text-slate-500">{side.sub}</div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="ml-2 flex items-center gap-1.5">
+                            {side.scores.map((pts, i) => {
+                              const oppPts = sIdx === 0 ? f.sets[i].b : f.sets[i].a;
+                              const setWin = pts > oppPts;
+                              return (
+                                <span
+                                  key={i}
+                                  className={`flex h-7 w-8 items-center justify-center rounded-lg font-mono text-xs tabular-nums ${
+                                    setWin
+                                      ? 'bg-slate-900 font-bold text-white'
+                                      : 'bg-white font-medium text-slate-600 border border-slate-200'
+                                  }`}
+                                >
+                                  {pts}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Preliminary Standings Table */}
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+            <div className="border-b border-slate-100 px-6 py-4">
+              <h3 className="text-base font-bold text-slate-900">
+                Classement préliminaire — Section {section.sectionName}
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th className="py-3 pl-6 pr-2 text-center w-14">Rang</th>
+                    <th className="py-3 px-3">Équipe</th>
+                    <th className="py-3 px-2 text-center">SG</th>
+                    <th className="py-3 px-2 text-center">SP</th>
+                    <th className="py-3 px-2 text-center">PP</th>
+                    <th className="py-3 px-2 text-center">PC</th>
+                    <th className="py-3 px-2 text-center">PP/PC</th>
+                    <th className="py-3 pl-2 pr-6 text-center">Éthique</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {[...section.teams]
+                    .sort((a, b) => a.rank - b.rank)
+                    .map((st) => {
+                      const teamObj = findTeamByIdOrName(
+                        teams,
+                        division.id,
+                        st.teamId,
+                        st.teamName
+                      );
+                      const isMine = isFollowedMatch(st.teamId, st.teamName);
+                      return (
+                        <tr
+                          key={st.slot}
+                          style={
+                            isMine && followedTeam
+                              ? { backgroundColor: hexToRgba(followedTeam.primaryColor, 0.08) }
+                              : undefined
+                          }
+                        >
+                          <td className="py-3 pl-6 pr-2 text-center font-extrabold text-slate-900">
+                            {st.rank}e
+                          </td>
+                          <td className="py-3 px-3">
+                            <div className="flex items-center gap-2.5">
+                              <TeamBadge
+                                name={teamObj?.displayName || st.teamName}
+                                primaryColor={teamObj?.primaryColor}
+                                secondaryColor={teamObj?.secondaryColor}
+                                size="sm"
+                              />
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="font-bold text-slate-900">
+                                    {teamObj?.displayName || st.teamName}
+                                  </span>
+                                  {isMine && (
+                                    <span
+                                      className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white"
+                                      style={{ backgroundColor: followedTeam?.primaryColor || '#0284c7' }}
+                                    >
+                                      Mon équipe
+                                    </span>
+                                  )}
+                                </div>
+                                {teamObj && !teamObj.hasNameOverride && teamObj.nickname && (
+                                  <div className="text-[11px] text-slate-500">{teamObj.name}</div>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                          <td className="py-3 px-2 text-center font-bold tabular-nums text-emerald-700">
+                            {st.setsWon}
+                          </td>
+                          <td className="py-3 px-2 text-center tabular-nums text-slate-600">
+                            {st.setsLost}
+                          </td>
+                          <td className="py-3 px-2 text-center tabular-nums text-slate-700">
+                            {st.pointsFor}
+                          </td>
+                          <td className="py-3 px-2 text-center tabular-nums text-slate-600">
+                            {st.pointsAgainst}
+                          </td>
+                          <td className="py-3 px-2 text-center tabular-nums text-xs text-slate-600">
+                            {formatRatio(st.pointsRatio)}
+                          </td>
+                          <td className="py-3 pl-2 pr-6 text-center tabular-nums text-slate-700">
+                            {st.ethics}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Preliminary Matches (Cards or RSEQ Matrix) */}
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h3 className="text-base font-bold text-slate-900">
+                Matchs de la ronde préliminaire
+              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                {followedTeam && viewMode === 'cards' && (
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                    <input
+                      type="checkbox"
+                      checked={onlyMyTeam}
+                      onChange={(e) => setOnlyMyTeam(e.target.checked)}
+                      className="rounded border-slate-300"
+                    />
+                    Mon équipe seulement
+                  </label>
+                )}
+                <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                  <button
+                    onClick={() => setViewMode('cards')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      viewMode === 'cards' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" />
+                    Matchs
+                  </button>
+                  <button
+                    onClick={() => setViewMode('matrix')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      viewMode === 'matrix' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                    }`}
+                  >
+                    <Grid3X3 className="h-3.5 w-3.5" />
+                    Grille RSEQ
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {viewMode === 'cards' ? (
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {displayedMatches.map((m) => {
+                  const teamA = findTeamByIdOrName(teams, division.id, m.teamAId, m.teamAName);
+                  const teamB = findTeamByIdOrName(teams, division.id, m.teamBId, m.teamBName);
+                  const highlight =
+                    isFollowedMatch(m.teamAId, m.teamAName) ||
+                    isFollowedMatch(m.teamBId, m.teamBName);
+                  return (
+                    <div
+                      key={m.id}
+                      className="rounded-2xl border p-4 transition"
+                      style={
+                        highlight && followedTeam
+                          ? {
+                              borderColor: hexToRgba(followedTeam.primaryColor, 0.45),
+                              backgroundColor: hexToRgba(followedTeam.primaryColor, 0.04),
+                            }
+                          : { borderColor: 'rgb(226 232 240)' }
+                      }
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <TeamBadge
+                              name={teamA?.displayName || m.teamAName}
+                              primaryColor={teamA?.primaryColor}
+                              secondaryColor={teamA?.secondaryColor}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate text-sm font-bold text-slate-900">
+                                {teamA?.displayName || m.teamAName}
+                              </div>
+                              {teamA && !teamA.hasNameOverride && teamA.nickname && (
+                                <div className="truncate text-[11px] text-slate-500">{teamA.name}</div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {m.sets.map((s, idx) => (
+                              <span
+                                key={idx}
+                                className={`flex h-6 w-8 items-center justify-center rounded-md font-mono text-xs tabular-nums ${
+                                  s.a > s.b
+                                    ? 'bg-emerald-600 font-bold text-white'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {s.a}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <TeamBadge
+                              name={teamB?.displayName || m.teamBName}
+                              primaryColor={teamB?.primaryColor}
+                              secondaryColor={teamB?.secondaryColor}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate text-sm font-bold text-slate-900">
+                                {teamB?.displayName || m.teamBName}
+                              </div>
+                              {teamB && !teamB.hasNameOverride && teamB.nickname && (
+                                <div className="truncate text-[11px] text-slate-500">{teamB.name}</div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {m.sets.map((s, idx) => (
+                              <span
+                                key={idx}
+                                className={`flex h-6 w-8 items-center justify-center rounded-md font-mono text-xs tabular-nums ${
+                                  s.b > s.a
+                                    ? 'bg-emerald-600 font-bold text-white'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {s.b}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+                {displayedMatches.length === 0 && (
+                  <p className="col-span-full py-6 text-center text-sm text-slate-500">
+                    Aucun match trouvé pour ce filtre dans la section {section.sectionName}.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[620px] border-collapse text-center text-xs">
+                  <thead>
+                    <tr className="bg-slate-100 text-slate-700">
+                      <th className="border border-slate-200 px-3 py-2 text-left">Équipes</th>
+                      {section.teams.map((t) => (
+                        <th key={t.slot} className="border border-slate-200 px-3 py-2 font-bold">
+                          {t.slot}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.teams.map((rowTeam) => (
+                      <tr key={rowTeam.slot}>
+                        <td className="border border-slate-200 px-3 py-2.5 text-left font-bold text-slate-900">
+                          <span className="mr-2 text-slate-400">{rowTeam.slot}.</span>
+                          {rowTeam.teamName}
+                        </td>
+                        {section.teams.map((colTeam) => {
+                          if (rowTeam.slot === colTeam.slot) {
+                            return (
+                              <td
+                                key={colTeam.slot}
+                                className="border border-slate-200 bg-slate-900"
+                              />
+                            );
+                          }
+                          const match = section.matches.find(
+                            (m) =>
+                              (m.teamASlot === rowTeam.slot && m.teamBSlot === colTeam.slot) ||
+                              (m.teamASlot === colTeam.slot && m.teamBSlot === rowTeam.slot)
+                          );
+                          if (!match) {
+                            return (
+                              <td
+                                key={colTeam.slot}
+                                className="border border-slate-200 text-slate-300"
+                              >
+                                —
+                              </td>
+                            );
+                          }
+                          const isA = match.teamASlot === rowTeam.slot;
+                          return (
+                            <td
+                              key={colTeam.slot}
+                              className="border border-slate-200 bg-amber-50/40 px-2 py-1.5 font-mono tabular-nums"
+                            >
+                              {match.sets.map((s, idx) => {
+                                const left = isA ? s.a : s.b;
+                                const right = isA ? s.b : s.a;
+                                return (
+                                  <div
+                                    key={idx}
+                                    className={
+                                      left > right ? 'font-bold text-emerald-800' : 'text-slate-600'
+                                    }
+                                  >
+                                    {left} – {right}
+                                  </div>
+                                );
+                              })}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

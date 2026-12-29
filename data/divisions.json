@@ -1,0 +1,2419 @@
+[
+  {
+    "id": "atome-feminin-d3",
+    "name": "Atome Féminin D3",
+    "level": "Atome",
+    "gender": "Féminin",
+    "divisionLabel": "D3",
+    "teamCount": 9,
+    "format": {
+      "teamCountLabel": "9",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "2 meilleurs de chaque section et meilleur 3e (section A | 2e meilleur 3e , 1er 4e , 2e 4e et 5e de la section A (section B)",
+      "seasonSeeding": "Progression-régression deux équipes"
+    },
+    "initialSections": {
+      "A": [
+        "C. St-Bernard",
+        "É.S. La Ruche",
+        "É.S. Tandem",
+        "C. Clarétain",
+        "École Sacré-Cœur"
+      ],
+      "B": [
+        "É.S. du Triolet 1",
+        "C. Mont Notre-Dame",
+        "Salésien",
+        "É.S. du Triolet 2"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "atome-feminin-d3__t1__2026-11-01",
+        "date": "2026-11-01",
+        "dateLabel": "1 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d3__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d3__t3__2026-12-12",
+        "date": "2026-12-12",
+        "dateLabel": "12 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d3__t4__2027-01-09",
+        "date": "2027-01-09",
+        "dateLabel": "9 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "C. Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d3__t5__2027-01-31",
+        "date": "2027-01-31",
+        "dateLabel": "31 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d3__crs__2027-02-13",
+        "date": "2027-02-13",
+        "dateLabel": "13 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atome-feminin-d4",
+    "name": "Atome Féminin D4",
+    "level": "Atome",
+    "gender": "Féminin",
+    "divisionLabel": "D4",
+    "teamCount": 9,
+    "format": {
+      "teamCountLabel": "9",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "2 meilleurs de chaque section et meilleur 3e (section A | 2e meilleur 3e , 1er 4e , 2e 4e et 5e de la section A (section B)",
+      "seasonSeeding": "Progression-régression deux équipes"
+    },
+    "initialSections": {
+      "A": [
+        "Poly. La Samare",
+        "É.S. La Frontalière 1",
+        "St-François Maélie",
+        "É.S. La Ruche",
+        "Le Boisé"
+      ],
+      "B": [
+        "C. Mont Notre-Dame",
+        "St-François Thierno",
+        "É.S. La Frontalière 2",
+        "É.S. Bromptonville"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "atome-feminin-d4__t1__2026-11-01",
+        "date": "2026-11-01",
+        "dateLabel": "1 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d4__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. de la Montée - St-François",
+            "hostSchoolId": "es-de-la-montee-st-francois"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d4__t3__2026-12-12",
+        "date": "2026-12-12",
+        "dateLabel": "12 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "C. Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d4__t4__2027-01-09",
+        "date": "2027-01-09",
+        "dateLabel": "9 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "P. Louis-Saint-Laurent",
+            "hostSchoolId": "p-louis-saint-laurent"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d4__t5__2027-01-31",
+        "date": "2027-01-31",
+        "dateLabel": "31 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "Polyvalente Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "atome-feminin-d4__crs__2027-02-14",
+        "date": "2027-02-14",
+        "dateLabel": "14 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d3",
+    "name": "Benjamin Féminin D3",
+    "level": "Benjamin",
+    "gender": "Féminin",
+    "divisionLabel": "D3",
+    "teamCount": 12,
+    "format": {
+      "teamCountLabel": "12",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Meilleurs de chaque section + meilleur 2e (section A) | 2e et 3e des 2e position et 1er et 2e des 3e position (section B)",
+      "seasonSeeding": "3e des 3e position et les 4e position de chaque section (Section C) | Progression-régression une équipe par section"
+    },
+    "initialSections": {
+      "A": [
+        "P. Montignac Aurèle",
+        "S. de Sherbrooke Maely",
+        "Le Salésien",
+        "É.S. La Ruche"
+      ],
+      "B": [
+        "É.S. Tandem",
+        "C. Mont Notre-Dame",
+        "É.S. du Triolet",
+        "S. de Sherbrooke Jean Christophe"
+      ],
+      "C": [
+        "Poly La Samare",
+        "C. St-Bernard",
+        "P. Louis-Saint-Laurent",
+        "P. Montignac Aurèle"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "benjamin-feminin-d3__t1__2026-11-21",
+        "date": "2026-11-21",
+        "dateLabel": "21 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          },
+          {
+            "sectionsLabel": "Section A et C",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d3__t2__2026-12-12",
+        "date": "2026-12-12",
+        "dateLabel": "12 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A, B et C",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d3__t3__2027-01-09",
+        "date": "2027-01-09",
+        "dateLabel": "9 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "P. La Samare",
+            "hostSchoolId": "poly-la-samare"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "S. de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d3__t4__2027-02-07",
+        "date": "2027-02-07",
+        "dateLabel": "7 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "Le Salésien",
+            "hostSchoolId": "le-salesien"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "P. Louis-Saint-Laurent",
+            "hostSchoolId": "p-louis-saint-laurent"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d3__t5__2027-03-14",
+        "date": "2027-03-14",
+        "dateLabel": "14 mars 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A, B et C",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d3__crs__2027-03-20",
+        "date": "2027-03-20",
+        "dateLabel": "20 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4",
+    "name": "Benjamin Féminin D4",
+    "level": "Benjamin",
+    "gender": "Féminin",
+    "divisionLabel": "D4",
+    "teamCount": 28,
+    "format": {
+      "teamCountLabel": "28 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Voir annexe",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É. sec. La Poudrière 1",
+        "É.S. Tournesol",
+        "Salésien Alice",
+        "É.S. La Ruche"
+      ],
+      "B": [
+        "É. sec. du Bosquet Rosalie",
+        "É.S. Marie-Rivier 1",
+        "C. St-Bernard",
+        "Le Boisé"
+      ],
+      "C": [
+        "St-François",
+        "É. sec. du Bosquet Marilou",
+        "É.S. Monique Proulx",
+        "É.I. Du Phare"
+      ],
+      "D": [
+        "É.S. Bromptonville",
+        "C. Mont Notre-Dame",
+        "Poly La Samare",
+        "É.S. Escale"
+      ],
+      "E": [
+        "É.S. La Frontalière Kyla",
+        "É.S. Mitchell John",
+        "É.S. Odyssée",
+        "É.S. Jean-Raimbault"
+      ],
+      "F": [
+        "S. de Sherbrooke",
+        "É.S. Marie-Rivier 2",
+        "É.S. Wilfrid Léger",
+        "Salésien Laurianne"
+      ],
+      "G": [
+        "É.S. Mitchell Laurie",
+        "C. François Delaplace",
+        "É. sec. La Poudrière 2",
+        "É.S. La Frontalière Noémie"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "benjamin-feminin-d4__t1__2026-11-15",
+        "date": "2026-11-15",
+        "dateLabel": "15 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section D et C",
+            "hostName": "C. Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          },
+          {
+            "sectionsLabel": "Section B, E et F",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          },
+          {
+            "sectionsLabel": "Section A et G",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4__t2__2026-11-28",
+        "date": "2026-11-28",
+        "dateLabel": "28 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "S de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4__t3__2026-12-13",
+        "date": "2026-12-13",
+        "dateLabel": "13 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section x , x et x",
+            "hostName": "É.S. Le Boisé",
+            "hostSchoolId": "es-le-boise"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4__t4__2027-01-17",
+        "date": "2027-01-17",
+        "dateLabel": "17 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. de la Montée - St-François",
+            "hostSchoolId": "es-de-la-montee-st-francois"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Le Salésien",
+            "hostSchoolId": "le-salesien"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4__t5__2027-01-30",
+        "date": "2027-01-30",
+        "dateLabel": "30 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x, x, x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Frontalière",
+            "hostSchoolId": "es-la-frontaliere"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4__crs__2027-02-13",
+        "date": "2027-02-13",
+        "dateLabel": "13 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4 e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1",
+    "name": "Benjamin Féminin D4 Niveau 1",
+    "level": "Benjamin",
+    "gender": "Féminin",
+    "divisionLabel": "D4 Niveau 1",
+    "teamCount": 23,
+    "format": {
+      "teamCountLabel": "23 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Voir annexe",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Mitchell Josiane",
+        "P. Louis St-Laurent",
+        "É.S. Tandem",
+        "É.S. Tournesol Jonathan",
+        "É.S. Escale"
+      ],
+      "B": [
+        "É.S. La Frontalière",
+        "S. de Sherbrooke",
+        "É.S. Mitchell Liliane",
+        "É.S. Bromptonville",
+        "É.S. Wilfrid-Léger 2"
+      ],
+      "C": [
+        "É.S. Tournesol Marie-Pierre",
+        "É.S. Jeanne-Mance 1",
+        "É.S. St-Marie",
+        "É.S. Wilfrid-Léger 1",
+        "C. St-Bernard J"
+      ],
+      "D": [
+        "É. sec. du Bosquet",
+        "É.S. Jean-Raimbault Livia",
+        "É.S. Jeanne-Mance 2",
+        "É.S. Mitchell Jeanne"
+      ],
+      "E": [
+        "É.S. Tournesol Emma",
+        "St-François",
+        "É.I. Du Phare",
+        "C. St-Bernard M"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "benjamin-feminin-d4-niveau-1__t1__2026-11-14",
+        "date": "2026-11-14",
+        "dateLabel": "14 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section C et D",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          },
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section A et E",
+            "hostName": "É.S. L'Escale",
+            "hostSchoolId": "es-escale"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4-niveau-1__t2__2026-11-29",
+        "date": "2026-11-29",
+        "dateLabel": "29 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. de la Montée - St-François",
+            "hostSchoolId": "es-de-la-montee-st-francois"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "S. de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4-niveau-1__t3__2026-12-12",
+        "date": "2026-12-12",
+        "dateLabel": "12 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "S. de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4-niveau-1__t4__2027-01-16",
+        "date": "2027-01-16",
+        "dateLabel": "16 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4-niveau-1__t5__2027-01-31",
+        "date": "2027-01-31",
+        "dateLabel": "31 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-feminin-d4-niveau-1__crs__2027-02-14",
+        "date": "2027-02-14",
+        "dateLabel": "14 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benjamin-masculin-d3",
+    "name": "Benjamin Masculin D3",
+    "level": "Benjamin",
+    "gender": "Masculin",
+    "divisionLabel": "D3",
+    "teamCount": 4,
+    "format": {
+      "teamCountLabel": "4 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "4 premières équipes au classement",
+      "firstTournamentRule": "Les parties comptent au classement général",
+      "firstTournamentSeeding": "N/A",
+      "seasonSeeding": "N/A"
+    },
+    "initialSections": {},
+    "schedule": [
+      {
+        "id": "benjamin-masculin-d3__t1__2026-11-14",
+        "date": "2026-11-14",
+        "dateLabel": "14 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d3__t2__2026-11-29",
+        "date": "2026-11-29",
+        "dateLabel": "29 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d3__t3__2027-01-10",
+        "date": "2027-01-10",
+        "dateLabel": "10 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d3__t4__2027-01-31",
+        "date": "2027-01-31",
+        "dateLabel": "31 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Tournesol",
+            "hostSchoolId": "es-tournesol"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d3__t5__2027-03-13",
+        "date": "2027-03-13",
+        "dateLabel": "13 mars 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d3__crs__2027-03-21",
+        "date": "2027-03-21",
+        "dateLabel": "21 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "Université de Sherbrooke",
+            "hostSchoolId": "universite-sherbrooke"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benjamin-masculin-d4",
+    "name": "Benjamin Masculin D4",
+    "level": "Benjamin",
+    "gender": "Masculin",
+    "divisionLabel": "D4",
+    "teamCount": 5,
+    "format": {
+      "teamCountLabel": "5 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "4 premières équipes au classement",
+      "firstTournamentRule": "Les parties comptent au classement général",
+      "firstTournamentSeeding": "N/A",
+      "seasonSeeding": "N/A"
+    },
+    "initialSections": {},
+    "schedule": [
+      {
+        "id": "benjamin-masculin-d4__t1__2026-11-14",
+        "date": "2026-11-14",
+        "dateLabel": "14 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d4__t2__2026-11-29",
+        "date": "2026-11-29",
+        "dateLabel": "29 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Tournesol",
+            "hostSchoolId": "es-tournesol"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d4__t3__2027-01-10",
+        "date": "2027-01-10",
+        "dateLabel": "10 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d4__t4__2027-01-31",
+        "date": "2027-01-31",
+        "dateLabel": "31 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d4__t5__2027-02-07",
+        "date": "2027-02-07",
+        "dateLabel": "7 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. de la Montée - St-François",
+            "hostSchoolId": "es-de-la-montee-st-francois"
+          }
+        ]
+      },
+      {
+        "id": "benjamin-masculin-d4__crs__2027-02-14",
+        "date": "2027-02-14",
+        "dateLabel": "14 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cadet-feminin-d3",
+    "name": "Cadet Féminin D3",
+    "level": "Cadet",
+    "gender": "Féminin",
+    "divisionLabel": "D3",
+    "teamCount": 19,
+    "format": {
+      "teamCountLabel": "19",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente | 4 équipes 1ère position + meilleur 2e (Section A)",
+      "secondTournamentSeeding": "2e, 3e et 4e des 2e position et 1er et 2e des 3e position (Section B) | 3e et 4e des 3e position et 1er, 2e et 3e des 4e position (Section C)",
+      "seasonSeeding": "4e des 4e position et 5e section A, B et C (Section D) | Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Tandem Sonia",
+        "É.S. Marie-Rivier",
+        "É.S. du Triolet",
+        "C. St-Bernard 3B",
+        "É.S. La Poudrière"
+      ],
+      "B": [
+        "P. Louis St-Laurent",
+        "P. Montignac Mike",
+        "C. St-Bernard 4",
+        "Salésien",
+        "É.S. Monique Proulx"
+      ],
+      "C": [
+        "Poly La Samare Audrey",
+        "É.S. La Ruche",
+        "É.S. Tandem Antoine",
+        "C. St-Bernard 3A",
+        "É.S. La Frontalière"
+      ],
+      "D": [
+        "P. Montignac Pascal",
+        "S. de Sherbrooke",
+        "C. Mont Notre-Dame",
+        "Poly La Samare Martin"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "cadet-feminin-d3__t1__2026-10-24",
+        "date": "2026-10-24",
+        "dateLabel": "24 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section C et D",
+            "hostName": "Poly. La Samare",
+            "hostSchoolId": "poly-la-samare"
+          },
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "P. Louis-Saint-Laurent",
+            "hostSchoolId": "p-louis-saint-laurent"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d3__t2__2026-11-14",
+        "date": "2026-11-14",
+        "dateLabel": "14 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Salésien",
+            "hostSchoolId": "le-salesien"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d3__t3__2026-12-06",
+        "date": "2026-12-06",
+        "dateLabel": "6 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Poly. La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d3__t4__2027-01-23",
+        "date": "2027-01-23",
+        "dateLabel": "23 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "C. Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d3__t5__2027-02-21",
+        "date": "2027-02-21",
+        "dateLabel": "21 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Frontalière",
+            "hostSchoolId": "es-la-frontaliere"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d3__crs__2027-03-20",
+        "date": "2027-03-20",
+        "dateLabel": "20 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4",
+    "name": "Cadet Féminin D4",
+    "level": "Cadet",
+    "gender": "Féminin",
+    "divisionLabel": "D4",
+    "teamCount": 26,
+    "format": {
+      "teamCountLabel": "26 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Voir annexe",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Montcalm",
+        "É.S. Tournesol 1",
+        "C. St-Bernard 4",
+        "C. François Delaplace",
+        "É.S. Monique Proulx"
+      ],
+      "B": [
+        "É.S. Bromptonville",
+        "Poly La Samare",
+        "C. St-Bernard 3",
+        "É.S. Wilfrid Léger 2",
+        "É.S. Tournesol 2"
+      ],
+      "C": [
+        "É. sec. du Bosquet Olivia",
+        "Le Boisé",
+        "É.S. La Ruche",
+        "P. Montignac"
+      ],
+      "D": [
+        "É.S. La Frontalière",
+        "É.S. Tandem Valeria",
+        "É.S. Jeanne-Mance",
+        "É.S. Marie-Rivier"
+      ],
+      "E": [
+        "É.S. Escale",
+        "É.S. Tandem Maude",
+        "É. sec. du Bosquet Anne-Sophie",
+        "Salésien"
+      ],
+      "F": [
+        "É.S. Wilfrid Léger 1",
+        "C. Mont Notre-Dame",
+        "Le Ber",
+        "É. sec. La Poudrière"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "cadet-feminin-d4__t1__2026-10-25",
+        "date": "2026-10-25",
+        "dateLabel": "25 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section D et A",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          },
+          {
+            "sectionsLabel": "Section E et B",
+            "hostName": "É.S. L'Escale",
+            "hostSchoolId": "es-escale"
+          },
+          {
+            "sectionsLabel": "Section C et F",
+            "hostName": "Collège Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4__t2__2026-11-21",
+        "date": "2026-11-21",
+        "dateLabel": "21 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x, x, x, et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Frontalière",
+            "hostSchoolId": "es-la-frontaliere"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4__t3__2026-12-05",
+        "date": "2026-12-05",
+        "dateLabel": "5 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4__t4__2027-01-24",
+        "date": "2027-01-24",
+        "dateLabel": "24 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x, x, x, et x",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Le Boisé",
+            "hostSchoolId": "es-le-boise"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4__t5__2027-02-06",
+        "date": "2027-02-06",
+        "dateLabel": "6 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. de la Montée - Le ber",
+            "hostSchoolId": "es-de-la-montee-le-ber"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Polyvalente La Samare",
+            "hostSchoolId": "poly-la-samare"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4__crs__2027-02-20",
+        "date": "2027-02-20",
+        "dateLabel": "20 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1",
+    "name": "Cadet Féminin D4 Niveau 1",
+    "level": "Cadet",
+    "gender": "Féminin",
+    "divisionLabel": "D4 Niveau 1",
+    "teamCount": 25,
+    "format": {
+      "teamCountLabel": "25 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Voir annexe",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Ste-Anne",
+        "É.S. Montcalm Rémy",
+        "É.I. Du Phare Maika",
+        "P. Louis-Saint-Laurent",
+        "P. Montignac"
+      ],
+      "B": [
+        "É.S. Bromptonville",
+        "Stanstead College",
+        "C. Mont Notre-Dame",
+        "Le Boisé"
+      ],
+      "C": [
+        "É.S. Jeanne-Mance",
+        "É.S. Jean-Raimbault Daven",
+        "É.S. La Ruche",
+        "Le Ber Alex-AL"
+      ],
+      "D": [
+        "É.S. Jean-Raimbault Léa-Maude",
+        "É. Sec. Du Bosquet",
+        "É.S. Alexander Galt",
+        "É.S. Tandem Élody"
+      ],
+      "E": [
+        "É.S. Montcalm Stella",
+        "Le Ber Lili",
+        "É.S. Escale",
+        "É.S. St-Marie"
+      ],
+      "F": [
+        "Le Ber Lau-Ro",
+        "É.S. Tandem Marco",
+        "É.I. Du Phare Anais",
+        "É.S. Odyssée"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "cadet-feminin-d4-niveau-1__t1__2026-10-31",
+        "date": "2026-10-31",
+        "dateLabel": "31 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A, B et C",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          },
+          {
+            "sectionsLabel": "Section E et F",
+            "hostName": "É.S. de la Montée - Le Ber",
+            "hostSchoolId": "es-de-la-montee-le-ber"
+          },
+          {
+            "sectionsLabel": "Section D",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4-niveau-1__t2__2026-11-29",
+        "date": "2026-11-29",
+        "dateLabel": "29 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "C. Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Alexander Galt",
+            "hostSchoolId": "es-alexander-galt"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4-niveau-1__t3__2026-12-13",
+        "date": "2026-12-13",
+        "dateLabel": "13 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          },
+          {
+            "sectionsLabel": "Section x, x et x",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4-niveau-1__t4__2027-01-16",
+        "date": "2027-01-16",
+        "dateLabel": "16 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4-niveau-1__t5__2027-02-07",
+        "date": "2027-02-07",
+        "dateLabel": "7 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x, x et x",
+            "hostName": "É.S. Le Boisé",
+            "hostSchoolId": "es-le-boise"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. L'Escale",
+            "hostSchoolId": "es-escale"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "P. Louis-Saint-Laurent",
+            "hostSchoolId": "p-louis-saint-laurent"
+          }
+        ]
+      },
+      {
+        "id": "cadet-feminin-d4-niveau-1__crs__2027-02-21",
+        "date": "2027-02-21",
+        "dateLabel": "21 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cadet-masculin-d3",
+    "name": "Cadet Masculin D3",
+    "level": "Cadet",
+    "gender": "Masculin",
+    "divisionLabel": "D3",
+    "teamCount": 4,
+    "format": {
+      "teamCountLabel": "4 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "4 premières équipes au classement",
+      "firstTournamentRule": "Les parties comptent au classement général",
+      "firstTournamentSeeding": "N/A",
+      "seasonSeeding": "N/A"
+    },
+    "initialSections": {},
+    "schedule": [
+      {
+        "id": "cadet-masculin-d3__t1__2026-10-31",
+        "date": "2026-10-31",
+        "dateLabel": "31 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d3__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d3__t3__2026-12-05",
+        "date": "2026-12-05",
+        "dateLabel": "5 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "À confirmer"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d3__t4__2027-01-24",
+        "date": "2027-01-24",
+        "dateLabel": "24 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d3__t5__2027-02-20",
+        "date": "2027-02-20",
+        "dateLabel": "20 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "C. St-Bernard",
+            "hostSchoolId": "c-st-bernard"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d3__crs__2027-03-21",
+        "date": "2027-03-21",
+        "dateLabel": "21 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "Université de Sherbrooke",
+            "hostSchoolId": "universite-sherbrooke"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cadet-masculin-d4",
+    "name": "Cadet Masculin D4",
+    "level": "Cadet",
+    "gender": "Masculin",
+    "divisionLabel": "D4",
+    "teamCount": 5,
+    "format": {
+      "teamCountLabel": "5 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "4 premières équipes au classement",
+      "firstTournamentRule": "Les parties comptent au classement général",
+      "firstTournamentSeeding": "N/A",
+      "seasonSeeding": "N/A"
+    },
+    "initialSections": {},
+    "schedule": [
+      {
+        "id": "cadet-masculin-d4__t1__2026-10-31",
+        "date": "2026-10-31",
+        "dateLabel": "31 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d4__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d4__t3__2026-12-05",
+        "date": "2026-12-05",
+        "dateLabel": "5 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d4__t4__2027-01-24",
+        "date": "2027-01-24",
+        "dateLabel": "24 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d4__t5__2027-02-06",
+        "date": "2027-02-06",
+        "dateLabel": "6 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. L'Escale",
+            "hostSchoolId": "es-escale"
+          }
+        ]
+      },
+      {
+        "id": "cadet-masculin-d4__crs__2027-02-20",
+        "date": "2027-02-20",
+        "dateLabel": "20 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d3",
+    "name": "Juvénile Féminin D3",
+    "level": "Juvénile",
+    "gender": "Féminin",
+    "divisionLabel": "D3",
+    "teamCount": 9,
+    "format": {
+      "teamCountLabel": "9 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "2 meilleurs de chaque section et meilleur 3e (section A) | 2e meilleur 3e, 1er 4e, 2e 4e et 5e de la section A (section B)",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "P. Montignac",
+        "É.S. Tandem",
+        "É.S. du Triolet",
+        "É.S. Tournesol",
+        "P. Louis-Saint-Laurent"
+      ],
+      "B": [
+        "Poly La Samare",
+        "C. Mont Notre-Dame",
+        "É.S. La Ruche",
+        "É.S. Montcalm"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "juvenile-feminin-d3__t1__2026-11-01",
+        "date": "2026-11-01",
+        "dateLabel": "1 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d3__t2__2026-11-28",
+        "date": "2026-11-28",
+        "dateLabel": "28 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d3__t3__2026-12-12",
+        "date": "2026-12-12",
+        "dateLabel": "12 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "Poly. La Samare",
+            "hostSchoolId": "poly-la-samare"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d3__t4__2027-01-23",
+        "date": "2027-01-23",
+        "dateLabel": "23 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. La Ruche",
+            "hostSchoolId": "es-la-ruche"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d3__t5__2027-02-21",
+        "date": "2027-02-21",
+        "dateLabel": "21 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "Collège Mont Notre-Dame",
+            "hostSchoolId": "c-mont-notre-dame"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d3__crs__2027-03-21",
+        "date": "2027-03-21",
+        "dateLabel": "21 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "Université de Sherbrooke",
+            "hostSchoolId": "universite-sherbrooke"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4",
+    "name": "Juvénile Féminin D4",
+    "level": "Juvénile",
+    "gender": "Féminin",
+    "divisionLabel": "D4",
+    "teamCount": 28,
+    "format": {
+      "teamCountLabel": "28 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "Voir annexe",
+      "seasonSeeding": "Progression-regression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Escale",
+        "É.S. Marie-Rivier",
+        "Le Boisé",
+        "Salésien"
+      ],
+      "B": [
+        "É. sec. La Poudrière 1",
+        "Stanstead College",
+        "É.S. Montcalm John",
+        "S. de Sherbrooke"
+      ],
+      "C": [
+        "É.S. La Frontalière",
+        "C. Mont Notre-Dame",
+        "É.S. Alexander Galt",
+        "P. Montignac"
+      ],
+      "D": [
+        "É.S. Bromptonville",
+        "É. sec. du Bosquet",
+        "É. sec. La Poudrière 2",
+        "É.S. Wilfrid-Léger"
+      ],
+      "E": [
+        "P. Louis-Saint-Laurent",
+        "Le Ber",
+        "C. St-Bernard",
+        "É.S. Tandem"
+      ],
+      "F": [
+        "É.S. La Ruche",
+        "É.S. Monique Proulx",
+        "É.S. du Triolet",
+        "É.S. St-Marie"
+      ],
+      "G": [
+        "É.S. Jean-Raimbault",
+        "É.S. Jeanne-Mance",
+        "É.S. Montcalm Arianne",
+        "É.S. Odyssée"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "juvenile-feminin-d4__t1__2026-11-01",
+        "date": "2026-11-01",
+        "dateLabel": "1 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section C et G",
+            "hostName": "É.S. Alexander Galt",
+            "hostSchoolId": "es-alexander-galt"
+          },
+          {
+            "sectionsLabel": "Section B et D",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          },
+          {
+            "sectionsLabel": "Section A, E et F",
+            "hostName": "É.S. Le Boisé",
+            "hostSchoolId": "es-le-boise"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Stanstead College",
+            "hostSchoolId": "stanstead-college"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4__t3__2026-12-06",
+        "date": "2026-12-06",
+        "dateLabel": "6 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Bromptonville",
+            "hostSchoolId": "es-bromptonville"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Stanstead College",
+            "hostSchoolId": "stanstead-college"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4__t4__2027-01-17",
+        "date": "2027-01-17",
+        "dateLabel": "17 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. du Triolet",
+            "hostSchoolId": "es-du-triolet"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. La Frontalière",
+            "hostSchoolId": "es-la-frontaliere"
+          },
+          {
+            "sectionsLabel": "Section x",
+            "hostName": "É.S. Monique-Proulx",
+            "hostSchoolId": "es-monique-proulx"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4__t5__2027-02-07",
+        "date": "2027-02-07",
+        "dateLabel": "7 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "É.S. de la Montée - Le Ber",
+            "hostSchoolId": "es-de-la-montee-le-ber"
+          },
+          {
+            "sectionsLabel": "Section x et x",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          },
+          {
+            "sectionsLabel": "Section x, x et x",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4__crs__2027-02-20",
+        "date": "2027-02-20",
+        "dateLabel": "20 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1",
+    "name": "Juvénile Féminin D4 Niveau 1",
+    "level": "Juvénile",
+    "gender": "Féminin",
+    "divisionLabel": "D4 Niveau 1",
+    "teamCount": 6,
+    "format": {
+      "teamCountLabel": "6 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "4 premières équipes au classement",
+      "firstTournamentRule": "Les parties comptent au classement général",
+      "firstTournamentSeeding": "N/A",
+      "seasonSeeding": "N/A"
+    },
+    "initialSections": {},
+    "schedule": [
+      {
+        "id": "juvenile-feminin-d4-niveau-1__t1__2026-10-31",
+        "date": "2026-10-31",
+        "dateLabel": "31 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4-niveau-1__t2__2026-11-21",
+        "date": "2026-11-21",
+        "dateLabel": "21 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4-niveau-1__t3__2026-12-05",
+        "date": "2026-12-05",
+        "dateLabel": "5 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4-niveau-1__t4__2027-01-23",
+        "date": "2027-01-23",
+        "dateLabel": "23 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4-niveau-1__t5__2027-02-07",
+        "date": "2027-02-07",
+        "dateLabel": "7 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Toutes les équipes",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-feminin-d4-niveau-1__crs__2027-02-20",
+        "date": "2027-02-20",
+        "dateLabel": "20 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d3",
+    "name": "Juvénile Masculin D3",
+    "level": "Juvénile",
+    "gender": "Masculin",
+    "divisionLabel": "D3",
+    "teamCount": 9,
+    "format": {
+      "teamCountLabel": "9 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "2 meilleurs de chaque section et meilleur 3e (section A) | 2e meilleur 3e, 1er 4e, 2e 4e et 5e de la section A (section B)",
+      "seasonSeeding": "Progression-régression deux équipes par section"
+    },
+    "initialSections": {
+      "A": [
+        "S. de Sherbrooke",
+        "É.S. Marie-Rivier",
+        "Le Boisé",
+        "É.S. Tandem",
+        "É.S. Tournesol"
+      ],
+      "B": [
+        "C. St-Bernard",
+        "P. Montignac",
+        "É.I. Du Phare",
+        "É.S. Monique-Proulx"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "juvenile-masculin-d3__t1__2026-10-24",
+        "date": "2026-10-24",
+        "dateLabel": "24 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "P. Montignac",
+            "hostSchoolId": "p-montignac"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d3__t2__2026-11-15",
+        "date": "2026-11-15",
+        "dateLabel": "15 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.I. Du Phare",
+            "hostSchoolId": "ei-du-phare"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d3__t3__2026-12-06",
+        "date": "2026-12-06",
+        "dateLabel": "6 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d3__t4__2027-01-23",
+        "date": "2027-01-23",
+        "dateLabel": "23 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. Tandem",
+            "hostSchoolId": "es-tandem"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d3__t5__2027-02-21",
+        "date": "2027-02-21",
+        "dateLabel": "21 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. Monique-Proulx",
+            "hostSchoolId": "es-monique-proulx"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d3__crs__2027-03-21",
+        "date": "2027-03-21",
+        "dateLabel": "21 mars 2027",
+        "isCRS": true,
+        "notes": "Championnat régional scolaire (CRS)",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "Université de Sherbrooke",
+            "hostSchoolId": "universite-sherbrooke"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d4",
+    "name": "Juvénile Masculin D4",
+    "level": "Juvénile",
+    "gender": "Masculin",
+    "divisionLabel": "D4",
+    "teamCount": 11,
+    "format": {
+      "teamCountLabel": "11 équipes",
+      "rankingFormula": "Points de classement",
+      "regionalFinals": "8 premières équipes au classement",
+      "firstTournamentRule": "Les parties ne comptent pas au classement général",
+      "firstTournamentSeeding": "Serpentin selon le classement de la catégorie année précédente",
+      "secondTournamentSeeding": "2 meilleurs de chaque section et meilleur 3e (section A) | 2e meilleur 3e, 1er 4e, 2e 4e 1er 5e,2e 5e et 6e (section B)",
+      "seasonSeeding": "Progression-régression deux équipe par section"
+    },
+    "initialSections": {
+      "A": [
+        "É.S. Escale",
+        "É.S. Bromptonville",
+        "É.S. Jean-Raimbault",
+        "É.S. La Frontalière",
+        "É.S. St-Marie",
+        "Salésien"
+      ],
+      "B": [
+        "É.S. Jeanne-Mance",
+        "É. Sec. Du Bosquet",
+        "É.S. Marie-Rivier",
+        "É.S. Montcalm",
+        "Le Ber"
+      ]
+    },
+    "schedule": [
+      {
+        "id": "juvenile-masculin-d4__t1__2026-10-31",
+        "date": "2026-10-31",
+        "dateLabel": "31 octobre 2026",
+        "isCRS": false,
+        "tournamentNumber": 1,
+        "venues": [
+          {
+            "sectionsLabel": "Section A",
+            "hostName": "É.S. L'Escale",
+            "hostSchoolId": "es-escale"
+          },
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "É.S. Jeanne-Mance",
+            "hostSchoolId": "es-jeanne-mance"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d4__t2__2026-11-22",
+        "date": "2026-11-22",
+        "dateLabel": "22 novembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 2,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. du Bosquet",
+            "hostSchoolId": "es-du-bosquet"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d4__t3__2026-12-13",
+        "date": "2026-12-13",
+        "dateLabel": "13 décembre 2026",
+        "isCRS": false,
+        "tournamentNumber": 3,
+        "venues": [
+          {
+            "sectionsLabel": "Section A et B",
+            "hostName": "É.S. La Frontalière",
+            "hostSchoolId": "es-la-frontaliere"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d4__t4__2027-01-23",
+        "date": "2027-01-23",
+        "dateLabel": "23 janvier 2027",
+        "isCRS": false,
+        "tournamentNumber": 4,
+        "venues": [
+          {
+            "sectionsLabel": "Section A",
+            "hostName": "É.S. de la Montée - Le Ber",
+            "hostSchoolId": "es-de-la-montee-le-ber"
+          },
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "Séminaire de Sherbrooke",
+            "hostSchoolId": "s-de-sherbrooke"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d4__t5__2027-02-06",
+        "date": "2027-02-06",
+        "dateLabel": "6 février 2027",
+        "isCRS": false,
+        "tournamentNumber": 5,
+        "venues": [
+          {
+            "sectionsLabel": "Section A",
+            "hostName": "É.S. Jean-Raimbault",
+            "hostSchoolId": "es-jean-raimbault"
+          },
+          {
+            "sectionsLabel": "Section B",
+            "hostName": "É.S. La Poudrière",
+            "hostSchoolId": "es-la-poudriere"
+          }
+        ]
+      },
+      {
+        "id": "juvenile-masculin-d4__crs__2027-02-13",
+        "date": "2027-02-13",
+        "dateLabel": "13 février 2027",
+        "isCRS": true,
+        "notes": "Endroit à confirmer selon le classement après 4e tournoi",
+        "venues": [
+          {
+            "sectionsLabel": "Finale régionale (CRS)",
+            "hostName": "À confirmer"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,908 @@
+import type {
+  Division,
+  DivisionFormat,
+  DivisionStandings,
+  FinalMatchResult,
+  MatchResult,
+  ParsedCalendarDivision,
+  ParsedPdfPayload,
+  ScheduledTournament,
+  ScheduledVenue,
+  SectionTeamStanding,
+  SetScore,
+  StandingRow,
+  TournamentResult,
+  TournamentSectionResult,
+} from '../shared/types.js';
+import {
+  normalizeDivisionTitle,
+  parseFrenchDate,
+  parseFrenchNumber,
+  slugify,
+} from '../shared/normalize.js';
+import {
+  extractPdfPages,
+  groupItemsIntoRows,
+  type PdfPageData,
+  type PdfTextItem,
+} from './pdfExtract.js';
+
+const FRENCH_DATE_REGEX =
+  /^\d{1,2}\s*(?:er)?\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\s+\d{4}$/i;
+
+const FRENCH_DATE_INLINE_REGEX =
+  /(\d{1,2}\s*(?:er)?\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\s+\d{4})/i;
+
+export function detectPdfType(pages: PdfPageData[]): 'calendar' | 'standings' | 'results' {
+  const firstPageText = pages[0]?.items.map((i) => i.str).join(' ') ?? '';
+  const allText = pages
+    .slice(0, 3)
+    .map((p) => p.items.map((i) => i.str).join(' '))
+    .join(' ');
+
+  if (/SG\/SJ|Parties\s+jou[ée]es|Classement\s+apr[èe]s/i.test(firstPageText)) {
+    return 'standings';
+  }
+  if (
+    /Cat[ée]gorie\s*:/i.test(firstPageText) &&
+    /Lieu\s*:/i.test(firstPageText) &&
+    (/Section\s*:/i.test(firstPageText) || /PP\/PC/i.test(firstPageText))
+  ) {
+    return 'results';
+  }
+  if (/Dates et lieux des tournois|Liste des [ée]quipes|Format de saison/i.test(allText)) {
+    return 'calendar';
+  }
+  if (/Classement/i.test(firstPageText)) {
+    return 'standings';
+  }
+  return 'results';
+}
+
+/**
+ * Exact DP partitioning of M sorted venue rows into K sorted date rows,
+ * where each date label sits at the vertical center of its merged rows.
+ */
+function assignVenuesToDates(
+  dateItems: PdfTextItem[],
+  venueRows: Array<{ y: number; sectionsLabel: string; hostName: string }>
+): Array<{ dateItem: PdfTextItem; venues: ScheduledVenue[] }> {
+  const K = dateItems.length;
+  const M = venueRows.length;
+  if (K === 0) return [];
+  if (M === 0) {
+    return dateItems.map((d) => ({ dateItem: d, venues: [] }));
+  }
+  if (M < K) {
+    // Fallback: nearest date per venue row
+    const buckets: ScheduledVenue[][] = Array.from({ length: K }, () => []);
+    for (const vr of venueRows) {
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let k = 0; k < K; k++) {
+        const dist = Math.abs(vr.y - dateItems[k].y);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = k;
+        }
+      }
+      buckets[bestIdx].push({
+        sectionsLabel: vr.sectionsLabel,
+        hostName: vr.hostName,
+      });
+    }
+    return dateItems.map((d, k) => ({ dateItem: d, venues: buckets[k] }));
+  }
+
+  // dp[k][m] = min cost to assign first m venue rows to first k dates
+  const INF = 1e9;
+  const dp: number[][] = Array.from({ length: K + 1 }, () => Array(M + 1).fill(INF));
+  const parent: number[][] = Array.from({ length: K + 1 }, () => Array(M + 1).fill(-1));
+  dp[0][0] = 0;
+
+  for (let k = 1; k <= K; k++) {
+    const dy = dateItems[k - 1].y;
+    for (let m = k; m <= M - (K - k); m++) {
+      for (let prev = k - 1; prev < m; prev++) {
+        if (dp[k - 1][prev] >= INF) continue;
+        const center = (venueRows[prev].y + venueRows[m - 1].y) / 2;
+        const cost = dp[k - 1][prev] + Math.abs(center - dy);
+        if (cost < dp[k][m]) {
+          dp[k][m] = cost;
+          parent[k][m] = prev;
+        }
+      }
+    }
+  }
+
+  // Reconstruct ranges
+  const ranges: Array<[number, number]> = Array(K);
+  let curM = M;
+  for (let k = K; k >= 1; k--) {
+    const prev = parent[k][curM];
+    ranges[k - 1] = [prev, curM];
+    curM = prev;
+  }
+
+  return dateItems.map((d, k) => {
+    const [start, end] = ranges[k];
+    const venues: ScheduledVenue[] = venueRows.slice(start, end).map((vr) => ({
+      sectionsLabel: vr.sectionsLabel,
+      hostName: vr.hostName,
+    }));
+    return { dateItem: d, venues };
+  });
+}
+
+function parseCalendarPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
+  const warnings: string[] = [];
+  const divisionMap = new Map<
+    string,
+    { division: Division; teamNames: string[] }
+  >();
+
+  for (const page of pages) {
+    // 1. Find banner title near top of page (y < 125)
+    const bannerItems = page.items.filter(
+      (it) => it.y < 125 && /volleyball|atome|benjamin|cadet|juv[ée]nile/i.test(it.str)
+    );
+    const bannerText = bannerItems
+      .sort((a, b) => a.x - b.x)
+      .map((i) => i.str)
+      .join(' ')
+      .trim();
+
+    if (!bannerText) {
+      warnings.push(`Page ${page.pageNumber} : titre de catégorie introuvable.`);
+      continue;
+    }
+
+    const norm = normalizeDivisionTitle(bannerText);
+    let entry = divisionMap.get(norm.id);
+    if (!entry) {
+      entry = {
+        division: {
+          id: norm.id,
+          name: norm.name,
+          level: norm.level,
+          gender: norm.gender,
+          divisionLabel: norm.divisionLabel,
+          teamCount: 0,
+          format: {},
+          initialSections: {},
+          schedule: [],
+        },
+        teamNames: [],
+      };
+      divisionMap.set(norm.id, entry);
+    }
+
+    const listeHeader = page.items.find((it) => /^Liste des [ée]quipes/i.test(it.str));
+    const formatHeader = page.items.find((it) => /^Format de saison/i.test(it.str));
+    const datesHeader = page.items.find((it) => /^Dates et lieux des tournois/i.test(it.str));
+
+    // 2. Parse team list
+    if (listeHeader) {
+      const yMin = listeHeader.y + 8;
+      const yMax = formatHeader ? formatHeader.y - 8 : datesHeader ? datesHeader.y - 8 : page.height;
+      const teamItems = page.items
+        .filter((it) => it.y > yMin && it.y < yMax)
+        .sort((a, b) => (Math.abs(a.x - b.x) > 80 ? a.x - b.x : a.y - b.y));
+
+      // Group items on same row + same column (left column < 250, right column >= 250)
+      const leftCol = groupItemsIntoRows(
+        teamItems.filter((it) => it.x < 245),
+        6
+      );
+      const rightCol = groupItemsIntoRows(
+        teamItems.filter((it) => it.x >= 245),
+        6
+      );
+      for (const r of [...leftCol, ...rightCol]) {
+        const name = r.text.trim();
+        if (name && !entry.teamNames.includes(name)) {
+          entry.teamNames.push(name);
+        }
+      }
+      entry.division.teamCount = entry.teamNames.length;
+    }
+
+    // 3. Parse season format
+    if (formatHeader) {
+      const yMin = formatHeader.y + 8;
+      const yMax = datesHeader ? datesHeader.y - 8 : page.height;
+      const formatItems = page.items.filter((it) => it.y > yMin && it.y < yMax);
+      const splitX = 240;
+      const leftRows = groupItemsIntoRows(
+        formatItems.filter((it) => it.x < splitX),
+        9
+      );
+      const rightRows = groupItemsIntoRows(
+        formatItems.filter((it) => it.x >= splitX),
+        6
+      );
+
+      // Pair each right row with its nearest left row label
+      const fmt: DivisionFormat = { ...entry.division.format };
+      const labelValues = new Map<string, string[]>();
+      for (const rr of rightRows) {
+        let nearestLabel = '';
+        let bestDist = Infinity;
+        for (const lr of leftRows) {
+          const dist = Math.abs(rr.y - lr.y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            nearestLabel = lr.text;
+          }
+        }
+        if (nearestLabel) {
+          const key = nearestLabel.toLowerCase();
+          const arr = labelValues.get(key) ?? [];
+          arr.push(rr.text.trim());
+          labelValues.set(key, arr);
+        }
+      }
+
+      for (const [key, vals] of labelValues.entries()) {
+        const joined = vals.join(' | ');
+        if (key.includes('nombre')) {
+          fmt.teamCountLabel = joined;
+          const n = parseInt(joined, 10);
+          if (Number.isFinite(n) && n > 0) entry.division.teamCount = n;
+        } else if (key.includes('formule')) {
+          fmt.rankingFormula = joined;
+        } else if (key.includes('finale')) {
+          fmt.regionalFinals = joined;
+        } else if (key.includes('1er tournoi') && !key.includes('semage')) {
+          fmt.firstTournamentRule = joined;
+        } else if (key.includes('semage') && key.includes('1')) {
+          fmt.firstTournamentSeeding = joined;
+        } else if (key.includes('semage') && key.includes('2')) {
+          fmt.secondTournamentSeeding = joined;
+        } else if (key.includes('semage') && key.includes('saison')) {
+          fmt.seasonSeeding = joined;
+        }
+      }
+      entry.division.format = fmt;
+    }
+
+    // 4. Parse 1st-Tournament Sections (if present before Dates et lieux)
+    const sectionHeaderCandidates = page.items.filter(
+      (it) =>
+        it.y > 120 &&
+        (!datesHeader || it.y < datesHeader.y - 10) &&
+        /^Section\s+[A-Z]\b/i.test(it.str)
+    );
+
+    if (sectionHeaderCandidates.length > 0) {
+      const bands = groupItemsIntoRows(sectionHeaderCandidates, 12);
+      const yBottomLimit = datesHeader ? datesHeader.y - 8 : page.height;
+
+      for (let bIdx = 0; bIdx < bands.length; bIdx++) {
+        const band = bands[bIdx];
+        const bandHeaders = band.items
+          .map((it) => ({
+            letter: it.str.match(/^Section\s+([A-Z])\b/i)?.[1].toUpperCase() || '',
+            x: it.x,
+            y: it.y,
+          }))
+          .filter((h) => h.letter)
+          .sort((a, b) => a.x - b.x);
+
+        const yStart = band.y + 10;
+        const yEnd = bIdx + 1 < bands.length ? bands[bIdx + 1].y - 10 : yBottomLimit;
+
+        const bandItems = page.items.filter(
+          (it) =>
+            it.y > yStart &&
+            it.y < yEnd &&
+            !/^(er|Tournoi\)|Section\s+[A-Z])/i.test(it.str)
+        );
+
+        // Compute horizontal boundaries between headers in this band
+        for (let hIdx = 0; hIdx < bandHeaders.length; hIdx++) {
+          const h = bandHeaders[hIdx];
+          const prevX = hIdx > 0 ? (bandHeaders[hIdx - 1].x + h.x) / 2 - 20 : 0;
+          const nextX =
+            hIdx + 1 < bandHeaders.length
+              ? (h.x + bandHeaders[hIdx + 1].x) / 2 - 20
+              : page.width;
+          // Use clean midpoints between header x centers
+          const xMin = hIdx === 0 ? 0 : (bandHeaders[hIdx - 1].x + h.x) / 2;
+          const xMax =
+            hIdx === bandHeaders.length - 1
+              ? page.width
+              : (h.x + bandHeaders[hIdx + 1].x) / 2;
+          void prevX;
+          void nextX;
+
+          const colItems = bandItems.filter((it) => {
+            const cx = it.x + it.width / 2;
+            // Compare with header center (header text "Section A (1" is left of center, add ~55)
+            return cx >= xMin - 20 && cx < xMax + 20;
+          });
+
+          // Better: assign each item in bandItems to closest header by horizontal distance!
+          void colItems;
+        }
+
+        // Assign each row item in this band to the closest section header by x-center
+        const rowsInBand = groupItemsIntoRows(bandItems, 6);
+        const headerCenters = bandHeaders.map((h) => ({
+          letter: h.letter,
+          cx: h.x + 55,
+        }));
+
+        // Group items per horizontal slot using midpoint boundaries
+        const boundaries: number[] = [0];
+        for (let i = 0; i < headerCenters.length - 1; i++) {
+          boundaries.push((headerCenters[i].cx + headerCenters[i + 1].cx) / 2);
+        }
+        boundaries.push(page.width + 100);
+
+        for (let i = 0; i < headerCenters.length; i++) {
+          const letter = headerCenters[i].letter;
+          const lo = boundaries[i];
+          const hi = boundaries[i + 1];
+          const names: string[] = [];
+          for (const row of rowsInBand) {
+            const cellItems = row.items.filter((it) => {
+              const mid = it.x + it.width / 2;
+              return mid >= lo && mid < hi;
+            });
+            const cellText = cellItems.map((c) => c.str).join(' ').trim();
+            if (cellText && !/^er$|^Tournoi\)$/i.test(cellText)) {
+              names.push(cellText);
+            }
+          }
+          if (names.length > 0) {
+            entry.division.initialSections[letter] = names;
+          }
+        }
+      }
+    }
+
+    // 5. Parse "Dates et lieux des tournois"
+    if (datesHeader) {
+      const below = page.items.filter((it) => it.y > datesHeader.y + 8);
+      const allRowsBelow = groupItemsIntoRows(below, 7);
+
+      // Extract CRS row(s)
+      const crsRows = allRowsBelow.filter((r) => /\(CRS\)|^CRS\s*:/i.test(r.text));
+      const crsY = crsRows.length > 0 ? Math.min(...crsRows.map((r) => r.y)) - 8 : page.height;
+
+      const regularItems = below.filter((it) => it.y < crsY);
+
+      // Dates are on the left (x < 210) matching French dates
+      const dateItems = regularItems
+        .filter((it) => it.x < 210 && FRENCH_DATE_REGEX.test(it.str))
+        .sort((a, b) => a.y - b.y);
+
+      // Venue & section rows: group all non-date items by y
+      const nonDateItems = regularItems.filter(
+        (it) => !(it.x < 210 && FRENCH_DATE_REGEX.test(it.str))
+      );
+      const hasSectionColumn = nonDateItems.some(
+        (it) => it.x >= 180 && it.x <= 360 && /^Section\b/i.test(it.str)
+      );
+
+      const groupedRight = groupItemsIntoRows(nonDateItems, 6);
+      const venueRows: Array<{ y: number; sectionsLabel: string; hostName: string }> = [];
+
+      for (const gr of groupedRight) {
+        if (hasSectionColumn) {
+          const secItems = gr.items.filter((it) => it.x < 365);
+          const hostItems = gr.items.filter((it) => it.x >= 365);
+          const sectionsLabel = secItems.map((i) => i.str).join(' ').trim() || 'Section x';
+          const hostName = hostItems.map((i) => i.str).join(' ').trim();
+          if (hostName) {
+            venueRows.push({ y: gr.y, sectionsLabel, hostName });
+          }
+        } else {
+          const hostName = gr.items
+            .filter((it) => it.x >= 210)
+            .map((i) => i.str)
+            .join(' ')
+            .trim();
+          if (hostName) {
+            venueRows.push({
+              y: gr.y,
+              sectionsLabel: 'Toutes les équipes',
+              hostName,
+            });
+          }
+        }
+      }
+
+      const assigned = assignVenuesToDates(dateItems, venueRows);
+      const schedule: ScheduledTournament[] = assigned.map((pair, idx) => {
+        const dateLabel = pair.dateItem.str.trim();
+        const iso = parseFrenchDate(dateLabel);
+        return {
+          id: `${norm.id}__t${idx + 1}__${iso || idx + 1}`,
+          date: iso,
+          dateLabel,
+          isCRS: false,
+          tournamentNumber: idx + 1,
+          venues: pair.venues,
+        };
+      });
+
+      // Add CRS event if found
+      if (crsRows.length > 0) {
+        const crsText = crsRows.map((r) => r.text).join(' ').replace(/\s+/g, ' ').trim();
+        const dateMatch = crsText.match(FRENCH_DATE_INLINE_REGEX);
+        const dateLabel = dateMatch ? dateMatch[1] : '';
+        const iso = parseFrenchDate(dateLabel);
+        const dashSplit = crsText.split(/\s*-\s*/);
+        const afterDash = dashSplit.length > 1 ? dashSplit.slice(1).join(' - ').trim() : '';
+        const isTbd = /confirmer/i.test(afterDash);
+
+        schedule.push({
+          id: `${norm.id}__crs__${iso || 'crs'}`,
+          date: iso,
+          dateLabel: dateLabel || 'À confirmer',
+          isCRS: true,
+          notes: isTbd ? afterDash : 'Championnat régional scolaire (CRS)',
+          venues: [
+            {
+              sectionsLabel: 'Finale régionale (CRS)',
+              hostName: isTbd ? 'À confirmer' : afterDash || 'À confirmer',
+            },
+          ],
+        });
+      }
+
+      entry.division.schedule = schedule;
+    }
+  }
+
+  const divisions: ParsedCalendarDivision[] = Array.from(divisionMap.values());
+  if (divisions.length === 0) {
+    warnings.push('Aucune catégorie détectée dans ce calendrier PDF.');
+  }
+
+  return {
+    type: 'calendar',
+    fileName,
+    warnings,
+    divisions,
+  };
+}
+
+function parseStandingsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
+  const warnings: string[] = [];
+  const page = pages[0];
+  if (!page) {
+    return {
+      type: 'standings',
+      fileName,
+      warnings: ['Le PDF ne contient aucune page.'],
+      standings: {
+        divisionId: 'inconnu',
+        divisionName: 'Inconnu',
+        tournamentNumber: 1,
+        label: 'Classement',
+        updatedAt: new Date().toISOString(),
+        sourceFile: fileName,
+        rows: [],
+      },
+    };
+  }
+
+  const titleItem = page.items.find(
+    (it) => it.y < 100 && /classement|volleyball|atome|benjamin|cadet|juv[ée]nile/i.test(it.str)
+  );
+  const norm = normalizeDivisionTitle(titleItem?.str || fileName.replace(/\.pdf$/i, ''));
+
+  const tournoiItem = page.items.find((it) => it.y < 125 && /Tournoi\s*#\s*(\d+)/i.test(it.str));
+  const labelItem = page.items.find((it) => it.y < 125 && /Classement\s+apr[èe]s/i.test(it.str));
+
+  const tournamentNumber =
+    Number(tournoiItem?.str.match(/(\d+)/)?.[1]) ||
+    Number(labelItem?.str.match(/(\d+)/)?.[1]) ||
+    1;
+  const label = labelItem?.str.trim() || `Classement après ${tournamentNumber}e tournoi`;
+
+  // Locate header row containing "Rang" or "SG/SJ"
+  const rangHeader = page.items.find((it) => /^Rang$/i.test(it.str));
+  const equipesHeader = page.items.find((it) => /^[ÉE]quipes$/i.test(it.str));
+  const headerBottomY = Math.max(rangHeader?.y ?? 135, equipesHeader?.y ?? 135) + 12;
+
+  const dataItems = page.items.filter((it) => it.y > headerBottomY);
+  const isNumericToken = (s: string) => /^-?\d+(?:[.,]\d+)?$/.test(s.trim());
+
+  // Numeric rows: rows having >= 10 numeric tokens
+  const numericItems = dataItems.filter((it) => it.x > 110 && isNumericToken(it.str));
+  const numericRows = groupItemsIntoRows(numericItems, 5).filter((r) => r.items.length >= 10);
+
+  // Team name items: on the left side (x < 120), non-numeric
+  const nameItems = dataItems.filter((it) => it.x < 120 && !isNumericToken(it.str));
+  const nameRows = groupItemsIntoRows(nameItems, 6);
+
+  const rows: StandingRow[] = [];
+  for (const nr of numericRows) {
+    // Match closest team name row (typically ~10px below nr.y, or same y)
+    let bestName: { text: string; dist: number } | undefined;
+    for (const nm of nameRows) {
+      const diff = nm.y - nr.y;
+      if (diff >= -8 && diff <= 20) {
+        const dist = Math.abs(diff - 9); // prefer ~9px below as in RSEQ Excel export
+        if (!bestName || dist < bestName.dist) {
+          bestName = { text: nm.text.trim(), dist };
+        }
+      }
+    }
+
+    const nums = nr.items.map((it) => parseFrenchNumber(it.str));
+    if (nums.length < 11) continue;
+
+    // Last 11 numbers are cumulative standings:
+    // [PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Ethique, PtsClassement, Total, Rang]
+    const cum = nums.slice(-11);
+    const prevSlice = nums.length >= 17 ? nums.slice(-17, -11) : undefined;
+
+    const row: StandingRow = {
+      rank: Math.round(cum[10]),
+      teamName: bestName?.text || `Équipe #${rows.length + 1}`,
+      gamesPlayed: Math.round(cum[0]),
+      setsWon: Math.round(cum[1]),
+      setsLost: Math.round(cum[2]),
+      setsRatio: cum[3],
+      pointsFor: Math.round(cum[4]),
+      pointsAgainst: Math.round(cum[5]),
+      pointsRatio: cum[6],
+      ethics: Math.round(cum[7]),
+      rankingPoints: Math.round(cum[8]),
+      totalPoints: Math.round(cum[9]),
+    };
+
+    if (prevSlice) {
+      row.lastTournament = {
+        setsWon: Math.round(prevSlice[0]),
+        setsLost: Math.round(prevSlice[1]),
+        pointsFor: Math.round(prevSlice[2]),
+        pointsAgainst: Math.round(prevSlice[3]),
+        ethics: Math.round(prevSlice[4]),
+        rankingPoints: Math.round(prevSlice[5]),
+      };
+    }
+
+    rows.push(row);
+  }
+
+  rows.sort((a, b) => a.rank - b.rank);
+  if (rows.length === 0) {
+    warnings.push('Aucune ligne de classement détectée. Vérifiez le format du PDF.');
+  }
+
+  const standings: DivisionStandings = {
+    divisionId: norm.id,
+    divisionName: norm.name,
+    tournamentNumber,
+    label,
+    updatedAt: new Date().toISOString(),
+    sourceFile: fileName,
+    rows,
+  };
+
+  return {
+    type: 'standings',
+    fileName,
+    warnings,
+    standings,
+  };
+}
+
+function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
+  const warnings: string[] = [];
+  let divisionName = '';
+  let divisionId = '';
+  let dateLabel = '';
+  let isoDate = '';
+  let venueName = '';
+  const sections: TournamentSectionResult[] = [];
+
+  for (const page of pages) {
+    const rows = groupItemsIntoRows(page.items, 4);
+
+    // Extract metadata
+    for (const r of rows) {
+      if (r.y > 205) break;
+      if (/Cat[ée]gorie\s*:/i.test(r.text)) {
+        const val = r.text.replace(/^.*Cat[ée]gorie\s*:\s*/i, '').trim();
+        if (val && !divisionName) {
+          const norm = normalizeDivisionTitle(val);
+          divisionName = norm.name;
+          divisionId = norm.id;
+        }
+      } else if (/Date\s*:/i.test(r.text)) {
+        const val = r.text.replace(/^.*Date\s*:\s*/i, '').trim();
+        if (val && !dateLabel) {
+          dateLabel = val;
+          isoDate = parseFrenchDate(val);
+        }
+      } else if (/Lieu\s*:/i.test(r.text)) {
+        const val = r.text.replace(/^.*Lieu\s*:\s*/i, '').trim();
+        if (val && !venueName) {
+          venueName = val;
+        }
+      }
+    }
+
+    const secItem = page.items.find((it) => /^Section\s*:\s*([A-Z0-9]+)/i.test(it.str));
+    const sectionName =
+      secItem?.str.match(/^Section\s*:\s*([A-Z0-9]+)/i)?.[1].toUpperCase() ||
+      String.fromCharCode(65 + sections.length);
+
+    // Find table header row (contains "Équipes", "SG", "SP", "PP", "PC", "Rang")
+    const sgHeader = page.items.find((it) => /^SG$/i.test(it.str));
+    const spHeader = page.items.find((it) => /^SP$/i.test(it.str));
+    const ppHeader = page.items.find((it) => /^PP$/i.test(it.str));
+    const pcHeader = page.items.find((it) => /^PC$/i.test(it.str));
+    const ratioHeader = page.items.find((it) => /^PP\/PC$/i.test(it.str));
+    const ethHeader = page.items.find((it) => /^[ÉE]thique$/i.test(it.str));
+    const rangHeader = page.items.find((it) => /^Rang$/i.test(it.str));
+
+    if (!sgHeader || !rangHeader) {
+      warnings.push(`Section ${sectionName} (page ${page.pageNumber}) : en-tête du tableau introuvable.`);
+      continue;
+    }
+
+    const headerY = sgHeader.y;
+    const headerRowItems = page.items.filter((it) => Math.abs(it.y - headerY) <= 5);
+
+    // Matrix column headers: integers 1..6 located left of SG
+    const slotHeaders = headerRowItems
+      .filter((it) => it.x < sgHeader.x - 10 && /^[1-6]$/.test(it.str))
+      .map((it) => ({ slot: Number(it.str), cx: it.x + it.width / 2 }))
+      .sort((a, b) => a.slot - b.slot);
+
+    const colSpacing =
+      slotHeaders.length >= 2 ? slotHeaders[1].cx - slotHeaders[0].cx : 47.5;
+    const matrixStartX = slotHeaders.length > 0 ? slotHeaders[0].cx - colSpacing / 2 : 210;
+
+    // Find bottom boundary of matrix (where "1er :" or "3e :" or "6.2" begins)
+    const finalsTopLabel = page.items.find(
+      (it) => it.y > headerY + 40 && /^(1er|3e)\s*:/i.test(it.str)
+    );
+    const rulesLabel = page.items.find((it) => it.y > headerY + 40 && /^6\.2\b/.test(it.str));
+    const matrixBottomY = finalsTopLabel ? finalsTopLabel.y - 8 : rulesLabel ? rulesLabel.y - 10 : page.height;
+
+    const matrixItems = page.items.filter(
+      (it) => it.y > headerY + 5 && it.y < matrixBottomY
+    );
+
+    // Identify team rows by slot numbers on far left (x < 75)
+    const slotRowItems = matrixItems
+      .filter((it) => it.x < 75 && /^[1-6]$/.test(it.str))
+      .sort((a, b) => a.y - b.y);
+
+    const findNearX = (rowItems: PdfTextItem[], targetX: number, tol = 22): string => {
+      let best: { str: string; dist: number } | undefined;
+      for (const it of rowItems) {
+        const cx = it.x + it.width / 2;
+        const dist = Math.abs(cx - targetX);
+        if (dist <= tol && (!best || dist < best.dist)) {
+          best = { str: it.str, dist };
+        }
+      }
+      return best?.str ?? '';
+    };
+
+    const sgX = sgHeader.x + sgHeader.width / 2;
+    const spX = (spHeader?.x ?? sgHeader.x + 46) + (spHeader?.width ?? 10) / 2;
+    const ppX = (ppHeader?.x ?? sgHeader.x + 92) + (ppHeader?.width ?? 10) / 2;
+    const pcX = (pcHeader?.x ?? sgHeader.x + 138) + (pcHeader?.width ?? 10) / 2;
+    const ratioX = (ratioHeader?.x ?? sgHeader.x + 184) + (ratioHeader?.width ?? 24) / 2;
+    const ethX = (ethHeader?.x ?? sgHeader.x + 230) + (ethHeader?.width ?? 30) / 2;
+    const rangX = rangHeader.x + rangHeader.width / 2;
+
+    const sectionTeams: SectionTeamStanding[] = [];
+    const teamRowYs = new Map<number, number>();
+
+    for (const sItem of slotRowItems) {
+      const slot = Number(sItem.str);
+      const y = sItem.y;
+      teamRowYs.set(slot, y);
+
+      const sameRow = matrixItems.filter((it) => Math.abs(it.y - y) <= 4);
+      const nameParts = sameRow
+        .filter((it) => it.x > sItem.x + 10 && it.x < matrixStartX - 5)
+        .sort((a, b) => a.x - b.x);
+      const teamName = nameParts.map((i) => i.str).join(' ').trim();
+
+      const statsItems = sameRow.filter((it) => it.x >= sgHeader.x - 15);
+      sectionTeams.push({
+        slot,
+        teamName: teamName || `Équipe ${slot}`,
+        setsWon: Math.round(parseFrenchNumber(findNearX(statsItems, sgX))),
+        setsLost: Math.round(parseFrenchNumber(findNearX(statsItems, spX))),
+        pointsFor: Math.round(parseFrenchNumber(findNearX(statsItems, ppX))),
+        pointsAgainst: Math.round(parseFrenchNumber(findNearX(statsItems, pcX))),
+        pointsRatio: parseFrenchNumber(findNearX(statsItems, ratioX)),
+        ethics: Math.round(parseFrenchNumber(findNearX(statsItems, ethX))),
+        rank: Math.round(parseFrenchNumber(findNearX(statsItems, rangX))),
+      });
+    }
+
+    // Extract round-robin matches from upper triangle (slot i < slot j)
+    const matches: MatchResult[] = [];
+    const halfCol = colSpacing / 2;
+
+    for (let i = 0; i < sectionTeams.length; i++) {
+      const teamA = sectionTeams[i];
+      const yA = teamRowYs.get(teamA.slot);
+      if (yA === undefined) continue;
+
+      // Set 1 scores sit above yA (~7px above), Set 2 scores sit below yA (~7.5px below)
+      const set1Items = matrixItems.filter(
+        (it) => it.y >= yA - 12 && it.y <= yA - 2.5 && /^\d+$/.test(it.str)
+      );
+      const set2Items = matrixItems.filter(
+        (it) => it.y >= yA + 2.5 && it.y <= yA + 13 && /^\d+$/.test(it.str)
+      );
+
+      for (let j = i + 1; j < sectionTeams.length; j++) {
+        const teamB = sectionTeams[j];
+        const colHeader = slotHeaders.find((h) => h.slot === teamB.slot);
+        if (!colHeader) continue;
+
+        const colMin = colHeader.cx - halfCol + 1;
+        const colMax = colHeader.cx + halfCol - 1;
+
+        const sets: SetScore[] = [];
+        for (const rowScores of [set1Items, set2Items]) {
+          const cellScores = rowScores
+            .filter((it) => {
+              const cx = it.x + it.width / 2;
+              return cx >= colMin && cx <= colMax;
+            })
+            .sort((a, b) => a.x - b.x);
+          if (cellScores.length >= 2) {
+            sets.push({
+              a: Number(cellScores[0].str),
+              b: Number(cellScores[1].str),
+            });
+          }
+        }
+
+        if (sets.length > 0) {
+          matches.push({
+            id: `${sectionName}-m-${teamA.slot}-${teamB.slot}`,
+            teamASlot: teamA.slot,
+            teamBSlot: teamB.slot,
+            teamAName: teamA.teamName,
+            teamBName: teamB.teamName,
+            sets,
+          });
+        }
+      }
+    }
+
+    // Parse Section Finals boxes (below matrix, above 6.2 rules)
+    const finals: FinalMatchResult[] = [];
+    const finalsBottomY = rulesLabel ? rulesLabel.y - 4 : page.height;
+    const finalsItems = page.items.filter(
+      (it) => it.y >= matrixBottomY && it.y < finalsBottomY
+    );
+
+    const parseFinalBox = (
+      topRegex: RegExp,
+      bottomRegex: RegExp,
+      label: string,
+      topSeedLabel: string,
+      bottomSeedLabel: string,
+      idSuffix: string
+    ) => {
+      const topItem = finalsItems.find((it) => topRegex.test(it.str));
+      const botItem = finalsItems.find((it) => bottomRegex.test(it.str));
+      if (!topItem || !botItem) return;
+
+      const teamAName = topItem.str.replace(topRegex, '').trim();
+      const teamBName = botItem.str.replace(bottomRegex, '').trim();
+
+      // Determine horizontal box bounds around topItem
+      const boxMinX = topItem.x - 10;
+      const boxMaxX = topItem.x + 215;
+
+      const midY = (topItem.y + botItem.y) / 2;
+      const topScores = finalsItems
+        .filter(
+          (it) =>
+            it.x >= boxMinX &&
+            it.x <= boxMaxX &&
+            it.y > topItem.y + 3 &&
+            it.y < midY - 4 &&
+            /^\d+$/.test(it.str)
+        )
+        .sort((a, b) => a.x - b.x);
+
+      const botScores = finalsItems
+        .filter(
+          (it) =>
+            it.x >= boxMinX &&
+            it.x <= boxMaxX &&
+            it.y > midY + 4 &&
+            it.y < botItem.y - 3 &&
+            /^\d+$/.test(it.str)
+        )
+        .sort((a, b) => a.x - b.x);
+
+      const sets: SetScore[] = [];
+      for (const ts of topScores) {
+        const matchBot = botScores.find((bs) => Math.abs(bs.x - ts.x) <= 18);
+        if (matchBot) {
+          sets.push({ a: Number(ts.str), b: Number(matchBot.str) });
+        }
+      }
+
+      let setsA = 0;
+      let setsB = 0;
+      for (const s of sets) {
+        if (s.a > s.b) setsA++;
+        else if (s.b > s.a) setsB++;
+      }
+
+      finals.push({
+        id: `${sectionName}-final-${idSuffix}`,
+        label,
+        teamASeedLabel: topSeedLabel,
+        teamBSeedLabel: bottomSeedLabel,
+        teamAName,
+        teamBName,
+        sets,
+        winnerSide: setsA > setsB ? 'A' : setsB > setsA ? 'B' : undefined,
+      });
+    };
+
+    parseFinalBox(/^1er\s*:\s*/i, /^2e\s*:\s*/i, 'Finale 1re–2e place', '1er', '2e', '1-2');
+    parseFinalBox(/^3e\s*:\s*/i, /^4e\s*:\s*/i, 'Finale 3e–4e place', '3e', '4e', '3-4');
+
+    sections.push({
+      sectionName,
+      teams: sectionTeams,
+      matches,
+      finals,
+    });
+  }
+
+  if (!divisionId) {
+    const norm = normalizeDivisionTitle(fileName.replace(/\.pdf$/i, ''));
+    divisionId = norm.id;
+    divisionName = norm.name;
+    warnings.push('Catégorie non trouvée dans le texte, déduite du nom de fichier.');
+  }
+
+  const tournament: TournamentResult = {
+    id: `${divisionId}__${isoDate || slugify(dateLabel || fileName)}`,
+    divisionId,
+    divisionName,
+    date: isoDate,
+    dateLabel: dateLabel || 'Date à préciser',
+    venueName: venueName || 'Lieu à préciser',
+    sections,
+    importedAt: new Date().toISOString(),
+    sourceFile: fileName,
+  };
+
+  return {
+    type: 'results',
+    fileName,
+    warnings,
+    tournament,
+  };
+}
+
+export async function parsePdfBuffer(
+  buffer: Uint8Array,
+  fileName: string,
+  forcedType?: 'calendar' | 'standings' | 'results'
+): Promise<ParsedPdfPayload> {
+  const pages = await extractPdfPages(buffer);
+  const type = forcedType || detectPdfType(pages);
+
+  if (type === 'calendar') return parseCalendarPdf(pages, fileName);
+  if (type === 'standings') return parseStandingsPdf(pages, fileName);
+  return parseResultsPdf(pages, fileName);
+}

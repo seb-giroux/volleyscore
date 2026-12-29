@@ -1,0 +1,544 @@
+[
+  {
+    "id": "es-alexander-galt",
+    "name": "Alexander Galt Regional High School",
+    "nickname": "Pipers",
+    "address": "1700, rue Collège",
+    "city": "Sherbrooke (Lennoxville)",
+    "postalCode": "J1M 1Z9",
+    "primaryColor": "#15803d",
+    "secondaryColor": "#facc15",
+    "aliases": [
+      "É.S. Alexander Galt",
+      "Alexander Galt"
+    ]
+  },
+  {
+    "id": "c-claretain",
+    "name": "Collège Clarétain",
+    "nickname": "Le Graal",
+    "address": "663, rue Gamache",
+    "city": "Victoriaville",
+    "postalCode": "G6R 0W3",
+    "primaryColor": "#6d28d9",
+    "secondaryColor": "#f59e0b",
+    "aliases": [
+      "C. Clarétain",
+      "Collège Clarétain"
+    ]
+  },
+  {
+    "id": "c-francois-delaplace",
+    "name": "Collège François-Delaplace",
+    "nickname": "Les Albatros",
+    "address": "365, rue Compton Est",
+    "city": "Waterville",
+    "postalCode": "J0B 3H0",
+    "primaryColor": "#0284c7",
+    "secondaryColor": "#f8fafc",
+    "aliases": [
+      "C. François Delaplace",
+      "C. François-Delaplace",
+      "François Delaplace"
+    ]
+  },
+  {
+    "id": "c-mont-notre-dame",
+    "name": "Collège Mont Notre-Dame",
+    "shortName": "Collège Mont Notre-Dame",
+    "nickname": "L'Avalanche",
+    "address": "114, rue de la Cathédrale",
+    "city": "Sherbrooke",
+    "postalCode": "J1H 4M1",
+    "primaryColor": "#3da655",
+    "secondaryColor": "#000000",
+    "aliases": [
+      "L'Avalanche",
+      "C. Mont Notre-Dame",
+      "Collège Mont Notre-Dame",
+      "Mont Notre-Dame"
+    ]
+  },
+  {
+    "id": "c-st-bernard",
+    "name": "Collège Saint-Bernard",
+    "nickname": "Les Sénateurs",
+    "address": "25, avenue des Frères-de-la-Charité",
+    "city": "Drummondville",
+    "postalCode": "J2B 6A2",
+    "primaryColor": "#000000",
+    "secondaryColor": "#ffffff",
+    "aliases": [
+      "C. St-Bernard",
+      "Collège St-Bernard",
+      "College St-Bernard",
+      "St-Bernard"
+    ]
+  },
+  {
+    "id": "ecole-sacre-coeur",
+    "name": "École du Sacré-Cœur",
+    "address": "1055, rue Belvédère Sud",
+    "city": "Sherbrooke",
+    "postalCode": "J1H 4C6",
+    "primaryColor": "#be123c",
+    "secondaryColor": "#fecdd3",
+    "aliases": [
+      "École Sacré-Cœur",
+      "École Sacré-Coeur",
+      "Sacré-Cœur"
+    ]
+  },
+  {
+    "id": "ei-du-phare",
+    "name": "École internationale du Phare",
+    "nickname": "Les Phénix",
+    "address": "405, rue Sara",
+    "city": "Sherbrooke",
+    "postalCode": "J1H 5S6",
+    "primaryColor": "#ea580c",
+    "secondaryColor": "#1e3a8a",
+    "aliases": [
+      "É.I. Du Phare",
+      "É.I. du Phare",
+      "Du Phare"
+    ]
+  },
+  {
+    "id": "es-bromptonville",
+    "name": "École secondaire de Bromptonville",
+    "nickname": "Les Broncos",
+    "address": "125, rue du Frère-Théode",
+    "city": "Sherbrooke",
+    "postalCode": "J1C 0S3",
+    "primaryColor": "#c2410c",
+    "secondaryColor": "#1e293b",
+    "aliases": [
+      "É.S. Bromptonville",
+      "Bromptonville"
+    ]
+  },
+  {
+    "id": "es-escale",
+    "name": "École secondaire de l'Escale",
+    "nickname": "Les Condors",
+    "address": "430, 5e Avenue",
+    "city": "Val-des-Sources",
+    "postalCode": "J1T 1X2",
+    "primaryColor": "#0d9488",
+    "secondaryColor": "#0f172a",
+    "aliases": [
+      "É.S. L'Escale",
+      "É.S. Escale",
+      "L'Escale"
+    ]
+  },
+  {
+    "id": "es-odyssee",
+    "name": "École secondaire de l'Odyssée",
+    "nickname": "Les Éclairs",
+    "address": "900, rue Montcalm",
+    "city": "Valcourt",
+    "postalCode": "J0E 2L0",
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#f97316",
+    "aliases": [
+      "É.S. Odyssée",
+      "É.S. de l'Odyssée",
+      "Odyssée"
+    ]
+  },
+  {
+    "id": "es-de-la-montee-le-ber",
+    "name": "École secondaire de la Montée — Pavillon Le Ber",
+    "nickname": "Les Monarques",
+    "address": "940, rue de la Sainte-Famille",
+    "city": "Sherbrooke",
+    "postalCode": "J1E 1V1",
+    "primaryColor": "#4f46e5",
+    "secondaryColor": "#facc15",
+    "aliases": [
+      "É.S. de la Montée - Le Ber",
+      "É.S. de la Montée - Le ber",
+      "Le Ber"
+    ]
+  },
+  {
+    "id": "es-de-la-montee-st-francois",
+    "name": "École secondaire de la Montée — Pavillon Saint-François",
+    "nickname": "Les Monarques",
+    "address": "825, rue Bowen Sud",
+    "city": "Sherbrooke",
+    "postalCode": "J1G 2G2",
+    "primaryColor": "#4338ca",
+    "secondaryColor": "#fbbf24",
+    "aliases": [
+      "É.S. de la Montée - St-François",
+      "St-François",
+      "Saint-François"
+    ]
+  },
+  {
+    "id": "es-la-ruche",
+    "name": "École secondaire de la Ruche",
+    "address": "1255, boulevard des Étudiants",
+    "city": "Magog",
+    "postalCode": "J1X 4P2",
+    "primaryColor": "#111827",
+    "secondaryColor": "#d4af37",
+    "aliases": [
+      "Carnicas",
+      "É.S. La Ruche",
+      "E.S. La Ruche",
+      "La Ruche",
+      "École secondaire La Ruche"
+    ],
+    "nickname": "Les Carnicas"
+  },
+  {
+    "id": "es-du-bosquet",
+    "name": "École secondaire du Bosquet",
+    "nickname": "Les Vikings",
+    "address": "135, rue Charlemagne",
+    "city": "Drummondville",
+    "postalCode": "J2A 0C1",
+    "primaryColor": "#15803d",
+    "secondaryColor": "#e2e8f0",
+    "aliases": [
+      "É. sec. du Bosquet",
+      "É. Sec. Du Bosquet",
+      "É.S. du Bosquet",
+      "Du Bosquet"
+    ]
+  },
+  {
+    "id": "es-tournesol",
+    "name": "École secondaire du Tournesol",
+    "nickname": "Les Rafales",
+    "address": "250, rue Saint-Georges",
+    "city": "Windsor",
+    "postalCode": "J1S 1K4",
+    "primaryColor": "#eab308",
+    "secondaryColor": "#1e3a8a",
+    "aliases": [
+      "É.S. Tournesol",
+      "É.S. du Tournesol",
+      "Tournesol"
+    ]
+  },
+  {
+    "id": "es-du-triolet",
+    "name": "École secondaire du Triolet",
+    "address": "2965, boulevard de l'Université",
+    "city": "Sherbrooke",
+    "postalCode": "J1K 2X6",
+    "primaryColor": "#820024",
+    "secondaryColor": "#ffd822",
+    "aliases": [
+      "Les Harfangs",
+      "É.S. du Triolet",
+      "E.S. du Triolet",
+      "Triolet"
+    ],
+    "nickname": "Les Harfangs"
+  },
+  {
+    "id": "es-jean-raimbault",
+    "name": "École secondaire Jean-Raimbault",
+    "nickname": "Les Lynx",
+    "address": "175, rue Pelletier",
+    "city": "Drummondville",
+    "postalCode": "J2C 2W1",
+    "primaryColor": "#1d4ed8",
+    "secondaryColor": "#dc2626",
+    "aliases": [
+      "É.S. Jean-Raimbault",
+      "Jean-Raimbault"
+    ]
+  },
+  {
+    "id": "es-jeanne-mance",
+    "name": "École secondaire Jeanne-Mance",
+    "nickname": "Les Jaguars",
+    "address": "45, avenue des Frères-de-la-Charité",
+    "city": "Drummondville",
+    "postalCode": "J2B 6A2",
+    "primaryColor": "#059669",
+    "secondaryColor": "#111827",
+    "aliases": [
+      "É.S. Jeanne-Mance",
+      "Jeanne-Mance"
+    ]
+  },
+  {
+    "id": "es-la-frontaliere",
+    "name": "École secondaire La Frontalière",
+    "nickname": "Les Faucons",
+    "address": "311, rue Saint-Paul Est",
+    "city": "Coaticook",
+    "postalCode": "J1A 1G1",
+    "primaryColor": "#166534",
+    "secondaryColor": "#f8fafc",
+    "aliases": [
+      "É.S. La Frontalière",
+      "La Frontalière"
+    ]
+  },
+  {
+    "id": "es-la-poudriere",
+    "name": "École secondaire La Poudrière",
+    "nickname": "Les Voltigeurs",
+    "address": "1125, boulevard Jean-de-Brébeuf",
+    "city": "Drummondville",
+    "postalCode": "J2B 4T5",
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#111827",
+    "aliases": [
+      "É. sec. La Poudrière",
+      "É.S. La Poudrière",
+      "La Poudrière"
+    ]
+  },
+  {
+    "id": "es-le-boise",
+    "name": "École secondaire Le Boisé",
+    "nickname": "Les Vicas",
+    "address": "605, rue Notre-Dame Est",
+    "city": "Victoriaville",
+    "postalCode": "G6P 6Y9",
+    "primaryColor": "#047857",
+    "secondaryColor": "#111827",
+    "aliases": [
+      "Le Boisé",
+      "É.S. Le Boisé"
+    ]
+  },
+  {
+    "id": "le-salesien",
+    "name": "École secondaire Le Salésien",
+    "address": "135, rue Don-Bosco Nord",
+    "city": "Sherbrooke",
+    "postalCode": "J1E 3E3",
+    "primaryColor": "#1d4ed8",
+    "secondaryColor": "#0f172a",
+    "aliases": [
+      "Les Spartiates",
+      "Salésien",
+      "Le Salésien",
+      "É.S. Le Salésien"
+    ],
+    "nickname": "Les Spartiates"
+  },
+  {
+    "id": "es-tandem",
+    "name": "École secondaire Le Tandem",
+    "address": "20, rue de l'Ermitage",
+    "city": "Victoriaville",
+    "postalCode": "G6P 1J5",
+    "primaryColor": "#0369a1",
+    "secondaryColor": "#38bdf8",
+    "aliases": [
+      "É.S. Tandem",
+      "E.S. Tandem",
+      "Tandem",
+      "Le Tandem"
+    ],
+    "nickname": "Tandem"
+  },
+  {
+    "id": "es-marie-rivier",
+    "name": "École secondaire Marie-Rivier",
+    "nickname": "Les Lions",
+    "address": "265, rue Saint-Félix",
+    "city": "Drummondville",
+    "postalCode": "J2C 5M1",
+    "primaryColor": "#9333ea",
+    "secondaryColor": "#facc15",
+    "aliases": [
+      "É.S. Marie-Rivier",
+      "Marie-Rivier"
+    ]
+  },
+  {
+    "id": "es-mitchell",
+    "name": "École secondaire Mitchell-Montcalm — Pavillon Mitchell",
+    "nickname": "Les Coyotes",
+    "address": "1075, rue Prospect",
+    "city": "Sherbrooke",
+    "postalCode": "J1H 1B5",
+    "primaryColor": "#b45309",
+    "secondaryColor": "#1e293b",
+    "aliases": [
+      "É.S. Mitchell",
+      "Mitchell"
+    ]
+  },
+  {
+    "id": "es-montcalm",
+    "name": "École secondaire Mitchell-Montcalm — Pavillon Montcalm",
+    "nickname": "Les Coyotes",
+    "address": "2050, boulevard de Portland",
+    "city": "Sherbrooke",
+    "postalCode": "J1J 1T9",
+    "primaryColor": "#a16207",
+    "secondaryColor": "#1e293b",
+    "aliases": [
+      "É.S. Montcalm",
+      "Montcalm"
+    ]
+  },
+  {
+    "id": "es-monique-proulx",
+    "name": "École secondaire Monique-Proulx",
+    "nickname": "Les Gladiateurs",
+    "address": "11, rue Sainte-Jeanne-d'Arc",
+    "city": "Warwick",
+    "postalCode": "J0A 1M0",
+    "primaryColor": "#be185d",
+    "secondaryColor": "#1e293b",
+    "aliases": [
+      "É.S. Monique Proulx",
+      "É.S. Monique-Proulx",
+      "Monique Proulx"
+    ]
+  },
+  {
+    "id": "es-ste-anne",
+    "name": "École secondaire Sainte-Anne",
+    "address": "111, 7e Avenue",
+    "city": "Daveluyville",
+    "postalCode": "G0Z 1C0",
+    "primaryColor": "#047857",
+    "secondaryColor": "#fef08a",
+    "aliases": [
+      "É.S. Ste-Anne",
+      "Sainte-Anne"
+    ]
+  },
+  {
+    "id": "es-ste-marie",
+    "name": "École secondaire Sainte-Marie",
+    "nickname": "Les Pionniers",
+    "address": "75, rue Monseigneur-Poirier",
+    "city": "Princeville",
+    "postalCode": "G6L 4S7",
+    "primaryColor": "#1e40af",
+    "secondaryColor": "#e2e8f0",
+    "aliases": [
+      "É.S. St-Marie",
+      "É.S. Ste-Marie",
+      "Sainte-Marie"
+    ]
+  },
+  {
+    "id": "es-wilfrid-leger",
+    "name": "École secondaire Wilfrid-Léger",
+    "nickname": "Les Patriotes",
+    "address": "185, rue Lewis Ouest",
+    "city": "Waterloo",
+    "postalCode": "J0E 2N0",
+    "primaryColor": "#0f766e",
+    "secondaryColor": "#f59e0b",
+    "aliases": [
+      "É.S. Wilfrid Léger",
+      "É.S. Wilfrid-Léger",
+      "Wilfrid-Léger"
+    ]
+  },
+  {
+    "id": "poly-la-samare",
+    "name": "Polyvalente La Samare",
+    "address": "1159, rue Saint-Jean",
+    "city": "Plessisville",
+    "postalCode": "G6L 1E1",
+    "primaryColor": "#1e3a8a",
+    "secondaryColor": "#eab308",
+    "aliases": [
+      "Les Pionniers",
+      "Poly La Samare",
+      "Poly. La Samare",
+      "P. La Samare",
+      "Polyvalente La Samare",
+      "La Samare"
+    ],
+    "nickname": "Les Pionniers"
+  },
+  {
+    "id": "p-louis-saint-laurent",
+    "name": "Polyvalente Louis-Saint-Laurent",
+    "address": "188, rue Kennedy",
+    "city": "East Angus",
+    "postalCode": "J0B 1R0",
+    "primaryColor": "#7c2d12",
+    "secondaryColor": "#fb923c",
+    "aliases": [
+      "Les Monarques",
+      "P. Louis-Saint-Laurent",
+      "P. Louis St-Laurent",
+      "Polyvalente Louis-Saint-Laurent",
+      "Louis-Saint-Laurent"
+    ],
+    "nickname": "Les Monarques"
+  },
+  {
+    "id": "p-montignac",
+    "name": "Polyvalente Montignac",
+    "address": "3409, rue de Laval",
+    "city": "Lac-Mégantic",
+    "postalCode": "G6B 1A5",
+    "primaryColor": "#ea580c",
+    "secondaryColor": "#111827",
+    "aliases": [
+      "Les Mousquetaires",
+      "P. Montignac",
+      "Polyvalente Montignac",
+      "Montignac"
+    ],
+    "nickname": "Les Mousquetaires"
+  },
+  {
+    "id": "s-de-sherbrooke",
+    "name": "Séminaire de Sherbrooke",
+    "address": "195, rue Marquette",
+    "city": "Sherbrooke",
+    "postalCode": "J1H 1L6",
+    "primaryColor": "#1d4ed8",
+    "secondaryColor": "#eab308",
+    "aliases": [
+      "Les Barons",
+      "S. de Sherbrooke",
+      "S de Sherbrooke",
+      "Séminaire de Sherbrooke",
+      "Seminaire de Sherbrooke"
+    ],
+    "nickname": "Les Barons"
+  },
+  {
+    "id": "stanstead-college",
+    "name": "Stanstead College",
+    "nickname": "Spartans",
+    "address": "450, rue Dufferin",
+    "city": "Stanstead",
+    "postalCode": "J0B 3E0",
+    "primaryColor": "#7f1d1d",
+    "secondaryColor": "#f8fafc",
+    "aliases": [
+      "Stanstead College",
+      "Stanstead"
+    ]
+  },
+  {
+    "id": "universite-sherbrooke",
+    "name": "Université de Sherbrooke — Centre sportif",
+    "nickname": "Vert & Or",
+    "address": "2500, boulevard de l'Université",
+    "city": "Sherbrooke",
+    "postalCode": "J1K 2R1",
+    "primaryColor": "#006a4e",
+    "secondaryColor": "#f4c430",
+    "aliases": [
+      "Université de Sherbrooke",
+      "UdeS"
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "imp-1798503871632",
+    "type": "results",
+    "fileName": "Resultats-BFD3-12-dec.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Résultats Benjamin Féminin D3 du 12 décembre 2026 (3 sections) sauvegardés.",
+    "importedAt": "2026-12-29T00:24:31.632Z"
+  },
+  {
+    "id": "imp-1798503871592",
+    "type": "standings",
+    "fileName": "BFD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Classement Benjamin Féminin D3 (Classement après 2e tournoi) mis à jour (12 équipes).",
+    "importedAt": "2026-12-29T00:24:31.592Z"
+  },
+  {
+    "id": "imp-1798503871566",
+    "type": "calendar",
+    "fileName": "calendar.pdf",
+    "summary": "17 catégories et 232 nouvelles équipes importées depuis le calendrier maître.",
+    "importedAt": "2026-12-29T00:24:31.566Z"
+  }
+]

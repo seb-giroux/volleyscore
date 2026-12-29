@@ -1,0 +1,1563 @@
+[
+  {
+    "id": "atome-feminin-d3__ecole-sacre-c-ur",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "ecole-sacre-coeur",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__c-claretain",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "c-claretain",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__c-mont-notre-dame",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__c-st-bernard",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__e-s-du-triolet-1",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": [],
+    "name": "É.S. du Triolet 1"
+  },
+  {
+    "id": "atome-feminin-d3__e-s-du-triolet-2",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": [],
+    "name": "É.S. du Triolet 2"
+  },
+  {
+    "id": "atome-feminin-d3__e-s-la-ruche",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__e-s-tandem",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "es-tandem",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d3__salesien",
+    "divisionId": "atome-feminin-d3",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "atome-feminin-d4__c-mont-notre-dame",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d4__e-s-bromptonville",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d4__e-s-la-frontaliere-1",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": [],
+    "name": "É.S. La Frontalière 1"
+  },
+  {
+    "id": "atome-feminin-d4__e-s-la-frontaliere-2",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": [],
+    "name": "É.S. La Frontalière 2"
+  },
+  {
+    "id": "atome-feminin-d4__e-s-la-ruche",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d4__le-boise",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "atome-feminin-d4__poly-la-samare",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "poly-la-samare",
+    "aliases": []
+  },
+  {
+    "id": "atome-feminin-d4__st-francois-thierno",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-de-la-montee-st-francois",
+    "aliases": [],
+    "name": "St-François Thierno"
+  },
+  {
+    "id": "atome-feminin-d4__st-francois-maelie",
+    "divisionId": "atome-feminin-d4",
+    "schoolId": "es-de-la-montee-st-francois",
+    "aliases": [],
+    "name": "St-François Maélie"
+  },
+  {
+    "id": "benjamin-feminin-d3__c-mont-notre-dame",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d3__c-st-bernard",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d3__e-s-du-triolet",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d3__e-s-la-ruche",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d3__e-s-tandem-delphine",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "es-tandem",
+    "aliases": [
+      "É.S. Tandem"
+    ],
+    "name": "É.S. Tandem Delphine"
+  },
+  {
+    "id": "benjamin-feminin-d3__p-louis-saint-laurent",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d3__p-montignac-guillaume",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "p-montignac",
+    "aliases": [],
+    "name": "P. Montignac Guillaume"
+  },
+  {
+    "id": "benjamin-feminin-d3__p-montignac-aurele",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "p-montignac",
+    "aliases": [],
+    "name": "P. Montignac Aurèle"
+  },
+  {
+    "id": "benjamin-feminin-d3__poly-la-samare",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "poly-la-samare",
+    "aliases": [
+      "Poly La Samare"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d3__s-de-sherbrooke-jean-christophe",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": [
+      "S. de Sherbrooke JC"
+    ],
+    "name": "S. de Sherbrooke Jean Christophe"
+  },
+  {
+    "id": "benjamin-feminin-d3__s-de-sherbrooke-maely",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": [],
+    "name": "S. de Sherbrooke Maely"
+  },
+  {
+    "id": "benjamin-feminin-d3__salesien",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__c-francois-delaplace",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "c-francois-delaplace",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__c-mont-notre-dame",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__c-st-bernard",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-sec-du-bosquet-marilou",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [],
+    "name": "É. sec. du Bosquet Marilou"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [],
+    "name": "É. sec. du Bosquet Rosalie"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-sec-la-poudriere-1",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-la-poudriere",
+    "aliases": [],
+    "name": "É. sec. La Poudrière 1"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-sec-la-poudriere-2",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-la-poudriere",
+    "aliases": [],
+    "name": "É. sec. La Poudrière 2"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-i-du-phare",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "ei-du-phare",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-bromptonville",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-escale",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-jean-raimbault",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-jean-raimbault",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-la-frontaliere-kyla",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": [],
+    "name": "É.S. La Frontalière Kyla"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-la-frontaliere-noemie",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": [],
+    "name": "É.S. La Frontalière Noémie"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-la-ruche",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-marie-rivier-1",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-marie-rivier",
+    "aliases": [],
+    "name": "É.S. Marie-Rivier 1"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-marie-rivier-2",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-marie-rivier",
+    "aliases": [],
+    "name": "É.S. Marie-Rivier 2"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-mitchell-john",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-mitchell",
+    "aliases": [],
+    "name": "É.S. Mitchell John"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-mitchell-laurie",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-mitchell",
+    "aliases": [],
+    "name": "É.S. Mitchell Laurie"
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-monique-proulx",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-monique-proulx",
+    "aliases": [
+      "É.S. Monique Proulx"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-odyssee",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-odyssee",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-tournesol",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__e-s-wilfrid-leger",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": [
+      "É.S. Wilfrid Léger"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__le-boise",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__poly-la-samare",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "poly-la-samare",
+    "aliases": [
+      "Poly La Samare"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4__s-de-sherbrooke",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4__salesien-alice",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "le-salesien",
+    "aliases": [],
+    "name": "Salésien Alice"
+  },
+  {
+    "id": "benjamin-feminin-d4__salesien-laurianne",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "le-salesien",
+    "aliases": [],
+    "name": "Salésien Laurianne"
+  },
+  {
+    "id": "benjamin-feminin-d4__st-francois",
+    "divisionId": "benjamin-feminin-d4",
+    "schoolId": "es-de-la-montee-st-francois",
+    "aliases": [
+      "St-François"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-1",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 1"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-2",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 2"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-du-bosquet",
+    "aliases": [
+      "É. sec. du Bosquet"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-i-du-phare",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "ei-du-phare",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-bromptonville",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-escale",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-1",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-jeanne-mance",
+    "aliases": [],
+    "name": "É.S. Jeanne-Mance 1"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-2",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-jeanne-mance",
+    "aliases": [],
+    "name": "É.S. Jeanne-Mance 2"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-jean-raimbault",
+    "aliases": [],
+    "name": "É.S. Jean-Raimbault Livia"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-la-frontaliere",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-mitchell",
+    "aliases": [],
+    "name": "É.S. Mitchell Josiane"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-mitchell",
+    "aliases": [],
+    "name": "É.S. Mitchell Jeanne"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-mitchell",
+    "aliases": [],
+    "name": "É.S. Mitchell Liliane"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-st-marie",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-ste-marie",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-tandem",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-tandem",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Marie-Pierre"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Emma"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-jonathan",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Jonathan"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": [],
+    "name": "É.S. Wilfrid-Léger 1"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": [],
+    "name": "É.S. Wilfrid-Léger 2"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": [
+      "P. Louis St-Laurent"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__st-francois",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-de-la-montee-st-francois",
+    "aliases": [
+      "St-François"
+    ]
+  },
+  {
+    "id": "benjamin-masculin-d3__c-st-bernard",
+    "divisionId": "benjamin-masculin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d3__e-s-du-triolet",
+    "divisionId": "benjamin-masculin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d3__e-s-tournesol",
+    "divisionId": "benjamin-masculin-d3",
+    "schoolId": "es-tournesol",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d3__s-de-sherbrooke",
+    "divisionId": "benjamin-masculin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d4__e-s-monique-proulx",
+    "divisionId": "benjamin-masculin-d4",
+    "schoolId": "es-monique-proulx",
+    "aliases": [
+      "É.S. Monique Proulx"
+    ]
+  },
+  {
+    "id": "benjamin-masculin-d4__e-s-tournesol",
+    "divisionId": "benjamin-masculin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d4__polyvalente-la-samare",
+    "divisionId": "benjamin-masculin-d4",
+    "schoolId": "poly-la-samare",
+    "aliases": [
+      "Polyvalente La Samare"
+    ]
+  },
+  {
+    "id": "benjamin-masculin-d4__le-salesien",
+    "divisionId": "benjamin-masculin-d4",
+    "schoolId": "le-salesien",
+    "aliases": []
+  },
+  {
+    "id": "benjamin-masculin-d4__st-francois",
+    "divisionId": "benjamin-masculin-d4",
+    "schoolId": "es-de-la-montee-st-francois",
+    "aliases": [
+      "St-François"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d3__c-mont-notre-dame",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__c-st-bernard-4",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 4"
+  },
+  {
+    "id": "cadet-feminin-d3__c-st-bernard-3a",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 3A"
+  },
+  {
+    "id": "cadet-feminin-d3__c-st-bernard-3b",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 3B"
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-la-poudriere",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-la-poudriere",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-du-triolet",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-la-frontaliere",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-la-frontaliere",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-la-ruche",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-marie-rivier",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-marie-rivier",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-monique-proulx",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-monique-proulx",
+    "aliases": [
+      "É.S. Monique Proulx"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-tandem-sonia",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Sonia"
+  },
+  {
+    "id": "cadet-feminin-d3__e-s-tandem-antoine",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Antoine"
+  },
+  {
+    "id": "cadet-feminin-d3__p-louis-st-laurent",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": [
+      "P. Louis St-Laurent"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d3__p-montignac-pascal",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "p-montignac",
+    "aliases": [],
+    "name": "P. Montignac Pascal"
+  },
+  {
+    "id": "cadet-feminin-d3__p-montignac-mike",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "p-montignac",
+    "aliases": [],
+    "name": "P. Montignac Mike"
+  },
+  {
+    "id": "cadet-feminin-d3__poly-la-samare-audrey",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "poly-la-samare",
+    "aliases": [],
+    "name": "Poly La Samare Audrey"
+  },
+  {
+    "id": "cadet-feminin-d3__poly-la-samare-martin",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "poly-la-samare",
+    "aliases": [],
+    "name": "Poly La Samare Martin"
+  },
+  {
+    "id": "cadet-feminin-d3__s-de-sherbrooke",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d3__salesien",
+    "divisionId": "cadet-feminin-d3",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__c-francois-delaplace",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "c-francois-delaplace",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__c-mont-notre-dame",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__c-st-bernard-3",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 3"
+  },
+  {
+    "id": "cadet-feminin-d4__c-st-bernard-4",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard 4"
+  },
+  {
+    "id": "cadet-feminin-d4__e-sec-du-bosquet-olivia",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [],
+    "name": "É. sec. du Bosquet Olivia"
+  },
+  {
+    "id": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [],
+    "name": "É. sec. du Bosquet Anne-Sophie"
+  },
+  {
+    "id": "cadet-feminin-d4__e-sec-la-poudriere",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-la-poudriere",
+    "aliases": [
+      "É. sec. La Poudrière"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-bromptonville",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-escale",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-jeanne-mance",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-jeanne-mance",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-la-frontaliere",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-la-ruche",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-marie-rivier",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-marie-rivier",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-monique-proulx",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-monique-proulx",
+    "aliases": [
+      "É.S. Monique Proulx"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-montcalm",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-montcalm",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tandem-maude",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Maude"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tandem-valeria",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Valeria"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tournesol-1",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol 1"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tournesol-2",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol 2"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-wilfrid-leger-1",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": [],
+    "name": "É.S. Wilfrid Léger 1"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-wilfrid-leger-2",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": [],
+    "name": "É.S. Wilfrid Léger 2"
+  },
+  {
+    "id": "cadet-feminin-d4__le-ber",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [
+      "Le Ber"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__le-boise",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__p-montignac",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "p-montignac",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4__poly-la-samare",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "poly-la-samare",
+    "aliases": [
+      "Poly La Samare"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4__salesien",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__c-mont-notre-dame",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-du-bosquet",
+    "aliases": [
+      "É. Sec. Du Bosquet"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "ei-du-phare",
+    "aliases": [],
+    "name": "É.I. Du Phare Maika"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "ei-du-phare",
+    "aliases": [],
+    "name": "É.I. Du Phare Anais"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-alexander-galt",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-bromptonville",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-escale",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-jeanne-mance",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-jean-raimbault",
+    "aliases": [],
+    "name": "É.S. Jean-Raimbault Léa-Maude"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-jean-raimbault",
+    "aliases": [],
+    "name": "É.S. Jean-Raimbault Daven"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-la-ruche",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-montcalm",
+    "aliases": [],
+    "name": "É.S. Montcalm Stella"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-montcalm",
+    "aliases": [],
+    "name": "É.S. Montcalm Rémy"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-odyssee",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-odyssee",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-ste-anne",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-ste-anne",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-st-marie",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-ste-marie",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-tandem-marco",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Marco"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-tandem",
+    "aliases": [],
+    "name": "É.S. Tandem Élody"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__le-ber-lili",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [],
+    "name": "Le Ber Lili"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__le-ber-lau-ro",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [],
+    "name": "Le Ber Lau-Ro"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__le-ber-alex-al",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [],
+    "name": "Le Ber Alex-AL"
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__le-boise",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__p-montignac",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "p-montignac",
+    "aliases": []
+  },
+  {
+    "id": "cadet-feminin-d4-niveau-1__stanstead-college",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "schoolId": "stanstead-college",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d3__c-st-bernard",
+    "divisionId": "cadet-masculin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d3__e-s-du-triolet",
+    "divisionId": "cadet-masculin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d3__p-louis-saint-laurent",
+    "divisionId": "cadet-masculin-d3",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d3__s-de-sherbrooke",
+    "divisionId": "cadet-masculin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d4__e-i-du-phare",
+    "divisionId": "cadet-masculin-d4",
+    "schoolId": "ei-du-phare",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d4__e-s-l-escale",
+    "divisionId": "cadet-masculin-d4",
+    "schoolId": "es-escale",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d4__e-s-jean-raimbault",
+    "divisionId": "cadet-masculin-d4",
+    "schoolId": "es-jean-raimbault",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d4__e-s-monique-proulx",
+    "divisionId": "cadet-masculin-d4",
+    "schoolId": "es-monique-proulx",
+    "aliases": []
+  },
+  {
+    "id": "cadet-masculin-d4__e-s-wilfrid-leger",
+    "divisionId": "cadet-masculin-d4",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__c-mont-notre-dame",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__e-s-du-triolet",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__e-s-la-ruche",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__e-s-montcalm",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "es-montcalm",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__e-s-tandem",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "es-tandem",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__e-s-tournesol",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "es-tournesol",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__p-louis-saint-laurent",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__p-montignac",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "p-montignac",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d3__poly-la-samare",
+    "divisionId": "juvenile-feminin-d3",
+    "schoolId": "poly-la-samare",
+    "aliases": [
+      "Poly La Samare"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__c-mont-notre-dame",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "c-mont-notre-dame",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__c-st-bernard",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-sec-du-bosquet",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [
+      "É. sec. du Bosquet"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__e-sec-la-poudriere-1",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-la-poudriere",
+    "aliases": [],
+    "name": "É. sec. La Poudrière 1"
+  },
+  {
+    "id": "juvenile-feminin-d4__e-sec-la-poudriere-2",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-la-poudriere",
+    "aliases": [],
+    "name": "É. sec. La Poudrière 2"
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-alexander-galt",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-alexander-galt",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-bromptonville",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-du-triolet",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-du-triolet",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-escale",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-jeanne-mance",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-jeanne-mance",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-jean-raimbault",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-jean-raimbault",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-la-frontaliere",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-la-ruche",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-la-ruche",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-marie-rivier",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-marie-rivier",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-monique-proulx",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-monique-proulx",
+    "aliases": [
+      "É.S. Monique Proulx"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-montcalm-john",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-montcalm",
+    "aliases": [],
+    "name": "É.S. Montcalm John"
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-montcalm-arianne",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-montcalm",
+    "aliases": [],
+    "name": "É.S. Montcalm Arianne"
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-odyssee",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-odyssee",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-st-marie",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-ste-marie",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-tandem",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-tandem",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__e-s-wilfrid-leger",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-wilfrid-leger",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__le-ber",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [
+      "Le Ber"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__le-boise",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__p-louis-saint-laurent",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "p-louis-saint-laurent",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__p-montignac",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "p-montignac",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__s-de-sherbrooke",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4__salesien",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4__stanstead-college",
+    "divisionId": "juvenile-feminin-d4",
+    "schoolId": "stanstead-college",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__c-claretain",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "c-claretain",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "es-du-bosquet",
+    "aliases": [
+      "É. Sec. Du Bosquet"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__e-i-du-phare",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "ei-du-phare",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "es-jean-raimbault",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__le-ber",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [
+      "Le Ber"
+    ]
+  },
+  {
+    "id": "juvenile-feminin-d4-niveau-1__stanstead-college",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "schoolId": "stanstead-college",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__c-st-bernard",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "c-st-bernard",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__e-i-du-phare",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "ei-du-phare",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__e-s-marie-rivier",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "es-marie-rivier",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__e-s-monique-proulx",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "es-monique-proulx",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__e-s-tandem",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "es-tandem",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__e-s-tournesol",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "es-tournesol",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__le-boise",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "es-le-boise",
+    "aliases": [
+      "Le Boisé"
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d3__p-montignac",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "p-montignac",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d3__s-de-sherbrooke",
+    "divisionId": "juvenile-masculin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-sec-du-bosquet",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-du-bosquet",
+    "aliases": [
+      "É. Sec. Du Bosquet"
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-bromptonville",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-bromptonville",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-escale",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-escale",
+    "aliases": [
+      "É.S. Escale"
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-jeanne-mance",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-jeanne-mance",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-jean-raimbault",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-jean-raimbault",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-la-frontaliere",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-la-frontaliere",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-marie-rivier",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-marie-rivier",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-montcalm",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-montcalm",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__e-s-st-marie",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-ste-marie",
+    "aliases": []
+  },
+  {
+    "id": "juvenile-masculin-d4__le-ber",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "es-de-la-montee-le-ber",
+    "aliases": [
+      "Le Ber"
+    ]
+  },
+  {
+    "id": "juvenile-masculin-d4__salesien",
+    "divisionId": "juvenile-masculin-d4",
+    "schoolId": "le-salesien",
+    "aliases": [
+      "Salésien"
+    ]
+  },
+  {
+    "id": "benjamin-feminin-d3__s-de-sherbrooke-melodie",
+    "divisionId": "benjamin-feminin-d3",
+    "schoolId": "s-de-sherbrooke",
+    "aliases": [],
+    "name": "S. de Sherbrooke Mélodie"
+  }
+]
