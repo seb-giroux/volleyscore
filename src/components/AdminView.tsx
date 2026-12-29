@@ -45,7 +45,7 @@ import {
   type AdminTab,
 } from '../router.js';
 import { DataManagementPanel } from './DataManagementPanel.js';
-import { RseqResultsPanel } from './RseqResultsPanel.js';
+import { RseqImportPanel } from './RseqImportPanel.js';
 
 interface AdminViewProps {
   data: AppDataBundle;
@@ -430,7 +430,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             </div>
           </div>
 
-          <RseqResultsPanel
+          <RseqImportPanel
             data={data}
             onDataChange={onDataChange}
             notify={notify}

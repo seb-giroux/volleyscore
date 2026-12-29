@@ -183,6 +183,9 @@ export interface DivisionStandings {
   label: string;
   updatedAt: string;
   sourceFile?: string;
+  /** Where the PDF was downloaded from (RSEQ website import) and when RSEQ published it. */
+  sourceUrl?: string;
+  sourceUploadedAt?: string;
   rows: StandingRow[];
 }
 
@@ -197,27 +200,33 @@ export interface ImportRecord {
 }
 
 /**
- * Results PDF published on the RSEQ website.
- * - new: no results stored yet for this tournament
- * - update: results stored from another (older or manually uploaded) file
+ * State of a PDF published on the RSEQ website, compared with the stored data.
+ * - new: nothing stored yet for this tournament (results) or this division and tournament (standings)
+ * - update: stored from another (older or manually uploaded) file
  * - imported: this file is the one already imported
  * - superseded: a newer file exists for the same tournament (correction)
- * - unmatched: the file name could not be tied to a scheduled tournament
+ * - unmatched: the file name could not be tied to a division or a scheduled tournament
  */
-export type RemoteResultStatus = 'new' | 'update' | 'imported' | 'superseded' | 'unmatched';
+export type RemoteFileStatus = 'new' | 'update' | 'imported' | 'superseded' | 'unmatched';
 
-export interface RemoteResultFile {
+/** results: Resultats-{CODE}-{jour}-{mois}.pdf; standings: {CODE}-Classement-apres-{N}e-tournoi.pdf */
+export type RemoteFileKind = 'results' | 'standings';
+
+export interface RemoteFile {
+  kind: RemoteFileKind;
   url: string;
   fileName: string;
   uploadedAt: string;
   divisionCode: string;
   divisionId?: string;
   divisionName?: string;
+  /** Date of the tournament (for standings: the tournament after which the standings were computed). */
   date?: string;
   tournamentNumber?: number;
-  tournamentId?: string;
-  status: RemoteResultStatus;
-  /** Source of the results currently stored for this tournament. */
+  /** Stored item the file maps to: tournament id (results) or "{divisionId}#{N}" (standings). */
+  targetId?: string;
+  status: RemoteFileStatus;
+  /** Source of the data currently stored for the same target. */
   currentSource?: string;
 }
 
@@ -228,14 +237,17 @@ export interface RemoteMissingTournament {
   tournamentNumber?: number;
 }
 
-export interface RemoteResultsScan {
+export interface RemoteScan {
   checkedAt: string;
   /** media-api: full list from the WordPress media library; url-probe: URLs guessed from the calendar. */
   method: 'media-api' | 'url-probe';
   warnings: string[];
-  files: RemoteResultFile[];
+  /** Results and standings files, newest upload first. */
+  files: RemoteFile[];
   /** Past tournaments of the calendar for which no results file was found. */
   missing: RemoteMissingTournament[];
+  /** Divisions whose standings after their last played tournament are not published yet. */
+  missingStandings: RemoteMissingTournament[];
 }
 
 export interface RemoteImportOutcome {

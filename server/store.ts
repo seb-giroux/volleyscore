@@ -8,8 +8,8 @@ import type {
   ImportRecord,
   ParsedPdfPayload,
   RemoteImportOutcome,
-  RemoteResultFile,
-  RemoteResultsScan,
+  RemoteFile,
+  RemoteScan,
   School,
   SeasonInfo,
   SeasonSummary,
@@ -28,7 +28,13 @@ import { DEFAULT_SCHOOLS } from './defaultSchools.js';
 import { DATA_DIR, fileExists, readJson, writeFileAtomic, writeJson } from './fsStore.js';
 import { applySnapshot, withMutation } from './history.js';
 import { parsePdfBuffer } from './pdfParsers.js';
-import { downloadPdf, scanRemoteResults } from './rseqSource.js';
+import {
+  downloadPdf,
+  mapLimit,
+  parseStandingsFileName,
+  scanRemoteFiles,
+  standingsLabel,
+} from './rseqSource.js';
 
 /** Validation problem to report to the admin (HTTP 400) rather than as a server failure. */
 export class UserError extends Error {}
@@ -716,25 +722,44 @@ async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
     importedAt: new Date().toISOString(),
   };
   if (payload.type === 'results' && payload.tournament.sourceUrl) importRecord.sourceUrl = payload.tournament.sourceUrl;
+  if (payload.type === 'standings' && payload.standings.sourceUrl) importRecord.sourceUrl = payload.standings.sourceUrl;
   imports.unshift(importRecord);
   await writeSeason(seasonId, 'imports', imports.slice(0, MAX_IMPORT_RECORDS));
 
   return { summary, importRecord };
 }
 
-/** Compares the results PDFs published on the RSEQ website with the stored tournaments. */
-export async function scanRseqResults(): Promise<RemoteResultsScan> {
+/** Compares the results and standings PDFs published on the RSEQ website with the stored data. */
+export async function scanRseqFiles(): Promise<RemoteScan> {
   const seasonId = (await getActiveSeason()).id;
-  const [divisions, tournaments] = await Promise.all([
+  const [divisions, tournaments, standings] = await Promise.all([
     readSeason<Division>(seasonId, 'divisions'),
     readSeason<TournamentResult>(seasonId, 'tournaments'),
+    readSeason<DivisionStandings>(seasonId, 'standings'),
   ]);
-  return scanRemoteResults(divisions, tournaments);
+  return scanRemoteFiles(divisions, tournaments, standings);
+}
+
+type RemoteFileRef = Pick<RemoteFile, 'kind' | 'url' | 'fileName' | 'uploadedAt'> & Partial<RemoteFile>;
+
+/** The scanned file for an URL, or what its name tells when the media library did not list it. */
+function remoteFileFor(url: string, scan: RemoteScan): RemoteFileRef {
+  const known = scan.files.find((f) => f.url === url);
+  if (known) return known;
+  const fileName = decodeURIComponent(url.split('/').pop() ?? url);
+  const standings = parseStandingsFileName(fileName);
+  return {
+    kind: standings ? 'standings' : 'results',
+    url,
+    fileName,
+    uploadedAt: new Date().toISOString(),
+    tournamentNumber: standings?.tournamentNumber,
+  };
 }
 
 /** Downloads and parses a results PDF from the RSEQ website, tagging it with its origin. */
 export async function parseRemoteResults(
-  file: Pick<RemoteResultFile, 'url' | 'fileName' | 'uploadedAt' | 'divisionId' | 'date'>
+  file: Pick<RemoteFile, 'url' | 'fileName' | 'uploadedAt' | 'divisionId' | 'date'>
 ): Promise<ParsedPdfPayload> {
   const payload = await parsePdfBuffer(await downloadPdf(file.url), file.fileName, 'results');
   if (payload.type !== 'results') throw new UserError(`${file.fileName} n'est pas une feuille de résultats.`);
@@ -758,43 +783,88 @@ export async function parseRemoteResults(
 }
 
 /**
- * Imports several RSEQ results files at once. Files are downloaded and parsed first; the ones that
- * parsed correctly are then saved as a single versioned change.
+ * Downloads and parses a standings PDF from the RSEQ website, tagging it with its origin.
+ * RSEQ sometimes forgets to update the title of a reused template, so the division and the
+ * tournament number of the file name win over the PDF content.
  */
-export async function importRseqResults(urls: string[]): Promise<RemoteImportOutcome[]> {
-  const scan = await scanRseqResults();
-  const outcomes: RemoteImportOutcome[] = [];
-  const ready: Array<{ outcome: RemoteImportOutcome; payload: ParsedPdfPayload }> = [];
-  for (const url of urls) {
-    const file = scan.files.find((f) => f.url === url);
-    const fileName = file?.fileName ?? decodeURIComponent(url.split('/').pop() ?? url);
-    const outcome: RemoteImportOutcome = { url, fileName, ok: false, warnings: [] };
-    outcomes.push(outcome);
+export async function parseRemoteStandings(
+  file: Pick<RemoteFile, 'url' | 'fileName' | 'uploadedAt' | 'divisionId' | 'divisionName' | 'tournamentNumber'>
+): Promise<ParsedPdfPayload> {
+  const payload = await parsePdfBuffer(await downloadPdf(file.url), file.fileName, 'standings');
+  if (payload.type !== 'standings') throw new UserError(`${file.fileName} n'est pas un classement.`);
+  const st = payload.standings;
+  if (st.rows.length === 0) throw new UserError(`Aucune équipe trouvée dans ${file.fileName}.`);
+  if (file.divisionId && file.divisionName && st.divisionId !== file.divisionId) {
+    payload.warnings.push(
+      `Le PDF est titré « ${st.divisionName} », alors que le nom du fichier correspond à ${file.divisionName} : le nom du fichier est retenu.`
+    );
+    st.divisionId = file.divisionId;
+    st.divisionName = file.divisionName;
+  }
+  if (file.tournamentNumber && st.tournamentNumber !== file.tournamentNumber) {
+    payload.warnings.push(
+      `Le PDF indique « ${st.label} », alors que le nom du fichier indique le tournoi ${file.tournamentNumber} : le nom du fichier est retenu.`
+    );
+    st.tournamentNumber = file.tournamentNumber;
+    st.label = standingsLabel(file.tournamentNumber);
+  }
+  st.sourceFile = file.fileName;
+  st.sourceUrl = file.url;
+  st.sourceUploadedAt = file.uploadedAt;
+  return payload;
+}
+
+const parseRemoteFileRef = (file: RemoteFileRef) =>
+  file.kind === 'standings' ? parseRemoteStandings(file) : parseRemoteResults(file);
+
+/** Downloads and parses one RSEQ file for review (nothing is saved). */
+export async function parseRemoteFile(url: string): Promise<ParsedPdfPayload> {
+  return parseRemoteFileRef(remoteFileFor(url, await scanRseqFiles()));
+}
+
+const countLabel = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+/**
+ * Imports several RSEQ results and standings files at once. Files are downloaded and parsed first;
+ * the ones that parsed correctly are then saved as a single versioned change.
+ */
+export async function importRseqFiles(urls: string[]): Promise<RemoteImportOutcome[]> {
+  const scan = await scanRseqFiles();
+  const parsed = await mapLimit(urls, 4, async (url) => {
+    const file = remoteFileFor(url, scan);
+    const outcome: RemoteImportOutcome = { url, fileName: file.fileName, ok: false, warnings: [] };
     try {
-      const payload = await parseRemoteResults(
-        file ?? { url, fileName, uploadedAt: new Date().toISOString() }
-      );
+      const payload = await parseRemoteFileRef(file);
       outcome.warnings = payload.warnings;
-      ready.push({ outcome, payload });
+      return { outcome, payload, uploadedAt: file.uploadedAt };
     } catch (err) {
       outcome.error = err instanceof Error ? err.message : String(err);
+      return { outcome };
     }
-  }
+  });
+  const outcomes = parsed.map((p) => p.outcome);
+  const ready = parsed.filter(
+    (p): p is { outcome: RemoteImportOutcome; payload: ParsedPdfPayload; uploadedAt: string } => !!p.payload
+  );
   if (ready.length === 0) return outcomes;
 
+  const resultsCount = ready.filter((r) => r.payload.type === 'results').length;
+  const standingsCount = ready.length - resultsCount;
+  const what = [
+    resultsCount && countLabel(resultsCount, 'résultat'),
+    standingsCount && countLabel(standingsCount, 'classement'),
+  ]
+    .filter(Boolean)
+    .join(' et ');
   await withMutation(
     {
-      label: `Import des résultats RSEQ (${ready.length} fichier${ready.length > 1 ? 's' : ''})`,
+      label: `Import RSEQ (${what})`,
       detail: ready.map((r) => r.outcome.fileName).join(', '),
     },
     'import',
     async () => {
       // Oldest first so that a correction (newer upload) wins over the original
-      ready.sort((a, b) =>
-        String((a.payload.type === 'results' && a.payload.tournament.sourceUploadedAt) || '').localeCompare(
-          String((b.payload.type === 'results' && b.payload.tournament.sourceUploadedAt) || '')
-        )
-      );
+      ready.sort((a, b) => a.uploadedAt.localeCompare(b.uploadedAt));
       for (const { outcome, payload } of ready) {
         const { summary } = await commitParsedPayload(payload);
         outcome.ok = true;

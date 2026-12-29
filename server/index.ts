@@ -27,16 +27,16 @@ import {
   getTeams,
   getTournaments,
   importPayload,
-  importRseqResults,
+  importRseqFiles,
   mergeTeams,
-  parseRemoteResults,
+  parseRemoteFile,
   renameSeason,
   restoreVersion,
   saveConfig,
   saveSchools,
   saveTeams,
   saveTournaments,
-  scanRseqResults,
+  scanRseqFiles,
   UserError,
 } from './store.js';
 import { assertRseqUploadUrl } from './rseqSource.js';
@@ -197,13 +197,13 @@ app.post('/api/admin/commit-import', requireAdmin, async (req, res) => {
   }
 });
 
-// --- Admin RSEQ website import (results PDFs) ---
+// --- Admin RSEQ website import (results and standings PDFs) ---
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
-app.get('/api/admin/rseq/results', requireAdmin, async (_req, res) => {
+app.get('/api/admin/rseq/files', requireAdmin, async (_req, res) => {
   try {
-    res.json(await scanRseqResults());
+    res.json(await scanRseqFiles());
   } catch (err) {
     console.error('RSEQ scan error:', err);
     res.status(502).json({ error: `Vérification du site RSEQ impossible : ${errorMessage(err)}` });
@@ -213,10 +213,7 @@ app.get('/api/admin/rseq/results', requireAdmin, async (_req, res) => {
 /** Downloads and parses one file for review in the import panel (nothing is saved). */
 app.post('/api/admin/rseq/parse', requireAdmin, async (req, res) => {
   try {
-    const url = assertRseqUploadUrl(req.body?.url);
-    const file = (await scanRseqResults()).files.find((f) => f.url === url);
-    const fileName = file?.fileName ?? decodeURIComponent(url.split('/').pop() ?? url);
-    res.json(await parseRemoteResults(file ?? { url, fileName, uploadedAt: new Date().toISOString() }));
+    res.json(await parseRemoteFile(assertRseqUploadUrl(req.body?.url)));
   } catch (err) {
     console.error('RSEQ parse error:', err);
     res.status(err instanceof UserError ? 400 : 502).json({ error: errorMessage(err) });
@@ -237,10 +234,10 @@ app.post('/api/admin/rseq/import', requireAdmin, async (req, res) => {
       res.status(400).json({ error: errorMessage(err) });
       return;
     }
-    const outcomes = await importRseqResults([...new Set(checked)]);
+    const outcomes = await importRseqFiles([...new Set(checked)]);
     res.json({ outcomes, data: await getAllData() });
   } catch (err) {
-    sendError(res, err, "Erreur lors de l'import des résultats RSEQ.");
+    sendError(res, err, "Erreur lors de l'import des fichiers RSEQ.");
   }
 });
 

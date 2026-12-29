@@ -1,17 +1,20 @@
 /**
- * Finds the tournament results PDFs published by RSEQ Cantons-de-l'Est.
+ * Finds the tournament results and standings PDFs published by RSEQ Cantons-de-l'Est.
  *
  * The volleyball page only links the latest files, but every upload stays in the WordPress media
  * library, which is listed through the public REST API (wp-json/wp/v2/media). File names follow
  *   uploads/{YYYY}/{MM}/Resultats-{CODE}[-N1]-{day}-{month}.pdf
- * with variations (Resultat-, "dec"/"decembre", "-1" duplicates, "-V2" corrections, no date).
- * When the API is unavailable, URLs are guessed from the calendar of each division instead.
+ *   uploads/{YYYY}/{MM}/{CODE}[-N1]-Classement-apres-{N}{er|e}-tournoi.pdf
+ * ({YYYY}/{MM} is the upload month) with variations (Resultat-, "dec"/"decembre", JFD4N1, "-1"
+ * duplicates, "-V2" corrections, no date). When the API is unavailable, URLs are guessed from the
+ * calendar of each division instead.
  */
 import type {
   Division,
+  DivisionStandings,
+  RemoteFile,
   RemoteMissingTournament,
-  RemoteResultFile,
-  RemoteResultsScan,
+  RemoteScan,
   TournamentResult,
 } from '../shared/types.js';
 import { stripAccents } from '../shared/normalize.js';
@@ -59,6 +62,9 @@ const LONG_MONTHS = [
 const FILE_RE =
   /^Resultats?[-_ ]*([ABCJ])([FM])[-_ ]*D(\d)(?:[-_ ]*N(\d))?(?:[-_ ]+(\d{1,2})[-_ ]*([a-zéû]+))?/i;
 
+const STANDINGS_FILE_RE =
+  /^([ABCJ])([FM])[-_ ]*D(\d)(?:[-_ ]*N(\d))?[-_ ]+Classement[-_ ]+apr[eè]s[-_ ]+(?:le[-_ ]+)?(\d{1,2})[-_ ]*(?:er|re|e|[eè]me)?[-_ ]+tournoi/i;
+
 /** "CFD4-N1" for cadet-feminin-d4-niveau-1, as used in RSEQ file names. */
 export function divisionCode(division: Pick<Division, 'level' | 'gender' | 'divisionLabel'>): string {
   const level = stripAccents(division.level).charAt(0).toUpperCase();
@@ -70,10 +76,25 @@ export function divisionCode(division: Pick<Division, 'level' | 'gender' | 'divi
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function parseFileName(fileName: string, uploadedAt: string): { code: string; date?: string } | undefined {
+const fileCode = (m: RegExpMatchArray) => `${m[1]}${m[2]}D${m[3]}${m[4] ? `-N${m[4]}` : ''}`.toUpperCase();
+
+/** "Classement après 1er tournoi", "Classement après 3e tournoi" (as printed in RSEQ standings). */
+export function standingsLabel(tournamentNumber: number): string {
+  return `Classement après ${tournamentNumber === 1 ? '1er' : `${tournamentNumber}e`} tournoi`;
+}
+
+export const standingsTargetId = (divisionId: string, tournamentNumber: number) =>
+  `${divisionId}#${tournamentNumber}`;
+
+/** Whether the games of the first tournament count in the standings (format of the division). */
+function firstTournamentCounts(division: Division): boolean {
+  return !/ne\s+comptent?\s+pas/i.test(division.format.firstTournamentRule ?? '');
+}
+
+function parseResultsFileName(fileName: string, uploadedAt: string): { code: string; date?: string } | undefined {
   const m = fileName.match(FILE_RE);
   if (!m) return undefined;
-  const code = `${m[1]}${m[2]}D${m[3]}${m[4] ? `-N${m[4]}` : ''}`.toUpperCase();
+  const code = fileCode(m);
   if (!m[5] || !m[6]) return { code };
   const monthWord = stripAccents(m[6].toLowerCase());
   const month = MONTHS.find(([re]) => re.test(monthWord))?.[1];
@@ -83,6 +104,14 @@ function parseFileName(fileName: string, uploadedAt: string): { code: string; da
   // Results are uploaded after the tournament: a December file uploaded in January is from last year
   const year = month > upload.getMonth() + 1 ? upload.getFullYear() - 1 : upload.getFullYear();
   return { code, date: `${year}-${pad(month)}-${pad(day)}` };
+}
+
+/** "BFD4-N1-Classement-apres-3e-tournoi-1.pdf" → { code: "BFD4-N1", tournamentNumber: 3 } */
+export function parseStandingsFileName(fileName: string): { code: string; tournamentNumber: number } | undefined {
+  const m = fileName.match(STANDINGS_FILE_RE);
+  const tournamentNumber = Number(m?.[5]);
+  if (!m || !tournamentNumber) return undefined;
+  return { code: fileCode(m), tournamentNumber };
 }
 
 async function fetchWithTimeout(url: string, init: RequestInit = {}): Promise<Response> {
@@ -125,7 +154,7 @@ async function pdfExists(url: string): Promise<boolean> {
   }
 }
 
-async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array(items.length);
   let next = 0;
   await Promise.all(
@@ -139,30 +168,66 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return results;
 }
 
+/** Upload folders where a file about a tournament can be: its month and the next one. */
+function uploadFolders(date: string): string[] {
+  const [y, m] = date.split('-').map(Number);
+  return [`${y}/${pad(m)}`, m === 12 ? `${y + 1}/01` : `${y}/${pad(m + 1)}`];
+}
+
+/** First existing PDF among the candidate names, folder by folder. */
+async function findFirstPdf(folders: string[], fileNames: string[]): Promise<MediaItem | undefined> {
+  for (const folder of folders) {
+    for (const fileName of fileNames) {
+      const url = `${RSEQ_BASE_URL}/wp-content/uploads/${folder}/${fileName}`;
+      if (await pdfExists(url)) {
+        // The real upload date is unknown: the end of the folder's month keeps the ordering sane
+        const [fy, fm] = folder.split('/').map(Number);
+        return { url, fileName, uploadedAt: new Date(Date.UTC(fy, fm, 0)).toISOString() };
+      }
+    }
+  }
+  return undefined;
+}
+
 /** Guesses the URL of each past tournament's results from its date (fallback when the API is down). */
 async function probeResultUrls(divisions: Division[], today: string): Promise<MediaItem[]> {
   const targets = divisions.flatMap((d) =>
     d.schedule.filter((ev) => ev.date && ev.date < today).map((ev) => ({ code: divisionCode(d), date: ev.date }))
   );
-  const found = await mapLimit(targets, 6, async ({ code, date }) => {
-    const [y, m, d] = date.split('-').map(Number);
-    const folders = [`${y}/${pad(m)}`, m === 12 ? `${y + 1}/01` : `${y}/${pad(m + 1)}`];
-    for (const folder of folders) {
-      for (const prefix of ['Resultats', 'Resultat']) {
-        for (const month of [SHORT_MONTHS[m - 1], LONG_MONTHS[m - 1]]) {
-          for (const suffix of ['-V2', '', '-1']) {
-            const fileName = `${prefix}-${code}-${d}-${month}${suffix}.pdf`;
-            const url = `${RSEQ_BASE_URL}/wp-content/uploads/${folder}/${fileName}`;
-            if (await pdfExists(url)) {
-              // The real upload date is unknown: the end of the folder's month keeps the ordering sane
-              const [fy, fm] = folder.split('/').map(Number);
-              return { url, fileName, uploadedAt: new Date(Date.UTC(fy, fm, 0)).toISOString() };
-            }
-          }
-        }
-      }
-    }
-    return undefined;
+  const found = await mapLimit(targets, 6, ({ code, date }) => {
+    const [, m, d] = date.split('-').map(Number);
+    const fileNames = ['Resultats', 'Resultat'].flatMap((prefix) =>
+      [SHORT_MONTHS[m - 1], LONG_MONTHS[m - 1]].flatMap((month) =>
+        ['-V2', '', '-1'].map((suffix) => `${prefix}-${code}-${d}-${month}${suffix}.pdf`)
+      )
+    );
+    return findFirstPdf(uploadFolders(date), fileNames);
+  });
+  return found.filter((f): f is MediaItem => f !== undefined);
+}
+
+/** Guesses the URL of the standings published after each past tournament (fallback when the API is down). */
+async function probeStandingsUrls(divisions: Division[], today: string): Promise<MediaItem[]> {
+  const targets = divisions.flatMap((d) =>
+    d.schedule
+      .filter(
+        (ev) =>
+          ev.date &&
+          ev.date < today &&
+          !ev.isCRS &&
+          ev.tournamentNumber &&
+          (ev.tournamentNumber > 1 || firstTournamentCounts(d))
+      )
+      .map((ev) => ({ code: divisionCode(d), date: ev.date, n: ev.tournamentNumber as number }))
+  );
+  const found = await mapLimit(targets, 6, ({ code, date, n }) => {
+    // "JFD4-N1" is sometimes written "JFD4N1"
+    const codes = code.includes('-N') ? [code, code.replace('-N', 'N')] : [code];
+    const ordinal = n === 1 ? '1er' : `${n}e`;
+    const fileNames = codes.flatMap((c) =>
+      ['-V2', '-1', ''].map((suffix) => `${c}-Classement-apres-${ordinal}-tournoi${suffix}.pdf`)
+    );
+    return findFirstPdf(uploadFolders(date), fileNames);
   });
   return found.filter((f): f is MediaItem => f !== undefined);
 }
@@ -174,76 +239,77 @@ function seasonStart(divisions: Division[], today: string): string {
   return base.toISOString().slice(0, 19);
 }
 
+interface StoredSource {
+  sourceUrl?: string;
+  sourceFile?: string;
+  sourceUploadedAt?: string;
+}
+
+function resultsFile(item: MediaItem, byCode: Map<string, Division>): RemoteFile | undefined {
+  const parsed = parseResultsFileName(item.fileName, item.uploadedAt);
+  if (!parsed) return undefined;
+  const division = byCode.get(parsed.code);
+  const uploadDay = item.uploadedAt.slice(0, 10);
+  let date = parsed.date;
+  // No date in the name: the last tournament of the division played before the upload
+  if (!date && division) {
+    date = division.schedule
+      .map((ev) => ev.date)
+      .filter((d) => d && d <= uploadDay)
+      .sort()
+      .pop();
+  }
+  const event = division?.schedule.find((ev) => ev.date === date);
+  return {
+    kind: 'results',
+    url: item.url,
+    fileName: item.fileName,
+    uploadedAt: item.uploadedAt,
+    divisionCode: parsed.code,
+    divisionId: division?.id,
+    divisionName: division?.name,
+    date,
+    tournamentNumber: event?.tournamentNumber,
+    targetId: division && date ? `${division.id}__${date}` : undefined,
+    status: division && date ? 'new' : 'unmatched',
+  };
+}
+
+function standingsFile(item: MediaItem, byCode: Map<string, Division>): RemoteFile | undefined {
+  const parsed = parseStandingsFileName(item.fileName);
+  if (!parsed) return undefined;
+  const division = byCode.get(parsed.code);
+  const event = division?.schedule.find((ev) => !ev.isCRS && ev.tournamentNumber === parsed.tournamentNumber);
+  return {
+    kind: 'standings',
+    url: item.url,
+    fileName: item.fileName,
+    uploadedAt: item.uploadedAt,
+    divisionCode: parsed.code,
+    divisionId: division?.id,
+    divisionName: division?.name,
+    date: event?.date || undefined,
+    tournamentNumber: parsed.tournamentNumber,
+    targetId: division ? standingsTargetId(division.id, parsed.tournamentNumber) : undefined,
+    status: division ? 'new' : 'unmatched',
+  };
+}
+
 /**
- * Lists the results PDFs of the season and compares them with the stored tournaments.
- * Only the most recent file of a tournament can be imported; older ones are "superseded".
+ * Sets the status of files sorted newest upload first: the first file seen for a target is the one
+ * to import, older ones are "superseded". Returns the targets that have at least one file.
  */
-export async function scanRemoteResults(
-  divisions: Division[],
-  tournaments: TournamentResult[],
-  now = new Date()
-): Promise<RemoteResultsScan> {
-  const today = now.toISOString().slice(0, 10);
-  const warnings: string[] = [];
-  let method: RemoteResultsScan['method'] = 'media-api';
-  let media: MediaItem[];
-  try {
-    media = await listMediaLibrary(seasonStart(divisions, today));
-  } catch (err) {
-    warnings.push(
-      `Médiathèque RSEQ inaccessible (${err instanceof Error ? err.message : String(err)}) : adresses déduites du calendrier.`
-    );
-    method = 'url-probe';
-    media = await probeResultUrls(divisions, today);
-  }
-
-  const byCode = new Map(divisions.map((d) => [divisionCode(d), d]));
-  const stored = new Map(tournaments.map((t) => [t.id, t]));
-
-  const files: RemoteResultFile[] = [];
-  for (const item of media) {
-    if (!/\.pdf$/i.test(item.fileName)) continue;
-    const parsed = parseFileName(item.fileName, item.uploadedAt);
-    if (!parsed) continue;
-    const division = byCode.get(parsed.code);
-    const uploadDay = item.uploadedAt.slice(0, 10);
-    let date = parsed.date;
-    // No date in the name: the last tournament of the division played before the upload
-    if (!date && division) {
-      date = division.schedule
-        .map((ev) => ev.date)
-        .filter((d) => d && d <= uploadDay)
-        .sort()
-        .pop();
-    }
-    const event = division?.schedule.find((ev) => ev.date === date);
-    const file: RemoteResultFile = {
-      url: item.url,
-      fileName: item.fileName,
-      uploadedAt: item.uploadedAt,
-      divisionCode: parsed.code,
-      divisionId: division?.id,
-      divisionName: division?.name,
-      date,
-      tournamentNumber: event?.tournamentNumber,
-      tournamentId: division && date ? `${division.id}__${date}` : undefined,
-      status: division && date ? 'new' : 'unmatched',
-    };
-    files.push(file);
-  }
-
-  // Newest upload first, so the first file seen for a tournament is the one to import
-  files.sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt) || b.fileName.localeCompare(a.fileName));
+function assignStatuses(files: RemoteFile[], stored: Map<string, StoredSource>): Set<string> {
   const seen = new Set<string>();
   for (const file of files) {
-    if (!file.tournamentId) continue;
-    const current = stored.get(file.tournamentId);
+    if (!file.targetId) continue;
+    const current = stored.get(file.targetId);
     if (current) file.currentSource = current.sourceUrl || current.sourceFile;
-    if (seen.has(file.tournamentId)) {
+    if (seen.has(file.targetId)) {
       file.status = current?.sourceUrl === file.url ? 'imported' : 'superseded';
       continue;
     }
-    seen.add(file.tournamentId);
+    seen.add(file.targetId);
     if (!current) {
       file.status = 'new';
     } else if (
@@ -256,20 +322,90 @@ export async function scanRemoteResults(
       file.status = 'update';
     }
   }
+  return seen;
+}
+
+/**
+ * Lists the results and standings PDFs of the season and compares them with the stored data.
+ * Only the most recent file of a tournament (or of a division's standings after a given tournament)
+ * can be imported; older ones are "superseded".
+ */
+export async function scanRemoteFiles(
+  divisions: Division[],
+  tournaments: TournamentResult[],
+  standings: DivisionStandings[],
+  now = new Date()
+): Promise<RemoteScan> {
+  const today = now.toISOString().slice(0, 10);
+  const warnings: string[] = [];
+  let method: RemoteScan['method'] = 'media-api';
+  let media: MediaItem[];
+  try {
+    media = await listMediaLibrary(seasonStart(divisions, today));
+  } catch (err) {
+    warnings.push(
+      `Médiathèque RSEQ inaccessible (${err instanceof Error ? err.message : String(err)}) : adresses déduites du calendrier.`
+    );
+    method = 'url-probe';
+    const [results, standingsItems] = await Promise.all([
+      probeResultUrls(divisions, today),
+      probeStandingsUrls(divisions, today),
+    ]);
+    media = [...results, ...standingsItems];
+  }
+
+  const byCode = new Map(divisions.map((d) => [divisionCode(d), d]));
+  const files: RemoteFile[] = [];
+  for (const item of media) {
+    if (!/\.pdf$/i.test(item.fileName)) continue;
+    const file = resultsFile(item, byCode) ?? standingsFile(item, byCode);
+    if (file) files.push(file);
+  }
+  files.sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt) || b.fileName.localeCompare(a.fileName));
+
+  const storedResults = new Map<string, StoredSource>(tournaments.map((t) => [t.id, t]));
+  const storedStandings = new Map<string, StoredSource>(
+    standings.map((s) => [standingsTargetId(s.divisionId, s.tournamentNumber), s])
+  );
+  const seenResults = assignStatuses(
+    files.filter((f) => f.kind === 'results'),
+    storedResults
+  );
+  const standingsFiles = files.filter((f) => f.kind === 'standings');
+  assignStatuses(standingsFiles, storedStandings);
 
   const missing: RemoteMissingTournament[] = [];
+  const missingStandings: RemoteMissingTournament[] = [];
   for (const d of divisions) {
     for (const ev of d.schedule) {
       if (!ev.date || ev.date >= today) continue;
       const id = `${d.id}__${ev.date}`;
-      if (!seen.has(id) && !stored.has(id)) {
+      if (!seenResults.has(id) && !storedResults.has(id)) {
         missing.push({ divisionId: d.id, divisionName: d.name, date: ev.date, tournamentNumber: ev.tournamentNumber });
       }
     }
-  }
-  missing.sort((a, b) => b.date.localeCompare(a.date) || a.divisionName.localeCompare(b.divisionName, 'fr'));
 
-  return { checkedAt: now.toISOString(), method, warnings, files, missing };
+    // Standings are cumulative: only the ones after the last played tournament matter
+    const last = d.schedule
+      .filter((ev) => ev.date && ev.date < today && !ev.isCRS && ev.tournamentNumber)
+      .sort((a, b) => (a.tournamentNumber ?? 0) - (b.tournamentNumber ?? 0))
+      .pop();
+    const lastNumber = last?.tournamentNumber;
+    if (!last || !lastNumber || (lastNumber === 1 && !firstTournamentCounts(d))) continue;
+    const published = [
+      ...standingsFiles.filter((f) => f.divisionId === d.id).map((f) => f.tournamentNumber ?? 0),
+      ...standings.filter((s) => s.divisionId === d.id).map((s) => s.tournamentNumber),
+    ];
+    if (!published.some((n) => n >= lastNumber)) {
+      missingStandings.push({ divisionId: d.id, divisionName: d.name, date: last.date, tournamentNumber: lastNumber });
+    }
+  }
+  const byDateDesc = (a: RemoteMissingTournament, b: RemoteMissingTournament) =>
+    b.date.localeCompare(a.date) || a.divisionName.localeCompare(b.divisionName, 'fr');
+  missing.sort(byDateDesc);
+  missingStandings.sort(byDateDesc);
+
+  return { checkedAt: now.toISOString(), method, warnings, files, missing, missingStandings };
 }
 
 /** Only files from the RSEQ uploads folder can be downloaded through the server. */
