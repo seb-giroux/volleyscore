@@ -1,0 +1,491 @@
+{
+  "id": "atome-feminin-d4__2026-11-22",
+  "divisionId": "atome-feminin-d4",
+  "divisionName": "Atome Féminin D4",
+  "date": "2026-11-22",
+  "dateLabel": "22 novembre 2026",
+  "venueName": "É.S. de la Montée - St-François",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "St-François Maélie",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 186,
+          "pointsAgainst": 149,
+          "pointsRatio": 1.2483,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "atome-feminin-d4__st-francois-maelie"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. La Frontalière 2",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 184,
+          "pointsAgainst": 165,
+          "pointsRatio": 1.1152,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "atome-feminin-d4__e-s-la-frontaliere-2"
+        },
+        {
+          "slot": 3,
+          "teamName": "Le Boisé",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 148,
+          "pointsAgainst": 192,
+          "pointsRatio": 0.7708,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "atome-feminin-d4__le-boise"
+        },
+        {
+          "slot": 4,
+          "teamName": "St-François Thierno",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 176,
+          "pointsAgainst": 187,
+          "pointsRatio": 0.9412,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "atome-feminin-d4__st-francois-thierno"
+        },
+        {
+          "slot": 5,
+          "teamName": "Poly. La Samare",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 163,
+          "pointsAgainst": 164,
+          "pointsRatio": 0.9939,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "atome-feminin-d4__poly-la-samare"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "St-François Maélie",
+          "teamBName": "É.S. La Frontalière 2",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "atome-feminin-d4__st-francois-maelie",
+          "teamBId": "atome-feminin-d4__e-s-la-frontaliere-2"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "St-François Maélie",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 25,
+              "b": 5
+            },
+            {
+              "a": 26,
+              "b": 28
+            }
+          ],
+          "teamAId": "atome-feminin-d4__st-francois-maelie",
+          "teamBId": "atome-feminin-d4__le-boise"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "St-François Maélie",
+          "teamBName": "St-François Thierno",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "atome-feminin-d4__st-francois-maelie",
+          "teamBId": "atome-feminin-d4__st-francois-thierno"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "St-François Maélie",
+          "teamBName": "Poly. La Samare",
+          "sets": [
+            {
+              "a": 14,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "atome-feminin-d4__st-francois-maelie",
+          "teamBId": "atome-feminin-d4__poly-la-samare"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. La Frontalière 2",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 10
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-la-frontaliere-2",
+          "teamBId": "atome-feminin-d4__le-boise"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Frontalière 2",
+          "teamBName": "St-François Thierno",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 24,
+              "b": 26
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-la-frontaliere-2",
+          "teamBId": "atome-feminin-d4__st-francois-thierno"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. La Frontalière 2",
+          "teamBName": "Poly. La Samare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-la-frontaliere-2",
+          "teamBId": "atome-feminin-d4__poly-la-samare"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Le Boisé",
+          "teamBName": "St-François Thierno",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "atome-feminin-d4__le-boise",
+          "teamBId": "atome-feminin-d4__st-francois-thierno"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "Le Boisé",
+          "teamBName": "Poly. La Samare",
+          "sets": [
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "atome-feminin-d4__le-boise",
+          "teamBId": "atome-feminin-d4__poly-la-samare"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "St-François Thierno",
+          "teamBName": "Poly. La Samare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "atome-feminin-d4__st-francois-thierno",
+          "teamBId": "atome-feminin-d4__poly-la-samare"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. Mont Notre-Dame",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 118,
+          "pointsAgainst": 119,
+          "pointsRatio": 0.9916,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "atome-feminin-d4__c-mont-notre-dame"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. La Ruche",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 129,
+          "pointsAgainst": 115,
+          "pointsRatio": 1.1217,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "atome-feminin-d4__e-s-la-ruche"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Bromptonville",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 117,
+          "pointsAgainst": 129,
+          "pointsRatio": 0.907,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "atome-feminin-d4__e-s-bromptonville"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. La Frontalière 1",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 128,
+          "pointsAgainst": 129,
+          "pointsRatio": 0.9922,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "atome-feminin-d4__e-s-la-frontaliere-1"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "atome-feminin-d4__c-mont-notre-dame",
+          "teamBId": "atome-feminin-d4__e-s-la-ruche"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 9,
+              "b": 25
+            }
+          ],
+          "teamAId": "atome-feminin-d4__c-mont-notre-dame",
+          "teamBId": "atome-feminin-d4__e-s-bromptonville"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. La Frontalière 1",
+          "sets": [
+            {
+              "a": 9,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "atome-feminin-d4__c-mont-notre-dame",
+          "teamBId": "atome-feminin-d4__e-s-la-frontaliere-1"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 7
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-la-ruche",
+          "teamBId": "atome-feminin-d4__e-s-bromptonville"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É.S. La Frontalière 1",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-la-ruche",
+          "teamBId": "atome-feminin-d4__e-s-la-frontaliere-1"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. La Frontalière 1",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 24,
+              "b": 26
+            }
+          ],
+          "teamAId": "atome-feminin-d4__e-s-bromptonville",
+          "teamBId": "atome-feminin-d4__e-s-la-frontaliere-1"
+        }
+      ],
+      "finals": [
+        {
+          "id": "B-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. La Frontalière 1",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "atome-feminin-d4__e-s-la-frontaliere-1",
+          "teamBId": "atome-feminin-d4__c-mont-notre-dame"
+        },
+        {
+          "id": "B-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 13
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "atome-feminin-d4__e-s-la-ruche",
+          "teamBId": "atome-feminin-d4__e-s-bromptonville"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.313Z",
+  "sourceFile": "Resultats-AFD4-22-nov.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD4-22-nov.pdf",
+  "sourceUploadedAt": "2026-11-24T16:25:55.000Z",
+  "venueSchoolId": "es-de-la-montee-st-francois",
+  "tournamentNumber": 2
+}

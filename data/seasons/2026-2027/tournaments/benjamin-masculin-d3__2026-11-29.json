@@ -1,0 +1,229 @@
+{
+  "id": "benjamin-masculin-d3__2026-11-29",
+  "divisionId": "benjamin-masculin-d3",
+  "divisionName": "Benjamin Masculin D3",
+  "date": "2026-11-29",
+  "dateLabel": "29 novembre 2026",
+  "venueName": "S. de Sherbrooke",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. St-Bernard",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 144,
+          "pointsAgainst": 114,
+          "pointsRatio": 1.2632,
+          "ethics": 114,
+          "rank": 2,
+          "teamId": "benjamin-masculin-d3__c-st-bernard"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. du Triolet",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 113,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.7533,
+          "ethics": 150,
+          "rank": 4,
+          "teamId": "benjamin-masculin-d3__e-s-du-triolet"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tournesol",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 144,
+          "pointsAgainst": 114,
+          "pointsRatio": 1.2632,
+          "ethics": 114,
+          "rank": 1,
+          "teamId": "benjamin-masculin-d3__e-s-tournesol"
+        },
+        {
+          "slot": 4,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 128,
+          "pointsAgainst": 151,
+          "pointsRatio": 0.8477,
+          "ethics": 151,
+          "rank": 3,
+          "teamId": "benjamin-masculin-d3__s-de-sherbrooke"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__c-st-bernard",
+          "teamBId": "benjamin-masculin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__c-st-bernard",
+          "teamBId": "benjamin-masculin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__c-st-bernard",
+          "teamBId": "benjamin-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__e-s-du-triolet",
+          "teamBId": "benjamin-masculin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 24,
+              "b": 26
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__e-s-du-triolet",
+          "teamBId": "benjamin-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "benjamin-masculin-d3__e-s-tournesol",
+          "teamBId": "benjamin-masculin-d3__s-de-sherbrooke"
+        }
+      ],
+      "finals": [
+        {
+          "id": "A-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "C. St-Bernard",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-masculin-d3__e-s-tournesol",
+          "teamBId": "benjamin-masculin-d3__c-st-bernard"
+        },
+        {
+          "id": "A-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-masculin-d3__s-de-sherbrooke",
+          "teamBId": "benjamin-masculin-d3__e-s-du-triolet"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.626Z",
+  "sourceFile": "Resultats-BMD3-29-nov.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BMD3-29-nov.pdf",
+  "sourceUploadedAt": "2026-12-01T15:31:09.000Z",
+  "venueSchoolId": "s-de-sherbrooke",
+  "tournamentNumber": 2
+}

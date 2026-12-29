@@ -1,0 +1,229 @@
+{
+  "id": "cadet-masculin-d3__2026-11-22",
+  "divisionId": "cadet-masculin-d3",
+  "divisionName": "Cadet Masculin D3",
+  "date": "2026-11-22",
+  "dateLabel": "22 novembre 2026",
+  "venueName": "S. de Sherbrooke",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. St-Bernard",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 96,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.64,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-masculin-d3__c-st-bernard"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. du Triolet",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 148,
+          "pointsAgainst": 94,
+          "pointsRatio": 1.5745,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-masculin-d3__e-s-du-triolet"
+        },
+        {
+          "slot": 3,
+          "teamName": "P. Louis-Saint-Laurent",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 129,
+          "pointsAgainst": 134,
+          "pointsRatio": 0.9627,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-masculin-d3__p-louis-saint-laurent"
+        },
+        {
+          "slot": 4,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 132,
+          "pointsAgainst": 127,
+          "pointsRatio": 1.0394,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-masculin-d3__s-de-sherbrooke"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 7,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__c-st-bernard",
+          "teamBId": "cadet-masculin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 15,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__c-st-bernard",
+          "teamBId": "cadet-masculin-d3__p-louis-saint-laurent"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 10,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__c-st-bernard",
+          "teamBId": "cadet-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__e-s-du-triolet",
+          "teamBId": "cadet-masculin-d3__p-louis-saint-laurent"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__e-s-du-triolet",
+          "teamBId": "cadet-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "P. Louis-Saint-Laurent",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d3__p-louis-saint-laurent",
+          "teamBId": "cadet-masculin-d3__s-de-sherbrooke"
+        }
+      ],
+      "finals": [
+        {
+          "id": "A-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-masculin-d3__e-s-du-triolet",
+          "teamBId": "cadet-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "A-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "P. Louis-Saint-Laurent",
+          "teamBName": "C. St-Bernard",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-masculin-d3__p-louis-saint-laurent",
+          "teamBId": "cadet-masculin-d3__c-st-bernard"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.392Z",
+  "sourceFile": "Resultats-CMD3-22-nov.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD3-22-nov.pdf",
+  "sourceUploadedAt": "2026-11-24T16:26:48.000Z",
+  "venueSchoolId": "s-de-sherbrooke",
+  "tournamentNumber": 2
+}

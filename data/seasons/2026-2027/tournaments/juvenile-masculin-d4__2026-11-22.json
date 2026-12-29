@@ -1,0 +1,639 @@
+{
+  "id": "juvenile-masculin-d4__2026-11-22",
+  "divisionId": "juvenile-masculin-d4",
+  "divisionName": "Juvénile Masculin D4",
+  "date": "2026-11-22",
+  "dateLabel": "22 novembre 2026",
+  "venueName": "É.S. du Bosquet",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Bromptonville",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 163,
+          "pointsAgainst": 181,
+          "pointsRatio": 0.901,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "juvenile-masculin-d4__e-s-bromptonville"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Jeanne-Mance",
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 167,
+          "pointsAgainst": 189,
+          "pointsRatio": 0.884,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "juvenile-masculin-d4__e-s-jeanne-mance"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Escale",
+          "setsWon": 7,
+          "setsLost": 1,
+          "pointsFor": 197,
+          "pointsAgainst": 147,
+          "pointsRatio": 1.34,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "juvenile-masculin-d4__e-s-escale"
+        },
+        {
+          "slot": 4,
+          "teamName": "Le Ber",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 178,
+          "pointsAgainst": 183,
+          "pointsRatio": 0.973,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "juvenile-masculin-d4__le-ber"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. St-Marie",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 170,
+          "pointsAgainst": 175,
+          "pointsRatio": 0.971,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "juvenile-masculin-d4__e-s-st-marie"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Jeanne-Mance",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-bromptonville",
+          "teamBId": "juvenile-masculin-d4__e-s-jeanne-mance"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-bromptonville",
+          "teamBId": "juvenile-masculin-d4__e-s-escale"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-bromptonville",
+          "teamBId": "juvenile-masculin-d4__le-ber"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-bromptonville",
+          "teamBId": "juvenile-masculin-d4__e-s-st-marie"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Jeanne-Mance",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jeanne-mance",
+          "teamBId": "juvenile-masculin-d4__e-s-escale"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jeanne-Mance",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jeanne-mance",
+          "teamBId": "juvenile-masculin-d4__le-ber"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jeanne-Mance",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 14,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jeanne-mance",
+          "teamBId": "juvenile-masculin-d4__e-s-st-marie"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Escale",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-escale",
+          "teamBId": "juvenile-masculin-d4__le-ber"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-escale",
+          "teamBId": "juvenile-masculin-d4__e-s-st-marie"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "Le Ber",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__le-ber",
+          "teamBId": "juvenile-masculin-d4__e-s-st-marie"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É. Sec. Du Bosquet",
+          "setsWon": 2,
+          "setsLost": 8,
+          "pointsFor": 177,
+          "pointsAgainst": 222,
+          "pointsRatio": 0.7973,
+          "ethics": 5,
+          "rank": 5,
+          "teamId": "juvenile-masculin-d4__e-sec-du-bosquet"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Jean-Raimbault",
+          "setsWon": 8,
+          "setsLost": 2,
+          "pointsFor": 243,
+          "pointsAgainst": 192,
+          "pointsRatio": 1.2656,
+          "ethics": 5,
+          "rank": 2,
+          "teamId": "juvenile-masculin-d4__e-s-jean-raimbault"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Montcalm",
+          "setsWon": 3,
+          "setsLost": 7,
+          "pointsFor": 190,
+          "pointsAgainst": 233,
+          "pointsRatio": 0.8155,
+          "ethics": 5,
+          "rank": 4,
+          "teamId": "juvenile-masculin-d4__e-s-montcalm"
+        },
+        {
+          "slot": 4,
+          "teamName": "Salésien",
+          "setsWon": 7,
+          "setsLost": 3,
+          "pointsFor": 239,
+          "pointsAgainst": 180,
+          "pointsRatio": 1.3278,
+          "ethics": 5,
+          "rank": 3,
+          "teamId": "juvenile-masculin-d4__salesien"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. La Frontalière",
+          "setsWon": 9,
+          "setsLost": 1,
+          "pointsFor": 249,
+          "pointsAgainst": 185,
+          "pointsRatio": 1.3459,
+          "ethics": 5,
+          "rank": 1,
+          "teamId": "juvenile-masculin-d4__e-s-la-frontaliere"
+        },
+        {
+          "slot": 6,
+          "teamName": "É.S. Marie-Rivier",
+          "setsWon": 1,
+          "setsLost": 9,
+          "pointsFor": 161,
+          "pointsAgainst": 247,
+          "pointsRatio": 0.6518,
+          "ethics": 5,
+          "rank": 6,
+          "teamId": "juvenile-masculin-d4__e-s-marie-rivier"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 15,
+              "b": 25
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-sec-du-bosquet",
+          "teamBId": "juvenile-masculin-d4__e-s-jean-raimbault"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. Montcalm",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-sec-du-bosquet",
+          "teamBId": "juvenile-masculin-d4__e-s-montcalm"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "Salésien",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-sec-du-bosquet",
+          "teamBId": "juvenile-masculin-d4__salesien"
+        },
+        {
+          "id": "B-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 8,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-sec-du-bosquet",
+          "teamBId": "juvenile-masculin-d4__e-s-la-frontaliere"
+        },
+        {
+          "id": "B-m-1-6",
+          "teamASlot": 1,
+          "teamBSlot": 6,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-sec-du-bosquet",
+          "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. Montcalm",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "juvenile-masculin-d4__e-s-montcalm"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "Salésien",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "juvenile-masculin-d4__salesien"
+        },
+        {
+          "id": "B-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "juvenile-masculin-d4__e-s-la-frontaliere"
+        },
+        {
+          "id": "B-m-2-6",
+          "teamASlot": 2,
+          "teamBSlot": 6,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Montcalm",
+          "teamBName": "Salésien",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 7,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-montcalm",
+          "teamBId": "juvenile-masculin-d4__salesien"
+        },
+        {
+          "id": "B-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Montcalm",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-montcalm",
+          "teamBId": "juvenile-masculin-d4__e-s-la-frontaliere"
+        },
+        {
+          "id": "B-m-3-6",
+          "teamASlot": 3,
+          "teamBSlot": 6,
+          "teamAName": "É.S. Montcalm",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-montcalm",
+          "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
+        },
+        {
+          "id": "B-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "Salésien",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__salesien",
+          "teamBId": "juvenile-masculin-d4__e-s-la-frontaliere"
+        },
+        {
+          "id": "B-m-4-6",
+          "teamASlot": 4,
+          "teamBSlot": 6,
+          "teamAName": "Salésien",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__salesien",
+          "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
+        },
+        {
+          "id": "B-m-5-6",
+          "teamASlot": 5,
+          "teamBSlot": 6,
+          "teamAName": "É.S. La Frontalière",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "juvenile-masculin-d4__e-s-la-frontaliere",
+          "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.498Z",
+  "sourceFile": "Resultats-JMD4-22-nov-1.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JMD4-22-nov-1.pdf",
+  "sourceUploadedAt": "2026-11-27T18:31:41.000Z",
+  "venueSchoolId": "es-du-bosquet",
+  "tournamentNumber": 2
+}

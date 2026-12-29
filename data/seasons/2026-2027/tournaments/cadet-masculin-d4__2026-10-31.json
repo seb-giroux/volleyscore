@@ -1,0 +1,274 @@
+{
+  "id": "cadet-masculin-d4__2026-10-31",
+  "divisionId": "cadet-masculin-d4",
+  "divisionName": "Cadet Masculin D4",
+  "date": "2026-10-31",
+  "dateLabel": "31 octobre 2026",
+  "venueName": "É.S. Jean-Raimbault",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.I. Du Phare",
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 106,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.53,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "cadet-masculin-d4__e-i-du-phare"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. L'Escale",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 182,
+          "pointsAgainst": 156,
+          "pointsRatio": 1.167,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-masculin-d4__e-s-l-escale"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Jean-Raimbault",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 178,
+          "pointsAgainst": 170,
+          "pointsRatio": 1.047,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-masculin-d4__e-s-jean-raimbault"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Monique-Proulx",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 188,
+          "pointsAgainst": 145,
+          "pointsRatio": 1.297,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-masculin-d4__e-s-monique-proulx"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. Wilfrid-Léger",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 182,
+          "pointsAgainst": 165,
+          "pointsRatio": 1.103,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-masculin-d4__e-s-wilfrid-leger"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. L'Escale",
+          "sets": [
+            {
+              "a": 11,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-i-du-phare",
+          "teamBId": "cadet-masculin-d4__e-s-l-escale"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-i-du-phare",
+          "teamBId": "cadet-masculin-d4__e-s-jean-raimbault"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 7,
+              "b": 25
+            },
+            {
+              "a": 6,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-i-du-phare",
+          "teamBId": "cadet-masculin-d4__e-s-monique-proulx"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. Wilfrid-Léger",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-i-du-phare",
+          "teamBId": "cadet-masculin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. L'Escale",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-l-escale",
+          "teamBId": "cadet-masculin-d4__e-s-jean-raimbault"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. L'Escale",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-l-escale",
+          "teamBId": "cadet-masculin-d4__e-s-monique-proulx"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. L'Escale",
+          "teamBName": "É.S. Wilfrid-Léger",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-l-escale",
+          "teamBId": "cadet-masculin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "cadet-masculin-d4__e-s-monique-proulx"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. Wilfrid-Léger",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-jean-raimbault",
+          "teamBId": "cadet-masculin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Monique-Proulx",
+          "teamBName": "É.S. Wilfrid-Léger",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-masculin-d4__e-s-monique-proulx",
+          "teamBId": "cadet-masculin-d4__e-s-wilfrid-leger"
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.089Z",
+  "sourceFile": "Resultats-CMD4-31-oct.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD4-31-oct.pdf",
+  "sourceUploadedAt": "2026-11-03T19:01:43.000Z",
+  "venueSchoolId": "es-jean-raimbault",
+  "tournamentNumber": 1
+}

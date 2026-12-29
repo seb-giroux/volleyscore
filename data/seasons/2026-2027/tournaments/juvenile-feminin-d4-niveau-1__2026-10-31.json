@@ -1,0 +1,381 @@
+{
+  "id": "juvenile-feminin-d4-niveau-1__2026-10-31",
+  "divisionId": "juvenile-feminin-d4-niveau-1",
+  "divisionName": "Juvénile Féminin D4 Niveau 1",
+  "date": "2026-10-31",
+  "dateLabel": "31 octobre 2026",
+  "venueName": "É.S. Tandem",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. Clarétain",
+          "setsWon": 4,
+          "setsLost": 6,
+          "pointsFor": 177,
+          "pointsAgainst": 177,
+          "pointsRatio": 1,
+          "ethics": 5,
+          "rank": 5,
+          "teamId": "juvenile-feminin-d4-niveau-1__c-claretain"
+        },
+        {
+          "slot": 2,
+          "teamName": "É. Sec. Du Bosquet",
+          "setsWon": 6,
+          "setsLost": 4,
+          "pointsFor": 214,
+          "pointsAgainst": 174,
+          "pointsRatio": 1.2299,
+          "ethics": 5,
+          "rank": 2,
+          "teamId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.I. Du Phare",
+          "setsWon": 5,
+          "setsLost": 5,
+          "pointsFor": 188,
+          "pointsAgainst": 181,
+          "pointsRatio": 1.0387,
+          "ethics": 5,
+          "rank": 4,
+          "teamId": "juvenile-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Jean-Raimbault",
+          "setsWon": 10,
+          "setsLost": 0,
+          "pointsFor": 250,
+          "pointsAgainst": 80,
+          "pointsRatio": 3.125,
+          "ethics": 5,
+          "rank": 1,
+          "teamId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault"
+        },
+        {
+          "slot": 5,
+          "teamName": "Le Ber",
+          "setsWon": 5,
+          "setsLost": 5,
+          "pointsFor": 205,
+          "pointsAgainst": 172,
+          "pointsRatio": 1.1919,
+          "ethics": 5,
+          "rank": 3,
+          "teamId": "juvenile-feminin-d4-niveau-1__le-ber"
+        },
+        {
+          "slot": 6,
+          "teamName": "Stanstead College",
+          "setsWon": 0,
+          "setsLost": 10,
+          "pointsFor": 0,
+          "pointsAgainst": 250,
+          "pointsRatio": 0,
+          "ethics": 0,
+          "rank": 6,
+          "teamId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. Clarétain",
+          "teamBName": "É. Sec. Du Bosquet",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__c-claretain",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. Clarétain",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__c-claretain",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. Clarétain",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 9,
+              "b": 25
+            },
+            {
+              "a": 6,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__c-claretain",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "C. Clarétain",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 11,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__c-claretain",
+          "teamBId": "juvenile-feminin-d4-niveau-1__le-ber"
+        },
+        {
+          "id": "A-m-1-6",
+          "teamASlot": 1,
+          "teamBSlot": 6,
+          "teamAName": "C. Clarétain",
+          "teamBName": "Stanstead College",
+          "sets": [
+            {
+              "a": 25,
+              "b": 0
+            },
+            {
+              "a": 25,
+              "b": 0
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__c-claretain",
+          "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 11,
+              "b": 25
+            },
+            {
+              "a": 13,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "juvenile-feminin-d4-niveau-1__le-ber"
+        },
+        {
+          "id": "A-m-2-6",
+          "teamASlot": 2,
+          "teamBSlot": 6,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "Stanstead College",
+          "sets": [
+            {
+              "a": 25,
+              "b": 0
+            },
+            {
+              "a": 25,
+              "b": 0
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 0,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-i-du-phare",
+          "teamBId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-i-du-phare",
+          "teamBId": "juvenile-feminin-d4-niveau-1__le-ber"
+        },
+        {
+          "id": "A-m-3-6",
+          "teamASlot": 3,
+          "teamBSlot": 6,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "Stanstead College",
+          "sets": [
+            {
+              "a": 25,
+              "b": 0
+            },
+            {
+              "a": 25,
+              "b": 0
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-i-du-phare",
+          "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "Le Ber",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault",
+          "teamBId": "juvenile-feminin-d4-niveau-1__le-ber"
+        },
+        {
+          "id": "A-m-4-6",
+          "teamASlot": 4,
+          "teamBSlot": 6,
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "Stanstead College",
+          "sets": [
+            {
+              "a": 25,
+              "b": 0
+            },
+            {
+              "a": 25,
+              "b": 0
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault",
+          "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        },
+        {
+          "id": "A-m-5-6",
+          "teamASlot": 5,
+          "teamBSlot": 6,
+          "teamAName": "Le Ber",
+          "teamBName": "Stanstead College",
+          "sets": [
+            {
+              "a": 25,
+              "b": 0
+            },
+            {
+              "a": 25,
+              "b": 0
+            }
+          ],
+          "teamAId": "juvenile-feminin-d4-niveau-1__le-ber",
+          "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.150Z",
+  "sourceFile": "Resultats-JFD4-N1-31-oct.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-N1-31-oct.pdf",
+  "sourceUploadedAt": "2026-11-04T18:34:09.000Z",
+  "venueSchoolId": "es-tandem",
+  "tournamentNumber": 1
+}

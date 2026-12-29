@@ -1,0 +1,487 @@
+{
+  "id": "juvenile-masculin-d3__2026-10-24",
+  "divisionId": "juvenile-masculin-d3",
+  "divisionName": "Juvénile Masculin D3",
+  "date": "2026-10-24",
+  "dateLabel": "24 octobre 2026",
+  "venueName": "P. Montignac",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 173,
+          "pointsAgainst": 179,
+          "pointsRatio": 0.9665,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "juvenile-masculin-d3__s-de-sherbrooke"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Marie-Rivier",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 191,
+          "pointsAgainst": 155,
+          "pointsRatio": 1.2323,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "juvenile-masculin-d3__e-s-marie-rivier"
+        },
+        {
+          "slot": 3,
+          "teamName": "Le Boisé",
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 146,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.73,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "juvenile-masculin-d3__le-boise"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Tandem",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 157,
+          "pointsAgainst": 181,
+          "pointsRatio": 0.8674,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "juvenile-masculin-d3__e-s-tandem"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. Tournesol",
+          "setsWon": 7,
+          "setsLost": 1,
+          "pointsFor": 195,
+          "pointsAgainst": 147,
+          "pointsRatio": 1.3265,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "juvenile-masculin-d3__e-s-tournesol"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__s-de-sherbrooke",
+          "teamBId": "juvenile-masculin-d3__e-s-marie-rivier"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 29,
+              "b": 27
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__s-de-sherbrooke",
+          "teamBId": "juvenile-masculin-d3__le-boise"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. Tandem",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__s-de-sherbrooke",
+          "teamBId": "juvenile-masculin-d3__e-s-tandem"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 9,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__s-de-sherbrooke",
+          "teamBId": "juvenile-masculin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__e-s-marie-rivier",
+          "teamBId": "juvenile-masculin-d3__le-boise"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "É.S. Tandem",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__e-s-marie-rivier",
+          "teamBId": "juvenile-masculin-d3__e-s-tandem"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__e-s-marie-rivier",
+          "teamBId": "juvenile-masculin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Le Boisé",
+          "teamBName": "É.S. Tandem",
+          "sets": [
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 13,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__le-boise",
+          "teamBId": "juvenile-masculin-d3__e-s-tandem"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "Le Boisé",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__le-boise",
+          "teamBId": "juvenile-masculin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__e-s-tandem",
+          "teamBId": "juvenile-masculin-d3__e-s-tournesol"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. St-Bernard",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 144,
+          "pointsAgainst": 109,
+          "pointsRatio": 1.3211,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "juvenile-masculin-d3__c-st-bernard"
+        },
+        {
+          "slot": 2,
+          "teamName": "P. Montignac",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 108,
+          "pointsAgainst": 140,
+          "pointsRatio": 0.7714,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "juvenile-masculin-d3__p-montignac"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.I. Du Phare",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 99,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.66,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "juvenile-masculin-d3__e-i-du-phare"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Monique-Proulx",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 147,
+          "pointsAgainst": 99,
+          "pointsRatio": 1.4848,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "juvenile-masculin-d3__e-s-monique-proulx"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 25,
+              "b": 8
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__c-st-bernard",
+          "teamBId": "juvenile-masculin-d3__p-montignac"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__c-st-bernard",
+          "teamBId": "juvenile-masculin-d3__e-i-du-phare"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__c-st-bernard",
+          "teamBId": "juvenile-masculin-d3__e-s-monique-proulx"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "P. Montignac",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__p-montignac",
+          "teamBId": "juvenile-masculin-d3__e-i-du-phare"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "P. Montignac",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 15,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__p-montignac",
+          "teamBId": "juvenile-masculin-d3__e-s-monique-proulx"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "É.S. Monique-Proulx",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 6,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-masculin-d3__e-i-du-phare",
+          "teamBId": "juvenile-masculin-d3__e-s-monique-proulx"
+        }
+      ],
+      "finals": [
+        {
+          "id": "B-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Monique-Proulx",
+          "teamBName": "C. St-Bernard",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "juvenile-masculin-d3__e-s-monique-proulx",
+          "teamBId": "juvenile-masculin-d3__c-st-bernard"
+        },
+        {
+          "id": "B-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "P. Montignac",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "juvenile-masculin-d3__p-montignac",
+          "teamBId": "juvenile-masculin-d3__e-i-du-phare"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:20.993Z",
+  "sourceFile": "Resultats-JMD3-24-oct.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-JMD3-24-oct.pdf",
+  "sourceUploadedAt": "2026-10-27T19:43:31.000Z",
+  "venueSchoolId": "p-montignac",
+  "tournamentNumber": 1
+}

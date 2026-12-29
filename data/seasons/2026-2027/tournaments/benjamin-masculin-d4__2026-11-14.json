@@ -1,0 +1,274 @@
+{
+  "id": "benjamin-masculin-d4__2026-11-14",
+  "divisionId": "benjamin-masculin-d4",
+  "divisionName": "Benjamin Masculin D4",
+  "date": "2026-11-14",
+  "dateLabel": "14 novembre 2026",
+  "venueName": "Polyvalente La Samare",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Monique Proulx",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 161,
+          "pointsAgainst": 154,
+          "pointsRatio": 1.0455,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-masculin-d4__e-s-monique-proulx"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Tournesol",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 180,
+          "pointsAgainst": 147,
+          "pointsRatio": 1.2245,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-masculin-d4__e-s-tournesol"
+        },
+        {
+          "slot": 3,
+          "teamName": "Polyvalente La Samare",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 191,
+          "pointsAgainst": 149,
+          "pointsRatio": 1.2819,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-masculin-d4__polyvalente-la-samare"
+        },
+        {
+          "slot": 4,
+          "teamName": "Le Salésien",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 163,
+          "pointsAgainst": 169,
+          "pointsRatio": 0.9645,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-masculin-d4__le-salesien"
+        },
+        {
+          "slot": 5,
+          "teamName": "St-François",
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 124,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.62,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "benjamin-masculin-d4__st-francois"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 8,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 11
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-masculin-d4__e-s-tournesol"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "Polyvalente La Samare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-masculin-d4__polyvalente-la-samare"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "Le Salésien",
+          "sets": [
+            {
+              "a": 7,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-masculin-d4__le-salesien"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-masculin-d4__st-francois"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "Polyvalente La Samare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-tournesol",
+          "teamBId": "benjamin-masculin-d4__polyvalente-la-samare"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "Le Salésien",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-tournesol",
+          "teamBId": "benjamin-masculin-d4__le-salesien"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__e-s-tournesol",
+          "teamBId": "benjamin-masculin-d4__st-francois"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Polyvalente La Samare",
+          "teamBName": "Le Salésien",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__polyvalente-la-samare",
+          "teamBId": "benjamin-masculin-d4__le-salesien"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "Polyvalente La Samare",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__polyvalente-la-samare",
+          "teamBId": "benjamin-masculin-d4__st-francois"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "Le Salésien",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "benjamin-masculin-d4__le-salesien",
+          "teamBId": "benjamin-masculin-d4__st-francois"
+        }
+      ],
+      "finals": []
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.186Z",
+  "sourceFile": "Resultats-BMD4-14-nov-1.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BMD4-14-nov-1.pdf",
+  "sourceUploadedAt": "2026-11-18T19:39:46.000Z",
+  "venueSchoolId": "poly-la-samare",
+  "tournamentNumber": 1
+}

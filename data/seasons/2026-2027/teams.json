@@ -405,7 +405,9 @@
     "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-2",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "c-st-bernard",
-    "aliases": [],
+    "aliases": [
+      "Collège St-Bernard 2"
+    ],
     "name": "C. St-Bernard 2"
   },
   {
@@ -718,14 +720,18 @@
     "id": "cadet-feminin-d3__poly-la-samare-audrey",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "poly-la-samare",
-    "aliases": [],
+    "aliases": [
+      "P. La Samare Audrey"
+    ],
     "name": "Poly La Samare Audrey"
   },
   {
     "id": "cadet-feminin-d3__poly-la-samare-martin",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "poly-la-samare",
-    "aliases": [],
+    "aliases": [
+      "P. La Samare Martin"
+    ],
     "name": "Poly La Samare Martin"
   },
   {
@@ -1559,5 +1565,61 @@
     "schoolId": "s-de-sherbrooke",
     "aliases": [],
     "name": "S. de Sherbrooke Mélodie"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tournesol-megane",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Mégane"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tournesol-carl",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Carl"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Marley"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-jeanne-mance",
+    "aliases": [],
+    "name": "É.S. Jeanne-Mance Mégane"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "es-jeanne-mance",
+    "aliases": [],
+    "name": "É.S. Jeanne-Mance Carl"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard M"
+  },
+  {
+    "id": "cadet-feminin-d4__e-s-tournesol-jonathan",
+    "divisionId": "cadet-feminin-d4",
+    "schoolId": "es-tournesol",
+    "aliases": [],
+    "name": "É.S. Tournesol Jonathan"
+  },
+  {
+    "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-j",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "schoolId": "c-st-bernard",
+    "aliases": [],
+    "name": "C. St-Bernard J"
   }
 ]

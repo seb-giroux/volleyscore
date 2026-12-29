@@ -1,0 +1,491 @@
+{
+  "id": "juvenile-feminin-d3__2026-11-01",
+  "divisionId": "juvenile-feminin-d3",
+  "divisionName": "Juvénile Féminin D3",
+  "date": "2026-11-01",
+  "dateLabel": "1 novembre 2026",
+  "venueName": "É.S. Tandem",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Tandem",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 193,
+          "pointsAgainst": 156,
+          "pointsRatio": 1.2372,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "juvenile-feminin-d3__e-s-tandem"
+        },
+        {
+          "slot": 2,
+          "teamName": "P. Montignac",
+          "setsWon": 7,
+          "setsLost": 1,
+          "pointsFor": 199,
+          "pointsAgainst": 127,
+          "pointsRatio": 1.5669,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "juvenile-feminin-d3__p-montignac"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. du Triolet",
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 103,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.515,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "juvenile-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Tournesol",
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 129,
+          "pointsAgainst": 175,
+          "pointsRatio": 0.7371,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "juvenile-feminin-d3__e-s-tournesol"
+        },
+        {
+          "slot": 5,
+          "teamName": "P. Louis-Saint-Laurent",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 183,
+          "pointsAgainst": 149,
+          "pointsRatio": 1.2282,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "juvenile-feminin-d3__p-louis-saint-laurent"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-tandem",
+          "teamBId": "juvenile-feminin-d3__p-montignac"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-tandem",
+          "teamBId": "juvenile-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-tandem",
+          "teamBId": "juvenile-feminin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-tandem",
+          "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "P. Montignac",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__p-montignac",
+          "teamBId": "juvenile-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "P. Montignac",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__p-montignac",
+          "teamBId": "juvenile-feminin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "P. Montignac",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__p-montignac",
+          "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 11,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-du-triolet",
+          "teamBId": "juvenile-feminin-d3__e-s-tournesol"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-du-triolet",
+          "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 9,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-tournesol",
+          "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "Poly La Samare",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 97,
+          "pointsRatio": 1.5464,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "juvenile-feminin-d3__poly-la-samare"
+        },
+        {
+          "slot": 2,
+          "teamName": "C. Mont Notre-Dame",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 127,
+          "pointsAgainst": 139,
+          "pointsRatio": 0.9137,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "juvenile-feminin-d3__c-mont-notre-dame"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. La Ruche",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 117,
+          "pointsAgainst": 143,
+          "pointsRatio": 0.8182,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "juvenile-feminin-d3__e-s-la-ruche"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Montcalm",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 124,
+          "pointsAgainst": 139,
+          "pointsRatio": 0.8921,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "juvenile-feminin-d3__e-s-montcalm"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "Poly La Samare",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 7
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__poly-la-samare",
+          "teamBId": "juvenile-feminin-d3__c-mont-notre-dame"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "Poly La Samare",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__poly-la-samare",
+          "teamBId": "juvenile-feminin-d3__e-s-la-ruche"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "Poly La Samare",
+          "teamBName": "É.S. Montcalm",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__poly-la-samare",
+          "teamBId": "juvenile-feminin-d3__e-s-montcalm"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__c-mont-notre-dame",
+          "teamBId": "juvenile-feminin-d3__e-s-la-ruche"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. Montcalm",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__c-mont-notre-dame",
+          "teamBId": "juvenile-feminin-d3__e-s-montcalm"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É.S. Montcalm",
+          "sets": [
+            {
+              "a": 14,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "juvenile-feminin-d3__e-s-la-ruche",
+          "teamBId": "juvenile-feminin-d3__e-s-montcalm"
+        }
+      ],
+      "finals": [
+        {
+          "id": "B-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "Poly La Samare",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 15,
+              "b": 3
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "juvenile-feminin-d3__poly-la-samare",
+          "teamBId": "juvenile-feminin-d3__c-mont-notre-dame"
+        },
+        {
+          "id": "B-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Montcalm",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "juvenile-feminin-d3__e-s-montcalm",
+          "teamBId": "juvenile-feminin-d3__e-s-la-ruche"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.101Z",
+  "sourceFile": "Resultats-JFD3-1-nov.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD3-1-nov.pdf",
+  "sourceUploadedAt": "2026-11-03T19:01:52.000Z",
+  "venueSchoolId": "es-tandem",
+  "tournamentNumber": 1
+}

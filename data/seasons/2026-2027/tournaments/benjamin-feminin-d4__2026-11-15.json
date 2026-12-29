@@ -1,0 +1,1519 @@
+{
+  "id": "benjamin-feminin-d4__2026-11-15",
+  "divisionId": "benjamin-feminin-d4",
+  "divisionName": "Benjamin Féminin D4",
+  "date": "2026-11-15",
+  "dateLabel": "15 novembre 2026",
+  "venueName": "É.S. La Poudrière",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É. sec. La Poudrière 1",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 127,
+          "pointsAgainst": 132,
+          "pointsRatio": 0.9621,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__e-sec-la-poudriere-1"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Tournesol",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 142,
+          "pointsAgainst": 121,
+          "pointsRatio": 1.1736,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-s-tournesol"
+        },
+        {
+          "slot": 3,
+          "teamName": "Salésien Alice",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 139,
+          "pointsAgainst": 133,
+          "pointsRatio": 1.0451,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__salesien-alice"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. La Ruche",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 117,
+          "pointsAgainst": 139,
+          "pointsRatio": 0.8417,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__e-s-la-ruche"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É. sec. La Poudrière 1",
+          "teamBName": "É.S. Tournesol",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-1",
+          "teamBId": "benjamin-feminin-d4__e-s-tournesol"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É. sec. La Poudrière 1",
+          "teamBName": "Salésien Alice",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-1",
+          "teamBId": "benjamin-feminin-d4__salesien-alice"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É. sec. La Poudrière 1",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-1",
+          "teamBId": "benjamin-feminin-d4__e-s-la-ruche"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "Salésien Alice",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-tournesol",
+          "teamBId": "benjamin-feminin-d4__salesien-alice"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-tournesol",
+          "teamBId": "benjamin-feminin-d4__e-s-la-ruche"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Salésien Alice",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 28,
+              "b": 26
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__salesien-alice",
+          "teamBId": "benjamin-feminin-d4__e-s-la-ruche"
+        }
+      ],
+      "finals": [
+        {
+          "id": "A-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Tournesol",
+          "teamBName": "Salésien Alice",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "benjamin-feminin-d4__e-s-tournesol",
+          "teamBId": "benjamin-feminin-d4__salesien-alice"
+        },
+        {
+          "id": "A-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É. sec. La Poudrière 1",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 29,
+              "b": 27
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-1",
+          "teamBId": "benjamin-feminin-d4__e-s-la-ruche"
+        }
+      ]
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É. sec. du Bosquet Rosalie",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 130,
+          "pointsAgainst": 115,
+          "pointsRatio": 1.1304,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Marie-Rivier 1",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 74,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.4933,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__e-s-marie-rivier-1"
+        },
+        {
+          "slot": 3,
+          "teamName": "C. St-Bernard",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 145,
+          "pointsAgainst": 101,
+          "pointsRatio": 1.4356,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__c-st-bernard"
+        },
+        {
+          "slot": 4,
+          "teamName": "Le Boisé",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 131,
+          "pointsAgainst": 114,
+          "pointsRatio": 1.1491,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__le-boise"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É. sec. du Bosquet Rosalie",
+          "teamBName": "É.S. Marie-Rivier 1",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 5
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie",
+          "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-1"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É. sec. du Bosquet Rosalie",
+          "teamBName": "C. St-Bernard",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie",
+          "teamBId": "benjamin-feminin-d4__c-st-bernard"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É. sec. du Bosquet Rosalie",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 12,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie",
+          "teamBId": "benjamin-feminin-d4__le-boise"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Marie-Rivier 1",
+          "teamBName": "C. St-Bernard",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 9,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-marie-rivier-1",
+          "teamBId": "benjamin-feminin-d4__c-st-bernard"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Marie-Rivier 1",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 7,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-marie-rivier-1",
+          "teamBId": "benjamin-feminin-d4__le-boise"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__c-st-bernard",
+          "teamBId": "benjamin-feminin-d4__le-boise"
+        }
+      ],
+      "finals": [
+        {
+          "id": "B-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "C. St-Bernard",
+          "teamBName": "É. sec. du Bosquet Rosalie",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 6,
+              "b": 15
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "benjamin-feminin-d4__c-st-bernard",
+          "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie"
+        },
+        {
+          "id": "B-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "Le Boisé",
+          "teamBName": "É.S. Marie-Rivier 1",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 25,
+              "b": 9
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__le-boise",
+          "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-1"
+        }
+      ]
+    },
+    {
+      "sectionName": "C",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "St-François",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 133,
+          "pointsAgainst": 118,
+          "pointsRatio": 1.1271,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__st-francois"
+        },
+        {
+          "slot": 2,
+          "teamName": "É. sec. du Bosquet Marilou",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 109,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.7267,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Monique Proulx",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 104,
+          "pointsAgainst": 141,
+          "pointsRatio": 0.7376,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__e-s-monique-proulx"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.I. Du Phare",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 87,
+          "pointsRatio": 1.7241,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-i-du-phare"
+        }
+      ],
+      "matches": [
+        {
+          "id": "C-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "St-François",
+          "teamBName": "É. sec. du Bosquet Marilou",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__st-francois",
+          "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
+        },
+        {
+          "id": "C-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "St-François",
+          "teamBName": "É.S. Monique Proulx",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__st-francois",
+          "teamBId": "benjamin-feminin-d4__e-s-monique-proulx"
+        },
+        {
+          "id": "C-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "St-François",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__st-francois",
+          "teamBId": "benjamin-feminin-d4__e-i-du-phare"
+        },
+        {
+          "id": "C-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É. sec. du Bosquet Marilou",
+          "teamBName": "É.S. Monique Proulx",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou",
+          "teamBId": "benjamin-feminin-d4__e-s-monique-proulx"
+        },
+        {
+          "id": "C-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É. sec. du Bosquet Marilou",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou",
+          "teamBId": "benjamin-feminin-d4__e-i-du-phare"
+        },
+        {
+          "id": "C-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 7,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-feminin-d4__e-i-du-phare"
+        }
+      ],
+      "finals": [
+        {
+          "id": "C-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 11
+            },
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 10
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-i-du-phare",
+          "teamBId": "benjamin-feminin-d4__st-francois"
+        },
+        {
+          "id": "C-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "É. sec. du Bosquet Marilou",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "benjamin-feminin-d4__e-s-monique-proulx",
+          "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
+        }
+      ]
+    },
+    {
+      "sectionName": "D",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Bromptonville",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 146,
+          "pointsAgainst": 77,
+          "pointsRatio": 1.8961,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-s-bromptonville"
+        },
+        {
+          "slot": 2,
+          "teamName": "C. Mont Notre-Dame",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 108,
+          "pointsAgainst": 148,
+          "pointsRatio": 0.7297,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__c-mont-notre-dame"
+        },
+        {
+          "slot": 3,
+          "teamName": "Poly La Samare",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 111,
+          "pointsAgainst": 141,
+          "pointsRatio": 0.7872,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__poly-la-samare"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Escale",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 133,
+          "pointsAgainst": 132,
+          "pointsRatio": 1.0076,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__e-s-escale"
+        }
+      ],
+      "matches": [
+        {
+          "id": "D-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-bromptonville",
+          "teamBId": "benjamin-feminin-d4__c-mont-notre-dame"
+        },
+        {
+          "id": "D-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "Poly La Samare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 7
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-bromptonville",
+          "teamBId": "benjamin-feminin-d4__poly-la-samare"
+        },
+        {
+          "id": "D-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-bromptonville",
+          "teamBId": "benjamin-feminin-d4__e-s-escale"
+        },
+        {
+          "id": "D-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "Poly La Samare",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__c-mont-notre-dame",
+          "teamBId": "benjamin-feminin-d4__poly-la-samare"
+        },
+        {
+          "id": "D-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__c-mont-notre-dame",
+          "teamBId": "benjamin-feminin-d4__e-s-escale"
+        },
+        {
+          "id": "D-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Poly La Samare",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__poly-la-samare",
+          "teamBId": "benjamin-feminin-d4__e-s-escale"
+        }
+      ],
+      "finals": [
+        {
+          "id": "D-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Escale",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-s-bromptonville",
+          "teamBId": "benjamin-feminin-d4__e-s-escale"
+        },
+        {
+          "id": "D-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "Poly La Samare",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__poly-la-samare",
+          "teamBId": "benjamin-feminin-d4__c-mont-notre-dame"
+        }
+      ]
+    },
+    {
+      "sectionName": "E",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. La Frontalière Kyla",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 138,
+          "pointsAgainst": 113,
+          "pointsRatio": 1.2212,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__e-s-la-frontaliere-kyla"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Mitchell John",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 122,
+          "pointsAgainst": 141,
+          "pointsRatio": 0.8652,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__e-s-mitchell-john"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Odyssée",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 81,
+          "pointsAgainst": 151,
+          "pointsRatio": 0.5364,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__e-s-odyssee"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Jean-Raimbault",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 147,
+          "pointsAgainst": 83,
+          "pointsRatio": 1.7711,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-s-jean-raimbault"
+        }
+      ],
+      "matches": [
+        {
+          "id": "E-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. La Frontalière Kyla",
+          "teamBName": "É.S. Mitchell John",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-la-frontaliere-kyla",
+          "teamBId": "benjamin-feminin-d4__e-s-mitchell-john"
+        },
+        {
+          "id": "E-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. La Frontalière Kyla",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 25,
+              "b": 11
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-la-frontaliere-kyla",
+          "teamBId": "benjamin-feminin-d4__e-s-odyssee"
+        },
+        {
+          "id": "E-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Frontalière Kyla",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-la-frontaliere-kyla",
+          "teamBId": "benjamin-feminin-d4__e-s-jean-raimbault"
+        },
+        {
+          "id": "E-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Mitchell John",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
+          "teamBId": "benjamin-feminin-d4__e-s-odyssee"
+        },
+        {
+          "id": "E-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Mitchell John",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
+          "teamBId": "benjamin-feminin-d4__e-s-jean-raimbault"
+        },
+        {
+          "id": "E-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Odyssée",
+          "teamBName": "É.S. Jean-Raimbault",
+          "sets": [
+            {
+              "a": 7,
+              "b": 25
+            },
+            {
+              "a": 7,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-odyssee",
+          "teamBId": "benjamin-feminin-d4__e-s-jean-raimbault"
+        }
+      ],
+      "finals": [
+        {
+          "id": "E-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Jean-Raimbault",
+          "teamBName": "É.S. La Frontalière Kyla",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-s-jean-raimbault",
+          "teamBId": "benjamin-feminin-d4__e-s-la-frontaliere-kyla"
+        },
+        {
+          "id": "E-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Mitchell John",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 29,
+              "b": 27
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
+          "teamBId": "benjamin-feminin-d4__e-s-odyssee"
+        }
+      ]
+    },
+    {
+      "sectionName": "F",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 125,
+          "pointsAgainst": 126,
+          "pointsRatio": 0.9921,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__s-de-sherbrooke"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Marie-Rivier 2",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 146,
+          "pointsAgainst": 92,
+          "pointsRatio": 1.587,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-s-marie-rivier-2"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Wilfrid Léger",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 144,
+          "pointsAgainst": 109,
+          "pointsRatio": 1.3211,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "slot": 4,
+          "teamName": "Salésien Laurianne",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 62,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.4133,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__salesien-laurianne"
+        }
+      ],
+      "matches": [
+        {
+          "id": "F-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. Marie-Rivier 2",
+          "sets": [
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
+          "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-2"
+        },
+        {
+          "id": "F-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "É.S. Wilfrid Léger",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
+          "teamBId": "benjamin-feminin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "F-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "Salésien Laurianne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 9
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
+          "teamBId": "benjamin-feminin-d4__salesien-laurianne"
+        },
+        {
+          "id": "F-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Marie-Rivier 2",
+          "teamBName": "É.S. Wilfrid Léger",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-marie-rivier-2",
+          "teamBId": "benjamin-feminin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "F-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Marie-Rivier 2",
+          "teamBName": "Salésien Laurianne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 7
+            },
+            {
+              "a": 25,
+              "b": 5
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-marie-rivier-2",
+          "teamBId": "benjamin-feminin-d4__salesien-laurianne"
+        },
+        {
+          "id": "F-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Wilfrid Léger",
+          "teamBName": "Salésien Laurianne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-wilfrid-leger",
+          "teamBId": "benjamin-feminin-d4__salesien-laurianne"
+        }
+      ],
+      "finals": [
+        {
+          "id": "F-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Marie-Rivier 2",
+          "teamBName": "É.S. Wilfrid Léger",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-s-marie-rivier-2",
+          "teamBId": "benjamin-feminin-d4__e-s-wilfrid-leger"
+        },
+        {
+          "id": "F-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "S. de Sherbrooke",
+          "teamBName": "Salésien Laurianne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
+          "teamBId": "benjamin-feminin-d4__salesien-laurianne"
+        }
+      ]
+    },
+    {
+      "sectionName": "G",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Mitchell Laurie",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 92,
+          "pointsAgainst": 147,
+          "pointsRatio": 0.6259,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4__e-s-mitchell-laurie"
+        },
+        {
+          "slot": 2,
+          "teamName": "C. François Delaplace",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 105,
+          "pointsAgainst": 140,
+          "pointsRatio": 0.75,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4__c-francois-delaplace"
+        },
+        {
+          "slot": 3,
+          "teamName": "É. sec. La Poudrière 2",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 123,
+          "pointsAgainst": 121,
+          "pointsRatio": 1.0165,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. La Frontalière Noémie",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 62,
+          "pointsRatio": 2.4194,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie"
+        }
+      ],
+      "matches": [
+        {
+          "id": "G-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Mitchell Laurie",
+          "teamBName": "C. François Delaplace",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 27,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
+          "teamBId": "benjamin-feminin-d4__c-francois-delaplace"
+        },
+        {
+          "id": "G-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Mitchell Laurie",
+          "teamBName": "É. sec. La Poudrière 2",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 10,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
+          "teamBId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
+        },
+        {
+          "id": "G-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Mitchell Laurie",
+          "teamBName": "É.S. La Frontalière Noémie",
+          "sets": [
+            {
+              "a": 5,
+              "b": 25
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
+          "teamBId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie"
+        },
+        {
+          "id": "G-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "C. François Delaplace",
+          "teamBName": "É. sec. La Poudrière 2",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__c-francois-delaplace",
+          "teamBId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
+        },
+        {
+          "id": "G-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "C. François Delaplace",
+          "teamBName": "É.S. La Frontalière Noémie",
+          "sets": [
+            {
+              "a": 11,
+              "b": 25
+            },
+            {
+              "a": 8,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__c-francois-delaplace",
+          "teamBId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie"
+        },
+        {
+          "id": "G-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É. sec. La Poudrière 2",
+          "teamBName": "É.S. La Frontalière Noémie",
+          "sets": [
+            {
+              "a": 12,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-2",
+          "teamBId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie"
+        }
+      ],
+      "finals": [
+        {
+          "id": "G-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. La Frontalière Noémie",
+          "teamBName": "É. sec. La Poudrière 2",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 9
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie",
+          "teamBId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
+        },
+        {
+          "id": "G-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Mitchell Laurie",
+          "teamBName": "C. François Delaplace",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 16
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
+          "teamBId": "benjamin-feminin-d4__c-francois-delaplace"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.246Z",
+  "sourceFile": "Resultats-BFD4-15-nov.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD4-15-nov.pdf",
+  "sourceUploadedAt": "2026-11-18T19:40:35.000Z",
+  "venueSchoolId": "es-la-poudriere",
+  "tournamentNumber": 1
+}

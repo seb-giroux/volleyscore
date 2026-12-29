@@ -1,0 +1,1228 @@
+{
+  "id": "benjamin-feminin-d4-niveau-1__2026-12-12",
+  "divisionId": "benjamin-feminin-d4-niveau-1",
+  "divisionName": "Benjamin Féminin D4 Niveau 1",
+  "date": "2026-12-12",
+  "dateLabel": "samedi 12 décembre 2026",
+  "venueName": "É.S. Bromptonville",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Tournesol Marie-Pierre",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 176,
+          "pointsAgainst": 171,
+          "pointsRatio": 1.0292,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Jeanne-Mance Carl",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 187,
+          "pointsAgainst": 164,
+          "pointsRatio": 1.1402,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tournesol Emma",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 175,
+          "pointsAgainst": 187,
+          "pointsRatio": 0.9358,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Bromptonville",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 164,
+          "pointsAgainst": 169,
+          "pointsRatio": 0.9704,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville"
+        },
+        {
+          "slot": 5,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 176,
+          "pointsAgainst": 187,
+          "pointsRatio": 0.9412,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Tournesol Marie-Pierre",
+          "teamBName": "É.S. Jeanne-Mance Carl",
+          "sets": [
+            {
+              "a": 28,
+              "b": 26
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tournesol Marie-Pierre",
+          "teamBName": "É.S. Tournesol Emma",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol Marie-Pierre",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tournesol Marie-Pierre",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
+          "teamBId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Jeanne-Mance Carl",
+          "teamBName": "É.S. Tournesol Emma",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jeanne-Mance Carl",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jeanne-Mance Carl",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl",
+          "teamBId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol Emma",
+          "teamBName": "É.S. Bromptonville",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tournesol Emma",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma",
+          "teamBId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 27
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville",
+          "teamBId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Wilfrid-Léger 2",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 195,
+          "pointsAgainst": 157,
+          "pointsRatio": 1.242,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2"
+        },
+        {
+          "slot": 2,
+          "teamName": "St-François",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 186,
+          "pointsAgainst": 182,
+          "pointsRatio": 1.022,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4-niveau-1__st-francois"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Jeanne-Mance Mégane",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 199,
+          "pointsAgainst": 186,
+          "pointsRatio": 1.0699,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane"
+        },
+        {
+          "slot": 4,
+          "teamName": "P. Louis St-Laurent",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 163,
+          "pointsAgainst": 185,
+          "pointsRatio": 0.8811,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. Wilfrid-Léger 1",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 166,
+          "pointsAgainst": 199,
+          "pointsRatio": 0.8342,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Wilfrid-Léger 2",
+          "teamBName": "St-François",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
+          "teamBId": "benjamin-feminin-d4-niveau-1__st-francois"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Wilfrid-Léger 2",
+          "teamBName": "É.S. Jeanne-Mance Mégane",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Wilfrid-Léger 2",
+          "teamBName": "P. Louis St-Laurent",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
+          "teamBId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent"
+        },
+        {
+          "id": "B-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Wilfrid-Léger 2",
+          "teamBName": "É.S. Wilfrid-Léger 1",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "St-François",
+          "teamBName": "É.S. Jeanne-Mance Mégane",
+          "sets": [
+            {
+              "a": 29,
+              "b": 27
+            },
+            {
+              "a": 26,
+              "b": 28
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__st-francois",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "St-François",
+          "teamBName": "P. Louis St-Laurent",
+          "sets": [
+            {
+              "a": 25,
+              "b": 4
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__st-francois",
+          "teamBId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent"
+        },
+        {
+          "id": "B-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "St-François",
+          "teamBName": "É.S. Wilfrid-Léger 1",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__st-francois",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jeanne-Mance Mégane",
+          "teamBName": "P. Louis St-Laurent",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 27
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane",
+          "teamBId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent"
+        },
+        {
+          "id": "B-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jeanne-Mance Mégane",
+          "teamBName": "É.S. Wilfrid-Léger 1",
+          "sets": [
+            {
+              "a": 28,
+              "b": 30
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+        },
+        {
+          "id": "B-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "P. Louis St-Laurent",
+          "teamBName": "É.S. Wilfrid-Léger 1",
+          "sets": [
+            {
+              "a": 23,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "C",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Escale",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 193,
+          "pointsAgainst": 152,
+          "pointsRatio": 1.2697,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-escale"
+        },
+        {
+          "slot": 2,
+          "teamName": "C. St-Bernard M",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 169,
+          "pointsAgainst": 191,
+          "pointsRatio": 0.8848,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Mitchell Liliane",
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 170,
+          "pointsAgainst": 205,
+          "pointsRatio": 0.8293,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane"
+        },
+        {
+          "slot": 4,
+          "teamName": "É. sec. du Bosquet",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 186,
+          "pointsAgainst": 190,
+          "pointsRatio": 0.9789,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. Mitchell Josiane",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 199,
+          "pointsAgainst": 179,
+          "pointsRatio": 1.1117,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+        }
+      ],
+      "matches": [
+        {
+          "id": "C-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Escale",
+          "teamBName": "C. St-Bernard M",
+          "sets": [
+            {
+              "a": 25,
+              "b": 9
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m"
+        },
+        {
+          "id": "C-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. Mitchell Liliane",
+          "sets": [
+            {
+              "a": 25,
+              "b": 4
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane"
+        },
+        {
+          "id": "C-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É. sec. du Bosquet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "C-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. Mitchell Josiane",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 24,
+              "b": 26
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+        },
+        {
+          "id": "C-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "C. St-Bernard M",
+          "teamBName": "É.S. Mitchell Liliane",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 28,
+              "b": 30
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane"
+        },
+        {
+          "id": "C-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard M",
+          "teamBName": "É. sec. du Bosquet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 27
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "C-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "C. St-Bernard M",
+          "teamBName": "É.S. Mitchell Josiane",
+          "sets": [
+            {
+              "a": 11,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+        },
+        {
+          "id": "C-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Mitchell Liliane",
+          "teamBName": "É. sec. du Bosquet",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "C-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Mitchell Liliane",
+          "teamBName": "É.S. Mitchell Josiane",
+          "sets": [
+            {
+              "a": 28,
+              "b": 26
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+        },
+        {
+          "id": "C-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É. sec. du Bosquet",
+          "teamBName": "É.S. Mitchell Josiane",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "D",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Mitchell Jeanne",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 133,
+          "pointsAgainst": 119,
+          "pointsRatio": 1.1176,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Jean-Raimbault Livia",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 141,
+          "pointsAgainst": 132,
+          "pointsRatio": 1.0682,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tournesol Marley",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 127,
+          "pointsAgainst": 138,
+          "pointsRatio": 0.9203,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. La Frontalière",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 119,
+          "pointsAgainst": 131,
+          "pointsRatio": 0.9084,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+        }
+      ],
+      "matches": [
+        {
+          "id": "D-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Mitchell Jeanne",
+          "teamBName": "É.S. Jean-Raimbault Livia",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia"
+        },
+        {
+          "id": "D-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Mitchell Jeanne",
+          "teamBName": "É.S. Tournesol Marley",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+        },
+        {
+          "id": "D-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Mitchell Jeanne",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+        },
+        {
+          "id": "D-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Jean-Raimbault Livia",
+          "teamBName": "É.S. Tournesol Marley",
+          "sets": [
+            {
+              "a": 27,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+        },
+        {
+          "id": "D-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jean-Raimbault Livia",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+        },
+        {
+          "id": "D-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tournesol Marley",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 15,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+        }
+      ],
+      "finals": [
+        {
+          "id": "D-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Mitchell Jeanne",
+          "teamBName": "É.S. Jean-Raimbault Livia",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 13
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia"
+        },
+        {
+          "id": "D-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. La Frontalière",
+          "teamBName": "É.S. Tournesol Marley",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 13,
+              "b": 15
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+        }
+      ]
+    },
+    {
+      "sectionName": "E",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Tandem",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 135,
+          "pointsAgainst": 100,
+          "pointsRatio": 1.35,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-tandem"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. St-Marie",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 87,
+          "pointsRatio": 1.7241,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.I. Du Phare",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 110,
+          "pointsAgainst": 135,
+          "pointsRatio": 0.8148,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "benjamin-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "slot": 4,
+          "teamName": "C. St-Bernard J",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 74,
+          "pointsAgainst": 147,
+          "pointsRatio": 0.5034,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+        }
+      ],
+      "matches": [
+        {
+          "id": "E-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 13,
+              "b": 25
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tandem",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "id": "E-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tandem",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "id": "E-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem",
+          "teamBName": "C. St-Bernard J",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 25,
+              "b": 9
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-tandem",
+          "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+        },
+        {
+          "id": "E-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. St-Marie",
+          "teamBName": "É.I. Du Phare",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-st-marie",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-i-du-phare"
+        },
+        {
+          "id": "E-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. St-Marie",
+          "teamBName": "C. St-Bernard J",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 4
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-st-marie",
+          "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+        },
+        {
+          "id": "E-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "C. St-Bernard J",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-i-du-phare",
+          "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+        }
+      ],
+      "finals": [
+        {
+          "id": "E-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. St-Marie",
+          "teamBName": "É.S. Tandem",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 15,
+              "b": 12
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-s-st-marie",
+          "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tandem"
+        },
+        {
+          "id": "E-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.I. Du Phare",
+          "teamBName": "C. St-Bernard J",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "benjamin-feminin-d4-niveau-1__e-i-du-phare",
+          "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:22.110Z",
+  "sourceFile": "Resultats-BFD4-N1-12-dec.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-N1-12-dec.pdf",
+  "sourceUploadedAt": "2026-12-17T14:06:11.000Z",
+  "venueSchoolId": "es-bromptonville",
+  "tournamentNumber": 3
+}

@@ -1,0 +1,1011 @@
+{
+  "id": "cadet-feminin-d3__2026-12-06",
+  "divisionId": "cadet-feminin-d3",
+  "divisionName": "Cadet Féminin D3",
+  "date": "2026-12-06",
+  "dateLabel": "dimanche 6 décembre 2026",
+  "venueName": "C. St-Bernard",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "P. Montignac Pascal",
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 200,
+          "pointsAgainst": 139,
+          "pointsRatio": 1.4388,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d3__p-montignac-pascal"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. La Ruche",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 174,
+          "pointsAgainst": 188,
+          "pointsRatio": 0.9255,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d3__e-s-la-ruche"
+        },
+        {
+          "slot": 3,
+          "teamName": "Salésien",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 181,
+          "pointsAgainst": 182,
+          "pointsRatio": 0.9945,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d3__salesien"
+        },
+        {
+          "slot": 4,
+          "teamName": "C. St-Bernard 3A",
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 164,
+          "pointsAgainst": 187,
+          "pointsRatio": 0.877,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "cadet-feminin-d3__c-st-bernard-3a"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. La Poudrière",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 164,
+          "pointsAgainst": 187,
+          "pointsRatio": 0.877,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d3__e-s-la-poudriere"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "P. Montignac Pascal",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__p-montignac-pascal",
+          "teamBId": "cadet-feminin-d3__e-s-la-ruche"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "P. Montignac Pascal",
+          "teamBName": "Salésien",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__p-montignac-pascal",
+          "teamBId": "cadet-feminin-d3__salesien"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "P. Montignac Pascal",
+          "teamBName": "C. St-Bernard 3A",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__p-montignac-pascal",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3a"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "P. Montignac Pascal",
+          "teamBName": "É.S. La Poudrière",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__p-montignac-pascal",
+          "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "Salésien",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d3__salesien"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "C. St-Bernard 3A",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3a"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É.S. La Poudrière",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "Salésien",
+          "teamBName": "C. St-Bernard 3A",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__salesien",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3a"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "Salésien",
+          "teamBName": "É.S. La Poudrière",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__salesien",
+          "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "C. St-Bernard 3A",
+          "teamBName": "É.S. La Poudrière",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-st-bernard-3a",
+          "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Tandem Sonia",
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 147,
+          "pointsAgainst": 189,
+          "pointsRatio": 0.7778,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "cadet-feminin-d3__e-s-tandem-sonia"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Marie-Rivier",
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 154,
+          "pointsAgainst": 188,
+          "pointsRatio": 0.8191,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d3__e-s-marie-rivier"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tandem Antoine",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 182,
+          "pointsAgainst": 153,
+          "pointsRatio": 1.1895,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d3__e-s-tandem-antoine"
+        },
+        {
+          "slot": 4,
+          "teamName": "P. La Samare Audrey",
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 203,
+          "pointsAgainst": 143,
+          "pointsRatio": 1.4196,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d3__poly-la-samare-audrey"
+        },
+        {
+          "slot": 5,
+          "teamName": "P. Montignac Mike",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 164,
+          "pointsAgainst": 177,
+          "pointsRatio": 0.9266,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d3__p-montignac-mike"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Tandem Sonia",
+          "teamBName": "É.S. Marie-Rivier",
+          "sets": [
+            {
+              "a": 25,
+              "b": 14
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-sonia",
+          "teamBId": "cadet-feminin-d3__e-s-marie-rivier"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Tandem Sonia",
+          "teamBName": "É.S. Tandem Antoine",
+          "sets": [
+            {
+              "a": 18,
+              "b": 25
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-sonia",
+          "teamBId": "cadet-feminin-d3__e-s-tandem-antoine"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem Sonia",
+          "teamBName": "P. La Samare Audrey",
+          "sets": [
+            {
+              "a": 14,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-sonia",
+          "teamBId": "cadet-feminin-d3__poly-la-samare-audrey"
+        },
+        {
+          "id": "B-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tandem Sonia",
+          "teamBName": "P. Montignac Mike",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-sonia",
+          "teamBId": "cadet-feminin-d3__p-montignac-mike"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "É.S. Tandem Antoine",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 20,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-marie-rivier",
+          "teamBId": "cadet-feminin-d3__e-s-tandem-antoine"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "P. La Samare Audrey",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-marie-rivier",
+          "teamBId": "cadet-feminin-d3__poly-la-samare-audrey"
+        },
+        {
+          "id": "B-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Marie-Rivier",
+          "teamBName": "P. Montignac Mike",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 12,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-marie-rivier",
+          "teamBId": "cadet-feminin-d3__p-montignac-mike"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem Antoine",
+          "teamBName": "P. La Samare Audrey",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-antoine",
+          "teamBId": "cadet-feminin-d3__poly-la-samare-audrey"
+        },
+        {
+          "id": "B-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Tandem Antoine",
+          "teamBName": "P. Montignac Mike",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 13
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-tandem-antoine",
+          "teamBId": "cadet-feminin-d3__p-montignac-mike"
+        },
+        {
+          "id": "B-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "P. La Samare Audrey",
+          "teamBName": "P. Montignac Mike",
+          "sets": [
+            {
+              "a": 28,
+              "b": 26
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__poly-la-samare-audrey",
+          "teamBId": "cadet-feminin-d3__p-montignac-mike"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "C",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. St-Bernard 4",
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 182,
+          "pointsAgainst": 173,
+          "pointsRatio": 1.052,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d3__c-st-bernard-4"
+        },
+        {
+          "slot": 2,
+          "teamName": "P. La Samare Martin",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 173,
+          "pointsAgainst": 173,
+          "pointsRatio": 1,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d3__poly-la-samare-martin"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. du Triolet",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 173,
+          "pointsAgainst": 185,
+          "pointsRatio": 0.9351,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. La Frontalière",
+          "setsWon": 7,
+          "setsLost": 1,
+          "pointsFor": 199,
+          "pointsAgainst": 142,
+          "pointsRatio": 1.4014,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d3__e-s-la-frontaliere"
+        },
+        {
+          "slot": 5,
+          "teamName": "C. St-Bernard 3B",
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 146,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.73,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "cadet-feminin-d3__c-st-bernard-3b"
+        }
+      ],
+      "matches": [
+        {
+          "id": "C-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. St-Bernard 4",
+          "teamBName": "P. La Samare Martin",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-st-bernard-4",
+          "teamBId": "cadet-feminin-d3__poly-la-samare-martin"
+        },
+        {
+          "id": "C-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. St-Bernard 4",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-st-bernard-4",
+          "teamBId": "cadet-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "C-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. St-Bernard 4",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 13,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-st-bernard-4",
+          "teamBId": "cadet-feminin-d3__e-s-la-frontaliere"
+        },
+        {
+          "id": "C-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "C. St-Bernard 4",
+          "teamBName": "C. St-Bernard 3B",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 18
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-st-bernard-4",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3b"
+        },
+        {
+          "id": "C-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "P. La Samare Martin",
+          "teamBName": "É.S. du Triolet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__poly-la-samare-martin",
+          "teamBId": "cadet-feminin-d3__e-s-du-triolet"
+        },
+        {
+          "id": "C-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "P. La Samare Martin",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 16,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__poly-la-samare-martin",
+          "teamBId": "cadet-feminin-d3__e-s-la-frontaliere"
+        },
+        {
+          "id": "C-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "P. La Samare Martin",
+          "teamBName": "C. St-Bernard 3B",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__poly-la-samare-martin",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3b"
+        },
+        {
+          "id": "C-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "É.S. La Frontalière",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-du-triolet",
+          "teamBId": "cadet-feminin-d3__e-s-la-frontaliere"
+        },
+        {
+          "id": "C-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. du Triolet",
+          "teamBName": "C. St-Bernard 3B",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-du-triolet",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3b"
+        },
+        {
+          "id": "C-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "É.S. La Frontalière",
+          "teamBName": "C. St-Bernard 3B",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-la-frontaliere",
+          "teamBId": "cadet-feminin-d3__c-st-bernard-3b"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "D",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "C. Mont Notre-Dame",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 146,
+          "pointsAgainst": 116,
+          "pointsRatio": 1.2586,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d3__c-mont-notre-dame"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Monique Proulx",
+          "setsWon": 5,
+          "setsLost": 1,
+          "pointsFor": 143,
+          "pointsAgainst": 126,
+          "pointsRatio": 1.1349,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d3__e-s-monique-proulx"
+        },
+        {
+          "slot": 3,
+          "teamName": "P. Louis St-Laurent",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 123,
+          "pointsAgainst": 142,
+          "pointsRatio": 0.8662,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d3__p-louis-st-laurent"
+        },
+        {
+          "slot": 4,
+          "teamName": "S. de Sherbrooke",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 116,
+          "pointsAgainst": 144,
+          "pointsRatio": 0.8056,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d3__s-de-sherbrooke"
+        }
+      ],
+      "matches": [
+        {
+          "id": "D-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É.S. Monique Proulx",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 22,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d3__e-s-monique-proulx"
+        },
+        {
+          "id": "D-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "P. Louis St-Laurent",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d3__p-louis-st-laurent"
+        },
+        {
+          "id": "D-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 11
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "D-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "P. Louis St-Laurent",
+          "sets": [
+            {
+              "a": 25,
+              "b": 15
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-monique-proulx",
+          "teamBId": "cadet-feminin-d3__p-louis-st-laurent"
+        },
+        {
+          "id": "D-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__e-s-monique-proulx",
+          "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
+        },
+        {
+          "id": "D-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "P. Louis St-Laurent",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d3__p-louis-st-laurent",
+          "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
+        }
+      ],
+      "finals": [
+        {
+          "id": "D-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Monique Proulx",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 25,
+              "b": 23
+            },
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 11,
+              "b": 15
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d3__e-s-monique-proulx",
+          "teamBId": "cadet-feminin-d3__c-mont-notre-dame"
+        },
+        {
+          "id": "D-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "P. Louis St-Laurent",
+          "teamBName": "S. de Sherbrooke",
+          "sets": [
+            {
+              "a": 24,
+              "b": 26
+            },
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 12,
+              "b": 15
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d3__p-louis-st-laurent",
+          "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:21.725Z",
+  "sourceFile": "Resultats-CFD3-6-dec.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD3-6-dec.pdf",
+  "sourceUploadedAt": "2026-12-09T19:35:31.000Z",
+  "venueSchoolId": "c-st-bernard",
+  "tournamentNumber": 3
+}

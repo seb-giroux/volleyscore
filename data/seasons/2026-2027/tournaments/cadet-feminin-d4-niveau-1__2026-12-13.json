@@ -1,0 +1,1253 @@
+{
+  "id": "cadet-feminin-d4-niveau-1__2026-12-13",
+  "divisionId": "cadet-feminin-d4-niveau-1",
+  "divisionName": "Cadet Féminin D4 Niveau 1",
+  "date": "2026-12-13",
+  "dateLabel": "dimanche 13 décembre 2026",
+  "venueName": "É.S. Bromptonville",
+  "sections": [
+    {
+      "sectionName": "A",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Bromptonville",
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 200,
+          "pointsAgainst": 102,
+          "pointsRatio": 1.9608,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-bromptonville"
+        },
+        {
+          "slot": 2,
+          "teamName": "Le Ber Lau-Ro",
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 158,
+          "pointsAgainst": 184,
+          "pointsRatio": 0.8587,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Jean-Raimbault Léa-Maude",
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 179,
+          "pointsAgainst": 171,
+          "pointsRatio": 1.0468,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude"
+        },
+        {
+          "slot": 4,
+          "teamName": "Le Ber Lili",
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 150,
+          "pointsAgainst": 200,
+          "pointsRatio": 0.75,
+          "ethics": 4,
+          "rank": 5,
+          "teamId": "cadet-feminin-d4-niveau-1__le-ber-lili"
+        },
+        {
+          "slot": 5,
+          "teamName": "É.S. Ste-Anne",
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 161,
+          "pointsAgainst": 191,
+          "pointsRatio": 0.8429,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+        }
+      ],
+      "matches": [
+        {
+          "id": "A-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "Le Ber Lau-Ro",
+          "sets": [
+            {
+              "a": 25,
+              "b": 5
+            },
+            {
+              "a": 25,
+              "b": 14
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-bromptonville",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro"
+        },
+        {
+          "id": "A-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Jean-Raimbault Léa-Maude",
+          "sets": [
+            {
+              "a": 25,
+              "b": 10
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-bromptonville",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude"
+        },
+        {
+          "id": "A-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "Le Ber Lili",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 11
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-bromptonville",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-lili"
+        },
+        {
+          "id": "A-m-1-5",
+          "teamASlot": 1,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Bromptonville",
+          "teamBName": "É.S. Ste-Anne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 11
+            },
+            {
+              "a": 25,
+              "b": 8
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-bromptonville",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+        },
+        {
+          "id": "A-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "Le Ber Lau-Ro",
+          "teamBName": "É.S. Jean-Raimbault Léa-Maude",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude"
+        },
+        {
+          "id": "A-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "Le Ber Lau-Ro",
+          "teamBName": "Le Ber Lili",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 19
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-lili"
+        },
+        {
+          "id": "A-m-2-5",
+          "teamASlot": 2,
+          "teamBSlot": 5,
+          "teamAName": "Le Ber Lau-Ro",
+          "teamBName": "É.S. Ste-Anne",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+        },
+        {
+          "id": "A-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Jean-Raimbault Léa-Maude",
+          "teamBName": "Le Ber Lili",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-lili"
+        },
+        {
+          "id": "A-m-3-5",
+          "teamASlot": 3,
+          "teamBSlot": 5,
+          "teamAName": "É.S. Jean-Raimbault Léa-Maude",
+          "teamBName": "É.S. Ste-Anne",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+        },
+        {
+          "id": "A-m-4-5",
+          "teamASlot": 4,
+          "teamBSlot": 5,
+          "teamAName": "Le Ber Lili",
+          "teamBName": "É.S. Ste-Anne",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-ber-lili",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+        }
+      ],
+      "finals": []
+    },
+    {
+      "sectionName": "B",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. La Ruche",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 126,
+          "pointsAgainst": 150,
+          "pointsRatio": 0.84,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-la-ruche"
+        },
+        {
+          "slot": 2,
+          "teamName": "C. Mont Notre-Dame",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 114,
+          "pointsRatio": 1.3158,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame"
+        },
+        {
+          "slot": 3,
+          "teamName": "É. Sec. Du Bosquet",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 133,
+          "pointsAgainst": 142,
+          "pointsRatio": 0.9366,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "slot": 4,
+          "teamName": "P. Montignac",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 135,
+          "pointsAgainst": 138,
+          "pointsRatio": 0.9783,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__p-montignac"
+        }
+      ],
+      "matches": [
+        {
+          "id": "B-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "C. Mont Notre-Dame",
+          "sets": [
+            {
+              "a": 20,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame"
+        },
+        {
+          "id": "B-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "É. Sec. Du Bosquet",
+          "sets": [
+            {
+              "a": 19,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "B-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. La Ruche",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 27,
+              "b": 29
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-la-ruche",
+          "teamBId": "cadet-feminin-d4-niveau-1__p-montignac"
+        },
+        {
+          "id": "B-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "É. Sec. Du Bosquet",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet"
+        },
+        {
+          "id": "B-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 11
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d4-niveau-1__p-montignac"
+        },
+        {
+          "id": "B-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "cadet-feminin-d4-niveau-1__p-montignac"
+        }
+      ],
+      "finals": [
+        {
+          "id": "B-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "C. Mont Notre-Dame",
+          "teamBName": "P. Montignac",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 15,
+              "b": 9
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame",
+          "teamBId": "cadet-feminin-d4-niveau-1__p-montignac"
+        },
+        {
+          "id": "B-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É. Sec. Du Bosquet",
+          "teamBName": "É.S. La Ruche",
+          "sets": [
+            {
+              "a": 25,
+              "b": 27
+            },
+            {
+              "a": 15,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-la-ruche"
+        }
+      ]
+    },
+    {
+      "sectionName": "C",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Alexander Galt",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 127,
+          "pointsAgainst": 142,
+          "pointsRatio": 0.8944,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.S. Montcalm Stella",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 139,
+          "pointsAgainst": 125,
+          "pointsRatio": 1.112,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tandem Marco",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 115,
+          "pointsAgainst": 149,
+          "pointsRatio": 0.7718,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Odyssée",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 151,
+          "pointsAgainst": 116,
+          "pointsRatio": 1.3017,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
+        }
+      ],
+      "matches": [
+        {
+          "id": "C-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Alexander Galt",
+          "teamBName": "É.S. Montcalm Stella",
+          "sets": [
+            {
+              "a": 26,
+              "b": 24
+            },
+            {
+              "a": 17,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella"
+        },
+        {
+          "id": "C-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Alexander Galt",
+          "teamBName": "É.S. Tandem Marco",
+          "sets": [
+            {
+              "a": 25,
+              "b": 18
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+        },
+        {
+          "id": "C-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Alexander Galt",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 14,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
+        },
+        {
+          "id": "C-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Montcalm Stella",
+          "teamBName": "É.S. Tandem Marco",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+        },
+        {
+          "id": "C-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Montcalm Stella",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 17,
+              "b": 25
+            },
+            {
+              "a": 23,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
+        },
+        {
+          "id": "C-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem Marco",
+          "teamBName": "É.S. Odyssée",
+          "sets": [
+            {
+              "a": 16,
+              "b": 25
+            },
+            {
+              "a": 24,
+              "b": 26
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
+        }
+      ],
+      "finals": [
+        {
+          "id": "C-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Odyssée",
+          "teamBName": "É.S. Montcalm Stella",
+          "sets": [
+            {
+              "a": 25,
+              "b": 21
+            },
+            {
+              "a": 25,
+              "b": 23
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-odyssee",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella"
+        },
+        {
+          "id": "C-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Alexander Galt",
+          "teamBName": "É.S. Tandem Marco",
+          "sets": [
+            {
+              "a": 25,
+              "b": 9
+            },
+            {
+              "a": 25,
+              "b": 21
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+        }
+      ]
+    },
+    {
+      "sectionName": "D",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Montcalm Rémy",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 97,
+          "pointsRatio": 1.5464,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy"
+        },
+        {
+          "slot": 2,
+          "teamName": "Le Boisé",
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 125,
+          "pointsAgainst": 123,
+          "pointsRatio": 1.0163,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__le-boise"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. Tandem Élody",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 111,
+          "pointsAgainst": 136,
+          "pointsRatio": 0.8162,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Jeanne-Mance",
+          "setsWon": 1,
+          "setsLost": 5,
+          "pointsFor": 100,
+          "pointsAgainst": 130,
+          "pointsRatio": 0.7692,
+          "ethics": 4,
+          "rank": 4,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+        }
+      ],
+      "matches": [
+        {
+          "id": "D-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Montcalm Rémy",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 25,
+              "b": 12
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-boise"
+        },
+        {
+          "id": "D-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Montcalm Rémy",
+          "teamBName": "É.S. Tandem Élody",
+          "sets": [
+            {
+              "a": 25,
+              "b": 16
+            },
+            {
+              "a": 25,
+              "b": 20
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
+        },
+        {
+          "id": "D-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Montcalm Rémy",
+          "teamBName": "É.S. Jeanne-Mance",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 25,
+              "b": 12
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+        },
+        {
+          "id": "D-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "Le Boisé",
+          "teamBName": "É.S. Tandem Élody",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-boise",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
+        },
+        {
+          "id": "D-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "Le Boisé",
+          "teamBName": "É.S. Jeanne-Mance",
+          "sets": [
+            {
+              "a": 25,
+              "b": 13
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__le-boise",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+        },
+        {
+          "id": "D-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Tandem Élody",
+          "teamBName": "É.S. Jeanne-Mance",
+          "sets": [
+            {
+              "a": 5,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 15
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+        }
+      ],
+      "finals": [
+        {
+          "id": "D-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Montcalm Rémy",
+          "teamBName": "Le Boisé",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-boise"
+        },
+        {
+          "id": "D-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.S. Tandem Élody",
+          "teamBName": "É.S. Jeanne-Mance",
+          "sets": [
+            {
+              "a": 25,
+              "b": 19
+            },
+            {
+              "a": 25,
+              "b": 16
+            }
+          ],
+          "winnerSide": "A",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+        }
+      ]
+    },
+    {
+      "sectionName": "E",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "É.S. Escale",
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 0,
+          "pointsAgainst": 150,
+          "pointsRatio": 0,
+          "ethics": 0,
+          "rank": 4,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-escale"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.I. Du Phare Maika",
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 118,
+          "pointsAgainst": 139,
+          "pointsRatio": 0.8489,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika"
+        },
+        {
+          "slot": 3,
+          "teamName": "É.S. St-Marie",
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 140,
+          "pointsAgainst": 128,
+          "pointsRatio": 1.0938,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "slot": 4,
+          "teamName": "É.S. Jean-Raimbault Daven",
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 121,
+          "pointsAgainst": 151,
+          "pointsRatio": 0.8013,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+        }
+      ],
+      "matches": [
+        {
+          "id": "E-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.I. Du Phare Maika",
+          "sets": [
+            {
+              "a": 0,
+              "b": 25
+            },
+            {
+              "a": 0,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika"
+        },
+        {
+          "id": "E-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 0,
+              "b": 25
+            },
+            {
+              "a": 0,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "id": "E-m-1-4",
+          "teamASlot": 1,
+          "teamBSlot": 4,
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. Jean-Raimbault Daven",
+          "sets": [
+            {
+              "a": 0,
+              "b": 25
+            },
+            {
+              "a": 0,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+        },
+        {
+          "id": "E-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.I. Du Phare Maika",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 15,
+              "b": 25
+            },
+            {
+              "a": 21,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "id": "E-m-2-4",
+          "teamASlot": 2,
+          "teamBSlot": 4,
+          "teamAName": "É.I. Du Phare Maika",
+          "teamBName": "É.S. Jean-Raimbault Daven",
+          "sets": [
+            {
+              "a": 25,
+              "b": 22
+            },
+            {
+              "a": 25,
+              "b": 17
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+        },
+        {
+          "id": "E-m-3-4",
+          "teamASlot": 3,
+          "teamBSlot": 4,
+          "teamAName": "É.S. St-Marie",
+          "teamBName": "É.S. Jean-Raimbault Daven",
+          "sets": [
+            {
+              "a": 25,
+              "b": 20
+            },
+            {
+              "a": 26,
+              "b": 24
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-st-marie",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+        }
+      ],
+      "finals": [
+        {
+          "id": "E-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "É.S. Escale",
+          "teamBName": "É.S. St-Marie",
+          "sets": [
+            {
+              "a": 0,
+              "b": 25
+            },
+            {
+              "a": 0,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-s-escale",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+        },
+        {
+          "id": "E-final-3-4",
+          "label": "Finale 3e–4e place",
+          "teamASeedLabel": "3e",
+          "teamBSeedLabel": "4e",
+          "teamAName": "É.I. Du Phare Maika",
+          "teamBName": "É.S. Jean-Raimbault Daven",
+          "sets": [
+            {
+              "a": 21,
+              "b": 25
+            },
+            {
+              "a": 10,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+        }
+      ]
+    },
+    {
+      "sectionName": "F",
+      "teams": [
+        {
+          "slot": 1,
+          "teamName": "P. Louis-Saint-Laurent",
+          "setsWon": 2,
+          "setsLost": 2,
+          "pointsFor": 93,
+          "pointsAgainst": 92,
+          "pointsRatio": 1.0109,
+          "ethics": 4,
+          "rank": 2,
+          "teamId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
+        },
+        {
+          "slot": 2,
+          "teamName": "É.I. Du Phare Anais",
+          "setsWon": 1,
+          "setsLost": 3,
+          "pointsFor": 89,
+          "pointsAgainst": 99,
+          "pointsRatio": 0.899,
+          "ethics": 4,
+          "rank": 3,
+          "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
+        },
+        {
+          "slot": 3,
+          "teamName": "Le Ber Alex-AL",
+          "setsWon": 3,
+          "setsLost": 1,
+          "pointsFor": 97,
+          "pointsAgainst": 88,
+          "pointsRatio": 1.1023,
+          "ethics": 4,
+          "rank": 1,
+          "teamId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
+        }
+      ],
+      "matches": [
+        {
+          "id": "F-m-1-2",
+          "teamASlot": 1,
+          "teamBSlot": 2,
+          "teamAName": "P. Louis-Saint-Laurent",
+          "teamBName": "É.I. Du Phare Anais",
+          "sets": [
+            {
+              "a": 25,
+              "b": 17
+            },
+            {
+              "a": 27,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent",
+          "teamBId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
+        },
+        {
+          "id": "F-m-1-3",
+          "teamASlot": 1,
+          "teamBSlot": 3,
+          "teamAName": "P. Louis-Saint-Laurent",
+          "teamBName": "Le Ber Alex-AL",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 19,
+              "b": 25
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
+        },
+        {
+          "id": "F-m-2-3",
+          "teamASlot": 2,
+          "teamBSlot": 3,
+          "teamAName": "É.I. Du Phare Anais",
+          "teamBName": "Le Ber Alex-AL",
+          "sets": [
+            {
+              "a": 22,
+              "b": 25
+            },
+            {
+              "a": 25,
+              "b": 22
+            }
+          ],
+          "teamAId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais",
+          "teamBId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
+        }
+      ],
+      "finals": [
+        {
+          "id": "F-final-1-2",
+          "label": "Finale 1re–2e place",
+          "teamASeedLabel": "1er",
+          "teamBSeedLabel": "2e",
+          "teamAName": "Le Ber Alex-AL",
+          "teamBName": "P. Louis-Saint-Laurent",
+          "sets": [
+            {
+              "a": 26,
+              "b": 28
+            },
+            {
+              "a": 18,
+              "b": 25
+            }
+          ],
+          "winnerSide": "B",
+          "teamAId": "cadet-feminin-d4-niveau-1__le-ber-alex-al",
+          "teamBId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
+        }
+      ]
+    }
+  ],
+  "importedAt": "2026-12-29T15:13:22.156Z",
+  "sourceFile": "Resultats-CFD4-N1.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1.pdf",
+  "sourceUploadedAt": "2026-12-17T14:06:26.000Z",
+  "venueSchoolId": "es-bromptonville",
+  "tournamentNumber": 3
+}
