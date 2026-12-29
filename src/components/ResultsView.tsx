@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Calendar,
   ChevronDown,
@@ -22,7 +22,6 @@ import {
   formatRatio,
   formatSchoolAddress,
   formatSectionList,
-  formatVenueSummary,
   hexToRgba,
   textColorOn,
   tournamentVenues,
@@ -88,20 +87,19 @@ function ScoreLine({ sets, side }: { sets: SetScore[]; side: 'a' | 'b' }) {
 
 interface ResultsViewProps {
   division: Division;
-  tournaments: TournamentResult[];
-  /** Date of the tournament to show (from the URL); the latest one when absent or unknown. */
-  selectedTournamentDate?: string;
-  onSelectTournament: (date: string) => void;
+  tournament: TournamentResult;
+  /** Top of the header card (title and tournament picker), above the tournament's date and venues. */
+  header: ReactNode;
   teams: ResolvedTeam[];
   schools: School[];
   followedTeam?: ResolvedTeam;
 }
 
+/** Results sheet of one tournament: section tabs, finals, preliminary standings and matches. */
 export function ResultsView({
   division,
-  tournaments,
-  selectedTournamentDate,
-  onSelectTournament,
+  tournament,
+  header,
   teams,
   schools,
   followedTeam,
@@ -112,12 +110,8 @@ export function ResultsView({
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
 
-  const tournament =
-    tournaments.find((t) => t.date === selectedTournamentDate) ?? tournaments[0];
-
   // Auto-select the followed team's section whenever tournament or team changes
   useEffect(() => {
-    if (!tournament) return;
     if (followedTeam) {
       const mySec = tournament.sections.find((sec) =>
         sec.teams.some(
@@ -133,22 +127,7 @@ export function ResultsView({
       }
     }
     setSelectedSectionName(tournament.sections[0]?.sectionName || '');
-  }, [tournament?.id, followedTeam?.id]);
-
-  if (!tournament) {
-    return (
-      <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
-        <Trophy className="mx-auto h-10 w-10 text-slate-300" />
-        <h3 className="mt-3 text-lg font-bold text-slate-900">
-          Aucun résultat de tournoi pour {division.name}
-        </h3>
-        <p className="mt-1 text-sm text-slate-500">
-          Téléversez un PDF de résultats de tournoi dans la section <strong>Admin</strong> pour
-          afficher les scores par section et les finales.
-        </p>
-      </div>
-    );
-  }
+  }, [tournament.id, followedTeam?.id]);
 
   const section =
     tournament.sections.find((s) => s.sectionName === selectedSectionName) ??
@@ -178,14 +157,11 @@ export function ResultsView({
 
   return (
     <div className="space-y-6">
-      {/* Header & Tournament selector */}
+      {/* Header: tournament picker, then this tournament's date, venues and sections */}
       <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
-        {/* Title and selector share the first row; the date and venues get the full width below. */}
-        <div className="grid grid-cols-1 gap-y-2 md:grid-cols-[minmax(0,auto)_minmax(0,auto)] md:items-center md:gap-x-4">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 md:col-start-1 md:row-start-1">
-            Résultats des tournois — {division.name}
-          </h2>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 md:col-span-2 md:row-start-2">
+        {header}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-slate-100 pt-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
               <Calendar className="h-4 w-4 text-sky-600" />
               {tournament.dateLabel}
@@ -210,31 +186,14 @@ export function ResultsView({
               </a>
             ))}
           </div>
-
-          <div className="mt-2 flex flex-wrap items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:mt-0">
-            {tournaments.length > 1 && (
-              <select
-                value={tournament.date}
-                onChange={(e) => onSelectTournament(e.target.value)}
-                aria-label="Tournoi à afficher"
-                className="min-w-0 max-w-full flex-1 rounded-xl border border-slate-300 bg-surface px-3 py-2 text-sm font-semibold text-slate-800 sm:flex-none sm:px-3.5 focus:border-sky-500 focus:outline-none"
-              >
-                {tournaments.map((t) => (
-                  <option key={t.id} value={t.date}>
-                    {t.dateLabel} — {formatVenueSummary(tournamentVenues(t, schoolMap))}
-                  </option>
-                ))}
-              </select>
-            )}
-            <SourcePdfLink
-              url={tournament.sourceUrl}
-              title={`Ouvrir la feuille de résultats officielle du RSEQ : ${tournament.dateLabel}`}
-            />
-          </div>
+          <SourcePdfLink
+            url={tournament.sourceUrl}
+            title={`Ouvrir la feuille de résultats officielle du RSEQ : ${tournament.dateLabel}`}
+          />
         </div>
 
         {/* Section Tabs */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           {tournament.sections.map((sec) => {
             const hasMyTeam = sec.teams.some((st) => isFollowedMatch(st.teamId, st.teamName));
             const active = sec.sectionName === section?.sectionName;

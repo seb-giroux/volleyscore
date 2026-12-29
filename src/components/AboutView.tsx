@@ -10,12 +10,6 @@ const PEOPLE = [
   { name: 'Léane Giroux-Genesse', initials: 'LG', role: 'Contributrice' },
 ];
 
-function formatPublishedAt(iso: string) {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
-}
-
 function Card({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
@@ -28,14 +22,7 @@ function Card({ icon, title, children }: { icon: ReactNode; title: string; child
   );
 }
 
-export function AboutView({
-  regionName,
-  publishedAt,
-}: {
-  regionName: string;
-  /** When the static site was published (absent on the local server). */
-  publishedAt?: string;
-}) {
+export function AboutView({ regionName }: { regionName: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
@@ -76,7 +63,6 @@ export function AboutView({
           {regionName}. Chaque classement et chaque feuille de résultats offre un lien vers le PDF
           officiel publié par le RSEQ. En cas de différence, les documents du RSEQ font foi.
         </p>
-        {publishedAt && <p>Données mises à jour le {formatPublishedAt(publishedAt)}.</p>}
         <a
           href={RSEQ_VOLLEYBALL_URL}
           target="_blank"

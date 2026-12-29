@@ -62,13 +62,6 @@ export function venueLabels(venues: TournamentVenue[]): string[] {
   );
 }
 
-/** "Drummondville / Victoriaville +1": the cities of a tournament in a short line. */
-export function formatVenueSummary(venues: TournamentVenue[], max = 2): string {
-  const unique = [...new Set(venues.map(venueCity))];
-  const shown = unique.slice(0, max).join(' / ');
-  return unique.length > max ? `${shown} +${unique.length - max}` : shown;
-}
-
 /** "Section B", "Sections A et C", "Sections A, B et D". */
 export function formatSectionList(names: string[]): string {
   if (names.length <= 1) return `Section ${names[0] ?? ''}`.trim();
@@ -91,6 +84,13 @@ export function getQualificationCutoff(regionalFinalsRule?: string): number {
   if (!regionalFinalsRule) return 8;
   const m = regionalFinalsRule.match(/(\d+)/);
   return m ? Number(m[1]) : 8;
+}
+
+/** "29 décembre 2026 à 18 h 56" in the visitor's time zone. */
+export function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
 }
 
 export function getTodayIso(): string {

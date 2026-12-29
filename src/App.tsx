@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Calendar,
   Info,
   LayoutDashboard,
   ListOrdered,
@@ -16,13 +15,13 @@ import { IS_STATIC_SITE } from './site.js';
 import { AdminView } from './components/AdminView.js';
 import { AboutView } from './components/AboutView.js';
 import { DashboardView } from './components/DashboardView.js';
-import { ResultsView } from './components/ResultsView.js';
-import { ScheduleView } from './components/ScheduleView.js';
 import { StandingsView } from './components/StandingsView.js';
 import { TeamPicker } from './components/TeamPicker.js';
+import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
-import { accentTextVars, textColorOn } from './utils.js';
+import { horizontalScroller } from './scrollers.js';
+import { accentTextVars, formatDateTime, textColorOn } from './utils.js';
 import {
   ADMIN_TAB_LABELS,
   buildAdminHref,
@@ -45,42 +44,10 @@ function scrollIntoViewIfNeeded(el: HTMLElement | null) {
   el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
-/**
- * Ref for a horizontal scroller with a hidden scrollbar (see scroll-fade-x in index.css): flags the
- * edges that hide content so they fade out, and lets a mouse wheel scroll it sideways.
- */
-function horizontalScroller(el: HTMLElement | null) {
-  if (!el) return;
-  const update = () => {
-    const max = el.scrollWidth - el.clientWidth;
-    el.toggleAttribute('data-fade-start', el.scrollLeft > 1);
-    el.toggleAttribute('data-fade-end', el.scrollLeft < max - 1);
-  };
-  const onWheel = (e: WheelEvent) => {
-    const max = el.scrollWidth - el.clientWidth;
-    if (max <= 0 || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-    const atLimit = e.deltaY < 0 ? el.scrollLeft <= 0 : el.scrollLeft >= max - 1;
-    if (atLimit) return;
-    e.preventDefault();
-    el.scrollLeft += e.deltaY;
-  };
-  const observer = new ResizeObserver(update);
-  observer.observe(el);
-  el.addEventListener('scroll', update, { passive: true });
-  el.addEventListener('wheel', onWheel, { passive: false });
-  update();
-  return () => {
-    observer.disconnect();
-    el.removeEventListener('scroll', update);
-    el.removeEventListener('wheel', onWheel);
-  };
-}
-
 const NAV_ITEMS: readonly { id: TabId; label: string; icon: LucideIcon }[] = [
   { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
   { id: 'standings', label: 'Classement', icon: ListOrdered },
-  { id: 'results', label: 'Résultats', icon: Trophy },
-  { id: 'schedule', label: 'Horaire', icon: Calendar },
+  { id: 'tournaments', label: 'Tournois', icon: Trophy },
   { id: 'about', label: 'À propos', icon: Info },
   // The admin portal only exists on the local server, never on the published static site
   ...(IS_STATIC_SITE ? [] : [{ id: 'admin' as const, label: 'Admin', icon: Lock }]),
@@ -199,12 +166,15 @@ export function App() {
     let canonical: string | undefined;
     if (activeTab === 'admin') canonical = buildAdminHref(route.adminTab);
     else if (currentDivision) {
-      // Drop a ?tournoi= that doesn't match any imported tournament of the division
-      const tournamentDate = data.tournaments.some(
-        (t) => t.divisionId === currentDivision.id && t.date === route.tournamentDate
-      )
-        ? route.tournamentDate
-        : undefined;
+      // Drop a ?tournoi= that is neither a scheduled date nor an imported tournament of the division
+      const tournamentDate =
+        route.tournamentDate &&
+        (currentDivision.schedule.some((ev) => ev.date === route.tournamentDate) ||
+          data.tournaments.some(
+            (t) => t.divisionId === currentDivision.id && t.date === route.tournamentDate
+          ))
+          ? route.tournamentDate
+          : undefined;
       canonical = buildHref(activeTab, currentDivision.id, followedTeam?.id, tournamentDate);
     }
     if (canonical && canonical !== locationHref) navigate(canonical, { replace: true });
@@ -256,9 +226,10 @@ export function App() {
   );
 
   const hrefFor = (tab: TabId) => buildHref(tab, currentDivision?.id, followedTeam?.id);
-  const goTo = (tab: TabId) => navigate(hrefFor(tab));
-  const resultsHref = (tournamentDate: string) =>
-    buildHref('results', currentDivision?.id, followedTeam?.id, tournamentDate);
+  const tournamentHref = (tournamentDate: string) =>
+    buildHref('tournaments', currentDivision?.id, followedTeam?.id, tournamentDate);
+  const goTo = (tab: TabId, tournamentDate?: string) =>
+    navigate(buildHref(tab, currentDivision?.id, followedTeam?.id, tournamentDate));
 
   const handleSelectTeam = (teamId: string) => {
     const divisionId = resolvedTeams.find((t) => t.id === teamId)?.divisionId;
@@ -326,6 +297,8 @@ export function App() {
       </div>
     );
   }
+
+  const dataUpdatedAt = data.dataUpdatedAt ?? data.publishedAt;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -411,7 +384,11 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-gutter pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pt-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <main
+        className={`mx-auto w-full max-w-7xl flex-1 px-gutter pt-6 sm:pt-8 ${
+          dataUpdatedAt ? 'pb-6 sm:pb-8' : 'pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-[max(2rem,env(safe-area-inset-bottom))]'
+        }`}
+      >
         {!IS_STATIC_SITE && activeTab === 'admin' ? (
           <AdminView
             data={data}
@@ -420,7 +397,7 @@ export function App() {
             onRefresh={loadData}
           />
         ) : activeTab === 'about' ? (
-          <AboutView regionName={data.config.regionName} publishedAt={data.publishedAt} />
+          <AboutView regionName={data.config.regionName} />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
@@ -462,26 +439,28 @@ export function App() {
             schools={data.schools}
             followedTeamId={followedTeam?.id || ''}
           />
-        ) : activeTab === 'results' ? (
-          <ResultsView
+        ) : (
+          <TournamentsView
+            key={currentDivision.id}
             division={currentDivision}
             tournaments={divisionTournaments}
-            selectedTournamentDate={route.tournamentDate}
-            onSelectTournament={(date) => navigate(resultsHref(date))}
+            selectedDate={route.tournamentDate}
+            tournamentHref={tournamentHref}
             teams={resolvedTeams}
+            divisionTeams={divisionTeams}
             schools={data.schools}
             followedTeam={followedTeam}
           />
-        ) : (
-          <ScheduleView
-            key={currentDivision.id}
-            division={currentDivision}
-            schools={data.schools}
-            tournaments={divisionTournaments}
-            resultsHref={resultsHref}
-          />
         )}
       </main>
+
+      {dataUpdatedAt && (
+        <footer className="border-t border-slate-200/80">
+          <p className="mx-auto max-w-7xl px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs text-slate-500 sm:text-left">
+            Données mises à jour le <time dateTime={dataUpdatedAt}>{formatDateTime(dataUpdatedAt)}</time>
+          </p>
+        </footer>
+      )}
     </div>
   );
 }

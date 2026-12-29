@@ -356,6 +356,8 @@ export interface AppDataBundle {
   standings: DivisionStandings[];
   tournaments: TournamentResult[];
   imports: ImportRecord[];
+  /** Most recent results/standings import of the active season (ISO date). */
+  dataUpdatedAt?: string;
   /** Set only in the public static site's data.json: when it was generated (ISO date). */
   publishedAt?: string;
 }

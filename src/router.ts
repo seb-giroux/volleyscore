@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
-import { ABOUT_SLUG, DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import { ABOUT_SLUG, DIVISION_TAB_SLUGS, LEGACY_DIVISION_TAB_SLUGS } from '../shared/routes.js';
 import { BASE_PATH, IS_STATIC_SITE } from './site.js';
 
-export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'admin' | 'about';
+export type TabId = 'dashboard' | 'standings' | 'tournaments' | 'admin' | 'about';
 export type DivisionTabId = Exclude<TabId, 'admin' | 'about'>;
 
 const TAB_SLUGS: Record<TabId, string> = {
@@ -39,7 +39,7 @@ export interface Route {
   adminTab?: AdminTab;
   divisionId?: string;
   teamSlug?: string;
-  /** Results tab: date (YYYY-MM-DD) of the tournament to show; the latest one when absent. */
+  /** Tournaments tab: date (YYYY-MM-DD) of the tournament to show; a default one when absent. */
   tournamentDate?: string;
 }
 
@@ -48,7 +48,9 @@ export function isDivisionTab(tab: TabId): tab is DivisionTabId {
 }
 
 function tabFromSlug(slug: string): TabId | undefined {
-  const tab = (Object.keys(TAB_SLUGS) as TabId[]).find((t) => TAB_SLUGS[t] === slug);
+  const tab =
+    (Object.keys(TAB_SLUGS) as TabId[]).find((t) => TAB_SLUGS[t] === slug) ??
+    LEGACY_DIVISION_TAB_SLUGS[slug];
   // The public static site has no server, hence no administration
   return tab === 'admin' && IS_STATIC_SITE ? undefined : tab;
 }
@@ -69,12 +71,12 @@ function safeDecode(segment: string) {
 
 /**
  * URL scheme (below BASE_PATH, e.g. /volleyscore on GitHub Pages):
- *   /{divisionId}/{equipe|classement|resultats|horaire}?equipe={teamSlug}
- *   /{divisionId}/resultats?equipe={teamSlug}&tournoi={YYYY-MM-DD}
+ *   /{divisionId}/{equipe|classement|tournois}?equipe={teamSlug}
+ *   /{divisionId}/tournois?equipe={teamSlug}&tournoi={YYYY-MM-DD}
  *   /admin/{importer|equipes|ecoles|saisons|parametres}
  *   /a-propos
- * A bare tab slug (e.g. /resultats), bare division (e.g. /benjamin-feminin-d3) or bare /admin
- * is accepted and later canonicalized by the app.
+ * A bare tab slug (e.g. /tournois), bare division (e.g. /benjamin-feminin-d3), bare /admin or former
+ * tab slug (/resultats, /horaire) is accepted and later canonicalized by the app.
  */
 export function parseRoute(pathname: string, search: string): Route {
   const segments = stripBasePath(pathname).split('/').filter(Boolean).map(safeDecode);
@@ -126,7 +128,7 @@ export function buildHref(
   const path = `${BASE_PATH}/${encodeURIComponent(divisionId)}/${TAB_SLUGS[tab]}`;
   const params = new URLSearchParams();
   if (teamId) params.set(TEAM_PARAM, teamSlugFor(teamId, divisionId));
-  if (tab === 'results' && tournamentDate) params.set(TOURNAMENT_PARAM, tournamentDate);
+  if (tab === 'tournaments' && tournamentDate) params.set(TOURNAMENT_PARAM, tournamentDate);
   const query = params.toString();
   return query ? `${path}?${query}` : path;
 }

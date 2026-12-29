@@ -38,7 +38,7 @@ interface DashboardViewProps {
   schools: School[];
   standings?: DivisionStandings;
   tournaments: TournamentResult[];
-  onNavigate: (tab: 'standings' | 'results' | 'schedule') => void;
+  onNavigate: (tab: 'standings' | 'tournaments', tournamentDate?: string) => void;
 }
 
 export function DashboardView({
@@ -376,7 +376,7 @@ export function DashboardView({
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5">
             <button
-              onClick={() => onNavigate('results')}
+              onClick={() => onNavigate('tournaments', latestTournament?.date)}
               className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
             >
               Feuille complète du tournoi
@@ -507,10 +507,10 @@ export function DashboardView({
           </div>
 
           <button
-            onClick={() => onNavigate('schedule')}
+            onClick={() => onNavigate('tournaments', nextTournament?.date || undefined)}
             className="touch-target mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-sky-700 hover:text-sky-900"
           >
-            Voir tout l'horaire de la saison
+            Voir tous les tournois de la saison
             <ArrowRight className="h-4 w-4" />
           </button>
         </section>

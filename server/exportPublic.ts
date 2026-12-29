@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { ABOUT_SLUG, DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import { ABOUT_SLUG, DIVISION_TAB_SLUGS, LEGACY_DIVISION_TAB_SLUGS } from '../shared/routes.js';
 import type { AppDataBundle } from '../shared/types.js';
 import { DATA_DIR } from './fsStore.js';
 import { getAllData } from './store.js';
@@ -24,7 +24,8 @@ async function main() {
   const bundle: AppDataBundle = { ...(await getAllData()), imports: [], publishedAt: new Date().toISOString() };
   await fs.writeFile(path.join(OUT_DIR, 'data.json'), JSON.stringify(bundle));
 
-  const tabSlugs = Object.values(DIVISION_TAB_SLUGS);
+  // Former tab slugs too, so that links shared before tabs were merged keep answering 200
+  const tabSlugs = [...Object.values(DIVISION_TAB_SLUGS), ...Object.keys(LEGACY_DIVISION_TAB_SLUGS)];
   const pages = [
     '404.html',
     `${ABOUT_SLUG}.html`,

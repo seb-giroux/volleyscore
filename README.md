@@ -8,10 +8,13 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 - **Classement général** : Tableau complet (Rang, Équipe, Section, PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement), triable par colonne, avec démarcation visuelle de la zone de qualification et légende sous le tableau. Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent. Le bouton « PDF du RSEQ » ouvre le classement officiel affiché.
   - **Zone Finale régionale (Top N)** : N est le premier nombre de la règle « Finale régionale » du calendrier maître (ex. *8 premières équipes au classement* → Top 8; 8 par défaut).
   - **Section** (catégories à plusieurs sections) : section au dernier tournoi → section projetée au prochain. Le nombre d'équipes qui montent ou descendent vient de la règle « Semage saison » du calendrier (ex. *Progression-régression deux équipes* → 2); l'ordre dans la section est le rang préliminaire, corrigé par les finales de section. Avant le premier tournoi, ce sont les sections initiales du calendrier.
-- **Résultats des tournois** : sélecteur de tournoi (le plus récent par défaut), feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (option « Mon équipe seulement ») ou en grille matricielle RSEQ. Le bouton « PDF du RSEQ » ouvre la feuille de résultats officielle du tournoi.
-- **Horaire de la saison** : tous les tournois et le CRS (Championnat régional scolaire) en blocs dépliables (les tournois passés sont repliés, avec « Voir les résultats » dans l'en-tête; le prochain est identifié), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**, format de saison et sections initiales.
+- **Tournois** : une bande chronologique de tous les tournois de la saison et du CRS (Championnat régional scolaire), avec leur date et leur état (résultats disponibles, prochain, terminé, à venir). Par défaut : le tournoi du jour, sinon le dernier avec résultats, sinon le prochain.
+  - Tournoi joué : feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e) avec le pointage de chaque set, matchs préliminaires en cartes (option « Mon équipe seulement ») ou en grille matricielle RSEQ. Le bouton « PDF du RSEQ » ouvre la feuille de résultats officielle du tournoi.
+  - Tournoi à venir : date, délai, section projetée de l'équipe suivie (prochain tournoi), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
+  - **Format de la saison** (bloc repliable en bas de page) : formule de classement, finale régionale, semage et sections initiales.
 - **Préférences** (bouton en haut à droite, mémorisées dans le navigateur) : thème Clair, Sombre ou Système (par défaut), et ordre d'affichage des équipes — nom d'équipe en premier (ex. *Les Spartiates*, puis *Le Salésien*) ou nom d'école en premier (surnom s'il existe, ex. *Le Salé*, puis *Les Spartiates*). Les équipes dont le nom a été personnalisé gardent ce nom dans les deux modes.
-- **À propos** (onglet après « Horaire ») : auteurs, source des données (RSEQ), date de publication des données (site publié) et lien vers ce dépôt pour toute demande ou rétroaction (issues GitHub).
+- **À propos** (onglet après « Tournois ») : auteurs, source des données (RSEQ) et lien vers ce dépôt pour toute demande ou rétroaction (issues GitHub).
+- **Date de mise à jour** (pied de page, sur toutes les pages) : moment du dernier import de résultats ou de classement de la saison active (`dataUpdatedAt`, calculé par le serveur). Le site publié se rabat sur sa date de publication si aucun import n'a d'horodatage.
 - **Administration protégée par NIP** (onglet « Admin » après « À propos », ou directement via `/admin`; absente du site publié) :
   - Importation locale de fichiers PDF (**Calendrier maître**, **Classement général**, **Résultats de tournoi**) via extraction par coordonnées (`pdfjs-dist`) avec **écran de révision et correction manuelle** avant sauvegarde.
   - **Résultats et classements publiés sur le site RSEQ** : le bouton « Vérifier les nouveaux fichiers » liste toutes les feuilles de résultats et tous les classements de la saison à partir de la médiathèque WordPress du site RSEQ (/wp-json/wp/v2/media), y compris ceux retirés de la page volleyball. Chaque feuille de résultats (Resultats-{CODE}-{jour}-{mois}.pdf, ex. Resultats-AFD3-12-decembre.pdf) est associée à sa catégorie et à son tournoi du calendrier; chaque classement ({CODE}-Classement-apres-{N}e-tournoi.pdf, ex. BFD4-N1-Classement-apres-3e-tournoi.pdf) à sa catégorie et au numéro du tournoi — le nom du fichier l'emporte sur le titre du PDF, que le RSEQ oublie parfois de mettre à jour. Les nouveaux fichiers et les corrections (-1, -V2, publication plus récente) sont présélectionnés et s'importent en un clic, ou un par un avec révision. Si la médiathèque est inaccessible, les adresses sont déduites du calendrier (RSEQ_BASE_URL permet de changer de site régional).
@@ -19,11 +22,11 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - Sauvegarde locale en fichiers JSON dans le dossier `data/` (facile à lire et versionner avec Git).
   - **Saisons & versions** : plusieurs saisons conservées (une seule active), classements gardés pour chaque tournoi, et historique complet des versions avec restauration en un clic (voir [Données](#données-saisons-et-historique)).
 - **Liens partageables** : chaque onglet a sa propre URL (boutons Précédent/Suivant, rechargement et partage de lien) :
-  - `/{division}/equipe|classement|resultats|horaire?equipe={équipe}` — ex. `/benjamin-feminin-d3/resultats?equipe=c-mont-notre-dame`
-  - `/{division}/resultats?tournoi=AAAA-MM-JJ` — résultats d'un tournoi précis (par défaut : le plus récent); c'est le lien « Voir les résultats » de l'Horaire
+  - `/{division}/equipe|classement|tournois?equipe={équipe}` — ex. `/benjamin-feminin-d3/tournois?equipe=c-mont-notre-dame`
+  - `/{division}/tournois?tournoi=AAAA-MM-JJ` — un tournoi précis de la saison (joué ou à venir)
   - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importer un PDF »)
   - `/a-propos` — page « À propos »
-  - `/` redirige vers la dernière division/équipe suivie; une adresse incomplète (ex. `/resultats` ou `/benjamin-feminin-d3`) est complétée automatiquement.
+  - `/` redirige vers la dernière division/équipe suivie; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
 
 ## Démarrage rapide
 
@@ -48,8 +51,9 @@ src/                     # Frontend React 19 + Vite + Tailwind CSS 4
 ├── site.ts              # IS_STATIC_SITE, BASE_PATH
 ├── utils.ts             # Seuil de la finale régionale, sections projetées, contraste des couleurs
 ├── preferences.ts       # Thème et ordre des noms (localStorage)
-└── components/          # Une vue par onglet (DashboardView, StandingsView, ResultsView,
-                         # ScheduleView, AboutView, AdminView) + RseqImportPanel, DataManagementPanel…
+├── scrollers.ts         # Défilement horizontal (onglets, bande des tournois)
+└── components/          # Une vue par onglet (DashboardView, StandingsView, TournamentsView,
+                         # AboutView, AdminView) + ResultsView, RseqImportPanel, DataManagementPanel…
 server/                  # API Express 5 et scripts (exécutés avec tsx)
 ├── index.ts             # Routes /api/data et /api/admin/*, sert dist/ en production
 ├── store.ts             # Saisons, imports, équipes, écoles, migration de l'ancien format
@@ -125,7 +129,7 @@ gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=gh-pages" -f "sou
 
 Le site est ensuite accessible à `https://<utilisateur>.github.io/volleyscore/` (la première mise en ligne peut prendre quelques minutes).
 
-Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. La page « À propos » du site indique la date de publication. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
+Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. Le pied de page du site indique la date du dernier import. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
 
 - Aperçu local avant de publier : `npm run build:public`, puis `npm run preview:public` (http://localhost:4173/volleyscore/).
 - Le site est servi sous `/volleyscore/`. Pour un autre nom de dépôt ou un domaine personnalisé, définissez `VOLLEYSCORE_BASE_PATH` avant le build (PowerShell : `$env:VOLLEYSCORE_BASE_PATH = "/"`).

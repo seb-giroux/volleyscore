@@ -337,6 +337,14 @@ export async function getAllData(): Promise<AppDataBundle> {
     readSeason<TournamentResult>(season.id, 'tournaments'),
     readSeason<ImportRecord>(season.id, 'imports'),
   ]);
+  const dataUpdatedAt = [
+    ...tournaments.map((t) => t.importedAt),
+    ...standings.map((s) => s.updatedAt),
+    ...imports.map((i) => i.importedAt),
+  ].reduce<string | undefined>((latest, iso) => {
+    const time = Date.parse(iso);
+    return Number.isFinite(time) && (!latest || time > Date.parse(latest)) ? iso : latest;
+  }, undefined);
   return {
     config: { regionName: config.regionName, seasonId: season.id, seasonName: season.name },
     seasons: index.seasons,
@@ -346,6 +354,7 @@ export async function getAllData(): Promise<AppDataBundle> {
     standings,
     tournaments,
     imports,
+    dataUpdatedAt,
   };
 }
 
