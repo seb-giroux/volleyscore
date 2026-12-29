@@ -37,6 +37,8 @@ export function normalizeDivisionTitle(raw: string): {
   cleaned = cleaned
     .replace(/\bDivision\s*(\d+)\b/gi, 'D$1')
     .replace(/\bniveau\s*(\d+)\b/gi, 'Niveau $1')
+    // RSEQ results sheets abbreviate the level: "Cadet Féminin D4 N1"
+    .replace(/\b(D\d+)[\s-]*N(\d)\b/gi, '$1 Niveau $2')
     .replace(/\bf[ée]minin\b/gi, 'Féminin')
     .replace(/\bmasculin\b/gi, 'Masculin')
     .replace(/\batome\b/gi, 'Atome')

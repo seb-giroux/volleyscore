@@ -138,6 +138,9 @@ export interface TournamentResult {
   sections: TournamentSectionResult[];
   importedAt: string;
   sourceFile?: string;
+  /** Where the PDF was downloaded from (RSEQ website import) and when RSEQ published it. */
+  sourceUrl?: string;
+  sourceUploadedAt?: string;
 }
 
 export interface StandingRow {
@@ -181,6 +184,58 @@ export interface ImportRecord {
   divisionId?: string;
   summary: string;
   importedAt: string;
+  sourceUrl?: string;
+}
+
+/**
+ * Results PDF published on the RSEQ website.
+ * - new: no results stored yet for this tournament
+ * - update: results stored from another (older or manually uploaded) file
+ * - imported: this file is the one already imported
+ * - superseded: a newer file exists for the same tournament (correction)
+ * - unmatched: the file name could not be tied to a scheduled tournament
+ */
+export type RemoteResultStatus = 'new' | 'update' | 'imported' | 'superseded' | 'unmatched';
+
+export interface RemoteResultFile {
+  url: string;
+  fileName: string;
+  uploadedAt: string;
+  divisionCode: string;
+  divisionId?: string;
+  divisionName?: string;
+  date?: string;
+  tournamentNumber?: number;
+  tournamentId?: string;
+  status: RemoteResultStatus;
+  /** Source of the results currently stored for this tournament. */
+  currentSource?: string;
+}
+
+export interface RemoteMissingTournament {
+  divisionId: string;
+  divisionName: string;
+  date: string;
+  tournamentNumber?: number;
+}
+
+export interface RemoteResultsScan {
+  checkedAt: string;
+  /** media-api: full list from the WordPress media library; url-probe: URLs guessed from the calendar. */
+  method: 'media-api' | 'url-probe';
+  warnings: string[];
+  files: RemoteResultFile[];
+  /** Past tournaments of the calendar for which no results file was found. */
+  missing: RemoteMissingTournament[];
+}
+
+export interface RemoteImportOutcome {
+  url: string;
+  fileName: string;
+  ok: boolean;
+  summary?: string;
+  error?: string;
+  warnings: string[];
 }
 
 export interface AppConfig {

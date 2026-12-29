@@ -2,6 +2,8 @@ import type {
   AppDataBundle,
   ParsedPdfPayload,
   PublicConfig,
+  RemoteImportOutcome,
+  RemoteResultsScan,
   School,
   SeasonSummary,
   SnapshotInfo,
@@ -211,4 +213,18 @@ export function restoreVersionApi(
   id: string
 ): Promise<{ restored: SnapshotInfo; data: AppDataBundle; snapshots: SnapshotInfo[] }> {
   return adminRequest('POST', `/api/admin/history/${encodeURIComponent(id)}/restore`);
+}
+
+export function scanRseqResultsApi(): Promise<RemoteResultsScan> {
+  return adminRequest('GET', '/api/admin/rseq/results');
+}
+
+export function parseRseqResultApi(url: string): Promise<ParsedPdfPayload> {
+  return adminRequest('POST', '/api/admin/rseq/parse', { url });
+}
+
+export function importRseqResultsApi(
+  urls: string[]
+): Promise<{ outcomes: RemoteImportOutcome[]; data: AppDataBundle }> {
+  return adminRequest('POST', '/api/admin/rseq/import', { urls });
 }

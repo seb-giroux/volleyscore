@@ -16,6 +16,7 @@ import type {
 } from '../shared/types.js';
 import {
   normalizeDivisionTitle,
+  normalizeKey,
   parseFrenchDate,
   parseFrenchNumber,
   slugify,
@@ -594,6 +595,152 @@ function parseStandingsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPay
   };
 }
 
+interface TextChunk {
+  text: string;
+  x: number;
+  endX: number;
+  y: number;
+}
+
+const SEED_PREFIX = /^([1-4])\s*(?:er|re|e)?\s*:\s*/i;
+
+function matchSectionTeamName(name: string, teams: SectionTeamStanding[]): string {
+  const normalize = (s: string) => normalizeKey(s.replace(/-/g, ' '));
+  const key = normalize(name);
+  if (!key) return name;
+  const exact = teams.find((t) => normalize(t.teamName) === key);
+  if (exact) return exact.teamName;
+  const contained = teams.filter((t) => {
+    const tk = normalize(t.teamName);
+    return tk.includes(key) || key.includes(tk);
+  });
+  if (contained.length === 1) return contained[0].teamName;
+  const tokens = new Set(key.split(' ').filter((w) => w.length > 2));
+  let best: { name: string; score: number } | undefined;
+  let tie = false;
+  for (const t of teams) {
+    const score = normalize(t.teamName)
+      .split(' ')
+      .filter((w) => tokens.has(w)).length;
+    if (score === 0) continue;
+    if (!best || score > best.score) {
+      best = { name: t.teamName, score };
+      tie = false;
+    } else if (score === best.score) {
+      tie = true;
+    }
+  }
+  return best && !tie ? best.name : name;
+}
+
+/**
+ * Finals boxes come in several layouts: "1er : Team" / "2e : Team" labels, a bare "1e:" label
+ * followed by the name, or no seed label at all. Each box is a team name on top, a row of set
+ * scores, a "1er set 2e set 3e set" label row, another row of scores and the second team name.
+ */
+function parseSectionFinals(
+  items: PdfTextItem[],
+  sectionName: string,
+  sectionTeams: SectionTeamStanding[]
+): FinalMatchResult[] {
+  const rows = groupItemsIntoRows(items, 4);
+  const labelRowYs = rows.filter((r) => /\bset\b/i.test(r.text)).map((r) => r.y);
+  const isLabelRow = (y: number) => labelRowYs.some((ly) => Math.abs(ly - y) <= 4);
+
+  const chunks: TextChunk[] = [];
+  for (const r of rows) {
+    const sorted = [...r.items].sort((a, b) => a.x - b.x);
+    let current: TextChunk | undefined;
+    for (const it of sorted) {
+      if (current && it.x - current.endX < 30) {
+        current.text = `${current.text} ${it.str}`;
+        current.endX = it.x + it.width;
+      } else {
+        if (current) chunks.push(current);
+        current = { text: it.str, x: it.x, endX: it.x + it.width, y: r.y };
+      }
+    }
+    if (current) chunks.push(current);
+  }
+
+  const nameChunks = chunks
+    .map((c) => ({ ...c, text: c.text.replace(/\s+/g, ' ').trim() }))
+    .filter((c) => /[A-Za-zÀ-ÿ]{3,}/.test(c.text) && !/\bset\b/i.test(c.text) && !isLabelRow(c.y))
+    .sort((a, b) => a.y - b.y || a.x - b.x);
+
+  const used = new Set<TextChunk>();
+  const boxes: { top: TextChunk; bottom: TextChunk }[] = [];
+  for (const top of nameChunks) {
+    if (used.has(top)) continue;
+    const bottom = nameChunks
+      .filter((c) => !used.has(c) && c !== top && c.y - top.y > 20 && c.y - top.y < 90 && Math.abs(c.x - top.x) < 40)
+      .sort((a, b) => a.y - b.y)[0];
+    if (!bottom) continue;
+    used.add(top);
+    used.add(bottom);
+    boxes.push({ top, bottom });
+  }
+  boxes.sort((a, b) => a.top.y - b.top.y || a.top.x - b.top.x);
+
+  const scoreItems = items.filter((it) => /^\d+$/.test(it.str) && !isLabelRow(it.y));
+
+  const finals: FinalMatchResult[] = boxes.map((box, idx) => {
+    const { top, bottom } = box;
+    const minX = Math.min(top.x, bottom.x) - 15;
+    const nextBox = boxes
+      .filter((b) => b !== box && Math.abs(b.top.y - top.y) < 20 && b.top.x > top.x)
+      .sort((a, b) => a.top.x - b.top.x)[0];
+    const maxX = nextBox ? Math.min(nextBox.top.x, nextBox.bottom.x) - 10 : minX + 230;
+    const midY = (top.y + bottom.y) / 2;
+    const inBox = scoreItems.filter((it) => it.x >= minX && it.x <= maxX && it.y > top.y + 3 && it.y < bottom.y - 3);
+    const topScores = inBox.filter((it) => it.y < midY).sort((a, b) => a.x - b.x);
+    const bottomScores = inBox.filter((it) => it.y > midY).sort((a, b) => a.x - b.x);
+
+    const sets: SetScore[] = [];
+    for (const ts of topScores) {
+      const bs = bottomScores.find((b) => Math.abs(b.x - ts.x) <= 18);
+      if (bs) sets.push({ a: Number(ts.str), b: Number(bs.str) });
+    }
+    let setsA = 0;
+    let setsB = 0;
+    for (const s of sets) {
+      if (s.a > s.b) setsA++;
+      else if (s.b > s.a) setsB++;
+    }
+
+    const topSeed = top.text.match(SEED_PREFIX)?.[1];
+    const bottomSeed = bottom.text.match(SEED_PREFIX)?.[1];
+    const isThirdPlace =
+      topSeed || bottomSeed ? Number(topSeed ?? bottomSeed) >= 3 : idx % 2 === 1;
+    const teamAName = top.text.replace(SEED_PREFIX, '').trim();
+    const teamBName = bottom.text.replace(SEED_PREFIX, '').trim();
+
+    return {
+      id: `${sectionName}-final-${isThirdPlace ? '3-4' : '1-2'}${idx >= 2 ? `-${idx}` : ''}`,
+      label: isThirdPlace ? 'Finale 3e–4e place' : 'Finale 1re–2e place',
+      teamASeedLabel: isThirdPlace ? '3e' : '1er',
+      teamBSeedLabel: isThirdPlace ? '4e' : '2e',
+      teamAName: matchSectionTeamName(teamAName, sectionTeams),
+      teamBName: matchSectionTeamName(teamBName, sectionTeams),
+      sets,
+      winnerSide: setsA > setsB ? 'A' : setsB > setsA ? 'B' : undefined,
+    };
+  });
+
+  // Every team plays exactly one final: a single unrecognised name (nickname, typo) must be
+  // the only team not referenced yet.
+  const known = new Set(sectionTeams.map((t) => t.teamName));
+  const referenced = new Set(finals.flatMap((f) => [f.teamAName, f.teamBName]).filter((n) => known.has(n)));
+  const unused = sectionTeams.filter((t) => !referenced.has(t.teamName));
+  const unresolved = finals.flatMap((f) =>
+    (['teamAName', 'teamBName'] as const).filter((k) => !known.has(f[k])).map((k) => ({ f, k }))
+  );
+  if (unresolved.length === 1 && unused.length === 1) {
+    unresolved[0].f[unresolved[0].k] = unused[0].teamName;
+  }
+  return finals;
+}
+
 function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
   const warnings: string[] = [];
   let divisionName = '';
@@ -673,10 +820,13 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
       (it) => it.y > headerY + 5 && it.y < matrixBottomY
     );
 
-    // Identify team rows by slot numbers on far left (x < 75)
-    const slotRowItems = matrixItems
-      .filter((it) => it.x < 75 && /^[1-6]$/.test(it.str))
+    // Identify team rows by slot numbers on the far left (x ≈ 42 portrait, ≈ 75 landscape)
+    const slotCandidates = matrixItems
+      .filter((it) => it.x < matrixStartX - 20 && /^[1-6]$/.test(it.str))
       .sort((a, b) => a.y - b.y);
+    // Stop at the first large vertical gap: anything below belongs to the finals boxes
+    const gapIdx = slotCandidates.findIndex((it, idx) => idx > 0 && it.y - slotCandidates[idx - 1].y > 45);
+    const slotRowItems = gapIdx > 0 ? slotCandidates.slice(0, gapIdx) : slotCandidates;
 
     const findNearX = (rowItems: PdfTextItem[], targetX: number, tol = 22): string => {
       let best: { str: string; dist: number } | undefined;
@@ -698,6 +848,8 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
     const ethX = (ethHeader?.x ?? sgHeader.x + 230) + (ethHeader?.width ?? 30) / 2;
     const rangX = rangHeader.x + rangHeader.width / 2;
 
+    // SG/SP are sometimes swapped, so the stats block starts at whichever comes first
+    const statsStartX = Math.min(sgHeader.x, spHeader?.x ?? Infinity);
     const sectionTeams: SectionTeamStanding[] = [];
     const teamRowYs = new Map<number, number>();
 
@@ -712,7 +864,7 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
         .sort((a, b) => a.x - b.x);
       const teamName = nameParts.map((i) => i.str).join(' ').trim();
 
-      const statsItems = sameRow.filter((it) => it.x >= sgHeader.x - 15);
+      const statsItems = sameRow.filter((it) => it.x >= statsStartX - 15);
       sectionTeams.push({
         slot,
         teamName: teamName || `Équipe ${slot}`,
@@ -728,44 +880,77 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
 
     // Extract round-robin matches from upper triangle (slot i < slot j)
     const matches: MatchResult[] = [];
-    const halfCol = colSpacing / 2;
 
+    const scoreItems = matrixItems.filter(
+      (it) => /^\d+$/.test(it.str) && it.x + it.width / 2 >= matrixStartX && it.x < statsStartX - 15
+    );
+    // Usual layout: set 1 ~5px above the team row, set 2 ~5px below. Some sheets print set 1
+    // on the team row itself and set 2 ~10px below.
+    const setsOnTeamRow = [...teamRowYs.values()].some((y) =>
+      scoreItems.some((it) => Math.abs(it.y - y) <= 2.5)
+    );
+    const [set1Min, set1Max] = setsOnTeamRow ? [-2.5, 2.5] : [-12, -2.5];
+
+    // Each cell holds two scores side by side. Cells are not always centred on their column
+    // header, so find the horizontal offset that puts the most score pairs inside cells.
+    const halfCol = colSpacing / 2;
+    const cellCx = (it: PdfTextItem) => it.x + it.width / 2;
+    const rowYs = [...new Set(scoreItems.map((it) => Math.round(it.y)))];
+    let cellOffset = 0;
+    let bestFit = -1;
+    for (let off = -Math.floor(halfCol); off <= Math.floor(halfCol); off++) {
+      let fit = 0;
+      for (const ry of rowYs) {
+        const rowItems = scoreItems.filter((it) => Math.round(it.y) === ry);
+        for (const h of slotHeaders) {
+          const n = rowItems.filter((it) => Math.abs(cellCx(it) - (h.cx + off)) < halfCol).length;
+          if (n === 2) fit++;
+        }
+      }
+      if (fit > bestFit || (fit === bestFit && Math.abs(off) < Math.abs(cellOffset))) {
+        bestFit = fit;
+        cellOffset = off;
+      }
+    }
+
+    const cellsBySlot = (rowScores: PdfTextItem[]): Map<number, SetScore> => {
+      const cells = new Map<number, SetScore>();
+      for (const h of slotHeaders) {
+        const center = h.cx + cellOffset;
+        const inCell = rowScores
+          .filter((it) => Math.abs(cellCx(it) - center) < halfCol)
+          .sort((a, b) => a.x - b.x);
+        if (inCell.length >= 2) {
+          cells.set(h.slot, { a: Number(inCell[0].str), b: Number(inCell[1].str) });
+        } else if (inCell.length === 1) {
+          // A blank score next to a filled one is a 0 (typically a forfeit)
+          const value = Number(inCell[0].str);
+          cells.set(h.slot, cellCx(inCell[0]) < center ? { a: value, b: 0 } : { a: 0, b: value });
+        }
+      }
+      return cells;
+    };
     for (let i = 0; i < sectionTeams.length; i++) {
       const teamA = sectionTeams[i];
       const yA = teamRowYs.get(teamA.slot);
       if (yA === undefined) continue;
 
-      // Set 1 scores sit above yA (~7px above), Set 2 scores sit below yA (~7.5px below)
-      const set1Items = matrixItems.filter(
-        (it) => it.y >= yA - 12 && it.y <= yA - 2.5 && /^\d+$/.test(it.str)
-      );
-      const set2Items = matrixItems.filter(
-        (it) => it.y >= yA + 2.5 && it.y <= yA + 13 && /^\d+$/.test(it.str)
-      );
+      // Pick the closest score line on each side: on tight layouts the next team's set 1
+      // line can sit within reach of this team's set 2 line.
+      const closestLine = (min: number, max: number) =>
+        rowYs
+          .filter((ry) => ry - yA >= min && ry - yA <= max)
+          .sort((a, b) => Math.abs(a - yA) - Math.abs(b - yA))[0];
+      const lineItems = (ry: number | undefined) =>
+        ry === undefined ? [] : scoreItems.filter((it) => Math.round(it.y) === ry);
+      const set1Cells = cellsBySlot(lineItems(closestLine(set1Min, set1Max)));
+      const set2Cells = cellsBySlot(lineItems(closestLine(2.6, 13)));
 
       for (let j = i + 1; j < sectionTeams.length; j++) {
         const teamB = sectionTeams[j];
-        const colHeader = slotHeaders.find((h) => h.slot === teamB.slot);
-        if (!colHeader) continue;
-
-        const colMin = colHeader.cx - halfCol + 1;
-        const colMax = colHeader.cx + halfCol - 1;
-
-        const sets: SetScore[] = [];
-        for (const rowScores of [set1Items, set2Items]) {
-          const cellScores = rowScores
-            .filter((it) => {
-              const cx = it.x + it.width / 2;
-              return cx >= colMin && cx <= colMax;
-            })
-            .sort((a, b) => a.x - b.x);
-          if (cellScores.length >= 2) {
-            sets.push({
-              a: Number(cellScores[0].str),
-              b: Number(cellScores[1].str),
-            });
-          }
-        }
+        const sets = [set1Cells.get(teamB.slot), set2Cells.get(teamB.slot)].filter(
+          (s): s is SetScore => s !== undefined
+        );
 
         if (sets.length > 0) {
           matches.push({
@@ -779,86 +964,36 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
         }
       }
     }
-
-    // Parse Section Finals boxes (below matrix, above 6.2 rules)
-    const finals: FinalMatchResult[] = [];
-    const finalsBottomY = rulesLabel ? rulesLabel.y - 4 : page.height;
-    const finalsItems = page.items.filter(
-      (it) => it.y >= matrixBottomY && it.y < finalsBottomY
-    );
-
-    const parseFinalBox = (
-      topRegex: RegExp,
-      bottomRegex: RegExp,
-      label: string,
-      topSeedLabel: string,
-      bottomSeedLabel: string,
-      idSuffix: string
-    ) => {
-      const topItem = finalsItems.find((it) => topRegex.test(it.str));
-      const botItem = finalsItems.find((it) => bottomRegex.test(it.str));
-      if (!topItem || !botItem) return;
-
-      const teamAName = topItem.str.replace(topRegex, '').trim();
-      const teamBName = botItem.str.replace(bottomRegex, '').trim();
-
-      // Determine horizontal box bounds around topItem
-      const boxMinX = topItem.x - 10;
-      const boxMaxX = topItem.x + 215;
-
-      const midY = (topItem.y + botItem.y) / 2;
-      const topScores = finalsItems
-        .filter(
-          (it) =>
-            it.x >= boxMinX &&
-            it.x <= boxMaxX &&
-            it.y > topItem.y + 3 &&
-            it.y < midY - 4 &&
-            /^\d+$/.test(it.str)
-        )
-        .sort((a, b) => a.x - b.x);
-
-      const botScores = finalsItems
-        .filter(
-          (it) =>
-            it.x >= boxMinX &&
-            it.x <= boxMaxX &&
-            it.y > midY + 4 &&
-            it.y < botItem.y - 3 &&
-            /^\d+$/.test(it.str)
-        )
-        .sort((a, b) => a.x - b.x);
-
-      const sets: SetScore[] = [];
-      for (const ts of topScores) {
-        const matchBot = botScores.find((bs) => Math.abs(bs.x - ts.x) <= 18);
-        if (matchBot) {
-          sets.push({ a: Number(ts.str), b: Number(matchBot.str) });
+    // Some sheets have the SG/SP header labels inverted; trust the match grid in that case
+    const setTotals = sectionTeams.map((t) => {
+      let won = 0;
+      let lost = 0;
+      for (const m of matches) {
+        for (const s of m.sets) {
+          if (m.teamASlot === t.slot) s.a > s.b ? won++ : lost++;
+          else if (m.teamBSlot === t.slot) s.b > s.a ? won++ : lost++;
         }
       }
-
-      let setsA = 0;
-      let setsB = 0;
-      for (const s of sets) {
-        if (s.a > s.b) setsA++;
-        else if (s.b > s.a) setsB++;
-      }
-
-      finals.push({
-        id: `${sectionName}-final-${idSuffix}`,
-        label,
-        teamASeedLabel: topSeedLabel,
-        teamBSeedLabel: bottomSeedLabel,
-        teamAName,
-        teamBName,
-        sets,
-        winnerSide: setsA > setsB ? 'A' : setsB > setsA ? 'B' : undefined,
-      });
-    };
-
-    parseFinalBox(/^1er\s*:\s*/i, /^2e\s*:\s*/i, 'Finale 1re–2e place', '1er', '2e', '1-2');
-    parseFinalBox(/^3e\s*:\s*/i, /^4e\s*:\s*/i, 'Finale 3e–4e place', '3e', '4e', '3-4');
-
+      return { won, lost };
+    });
+    const labelsSwapped =
+      matches.length > 0 &&
+      sectionTeams.some((t) => t.setsWon !== t.setsLost) &&
+      sectionTeams.every(
+        (t, idx) => t.setsWon === setTotals[idx].lost && t.setsLost === setTotals[idx].won
+      );
+    if (labelsSwapped) {
+      for (const t of sectionTeams) [t.setsWon, t.setsLost] = [t.setsLost, t.setsWon];
+      warnings.push(`Section ${sectionName} : colonnes SG/SP inversées dans le PDF, corrigées.`);
+    }
+    const lastTeamY = teamRowYs.size > 0 ? Math.max(...teamRowYs.values()) : headerY;
+    const finals = parseSectionFinals(
+      page.items.filter(
+        (it) => it.y > lastTeamY + 14 && it.y < (rulesLabel ? rulesLabel.y - 4 : page.height)
+      ),
+      sectionName,
+      sectionTeams
+    );
     sections.push({
       sectionName,
       teams: sectionTeams,
@@ -873,6 +1008,8 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
     divisionName = norm.name;
     warnings.push('Catégorie non trouvée dans le texte, déduite du nom de fichier.');
   }
+
+  sections.sort((a, b) => a.sectionName.localeCompare(b.sectionName, 'fr'));
 
   const tournament: TournamentResult = {
     id: `${divisionId}__${isoDate || slugify(dateLabel || fileName)}`,

@@ -27,15 +27,19 @@ import {
   getTeams,
   getTournaments,
   importPayload,
+  importRseqResults,
   mergeTeams,
+  parseRemoteResults,
   renameSeason,
   restoreVersion,
   saveConfig,
   saveSchools,
   saveTeams,
   saveTournaments,
+  scanRseqResults,
   UserError,
 } from './store.js';
+import { assertRseqUploadUrl } from './rseqSource.js';
 
 const PORT = Number(process.env.PORT || 3001);
 const app = express();
@@ -190,6 +194,53 @@ app.post('/api/admin/commit-import', requireAdmin, async (req, res) => {
           ? `Erreur lors de la sauvegarde : ${err.message}`
           : 'Erreur lors de la sauvegarde.',
     });
+  }
+});
+
+// --- Admin RSEQ website import (results PDFs) ---
+
+const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
+
+app.get('/api/admin/rseq/results', requireAdmin, async (_req, res) => {
+  try {
+    res.json(await scanRseqResults());
+  } catch (err) {
+    console.error('RSEQ scan error:', err);
+    res.status(502).json({ error: `Vérification du site RSEQ impossible : ${errorMessage(err)}` });
+  }
+});
+
+/** Downloads and parses one file for review in the import panel (nothing is saved). */
+app.post('/api/admin/rseq/parse', requireAdmin, async (req, res) => {
+  try {
+    const url = assertRseqUploadUrl(req.body?.url);
+    const file = (await scanRseqResults()).files.find((f) => f.url === url);
+    const fileName = file?.fileName ?? decodeURIComponent(url.split('/').pop() ?? url);
+    res.json(await parseRemoteResults(file ?? { url, fileName, uploadedAt: new Date().toISOString() }));
+  } catch (err) {
+    console.error('RSEQ parse error:', err);
+    res.status(err instanceof UserError ? 400 : 502).json({ error: errorMessage(err) });
+  }
+});
+
+app.post('/api/admin/rseq/import', requireAdmin, async (req, res) => {
+  try {
+    const urls: unknown = req.body?.urls;
+    if (!Array.isArray(urls) || urls.length === 0) {
+      res.status(400).json({ error: 'Aucun fichier sélectionné.' });
+      return;
+    }
+    let checked: string[];
+    try {
+      checked = urls.map((u) => assertRseqUploadUrl(u));
+    } catch (err) {
+      res.status(400).json({ error: errorMessage(err) });
+      return;
+    }
+    const outcomes = await importRseqResults([...new Set(checked)]);
+    res.json({ outcomes, data: await getAllData() });
+  } catch (err) {
+    sendError(res, err, "Erreur lors de l'import des résultats RSEQ.");
   }
 });
 

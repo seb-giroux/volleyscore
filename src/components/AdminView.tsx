@@ -38,6 +38,7 @@ import {
 } from '../api.js';
 import { TeamBadge } from './TeamBadge.js';
 import { DataManagementPanel } from './DataManagementPanel.js';
+import { RseqResultsPanel } from './RseqResultsPanel.js';
 
 interface AdminViewProps {
   data: AppDataBundle;
@@ -414,9 +415,22 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
             </div>
           </div>
 
-          {/* Interactive Review & Edit Screen */}
-          {draft && (
-            <div className="rounded-3xl border-2 border-sky-300 bg-white p-6 shadow-md space-y-5">
+          <RseqResultsPanel
+            data={data}
+            onDataChange={onDataChange}
+            notify={notify}
+            onReview={(payload) => {
+              setDraft(payload);
+              notify('success', `Fichier « ${payload.fileName} » analysé. Vérifiez les données avant de sauvegarder.`);
+              window.setTimeout(
+                () => document.getElementById('import-draft')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+                50
+              );
+            }}
+          />
+
+          {/* Interactive Review & Edit Screen */}          {draft && (
+            <div id="import-draft" className="rounded-3xl border-2 border-sky-300 bg-white p-6 shadow-md space-y-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -1237,7 +1251,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               return (
                 <div
                   key={s.id}
-                  className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">

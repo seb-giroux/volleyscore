@@ -7,6 +7,9 @@ import type {
   DivisionStandings,
   ImportRecord,
   ParsedPdfPayload,
+  RemoteImportOutcome,
+  RemoteResultFile,
+  RemoteResultsScan,
   School,
   SeasonInfo,
   SeasonSummary,
@@ -24,6 +27,8 @@ import {
 import { DEFAULT_SCHOOLS } from './defaultSchools.js';
 import { DATA_DIR, fileExists, readJson, writeFileAtomic, writeJson } from './fsStore.js';
 import { applySnapshot, withMutation } from './history.js';
+import { parsePdfBuffer } from './pdfParsers.js';
+import { downloadPdf, scanRemoteResults } from './rseqSource.js';
 
 /** Validation problem to report to the admin (HTTP 400) rather than as a server failure. */
 export class UserError extends Error {}
@@ -33,7 +38,10 @@ const SCHOOLS_FILE = path.join(DATA_DIR, 'schools.json');
 const SEASONS_DIR = path.join(DATA_DIR, 'seasons');
 const SEASONS_INDEX_FILE = path.join(SEASONS_DIR, 'index.json');
 
-/** Data owned by a season, stored in data/seasons/<seasonId>/<key>.json. Schools are shared by all seasons. */
+/**
+ * Data owned by a season, stored in data/seasons/<seasonId>/<key>.json — except tournaments, stored
+ * one file per tournament in data/seasons/<seasonId>/tournaments/. Schools are shared by all seasons.
+ */
 const SEASON_FILE_KEYS = ['divisions', 'teams', 'standings', 'tournaments', 'imports'] as const;
 type SeasonFileKey = (typeof SEASON_FILE_KEYS)[number];
 
@@ -67,11 +75,62 @@ function seasonFile(seasonId: string, key: SeasonFileKey): string {
   return path.join(SEASONS_DIR, seasonId, `${key}.json`);
 }
 
+/**
+ * Tournament results are stored one file per tournament (data/seasons/<id>/tournaments/<tournamentId>.json):
+ * a season holds 100+ tournaments, and an import or correction should only touch (and version) its own file.
+ */
+function tournamentsDir(seasonId: string): string {
+  return path.join(SEASONS_DIR, seasonId, 'tournaments');
+}
+
+function tournamentFileName(id: string): string {
+  return `${id.replace(/[^A-Za-z0-9_-]+/g, '-')}.json`;
+}
+
+async function readTournamentFiles(seasonId: string): Promise<TournamentResult[]> {
+  const dir = tournamentsDir(seasonId);
+  let names: string[];
+  try {
+    names = (await fs.readdir(dir)).filter((n) => n.endsWith('.json'));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw err;
+  }
+  const list = await Promise.all(
+    names.map((n) => readJson<TournamentResult | null>(path.join(dir, n), null))
+  );
+  return list
+    .filter((t): t is TournamentResult => t !== null)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+}
+
+/** Writes only the tournaments whose content changed and removes the files of deleted ones. */
+async function writeTournamentFiles(seasonId: string, tournaments: TournamentResult[]): Promise<void> {
+  const dir = tournamentsDir(seasonId);
+  const wanted = new Map(tournaments.map((t) => [tournamentFileName(t.id), `${JSON.stringify(t, null, 2)}\n`]));
+  let existing: string[] = [];
+  try {
+    existing = (await fs.readdir(dir)).filter((n) => n.endsWith('.json'));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+  }
+  for (const name of existing) {
+    if (!wanted.has(name)) await fs.rm(path.join(dir, name), { force: true });
+  }
+  for (const [name, content] of wanted) {
+    const file = path.join(dir, name);
+    if (existing.includes(name) && (await fs.readFile(file, 'utf-8')) === content) continue;
+    await writeFileAtomic(file, content);
+  }
+}
+
 function readSeason<T>(seasonId: string, key: SeasonFileKey): Promise<T[]> {
+  if (key === 'tournaments') return readTournamentFiles(seasonId) as Promise<T[]>;
   return readJson<T[]>(seasonFile(seasonId, key), []);
 }
 
 function writeSeason<T>(seasonId: string, key: SeasonFileKey, data: T[]): Promise<void> {
+  if (key === 'tournaments') return writeTournamentFiles(seasonId, data as TournamentResult[]);
   return writeJson(seasonFile(seasonId, key), data);
 }
 
@@ -161,7 +220,18 @@ async function ensureLayout(): Promise<string | undefined> {
 
   const index = await readSeasonsIndex();
   for (const season of index.seasons) {
+    // Before one file per tournament, a season kept all its results in tournaments.json
+    const legacyTournaments = seasonFile(season.id, 'tournaments');
+    if (await fileExists(legacyTournaments)) {
+      const legacy = await readJson<TournamentResult[]>(legacyTournaments, []);
+      const current = await readTournamentFiles(season.id);
+      const ids = new Set(legacy.map((t) => t.id));
+      await writeTournamentFiles(season.id, [...legacy, ...current.filter((t) => !ids.has(t.id))]);
+      await fs.rm(legacyTournaments);
+      actions.push(`résultats répartis en un fichier par tournoi (${season.name})`);
+    }
     for (const key of SEASON_FILE_KEYS) {
+      if (key === 'tournaments') continue;
       if (!(await fileExists(seasonFile(season.id, key)))) await writeSeason(season.id, key, []);
     }
     const [divisions, tournaments] = await Promise.all([
@@ -596,9 +666,10 @@ async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
           teamBName: m.teamBName || resolveTeam(tB, scB).name,
         };
       });
+      const byName = new Map(sec.teams.map((st) => [st.teamName, slotToTeam.get(st.slot)]));
       const resolvedFinals = sec.finals.map((f) => {
-        const tA = ensureTeamInList(tr.divisionId, f.teamAName, teams, schools);
-        const tB = ensureTeamInList(tr.divisionId, f.teamBName, teams, schools);
+        const tA = byName.get(f.teamAName) ?? ensureTeamInList(tr.divisionId, f.teamAName, teams, schools);
+        const tB = byName.get(f.teamBName) ?? ensureTeamInList(tr.divisionId, f.teamBName, teams, schools);
         let setsA = 0;
         let setsB = 0;
         for (const s of f.sets) {
@@ -637,17 +708,101 @@ async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
   }
 
   const importRecord: ImportRecord = {
-    id: `imp-${Date.now()}`,
+    id: `imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     type: payload.type,
     fileName: payload.fileName,
     divisionId: divisionIdForLog,
     summary,
     importedAt: new Date().toISOString(),
   };
+  if (payload.type === 'results' && payload.tournament.sourceUrl) importRecord.sourceUrl = payload.tournament.sourceUrl;
   imports.unshift(importRecord);
   await writeSeason(seasonId, 'imports', imports.slice(0, MAX_IMPORT_RECORDS));
 
   return { summary, importRecord };
+}
+
+/** Compares the results PDFs published on the RSEQ website with the stored tournaments. */
+export async function scanRseqResults(): Promise<RemoteResultsScan> {
+  const seasonId = (await getActiveSeason()).id;
+  const [divisions, tournaments] = await Promise.all([
+    readSeason<Division>(seasonId, 'divisions'),
+    readSeason<TournamentResult>(seasonId, 'tournaments'),
+  ]);
+  return scanRemoteResults(divisions, tournaments);
+}
+
+/** Downloads and parses a results PDF from the RSEQ website, tagging it with its origin. */
+export async function parseRemoteResults(
+  file: Pick<RemoteResultFile, 'url' | 'fileName' | 'uploadedAt' | 'divisionId' | 'date'>
+): Promise<ParsedPdfPayload> {
+  const payload = await parsePdfBuffer(await downloadPdf(file.url), file.fileName, 'results');
+  if (payload.type !== 'results') throw new UserError(`${file.fileName} n'est pas une feuille de résultats.`);
+  const t = payload.tournament;
+  if (!t.date && file.date && t.divisionId === file.divisionId) {
+    t.date = file.date;
+    t.id = `${t.divisionId}__${file.date}`;
+    payload.warnings.push('Date absente du PDF, déduite du nom du fichier.');
+  } else if (file.divisionId && file.date && t.id !== `${file.divisionId}__${file.date}`) {
+    payload.warnings.push(
+      `Le PDF indique ${t.divisionName || '?'} du ${t.date || '?'}, alors que le nom du fichier correspond à ${file.divisionId} du ${file.date}.`
+    );
+  }
+  if (t.sections.every((s) => s.teams.length === 0)) {
+    throw new UserError(`Aucune équipe trouvée dans ${file.fileName}.`);
+  }
+  t.sourceFile = file.fileName;
+  t.sourceUrl = file.url;
+  t.sourceUploadedAt = file.uploadedAt;
+  return payload;
+}
+
+/**
+ * Imports several RSEQ results files at once. Files are downloaded and parsed first; the ones that
+ * parsed correctly are then saved as a single versioned change.
+ */
+export async function importRseqResults(urls: string[]): Promise<RemoteImportOutcome[]> {
+  const scan = await scanRseqResults();
+  const outcomes: RemoteImportOutcome[] = [];
+  const ready: Array<{ outcome: RemoteImportOutcome; payload: ParsedPdfPayload }> = [];
+  for (const url of urls) {
+    const file = scan.files.find((f) => f.url === url);
+    const fileName = file?.fileName ?? decodeURIComponent(url.split('/').pop() ?? url);
+    const outcome: RemoteImportOutcome = { url, fileName, ok: false, warnings: [] };
+    outcomes.push(outcome);
+    try {
+      const payload = await parseRemoteResults(
+        file ?? { url, fileName, uploadedAt: new Date().toISOString() }
+      );
+      outcome.warnings = payload.warnings;
+      ready.push({ outcome, payload });
+    } catch (err) {
+      outcome.error = err instanceof Error ? err.message : String(err);
+    }
+  }
+  if (ready.length === 0) return outcomes;
+
+  await withMutation(
+    {
+      label: `Import des résultats RSEQ (${ready.length} fichier${ready.length > 1 ? 's' : ''})`,
+      detail: ready.map((r) => r.outcome.fileName).join(', '),
+    },
+    'import',
+    async () => {
+      // Oldest first so that a correction (newer upload) wins over the original
+      ready.sort((a, b) =>
+        String((a.payload.type === 'results' && a.payload.tournament.sourceUploadedAt) || '').localeCompare(
+          String((b.payload.type === 'results' && b.payload.tournament.sourceUploadedAt) || '')
+        )
+      );
+      for (const { outcome, payload } of ready) {
+        const { summary } = await commitParsedPayload(payload);
+        outcome.ok = true;
+        outcome.summary = summary;
+      }
+    }
+  );
+  return outcomes;
 }
 
 export async function mergeTeams(

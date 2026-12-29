@@ -122,7 +122,9 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
   const describeFile = (relPath: string) => {
     if (relPath === 'schools.json') return 'Écoles';
     if (relPath === 'seasons/index.json') return 'Liste des saisons';
-    const seasonFile = relPath.match(/^seasons\/([^/]+)\/([^/]+)\.json$/);
+    // One file per tournament: seasons/<id>/tournaments/<tournamentId>.json
+    const seasonFile =
+      relPath.match(/^seasons\/([^/]+)\/([^/]+)\.json$/) ?? relPath.match(/^seasons\/([^/]+)\/(tournaments)\/[^/]+\.json$/);
     if (seasonFile) {
       const [, seasonId, base] = seasonFile;
       return `${FILE_LABELS[base] ?? base} (${seasonNames.get(seasonId) ?? seasonId})`;
@@ -493,7 +495,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
               const kind = KIND_META[snapshot.kind] ?? KIND_META.system;
               const isCurrent = snapshot.id === latest.id && !hasUnrecordedChanges;
               const stats = snapshot.stats;
-              const files = snapshot.changedFiles.map(describeFile);
+              const files = [...new Set(snapshot.changedFiles.map(describeFile))];
               return (
                 <div
                   key={snapshot.id}

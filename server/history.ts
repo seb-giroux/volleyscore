@@ -134,7 +134,9 @@ function computeStats(contents: Map<string, Buffer>): SnapshotStats {
     schools: count('schools.json'),
     divisions: count(`${prefix}divisions.json`),
     teams: count(`${prefix}teams.json`),
-    tournaments: count(`${prefix}tournaments.json`),
+    tournaments:
+      count(`${prefix}tournaments.json`) +
+      [...contents.keys()].filter((k) => k.startsWith(`${prefix}tournaments/`) && k.endsWith('.json')).length,
     standings: count(`${prefix}standings.json`),
   };
 }

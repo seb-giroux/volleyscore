@@ -10,6 +10,7 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 - **Horaire des prochains tournois** : Calendrier complet de la saison et du CRS (Championnat régional scolaire), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
 - **Administration protégée par NIP** (accessible par le petit cadenas au bas de la page, ou directement via `/admin`) :
   - Importation locale de fichiers PDF (**Calendrier maître**, **Classement général**, **Résultats de tournoi**) via extraction par coordonnées (`pdfjs-dist`) avec **écran de révision et correction manuelle** avant sauvegarde.
+  - **Résultats publiés sur le site RSEQ** : le bouton « Vérifier les nouveaux fichiers » liste toutes les feuilles de résultats de la saison à partir de la médiathèque WordPress du site RSEQ (/wp-json/wp/v2/media), y compris celles retirées de la page volleyball. Chaque fichier (Resultats-{CODE}-{jour}-{mois}.pdf, ex. Resultats-AFD3-12-decembre.pdf) est associé à sa catégorie et à son tournoi du calendrier; les nouveaux fichiers et les corrections (-V2, publication plus récente) sont présélectionnés et s'importent en un clic, ou un par un avec révision. Si la médiathèque est inaccessible, les adresses sont déduites du calendrier (RSEQ_BASE_URL permet de changer de site régional).
   - Gestion des écoles (adresses, villes, couleurs, alias) et des équipes (noms, couleurs, écoles, fusion de variantes de noms RSEQ).
   - Sauvegarde locale en fichiers JSON dans le dossier `data/` (facile à lire et versionner avec Git).
   - **Saisons & versions** : plusieurs saisons conservées (une seule active), classements gardés pour chaque tournoi, et historique complet des versions avec restauration en un clic (voir [Données](#données-saisons-et-historique)).
@@ -44,7 +45,8 @@ data/
 │       ├── divisions.json       # Calendrier maître (catégories, dates, sections)
 │       ├── teams.json
 │       ├── standings.json       # Un classement par catégorie ET par tournoi
-│       ├── tournaments.json     # Résultats de chaque tournoi
+│       ├── tournaments/         # Résultats : un fichier par tournoi
+│       │   └── benjamin-feminin-d3__2026-12-12.json
 │       └── imports.json         # Journal des PDF importés
 └── history/                     # Versions sauvegardées (non versionné dans Git)
 ```
@@ -63,7 +65,7 @@ data/
   npm run data -- snapshot "Avant nettoyage"
   ```
 
-- L'ancien format (fichiers directement dans `data/`) est migré automatiquement au démarrage vers `data/seasons/<saison>/`.
+- L'ancien format (fichiers directement dans `data/`, ou un seul `tournaments.json` par saison) est migré automatiquement au démarrage vers `data/seasons/<saison>/` et un fichier par tournoi.
 - `VOLLEYSCORE_DATA_DIR` permet d'utiliser un autre dossier de données.
 - L'historique est sur le même disque que les données : copiez régulièrement le dossier `data/` ailleurs (clé USB, nuage) pour vous protéger d'une panne de disque.
 
