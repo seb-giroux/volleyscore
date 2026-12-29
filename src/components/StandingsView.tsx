@@ -165,7 +165,7 @@ export function StandingsView({
 
   if (!standings || standings.rows.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
         <Trophy className="mx-auto h-10 w-10 text-slate-300" />
         <h3 className="mt-3 text-lg font-bold text-slate-900">
           Aucun classement disponible pour {division.name}
@@ -232,7 +232,7 @@ export function StandingsView({
                   }
                 }}
                 aria-label="Classement à afficher"
-                className="mr-1 rounded-lg border border-slate-300 bg-white py-1 pl-2 pr-7 text-sm font-semibold text-slate-800"
+                className="mr-1 rounded-lg border border-slate-300 bg-surface py-1 pl-2 pr-7 text-sm font-semibold text-slate-800"
               >
                 {[...standingsHistory].reverse().map((s) => (
                   <option key={s.tournamentNumber} value={s.tournamentNumber}>
@@ -268,7 +268,7 @@ export function StandingsView({
                 setSortKey('rank');
                 setSortDir('asc');
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3 w-3" />
               Tri officiel (Rang)
@@ -289,7 +289,7 @@ export function StandingsView({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] border-collapse text-left text-sm">
             <thead>
@@ -393,7 +393,7 @@ export function StandingsView({
                           </div>
                           {school && (
                             <div className="text-xs text-slate-500 truncate">
-                              {school.name} · {school.city}
+                              {teamObj?.secondaryName ?? school.name} · {school.city}
                             </div>
                           )}
                         </div>
@@ -475,7 +475,7 @@ export function StandingsView({
                       {row.rankingPoints}
                     </td>
                     <td className="py-3 pl-2 pr-4 text-center">
-                      <span className="inline-flex min-w-[2.2rem] justify-center rounded-lg bg-slate-900 px-2 py-1 text-xs font-extrabold tabular-nums text-white">
+                      <span className="inline-flex min-w-[2.2rem] justify-center rounded-lg bg-ink px-2 py-1 text-xs font-extrabold tabular-nums text-white">
                         {row.totalPoints}
                       </span>
                     </td>

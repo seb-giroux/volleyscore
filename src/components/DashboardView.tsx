@@ -19,6 +19,7 @@ import {
   computeTeamSections,
   daysUntil,
   findNextTournament,
+  findTeamByIdOrName,
   formatRatio,
   formatSchoolAddress,
   getQualificationCutoff,
@@ -89,12 +90,17 @@ export function DashboardView({
   );
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
+  // The hero card ignores the name order preference: always team name, then school (surnom).
+  const heroName = team.overrideName || team.nickname || team.name;
+  // Names from the PDF, displayed according to the name order preference when the team is known.
+  const teamLabel = (id: string | undefined, rawName: string) =>
+    findTeamByIdOrName(teams, division.id, id, rawName)?.displayName || rawName;
 
   return (
     <div className="space-y-6">
       {/* Team Hero Card */}
       <section
-        className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm"
+        className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm"
       >
         <div
           className="h-3 w-full"
@@ -111,7 +117,7 @@ export function DashboardView({
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-4">
               <TeamBadge
-                name={team.displayName}
+                name={heroName}
                 primaryColor={team.primaryColor}
                 secondaryColor={team.secondaryColor}
                 size="lg"
@@ -141,7 +147,7 @@ export function DashboardView({
                           } Section ${sectionInfo.projectedSection}`}
                     </span>
                   )}
-                  {team.hasNameOverride && school?.nickname && (
+                  {school?.nickname && heroName !== school.nickname && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
                       <Shield className="h-3 w-3" />
                       {school.nickname}
@@ -149,10 +155,12 @@ export function DashboardView({
                   )}
                 </div>
                 <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                  {team.displayName}
+                  {heroName}
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-slate-700">
-                  {school?.name || 'École non associée'}
+                  {school
+                    ? `${school.name}${school.shortName ? ` (${school.shortName})` : ''}`
+                    : 'École non associée'}
                 </p>
               </div>
             </div>
@@ -160,7 +168,7 @@ export function DashboardView({
 
           {/* KPI Strip */}
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-4">
+            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <span>Classement</span>
                 <Trophy className="h-4 w-4 text-amber-500" />
@@ -178,7 +186,7 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-4">
+            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <span>Fiche sets</span>
                 <TrendingUp className="h-4 w-4 text-emerald-600" />
@@ -195,7 +203,7 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-4 max-sm:col-span-2">
+            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4 max-sm:col-span-2">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <span>Finale régionale</span>
                 <Medal className="h-4 w-4 text-indigo-600" />
@@ -226,7 +234,7 @@ export function DashboardView({
       {/* Two-Column Detail Grid: Next Tournament + Latest Results */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Next Tournament */}
-        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -258,7 +266,7 @@ export function DashboardView({
                     <span className="text-lg font-extrabold text-slate-900">
                       {nextTournament.dateLabel}
                     </span>
-                    <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
+                    <span className="rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
                       {nextTournament.isCRS
                         ? 'Finale régionale (CRS)'
                         : `Tournoi #${nextTournament.tournamentNumber ?? ''}`}
@@ -268,7 +276,7 @@ export function DashboardView({
                     <p className="mt-1.5 text-xs text-slate-600">{nextTournament.notes}</p>
                   )}
                   {sectionInfo?.projectedSection && !nextTournament.isCRS && (
-                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
                       <span>Section projetée :</span>
                       <span
                         className={`font-extrabold ${
@@ -349,7 +357,7 @@ export function DashboardView({
         </section>
 
         {/* Latest Tournament Recap */}
-        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -368,7 +376,7 @@ export function DashboardView({
                 </div>
               </div>
               {latestSection && (
-                <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white">
+                <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">
                   Section {latestSection.sectionName}
                 </span>
               )}
@@ -422,7 +430,8 @@ export function DashboardView({
                     </div>
                     <div className="mt-1.5 flex items-center justify-between text-sm">
                       <span className="font-semibold text-slate-900">
-                        {latestFinal.teamAName} vs {latestFinal.teamBName}
+                        {teamLabel(latestFinal.teamAId, latestFinal.teamAName)} vs{' '}
+                        {teamLabel(latestFinal.teamBId, latestFinal.teamBName)}
                       </span>
                       <span className="shrink-0 whitespace-nowrap font-mono text-xs font-bold text-slate-800">
                         {latestFinal.sets.map((s) => `${s.a}-${s.b}`).join(' · ')}
@@ -438,7 +447,9 @@ export function DashboardView({
                   </div>
                   {latestMatches.map((m) => {
                     const isA = m.teamAId === team.id || m.teamASlot === latestTeamRow.slot;
-                    const opponent = isA ? m.teamBName : m.teamAName;
+                    const opponent = isA
+                      ? teamLabel(m.teamBId, m.teamBName)
+                      : teamLabel(m.teamAId, m.teamAName);
                     const scores = m.sets.map((s) => (isA ? `${s.a}-${s.b}` : `${s.b}-${s.a}`));
                     const wonSets = m.sets.filter((s) => (isA ? s.a > s.b : s.b > s.a)).length;
                     const lostSets = m.sets.length - wonSets;

@@ -43,7 +43,7 @@ export function ScheduleView({
         </div>
 
         {division.schedule.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-10 text-center text-sm text-slate-500">
             Aucun tournoi programmé pour cette catégorie. Importez le calendrier maître dans Admin.
           </div>
         ) : (
@@ -59,12 +59,12 @@ export function ScheduleView({
                   key={ev.id}
                   className={`rounded-3xl border p-5 shadow-sm transition ${
                     ev.isCRS
-                      ? 'border-amber-300 bg-gradient-to-br from-amber-50/80 to-white'
+                      ? 'border-amber-300 bg-gradient-to-br from-amber-50/80 to-surface'
                       : isNext
-                        ? 'border-sky-400 bg-white ring-2 ring-sky-100'
+                        ? 'border-sky-400 bg-surface ring-2 ring-sky-100'
                         : isPast
                           ? 'border-slate-200/70 bg-slate-50/70'
-                          : 'border-slate-200/80 bg-white'
+                          : 'border-slate-200/80 bg-surface'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -132,7 +132,7 @@ export function ScheduleView({
                       return (
                         <div
                           key={vIdx}
-                          className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-3.5"
+                          className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-200/80 bg-surface/90 p-3.5"
                         >
                           <div>
                             <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export function ScheduleView({
 
       {/* Sidebar: Format & 1st Tournament Sections */}
       <aside className="space-y-5">
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+        <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm">
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-sky-600" />
             <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
@@ -202,7 +202,7 @@ export function ScheduleView({
         </div>
 
         {sectionKeys.length > 0 && (
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm">
             <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
               Sections initiales (1er tournoi)
             </h3>

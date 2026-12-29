@@ -69,8 +69,14 @@ export interface ResolvedTeam extends Team {
   name: string;
   /** School team name / mascot (e.g. "Les Harfangs", "Les Patriotes"). */
   nickname?: string;
-  /** Primary display name: override name if set, else school nickname, else school name. */
+  /**
+   * Primary display name. With the default 'team' order: override name if set, else school
+   * nickname, else school name. With the 'school' order: override name if set, else school
+   * surnom (shortName), else school name.
+   */
   displayName: string;
+  /** Secondary line shown under displayName (school name or team nickname, depending on order). */
+  secondaryName?: string;
   primaryColor: string;
   secondaryColor: string;
   hasNameOverride: boolean;

@@ -73,7 +73,7 @@ function SetScores({ sets }: { sets: SetScore[] }) {
         <span
           key={idx}
           title={`Set ${idx + 1}`}
-          className="inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-sm tabular-nums"
+          className="inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-surface px-2 py-0.5 text-sm tabular-nums"
         >
           <span className={s.a > s.b ? 'font-bold text-slate-900' : 'text-slate-500'}>{s.a}</span>
           <span className="px-0.5 text-slate-400">-</span>
@@ -139,7 +139,7 @@ export function ResultsView({
 
   if (!tournament) {
     return (
-      <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
         <Trophy className="mx-auto h-10 w-10 text-slate-300" />
         <h3 className="mt-3 text-lg font-bold text-slate-900">
           Aucun résultat de tournoi pour {division.name}
@@ -180,7 +180,7 @@ export function ResultsView({
   return (
     <div className="space-y-6">
       {/* Header & Tournament selector */}
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
@@ -208,7 +208,7 @@ export function ResultsView({
             <select
               value={tournament.id}
               onChange={(e) => setSelectedTournamentId(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
+              className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
             >
               {tournaments.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -230,7 +230,7 @@ export function ResultsView({
                 onClick={() => setSelectedSectionName(sec.sectionName)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
                   active
-                    ? 'bg-slate-900 text-white shadow-sm'
+                    ? 'bg-ink text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -262,7 +262,7 @@ export function ResultsView({
                 return (
                   <div
                     key={f.id}
-                    className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm"
+                    className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm"
                   >
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
@@ -279,7 +279,7 @@ export function ResultsView({
                         {
                           label: f.teamASeedLabel,
                           name: teamA?.displayName || f.teamAName,
-                          sub: teamA && !teamA.hasNameOverride && teamA.nickname ? teamA.name : undefined,
+                          sub: teamA?.secondaryName,
                           obj: teamA,
                           won: aWon,
                           setsWon: setsWon.a,
@@ -288,7 +288,7 @@ export function ResultsView({
                         {
                           label: f.teamBSeedLabel,
                           name: teamB?.displayName || f.teamBName,
-                          sub: teamB && !teamB.hasNameOverride && teamB.nickname ? teamB.name : undefined,
+                          sub: teamB?.secondaryName,
                           obj: teamB,
                           won: bWon,
                           setsWon: setsWon.b,
@@ -345,7 +345,7 @@ export function ResultsView({
           )}
 
           {/* Preliminary Standings Table */}
-          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
             <div className="border-b border-slate-100 px-6 py-4">
               <h3 className="text-base font-bold text-slate-900">
                 Classement préliminaire — Section {section.sectionName}
@@ -410,8 +410,8 @@ export function ResultsView({
                                     </span>
                                   )}
                                 </div>
-                                {teamObj && !teamObj.hasNameOverride && teamObj.nickname && (
-                                  <div className="text-[11px] text-slate-500">{teamObj.name}</div>
+                                {teamObj?.secondaryName && (
+                                  <div className="text-[11px] text-slate-500">{teamObj.secondaryName}</div>
                                 )}
                               </div>
                             </div>
@@ -443,7 +443,7 @@ export function ResultsView({
           </div>
 
           {/* Preliminary Matches (Cards or RSEQ Matrix) */}
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-base font-bold text-slate-900">
                 Matchs de la ronde préliminaire
@@ -464,7 +464,7 @@ export function ResultsView({
                   <button
                     onClick={() => setViewMode('cards')}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                      viewMode === 'cards' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                      viewMode === 'cards' ? 'bg-surface text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
                     <List className="h-3.5 w-3.5" />
@@ -473,7 +473,7 @@ export function ResultsView({
                   <button
                     onClick={() => setViewMode('matrix')}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                      viewMode === 'matrix' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                      viewMode === 'matrix' ? 'bg-surface text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
                     <Grid3X3 className="h-3.5 w-3.5" />
@@ -502,7 +502,7 @@ export function ResultsView({
                               borderColor: hexToRgba(followedTeam.primaryColor, 0.45),
                               backgroundColor: hexToRgba(followedTeam.primaryColor, 0.04),
                             }
-                          : { borderColor: 'rgb(226 232 240)' }
+                          : { borderColor: 'var(--color-slate-200)' }
                       }
                     >
                       <div className="space-y-2">
@@ -518,8 +518,8 @@ export function ResultsView({
                               <div className="truncate text-sm font-bold text-slate-900">
                                 {teamA?.displayName || m.teamAName}
                               </div>
-                              {teamA && !teamA.hasNameOverride && teamA.nickname && (
-                                <div className="truncate text-[11px] text-slate-500">{teamA.name}</div>
+                              {teamA?.secondaryName && (
+                                <div className="truncate text-[11px] text-slate-500">{teamA.secondaryName}</div>
                               )}
                             </div>
                           </div>
@@ -538,8 +538,8 @@ export function ResultsView({
                               <div className="truncate text-sm font-bold text-slate-900">
                                 {teamB?.displayName || m.teamBName}
                               </div>
-                              {teamB && !teamB.hasNameOverride && teamB.nickname && (
-                                <div className="truncate text-[11px] text-slate-500">{teamB.name}</div>
+                              {teamB?.secondaryName && (
+                                <div className="truncate text-[11px] text-slate-500">{teamB.secondaryName}</div>
                               )}
                             </div>
                           </div>
@@ -586,7 +586,7 @@ export function ResultsView({
                             return (
                               <td
                                 key={colTeam.slot}
-                                className="border border-slate-200 bg-slate-900"
+                                className="border border-slate-200 bg-ink"
                               />
                             );
                           }
@@ -639,7 +639,7 @@ export function ResultsView({
       )}
 
       {/* Tie-break rules */}
-      <details className="group rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+      <details className="group rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-6 py-4 transition hover:bg-slate-50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
           <span>
             <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900">

@@ -271,7 +271,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
           <span>{loadError}</span>
           <button
             onClick={load}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-rose-700 shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-xs font-bold text-rose-700 shadow-sm"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Réessayer
@@ -280,7 +280,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
       )}
 
       {/* Seasons */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <section className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <CalendarRange className="h-5 w-5 text-slate-700" />
           <h3 className="text-lg font-extrabold text-slate-900">Saisons</h3>
@@ -325,7 +325,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
                       <button
                         type="submit"
                         disabled={busy !== null}
-                        className="rounded-lg bg-slate-900 p-1.5 text-white disabled:opacity-50"
+                        className="rounded-lg bg-ink p-1.5 text-white disabled:opacity-50"
                         title="Enregistrer"
                       >
                         <Check className="h-4 w-4" />
@@ -362,7 +362,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
                       <button
                         onClick={() => handleActivate(season)}
                         disabled={busy !== null}
-                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-50"
+                        className="rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-ink-hover disabled:opacity-50"
                       >
                         Activer
                       </button>
@@ -409,13 +409,13 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
               onChange={(e) => setNewSeasonName(e.target.value)}
               maxLength={60}
               placeholder="ex. Saison 2027-2028"
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={busy !== null || !newSeasonName.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink-hover disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             Créer et activer
@@ -424,7 +424,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
       </section>
 
       {/* Version history */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <section className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <History className="h-5 w-5 text-slate-700" />
           <h3 className="text-lg font-extrabold text-slate-900">Historique des versions</h3>
@@ -438,10 +438,10 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
           <Terminal className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>
             Si l'application ne démarre plus, arrêtez le serveur puis utilisez{' '}
-            <code className="rounded bg-white px-1 py-0.5 text-slate-800">npm run data -- list</code> et{' '}
-            <code className="rounded bg-white px-1 py-0.5 text-slate-800">npm run data -- restore &lt;n&gt;</code>.
-            L'historique est stocké dans <code className="rounded bg-white px-1 py-0.5 text-slate-800">data/history/</code>{' '}
-            : copiez aussi le dossier <code className="rounded bg-white px-1 py-0.5 text-slate-800">data/</code> ailleurs
+            <code className="rounded bg-surface px-1 py-0.5 text-slate-800">npm run data -- list</code> et{' '}
+            <code className="rounded bg-surface px-1 py-0.5 text-slate-800">npm run data -- restore &lt;n&gt;</code>.
+            L'historique est stocké dans <code className="rounded bg-surface px-1 py-0.5 text-slate-800">data/history/</code>{' '}
+            : copiez aussi le dossier <code className="rounded bg-surface px-1 py-0.5 text-slate-800">data/</code> ailleurs
             de temps en temps.
           </span>
         </p>
@@ -463,7 +463,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
           <button
             type="submit"
             disabled={busy !== null}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
           >
             <BookmarkPlus className="h-4 w-4" />
             Créer un point de sauvegarde

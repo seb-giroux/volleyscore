@@ -7,7 +7,7 @@ import {
   Trophy,
   Volleyball,
 } from 'lucide-react';
-import type { AppDataBundle, ResolvedTeam } from '../shared/types.js';
+import type { AppDataBundle, ResolvedTeam, School } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
 import { fetchAppData } from './api.js';
 import { IS_STATIC_SITE } from './site.js';
@@ -17,6 +17,8 @@ import { ResultsView } from './components/ResultsView.js';
 import { ScheduleView } from './components/ScheduleView.js';
 import { StandingsView } from './components/StandingsView.js';
 import { TeamPicker } from './components/TeamPicker.js';
+import { PreferencesMenu } from './components/PreferencesMenu.js';
+import { usePreferences } from './preferences.js';
 import {
   buildHref,
   handleLinkClick,
@@ -43,6 +45,7 @@ export function App() {
   const [data, setData] = useState<AppDataBundle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [preferences, updatePreferences] = usePreferences();
 
   const locationHref = useLocationHref();
   const route = useMemo(() => {
@@ -81,8 +84,13 @@ export function App() {
   );
 
   const resolvedTeams: ResolvedTeam[] = useMemo(
-    () => (data ? data.teams.map((t) => resolveTeam(t, t.schoolId ? schoolMap.get(t.schoolId) : undefined)) : []),
-    [data, schoolMap]
+    () =>
+      data
+        ? data.teams.map((t) =>
+            resolveTeam(t, t.schoolId ? schoolMap.get(t.schoolId) : undefined, preferences.nameOrder)
+          )
+        : [],
+    [data, schoolMap, preferences.nameOrder]
   );
 
   const currentDivision = useMemo(() => {
@@ -200,6 +208,19 @@ export function App() {
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
 
+  // Live example for the name order option: the followed school if its names differ, else
+  // preferably a school with a surnom.
+  const schoolLabel = (s: School) => s.shortName || s.name;
+  const hasDistinctNames = (s?: School): s is School =>
+    Boolean(s?.nickname && s.nickname !== schoolLabel(s));
+  const exampleSchool = hasDistinctNames(followedSchool)
+    ? followedSchool
+    : (data?.schools.find((s) => s.shortName && hasDistinctNames(s)) ??
+      data?.schools.find(hasDistinctNames));
+  const nameExample = exampleSchool
+    ? { team: exampleSchool.nickname!, school: schoolLabel(exampleSchool) }
+    : { team: 'Les Harfangs', school: 'Le Triolet' };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -216,7 +237,7 @@ export function App() {
   if (error || !data) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-        <div className="max-w-md rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-sm">
+        <div className="max-w-md rounded-3xl border border-rose-200 bg-surface p-8 text-center shadow-sm">
           <h1 className="text-lg font-extrabold text-slate-900">
             {IS_STATIC_SITE ? 'Données indisponibles' : 'Serveur local indisponible'}
           </h1>
@@ -228,7 +249,7 @@ export function App() {
               setLoading(true);
               loadData();
             }}
-            className="mt-5 rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white"
+            className="mt-5 rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white"
           >
             Réessayer
           </button>
@@ -240,15 +261,15 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-surface/95 backdrop-blur-md">
         <div
           className="h-1 w-full transition-colors duration-300"
           style={{ backgroundColor: accentColor }}
         />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col gap-3 py-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-3 py-3.5">
             {/* Brand */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="mr-auto flex items-center gap-3">
               <a
                 href={hrefFor('dashboard')}
                 onClick={(e) => handleLinkClick(e, hrefFor('dashboard'))}
@@ -271,11 +292,19 @@ export function App() {
               </a>
             </div>
 
-            <TeamPicker
-              groups={teamsByDivision}
-              currentDivision={currentDivision}
-              selectedTeam={followedTeam}
-              onSelect={handleSelectTeam}
+            <div className="order-last w-full lg:order-none lg:w-auto">
+              <TeamPicker
+                groups={teamsByDivision}
+                currentDivision={currentDivision}
+                selectedTeam={followedTeam}
+                onSelect={handleSelectTeam}
+              />
+            </div>
+
+            <PreferencesMenu
+              preferences={preferences}
+              onChange={updatePreferences}
+              example={nameExample}
             />
           </div>
 
@@ -312,7 +341,7 @@ export function App() {
         {!IS_STATIC_SITE && activeTab === 'admin' ? (
           <AdminView data={data} onDataChange={setData} onRefresh={loadData} />
         ) : !currentDivision ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
             {IS_STATIC_SITE ? (
               <p className="mt-1 text-sm text-slate-500">Revenez bientôt : les données n'ont pas encore été publiées.</p>
@@ -371,7 +400,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white py-4 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200/80 bg-surface py-4 text-center text-xs text-slate-500">
         {IS_STATIC_SITE ? (
           <>
             VolleyScore · {data.config.regionName}

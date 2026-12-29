@@ -156,19 +156,35 @@ export function matchSchool(rawName: string, schools: School[]): School | undefi
   return best?.school;
 }
 
-export function resolveTeam(team: Team, school?: School): ResolvedTeam {
+/** Which name comes first when displaying a team: its team nickname or its school. */
+export type NameOrder = 'team' | 'school';
+
+export function resolveTeam(team: Team, school?: School, order: NameOrder = 'team'): ResolvedTeam {
   const overrideName = team.name?.trim() || undefined;
   const overridePrimaryColor = team.primaryColor?.trim() || undefined;
   const overrideSecondaryColor = team.secondaryColor?.trim() || undefined;
   const baseName = overrideName || school?.name || team.id;
   const nickname = school?.nickname?.trim() || undefined;
-  const displayName = overrideName || nickname || baseName;
+  const shortName = school?.shortName?.trim() || undefined;
+
+  let displayName: string;
+  let secondaryName: string | undefined;
+  if (overrideName) {
+    displayName = overrideName;
+  } else if (order === 'school') {
+    displayName = shortName || baseName;
+    secondaryName = nickname || (shortName ? baseName : undefined);
+  } else {
+    displayName = nickname || baseName;
+    secondaryName = nickname ? baseName : undefined;
+  }
 
   return {
     ...team,
     name: baseName,
     nickname,
     displayName,
+    secondaryName,
     primaryColor: overridePrimaryColor || school?.primaryColor || '#1d4ed8',
     secondaryColor: overrideSecondaryColor || school?.secondaryColor || '#facc15',
     hasNameOverride: Boolean(overrideName),

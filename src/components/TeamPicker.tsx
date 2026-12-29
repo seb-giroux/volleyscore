@@ -26,9 +26,7 @@ interface TeamPickerProps {
 const HOVER_INTENT_MS = 150;
 
 function teamOptionLabel(team: ResolvedTeam) {
-  return !team.hasNameOverride && team.nickname
-    ? `${team.nickname} (${team.name})`
-    : team.displayName;
+  return team.secondaryName ? `${team.displayName} (${team.secondaryName})` : team.displayName;
 }
 
 function centerInColumn(column: HTMLElement, item: HTMLElement) {
@@ -168,8 +166,8 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
         onClick={() => (open ? close() : openPanel())}
         className={`flex w-full min-w-0 items-center gap-2 rounded-2xl border py-1 pl-1 pr-2.5 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
           open
-            ? 'border-sky-300 bg-white'
-            : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white'
+            ? 'border-sky-300 bg-surface'
+            : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-surface'
         }`}
       >
         {selectedTeam && (
@@ -201,7 +199,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
           aria-label="Choisir le niveau et l'équipe"
           tabIndex={-1}
           onKeyDown={handleKeyDown}
-          className="absolute left-0 top-full z-50 mt-2 flex w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl focus:outline-none lg:left-auto lg:right-0"
+          className="absolute left-0 top-full z-50 mt-2 flex w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-xl focus:outline-none lg:left-auto lg:right-0"
         >
           {/* Level 1: niveaux */}
           <div
@@ -257,7 +255,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
               mobileStep === 'teams' ? 'block' : 'hidden'
             }`}
           >
-            <div className="sticky top-0 z-10 flex items-center gap-1 bg-white px-1 pb-1 pt-1.5">
+            <div className="sticky top-0 z-10 flex items-center gap-1 bg-surface px-1 pb-1 pt-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -275,7 +273,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             </div>
             {browsed.teams.map((team) => {
               const isSelected = team.id === selectedTeam?.id;
-              const subtitle = team.displayName !== team.name ? team.name : undefined;
+              const subtitle = team.secondaryName;
               return (
                 <button
                   key={team.id}

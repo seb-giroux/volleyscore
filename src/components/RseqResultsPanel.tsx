@@ -185,7 +185,7 @@ export function RseqResultsPanel({ data, onDataChange, onReview, notify }: RseqR
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+    <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
@@ -200,7 +200,7 @@ export function RseqResultsPanel({ data, onDataChange, onReview, notify }: RseqR
         <button
           onClick={runScan}
           disabled={busy !== null}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 disabled:opacity-50"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 dark:hover:bg-sky-500 disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${busy === 'scan' ? 'animate-spin' : ''}`} />
           {busy === 'scan' ? 'Vérification…' : 'Vérifier les nouveaux fichiers'}
@@ -267,7 +267,7 @@ export function RseqResultsPanel({ data, onDataChange, onReview, notify }: RseqR
               <button
                 onClick={handleImport}
                 disabled={busy !== null || selected.size === 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
               >
                 {busy === 'import' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                 {busy === 'import'

@@ -215,7 +215,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
 
   if (checkingAuth) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
+      <div className="rounded-3xl border border-slate-200 bg-surface p-12 text-center text-sm text-slate-500">
         Vérification de la session administrateur...
       </div>
     );
@@ -223,8 +223,8 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
 
   if (!authed) {
     return (
-      <div className="mx-auto max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+      <div className="mx-auto max-w-md rounded-3xl border border-slate-200/80 bg-surface p-8 shadow-sm">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-white">
           <Lock className="h-6 w-6" />
         </div>
         <h2 className="mt-4 text-center text-xl font-extrabold text-slate-900">
@@ -255,7 +255,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
           )}
           <button
             type="submit"
-            className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+            className="w-full rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition hover:bg-ink-hover"
           >
             Déverrouiller
           </button>
@@ -315,7 +315,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
   return (
     <div className="space-y-6">
       {/* Header & Tabs */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {[
             { id: 'import', label: 'Importer un PDF', icon: Upload },
@@ -332,7 +332,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                 onClick={() => setTab(item.id as AdminTab)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
                   active
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-ink text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -377,7 +377,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       {/* TAB 1: PDF IMPORT & REVIEW */}
       {tab === 'import' && (
         <div className="space-y-6">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
             <h3 className="text-lg font-extrabold text-slate-900">
               Analyser et importer un PDF RSEQ
             </h3>
@@ -391,7 +391,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               <select
                 value={pdfTypeHint}
                 onChange={(e) => setPdfTypeHint(e.target.value as any)}
-                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
+                className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
               >
                 <option value="">Détection automatique du type</option>
                 <option value="calendar">Calendrier maître (horaire)</option>
@@ -431,7 +431,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
           />
 
           {/* Interactive Review & Edit Screen */}          {draft && (
-            <div id="import-draft" className="rounded-3xl border-2 border-sky-300 bg-white p-6 shadow-md space-y-5">
+            <div id="import-draft" className="rounded-3xl border-2 border-sky-300 bg-surface p-6 shadow-md space-y-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -458,7 +458,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                   <button
                     onClick={handleCommitDraft}
                     disabled={savingImport}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
                   >
                     <Save className="h-4 w-4" />
                     {savingImport ? 'Sauvegarde...' : 'Confirmer et sauvegarder (JSON)'}
@@ -673,7 +673,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                         {sec.teams.map((st, tIdx) => (
                           <div
                             key={st.slot}
-                            className="flex items-center gap-2 rounded-xl bg-white p-2 border border-slate-200 text-xs"
+                            className="flex items-center gap-2 rounded-xl bg-surface p-2 border border-slate-200 text-xs"
                           >
                             <span className="font-bold text-slate-400">#{st.slot}</span>
                             <input
@@ -718,7 +718,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                           {sec.finals.map((f) => (
                             <div
                               key={f.id}
-                              className="rounded-xl bg-white px-3 py-2 border border-amber-200 text-xs"
+                              className="rounded-xl bg-surface px-3 py-2 border border-amber-200 text-xs"
                             >
                               <div className="font-bold text-amber-800">{f.label}</div>
                               <div className="mt-0.5 text-slate-700">
@@ -770,7 +770,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
           )}
 
           {/* Recent Import History */}
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
             <div className="flex items-center gap-2">
               <History className="h-4 w-4 text-slate-500" />
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
@@ -806,7 +806,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       {/* TAB 2: TEAMS & MERGE */}
       {tab === 'teams' && (
         <div className="space-y-6">
-          <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-extrabold text-slate-900">Équipes par catégorie</h3>
               <p className="text-xs text-slate-500">
@@ -817,7 +817,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
             <select
               value={teamDivFilter}
               onChange={(e) => setTeamDivFilter(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800"
+              className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800"
             >
               {data.divisions.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -841,7 +841,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               <select
                 value={mergeSourceId}
                 onChange={(e) => setMergeSourceId(e.target.value)}
-                className="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold"
+                className="flex-1 rounded-xl border border-amber-300 bg-surface px-3 py-2 text-xs font-semibold"
               >
                 <option value="">Équipe source (à fusionner et supprimer)...</option>
                 {divTeams.map((t) => (
@@ -854,7 +854,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               <select
                 value={mergeTargetId}
                 onChange={(e) => setMergeTargetId(e.target.value)}
-                className="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-semibold"
+                className="flex-1 rounded-xl border border-amber-300 bg-surface px-3 py-2 text-xs font-semibold"
               >
                 <option value="">Équipe cible (à conserver)...</option>
                 {divTeams.map((t) => (
@@ -866,7 +866,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               <button
                 onClick={handleMergeTeams}
                 disabled={!mergeSourceId || !mergeTargetId || mergeSourceId === mergeTargetId}
-                className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-bold text-white hover:bg-amber-800 disabled:opacity-40"
+                className="rounded-xl bg-amber-700 dark:bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-800 dark:hover:bg-amber-500 disabled:opacity-40"
               >
                 Fusionner
               </button>
@@ -879,7 +879,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               return (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-surface p-4 shadow-xs"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <TeamBadge
@@ -948,10 +948,10 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                 'Équipe';
 
               return (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
                   <form
                     onSubmit={handleSaveTeam}
-                    className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
+                    className="w-full max-w-lg rounded-3xl bg-surface p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -1094,7 +1094,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                                     primaryColor: e.target.value,
                                   })
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono"
+                                className="w-full rounded-xl border border-slate-300 bg-surface px-2.5 py-1.5 text-xs font-mono"
                               />
                             </div>
                           </div>
@@ -1122,7 +1122,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                                     secondaryColor: e.target.value,
                                   })
                                 }
-                                className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono"
+                                className="w-full rounded-xl border border-slate-300 bg-surface px-2.5 py-1.5 text-xs font-mono"
                               />
                             </div>
                           </div>
@@ -1130,11 +1130,11 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                       ) : (
                         <div className="flex items-center gap-2">
                           <span
-                            className="h-6 w-6 rounded-full border-2 border-white shadow-xs ring-1 ring-slate-300"
+                            className="h-6 w-6 rounded-full border-2 border-surface shadow-xs ring-1 ring-slate-300"
                             style={{ backgroundColor: previewPrimary }}
                           />
                           <span
-                            className="h-6 w-6 rounded-full border-2 border-white shadow-xs ring-1 ring-slate-300"
+                            className="h-6 w-6 rounded-full border-2 border-surface shadow-xs ring-1 ring-slate-300"
                             style={{ backgroundColor: previewSecondary }}
                           />
                           <span className="text-xs font-mono text-slate-500">
@@ -1173,7 +1173,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                       </button>
                       <button
                         type="submit"
-                        className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800"
+                        className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white hover:bg-ink-hover"
                       >
                         Sauvegarder
                       </button>
@@ -1188,7 +1188,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       {/* TAB 3: SCHOOLS */}
       {tab === 'schools' && (
         <div className="space-y-5">
-          <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center flex-1">
               <input
                 type="text"
@@ -1200,7 +1200,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               <select
                 value={schoolLevelFilter}
                 onChange={(e) => setSchoolLevelFilter(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 sm:w-64 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 sm:w-64 focus:border-sky-500 focus:outline-none"
               >
                 <option value="">Tous les niveaux</option>
                 <optgroup label="Par niveau">
@@ -1238,7 +1238,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                   aliases: [],
                 })
               }
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink-hover"
             >
               <Plus className="h-4 w-4" />
               Ajouter une école
@@ -1253,7 +1253,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               return (
                 <div
                   key={s.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-surface p-4 shadow-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
@@ -1305,7 +1305,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                             />
                             <span>{t.displayName}</span>
                             {div && (
-                              <span className="rounded bg-white px-1 py-0.2 text-[10px] font-bold text-slate-400 border border-slate-200/70">
+                              <span className="rounded bg-surface px-1 py-0.2 text-[10px] font-bold text-slate-400 border border-slate-200/70">
                                 {div.name}
                               </span>
                             )}
@@ -1324,10 +1324,10 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
           </div>
 
           {editingSchool && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
               <form
                 onSubmit={handleSaveSchool}
-                className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-lg rounded-3xl bg-surface p-6 shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between">
                   <h4 className="text-lg font-extrabold text-slate-900">
@@ -1467,7 +1467,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800"
+                    className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white hover:bg-ink-hover"
                   >
                     Sauvegarder
                   </button>
@@ -1487,7 +1487,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       {tab === 'settings' && (
         <form
           onSubmit={handleSaveConfig}
-          className="max-w-xl rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4"
+          className="max-w-xl rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm space-y-4"
         >
           <div className="flex items-center gap-2">
             <KeyRound className="h-5 w-5 text-slate-700" />
@@ -1529,7 +1529,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-white hover:bg-ink-hover"
           >
             <Save className="h-4 w-4" />
             Enregistrer les paramètres

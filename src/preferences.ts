@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react';
+import type { NameOrder } from '../shared/normalize.js';
+
+export type ThemePreference = 'light' | 'dark' | 'system';
+
+export interface UserPreferences {
+  theme: ThemePreference;
+  nameOrder: NameOrder;
+}
+
+// Keep in sync with the inline script in index.html (applies the theme before first paint).
+const STORAGE_KEY = 'volleyscore_preferences';
+
+const DEFAULT_PREFERENCES: UserPreferences = { theme: 'system', nameOrder: 'team' };
+
+function loadPreferences(): UserPreferences {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as Partial<UserPreferences>;
+    return {
+      theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
+      nameOrder: raw.nameOrder === 'school' ? 'school' : 'team',
+    };
+  } catch {
+    return DEFAULT_PREFERENCES;
+  }
+}
+
+const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(theme: ThemePreference) {
+  const dark = theme === 'dark' || (theme === 'system' && darkQuery().matches);
+  document.documentElement.classList.toggle('dark', dark);
+}
+
+export function usePreferences() {
+  const [preferences, setPreferences] = useState<UserPreferences>(loadPreferences);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+  }, [preferences]);
+
+  useEffect(() => {
+    applyTheme(preferences.theme);
+    if (preferences.theme !== 'system') return;
+    const query = darkQuery();
+    const onChange = () => applyTheme('system');
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [preferences.theme]);
+
+  const updatePreferences = (patch: Partial<UserPreferences>) =>
+    setPreferences((prev) => ({ ...prev, ...patch }));
+
+  return [preferences, updatePreferences] as const;
+}
