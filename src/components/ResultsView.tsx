@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Calendar, ExternalLink, Grid3X3, List, MapPin, Trophy } from 'lucide-react';
-import type { Division, ResolvedTeam, School, TournamentResult } from '../../shared/types.js';
+import {
+  Calendar,
+  ChevronDown,
+  ExternalLink,
+  Grid3X3,
+  List,
+  MapPin,
+  Scale,
+  Trophy,
+} from 'lucide-react';
+import type {
+  Division,
+  ResolvedTeam,
+  School,
+  SetScore,
+  TournamentResult,
+} from '../../shared/types.js';
 import {
   buildGoogleMapsUrl,
   findTeamByIdOrName,
@@ -9,6 +24,65 @@ import {
   hexToRgba,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+
+const TIE_BREAK_RULES = [
+  {
+    id: '6.2.1',
+    text: "L'équipe ayant le meilleur quotient de sets gagnés et sets joués lors des sets joués entre les équipes à égalité se verra attribuer le meilleur classement.",
+  },
+  {
+    id: '6.2.2',
+    text: "Si l'égalité persiste, l'équipe ayant le meilleur quotient des points pour et contre dans les sets joués entre les équipes à égalité, se verra attribuer le meilleur classement.",
+  },
+  {
+    id: '6.2.3',
+    text: "Si l'égalité persiste, l'équipe ayant le meilleur quotient des points pour et contre de toutes les parties de la ronde préliminaire, se verra attribuer le meilleur classement.",
+  },
+  {
+    id: '6.2.4',
+    text: "Si l’égalité persiste toujours, un tirage au sort sera fait par le commissaire.",
+  },
+];
+
+function countSetsWon(sets: SetScore[]) {
+  return {
+    a: sets.filter((s) => s.a > s.b).length,
+    b: sets.filter((s) => s.b > s.a).length,
+  };
+}
+
+function SetsWon({ won, lost }: { won: number; lost: number }) {
+  return (
+    <span
+      className={`w-6 shrink-0 text-right text-xl font-extrabold tabular-nums ${
+        won > lost ? 'text-slate-900' : 'text-slate-400'
+      }`}
+    >
+      {won}
+    </span>
+  );
+}
+
+function SetScores({ sets }: { sets: SetScore[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="mr-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+        Sets
+      </span>
+      {sets.map((s, idx) => (
+        <span
+          key={idx}
+          title={`Set ${idx + 1}`}
+          className="inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-sm tabular-nums"
+        >
+          <span className={s.a > s.b ? 'font-bold text-slate-900' : 'text-slate-500'}>{s.a}</span>
+          <span className="px-0.5 text-slate-400">-</span>
+          <span className={s.b > s.a ? 'font-bold text-slate-900' : 'text-slate-500'}>{s.b}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 interface ResultsViewProps {
   division: Division;
@@ -184,6 +258,7 @@ export function ResultsView({
                 const teamB = findTeamByIdOrName(teams, division.id, f.teamBId, f.teamBName);
                 const aWon = f.winnerSide === 'A';
                 const bWon = f.winnerSide === 'B';
+                const setsWon = countSetsWon(f.sets);
                 return (
                   <div
                     key={f.id}
@@ -207,7 +282,8 @@ export function ResultsView({
                           sub: teamA && !teamA.hasNameOverride && teamA.nickname ? teamA.name : undefined,
                           obj: teamA,
                           won: aWon,
-                          scores: f.sets.map((s) => s.a),
+                          setsWon: setsWon.a,
+                          setsLost: setsWon.b,
                         },
                         {
                           label: f.teamBSeedLabel,
@@ -215,7 +291,8 @@ export function ResultsView({
                           sub: teamB && !teamB.hasNameOverride && teamB.nickname ? teamB.name : undefined,
                           obj: teamB,
                           won: bWon,
-                          scores: f.sets.map((s) => s.b),
+                          setsWon: setsWon.b,
+                          setsLost: setsWon.a,
                         },
                       ].map((side, sIdx) => (
                         <div
@@ -249,27 +326,18 @@ export function ResultsView({
                               )}
                             </div>
                           </div>
-                          <div className="ml-2 flex items-center gap-1.5">
-                            {side.scores.map((pts, i) => {
-                              const oppPts = sIdx === 0 ? f.sets[i].b : f.sets[i].a;
-                              const setWin = pts > oppPts;
-                              return (
-                                <span
-                                  key={i}
-                                  className={`flex h-7 w-8 items-center justify-center rounded-lg font-mono text-xs tabular-nums ${
-                                    setWin
-                                      ? 'bg-slate-900 font-bold text-white'
-                                      : 'bg-white font-medium text-slate-600 border border-slate-200'
-                                  }`}
-                                >
-                                  {pts}
-                                </span>
-                              );
-                            })}
-                          </div>
+                          {f.sets.length > 0 && (
+                            <SetsWon won={side.setsWon} lost={side.setsLost} />
+                          )}
                         </div>
                       ))}
                     </div>
+
+                    {f.sets.length > 0 && (
+                      <div className="mt-3">
+                        <SetScores sets={f.sets} />
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -423,6 +491,7 @@ export function ResultsView({
                   const highlight =
                     isFollowedMatch(m.teamAId, m.teamAName) ||
                     isFollowedMatch(m.teamBId, m.teamBName);
+                  const setsWon = countSetsWon(m.sets);
                   return (
                     <div
                       key={m.id}
@@ -454,20 +523,7 @@ export function ResultsView({
                               )}
                             </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            {m.sets.map((s, idx) => (
-                              <span
-                                key={idx}
-                                className={`flex h-6 w-8 items-center justify-center rounded-md font-mono text-xs tabular-nums ${
-                                  s.a > s.b
-                                    ? 'bg-emerald-600 font-bold text-white'
-                                    : 'bg-slate-100 text-slate-700'
-                                }`}
-                              >
-                                {s.a}
-                              </span>
-                            ))}
-                          </div>
+                          <SetsWon won={setsWon.a} lost={setsWon.b} />
                         </div>
 
                         <div className="flex items-center justify-between gap-2">
@@ -487,22 +543,15 @@ export function ResultsView({
                               )}
                             </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            {m.sets.map((s, idx) => (
-                              <span
-                                key={idx}
-                                className={`flex h-6 w-8 items-center justify-center rounded-md font-mono text-xs tabular-nums ${
-                                  s.b > s.a
-                                    ? 'bg-emerald-600 font-bold text-white'
-                                    : 'bg-slate-100 text-slate-700'
-                                }`}
-                              >
-                                {s.b}
-                              </span>
-                            ))}
-                          </div>
+                          <SetsWon won={setsWon.b} lost={setsWon.a} />
                         </div>
                       </div>
+
+                      {m.sets.length > 0 && (
+                        <div className="mt-3">
+                          <SetScores sets={m.sets} />
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -588,6 +637,32 @@ export function ResultsView({
           </div>
         </>
       )}
+
+      {/* Tie-break rules */}
+      <details className="group rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-6 py-4 transition hover:bg-slate-50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
+          <span>
+            <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
+              <Scale className="h-4 w-4 text-sky-600" />
+              Bris d’égalité lors des tournois
+            </span>
+            <span className="mt-0.5 block text-xs font-medium text-slate-500">
+              Règlement RSEQ, article 6.2
+            </span>
+          </span>
+          <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+        </summary>
+        <ol className="space-y-3 px-6 pb-6 pt-1">
+          {TIE_BREAK_RULES.map((rule) => (
+            <li key={rule.id} className="flex gap-3 text-sm leading-relaxed text-slate-700">
+              <span className="mt-0.5 h-fit shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-slate-600">
+                {rule.id}
+              </span>
+              <span>{rule.text}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
     </div>
   );
 }

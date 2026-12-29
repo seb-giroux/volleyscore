@@ -424,7 +424,7 @@ export function DashboardView({
                       <span className="font-semibold text-slate-900">
                         {latestFinal.teamAName} vs {latestFinal.teamBName}
                       </span>
-                      <span className="font-mono text-xs font-bold text-slate-800">
+                      <span className="shrink-0 whitespace-nowrap font-mono text-xs font-bold text-slate-800">
                         {latestFinal.sets.map((s) => `${s.a}-${s.b}`).join(' · ')}
                       </span>
                     </div>
