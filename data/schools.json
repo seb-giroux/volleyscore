@@ -475,6 +475,8 @@
   {
     "id": "p-louis-saint-laurent",
     "name": "Polyvalente Louis-Saint-Laurent",
+    "shortName": "PLS",
+    "nickname": "Les Monarques",
     "address": "188, rue Kennedy",
     "city": "East Angus",
     "postalCode": "J0B 1R0",
@@ -486,12 +488,13 @@
       "P. Louis St-Laurent",
       "Polyvalente Louis-Saint-Laurent",
       "Louis-Saint-Laurent"
-    ],
-    "nickname": "Les Monarques"
+    ]
   },
   {
     "id": "p-montignac",
     "name": "Polyvalente Montignac",
+    "shortName": "Montignac",
+    "nickname": "Les Mousquetaires",
     "address": "3409, rue de Laval",
     "city": "Lac-Mégantic",
     "postalCode": "G6B 1A5",
@@ -502,8 +505,7 @@
       "P. Montignac",
       "Polyvalente Montignac",
       "Montignac"
-    ],
-    "nickname": "Les Mousquetaires"
+    ]
   },
   {
     "id": "s-de-sherbrooke",
