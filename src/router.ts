@@ -1,14 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
+import { DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import { BASE_PATH, IS_STATIC_SITE } from './site.js';
 
 export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'admin';
 export type DivisionTabId = Exclude<TabId, 'admin'>;
 
 const TAB_SLUGS: Record<TabId, string> = {
-  dashboard: 'equipe',
-  standings: 'classement',
-  results: 'resultats',
-  schedule: 'horaire',
+  ...DIVISION_TAB_SLUGS,
   admin: 'admin',
 };
 
@@ -26,7 +25,15 @@ export function isDivisionTab(tab: TabId): tab is DivisionTabId {
 }
 
 function tabFromSlug(slug: string): TabId | undefined {
-  return (Object.keys(TAB_SLUGS) as TabId[]).find((tab) => TAB_SLUGS[tab] === slug);
+  const tab = (Object.keys(TAB_SLUGS) as TabId[]).find((t) => TAB_SLUGS[t] === slug);
+  // The public static site has no server, hence no administration
+  return tab === 'admin' && IS_STATIC_SITE ? undefined : tab;
+}
+
+function stripBasePath(pathname: string) {
+  if (!BASE_PATH) return pathname;
+  if (pathname === BASE_PATH) return '/';
+  return pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
 }
 
 function safeDecode(segment: string) {
@@ -38,14 +45,14 @@ function safeDecode(segment: string) {
 }
 
 /**
- * URL scheme:
+ * URL scheme (below BASE_PATH, e.g. /volleyscore on GitHub Pages):
  *   /{divisionId}/{equipe|classement|resultats|horaire}?equipe={teamSlug}
  *   /admin
  * A bare tab slug (e.g. /resultats) or bare division (e.g. /benjamin-feminin-d3) is accepted
  * and later canonicalized by the app.
  */
 export function parseRoute(pathname: string, search: string): Route {
-  const segments = pathname.split('/').filter(Boolean).map(safeDecode);
+  const segments = stripBasePath(pathname).split('/').filter(Boolean).map(safeDecode);
   const teamSlug = new URLSearchParams(search).get(TEAM_PARAM) || undefined;
 
   if (segments.length === 0) return { tab: 'dashboard', teamSlug };
@@ -71,8 +78,8 @@ export function teamSlugFor(teamId: string, divisionId: string) {
 }
 
 export function buildHref(tab: TabId, divisionId?: string, teamId?: string) {
-  if (!isDivisionTab(tab) || !divisionId) return `/${TAB_SLUGS[tab]}`;
-  const path = `/${encodeURIComponent(divisionId)}/${TAB_SLUGS[tab]}`;
+  if (!isDivisionTab(tab) || !divisionId) return `${BASE_PATH}/${TAB_SLUGS[tab]}`;
+  const path = `${BASE_PATH}/${encodeURIComponent(divisionId)}/${TAB_SLUGS[tab]}`;
   if (!teamId) return path;
   const params = new URLSearchParams({ [TEAM_PARAM]: teamSlugFor(teamId, divisionId) });
   return `${path}?${params}`;

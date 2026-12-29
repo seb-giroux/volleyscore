@@ -73,3 +73,24 @@ data/
 npm run build
 npm start      # Sert l'API et le site compilé sur http://localhost:3001
 ```
+
+## Publication publique (GitHub Pages)
+
+L'administration reste sur votre ordinateur. `npm run deploy` génère un site public en lecture seule dans `dist-public/` et le pousse sur la branche `gh-pages` du remote `origin`. Ce site n'a ni serveur, ni administration, ni journal des imports : seulement un `data.json` avec la saison active.
+
+Mise en place, une seule fois (le plan gratuit de GitHub exige un dépôt public ; `data/config.json` (NIP) et `data/history/` ne sont pas versionnés) :
+
+```bash
+gh repo create volleyscore --public --source . --remote origin --push
+npm run deploy
+gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=gh-pages" -f "source[path]=/"
+```
+
+Le site est ensuite accessible à `https://<utilisateur>.github.io/volleyscore/` (la première mise en ligne peut prendre quelques minutes).
+
+Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. Le pied de page du site indique la date de publication. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
+
+- Aperçu local avant de publier : `npm run build:public`, puis `npm run preview:public` (http://localhost:4173/volleyscore/).
+- Le site est servi sous `/volleyscore/`. Pour un autre nom de dépôt ou un domaine personnalisé, définissez `VOLLEYSCORE_BASE_PATH` avant le build (PowerShell : `$env:VOLLEYSCORE_BASE_PATH = "/"`).
+- Une page HTML est générée pour chaque catégorie et chaque onglet : les liens partagés répondent normalement. `404.html` sert de repli pour les autres adresses.
+- Le même dossier `dist-public/` peut être publié ailleurs (Cloudflare Pages, Netlify) avec `VOLLEYSCORE_BASE_PATH = "/"`.

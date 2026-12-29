@@ -10,6 +10,7 @@ import {
 import type { AppDataBundle, ResolvedTeam } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
 import { fetchAppData } from './api.js';
+import { IS_STATIC_SITE } from './site.js';
 import { AdminView } from './components/AdminView.js';
 import { DashboardView } from './components/DashboardView.js';
 import { ResultsView } from './components/ResultsView.js';
@@ -216,8 +217,12 @@ export function App() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-lg font-extrabold text-slate-900">Serveur local indisponible</h1>
-          <p className="mt-2 text-sm text-slate-600">{error || 'Impossible de joindre /api/data.'}</p>
+          <h1 className="text-lg font-extrabold text-slate-900">
+            {IS_STATIC_SITE ? 'Données indisponibles' : 'Serveur local indisponible'}
+          </h1>
+          <p className="mt-2 text-sm text-slate-600">
+            {error || (IS_STATIC_SITE ? 'Impossible de charger les données.' : 'Impossible de joindre /api/data.')}
+          </p>
           <button
             onClick={() => {
               setLoading(true);
@@ -304,22 +309,26 @@ export function App() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        {activeTab === 'admin' ? (
+        {!IS_STATIC_SITE && activeTab === 'admin' ? (
           <AdminView data={data} onDataChange={setData} onRefresh={loadData} />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Rendez-vous dans l'
-              <a
-                href={hrefFor('admin')}
-                onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
-                className="font-bold text-sky-700 hover:underline"
-              >
-                administration
-              </a>{' '}
-              pour importer votre calendrier maître.
-            </p>
+            {IS_STATIC_SITE ? (
+              <p className="mt-1 text-sm text-slate-500">Revenez bientôt : les données n'ont pas encore été publiées.</p>
+            ) : (
+              <p className="mt-1 text-sm text-slate-500">
+                Rendez-vous dans l'
+                <a
+                  href={hrefFor('admin')}
+                  onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
+                  className="font-bold text-sky-700 hover:underline"
+                >
+                  administration
+                </a>{' '}
+                pour importer votre calendrier maître.
+              </p>
+            )}
           </div>
         ) : activeTab === 'dashboard' && followedTeam ? (
           <DashboardView
@@ -363,18 +372,33 @@ export function App() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white py-4 text-center text-xs text-slate-500">
-        VolleyScore · Données sauvegardées localement (JSON) · {data.config.regionName}
-        <a
-          href={hrefFor('admin')}
-          onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
-          aria-label="Administration"
-          title="Administration"
-          className="ml-2 inline-flex rounded p-1 align-middle text-slate-300 transition hover:text-slate-600 focus-visible:text-slate-600"
-        >
-          <Lock className="h-3 w-3" />
-        </a>
+        {IS_STATIC_SITE ? (
+          <>
+            VolleyScore · {data.config.regionName}
+            {data.publishedAt && <> · Mis à jour le {formatPublishedAt(data.publishedAt)}</>}
+          </>
+        ) : (
+          <>
+            VolleyScore · Données sauvegardées localement (JSON) · {data.config.regionName}
+            <a
+              href={hrefFor('admin')}
+              onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
+              aria-label="Administration"
+              title="Administration"
+              className="ml-2 inline-flex rounded p-1 align-middle text-slate-300 transition hover:text-slate-600 focus-visible:text-slate-600"
+            >
+              <Lock className="h-3 w-3" />
+            </a>
+          </>
+        )}
       </footer>
     </div>
   );
+}
+
+function formatPublishedAt(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
 }
 export default App;

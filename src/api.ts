@@ -7,6 +7,7 @@ import type {
   SnapshotInfo,
   Team,
 } from '../shared/types.js';
+import { IS_STATIC_SITE } from './site.js';
 
 const TOKEN_KEY = 'volleyscore_admin_token';
 
@@ -39,7 +40,9 @@ async function handleJson<T>(res: Response): Promise<T> {
 }
 
 export async function fetchAppData(): Promise<AppDataBundle> {
-  const res = await fetch('/api/data');
+  const res = IS_STATIC_SITE
+    ? await fetch(`${import.meta.env.BASE_URL}data.json`, { cache: 'no-cache' })
+    : await fetch('/api/data');
   return handleJson<AppDataBundle>(res);
 }
 
