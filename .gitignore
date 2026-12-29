@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-server/
+dist-public/
+.env
+data/config.json
+data/history/
+*.log
