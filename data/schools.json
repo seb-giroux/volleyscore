@@ -60,6 +60,24 @@
     ]
   },
   {
+    "id": "c-mont-sacre-coeur",
+    "name": "Collège Mont-Sacré-Cœur",
+    "nickname": "Les Élites",
+    "address": "210, rue Denison Est",
+    "city": "Granby",
+    "postalCode": "J2H 2R6",
+    "primaryColor": "#013b81",
+    "secondaryColor": "#000000",
+    "aliases": [
+      "École Sacré-Cœur",
+      "École Sacré-Coeur",
+      "Sacré-Cœur",
+      "C. Mont-Sacré-Cœur",
+      "Collège Mont-Sacré-Cœur",
+      "Mont-Sacré-Cœur"
+    ]
+  },
+  {
     "id": "c-st-bernard",
     "name": "Collège Saint-Bernard",
     "shortName": "Saint-Bernard",
@@ -74,20 +92,6 @@
       "Collège St-Bernard",
       "College St-Bernard",
       "St-Bernard"
-    ]
-  },
-  {
-    "id": "ecole-sacre-coeur",
-    "name": "École du Sacré-Cœur",
-    "address": "1055, rue Belvédère Sud",
-    "city": "Sherbrooke",
-    "postalCode": "J1H 4C6",
-    "primaryColor": "#be123c",
-    "secondaryColor": "#fecdd3",
-    "aliases": [
-      "École Sacré-Cœur",
-      "École Sacré-Coeur",
-      "Sacré-Cœur"
     ]
   },
   {

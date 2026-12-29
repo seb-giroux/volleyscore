@@ -2,7 +2,7 @@
   {
     "id": "atome-feminin-d3__ecole-sacre-c-ur",
     "divisionId": "atome-feminin-d3",
-    "schoolId": "ecole-sacre-coeur",
+    "schoolId": "c-mont-sacre-coeur",
     "aliases": []
   },
   {
@@ -146,9 +146,10 @@
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "es-tandem",
     "aliases": [
-      "É.S. Tandem"
+      "É.S. Tandem",
+      "É.S. Tandem Delphine"
     ],
-    "name": "É.S. Tandem Delphine"
+    "name": "Tandem (Delphine)"
   },
   {
     "id": "benjamin-feminin-d3__p-louis-saint-laurent",
