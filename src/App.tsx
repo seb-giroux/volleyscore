@@ -18,11 +18,29 @@ import { ScheduleView } from './components/ScheduleView.js';
 import { SchoolsView } from './components/SchoolsView.js';
 import { StandingsView } from './components/StandingsView.js';
 import { TeamBadge } from './components/TeamBadge.js';
-
-type ActiveTab = 'dashboard' | 'standings' | 'results' | 'schedule' | 'schools' | 'admin';
+import {
+  buildHref,
+  handleLinkClick,
+  isDivisionTab,
+  navigate,
+  parseRoute,
+  teamSlugFor,
+  useLocationHref,
+  type TabId,
+} from './router.js';
 
 const STORAGE_DIV = 'volleyscore_division_id';
 const STORAGE_TEAM = 'volleyscore_team_id';
+const DEFAULT_DIVISION_ID = 'benjamin-feminin-d3';
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
+  { id: 'standings', label: 'Classement', icon: ListOrdered },
+  { id: 'results', label: 'Résultats', icon: Trophy },
+  { id: 'schedule', label: 'Horaire', icon: Calendar },
+  { id: 'schools', label: 'Écoles', icon: Building2 },
+  { id: 'admin', label: 'Admin / PDF', icon: Lock },
+] as const satisfies readonly { id: TabId; label: string; icon: unknown }[];
 
 function teamOptionLabel(team: ResolvedTeam) {
   return !team.hasNameOverride && team.nickname
@@ -35,11 +53,18 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
-  const [selectedDivisionId, setSelectedDivisionId] = useState<string>(
-    () => localStorage.getItem(STORAGE_DIV) || 'benjamin-feminin-d3'
+  const locationHref = useLocationHref();
+  const route = useMemo(() => {
+    const url = new URL(locationHref, window.location.origin);
+    return parseRoute(url.pathname, url.search);
+  }, [locationHref]);
+  const activeTab = route.tab;
+
+  // Last division/team viewed: used for "/" and for the global tabs (Écoles, Admin)
+  const [rememberedDivisionId, setRememberedDivisionId] = useState<string>(
+    () => localStorage.getItem(STORAGE_DIV) || DEFAULT_DIVISION_ID
   );
-  const [selectedTeamId, setSelectedTeamId] = useState<string>(
+  const [rememberedTeamId, setRememberedTeamId] = useState<string>(
     () => localStorage.getItem(STORAGE_TEAM) || ''
   );
 
@@ -59,28 +84,6 @@ export function App() {
     loadData();
   }, [loadData]);
 
-  // Keep valid division and team selected once data loads
-  useEffect(() => {
-    if (!data || data.divisions.length === 0) return;
-
-    let divId = selectedDivisionId;
-    if (!data.divisions.some((d) => d.id === divId)) {
-      divId =
-        data.divisions.find((d) => d.id === 'benjamin-feminin-d3')?.id || data.divisions[0].id;
-      setSelectedDivisionId(divId);
-    }
-    localStorage.setItem(STORAGE_DIV, divId);
-
-    const divTeams = data.teams.filter((t) => t.divisionId === divId);
-    if (divTeams.length > 0 && !divTeams.some((t) => t.id === selectedTeamId)) {
-      const nextTeam = divTeams[0].id;
-      setSelectedTeamId(nextTeam);
-      localStorage.setItem(STORAGE_TEAM, nextTeam);
-    } else if (selectedTeamId) {
-      localStorage.setItem(STORAGE_TEAM, selectedTeamId);
-    }
-  }, [data, selectedDivisionId, selectedTeamId]);
-
   const schoolMap = useMemo(
     () => new Map((data?.schools ?? []).map((s) => [s.id, s])),
     [data]
@@ -91,10 +94,16 @@ export function App() {
     [data, schoolMap]
   );
 
-  const currentDivision = useMemo(
-    () => data?.divisions.find((d) => d.id === selectedDivisionId) ?? data?.divisions[0],
-    [data, selectedDivisionId]
-  );
+  const currentDivision = useMemo(() => {
+    if (!data) return undefined;
+    const byId = (id?: string) => (id ? data.divisions.find((d) => d.id === id) : undefined);
+    return (
+      byId(route.divisionId) ??
+      byId(rememberedDivisionId) ??
+      byId(DEFAULT_DIVISION_ID) ??
+      data.divisions[0]
+    );
+  }, [data, route.divisionId, rememberedDivisionId]);
 
   const divisionTeams = useMemo(
     () =>
@@ -106,10 +115,41 @@ export function App() {
     [resolvedTeams, currentDivision]
   );
 
-  const followedTeam = useMemo(
-    () => divisionTeams.find((t) => t.id === selectedTeamId) ?? divisionTeams[0],
-    [divisionTeams, selectedTeamId]
-  );
+  const followedTeam = useMemo(() => {
+    const fromRoute = route.teamSlug
+      ? divisionTeams.find(
+          (t) => t.id === route.teamSlug || teamSlugFor(t.id, t.divisionId) === route.teamSlug
+        )
+      : undefined;
+    return fromRoute ?? divisionTeams.find((t) => t.id === rememberedTeamId) ?? divisionTeams[0];
+  }, [divisionTeams, route.teamSlug, rememberedTeamId]);
+
+  useEffect(() => {
+    if (!currentDivision) return;
+    localStorage.setItem(STORAGE_DIV, currentDivision.id);
+    setRememberedDivisionId(currentDivision.id);
+  }, [currentDivision]);
+
+  useEffect(() => {
+    if (!followedTeam) return;
+    localStorage.setItem(STORAGE_TEAM, followedTeam.id);
+    setRememberedTeamId(followedTeam.id);
+  }, [followedTeam]);
+
+  // Canonicalize the URL (fill in division/team, fix unknown or invalid paths)
+  useEffect(() => {
+    if (!data) return;
+    let canonical: string | undefined;
+    if (!isDivisionTab(activeTab)) canonical = buildHref(activeTab);
+    else if (currentDivision) canonical = buildHref(activeTab, currentDivision.id, followedTeam?.id);
+    if (canonical && canonical !== locationHref) navigate(canonical, { replace: true });
+  }, [data, activeTab, currentDivision, followedTeam, locationHref]);
+
+  useEffect(() => {
+    const label = NAV_ITEMS.find((item) => item.id === activeTab)?.label;
+    const scope = isDivisionTab(activeTab) ? currentDivision?.name : undefined;
+    document.title = `${[label, scope].filter(Boolean).join(' · ')} — VolleyScore`;
+  }, [activeTab, currentDivision?.name]);
 
   const followedSchool = useMemo(
     () => data?.schools.find((s) => s.id === followedTeam?.schoolId),
@@ -131,27 +171,29 @@ export function App() {
     [data, currentDivision]
   );
 
+  const hrefFor = (tab: TabId) => buildHref(tab, currentDivision?.id, followedTeam?.id);
+  const goTo = (tab: TabId) => navigate(hrefFor(tab));
+
   const handleSelectDivision = (divId: string) => {
-    setSelectedDivisionId(divId);
-    localStorage.setItem(STORAGE_DIV, divId);
     const firstTeam = data?.teams.find((t) => t.divisionId === divId);
-    if (firstTeam) {
-      setSelectedTeamId(firstTeam.id);
-      localStorage.setItem(STORAGE_TEAM, firstTeam.id);
+    if (isDivisionTab(activeTab)) {
+      navigate(buildHref(activeTab, divId, firstTeam?.id));
+      return;
     }
+    setRememberedDivisionId(divId);
+    if (firstTeam) setRememberedTeamId(firstTeam.id);
   };
 
   const handleSelectTeam = (teamId: string) => {
-    setSelectedTeamId(teamId);
-    localStorage.setItem(STORAGE_TEAM, teamId);
+    if (isDivisionTab(activeTab)) {
+      navigate(buildHref(activeTab, currentDivision?.id, teamId));
+      return;
+    }
+    setRememberedTeamId(teamId);
   };
 
   const handleFollowFromDirectory = (divId: string, teamId: string) => {
-    setSelectedDivisionId(divId);
-    setSelectedTeamId(teamId);
-    localStorage.setItem(STORAGE_DIV, divId);
-    localStorage.setItem(STORAGE_TEAM, teamId);
-    setActiveTab('dashboard');
+    navigate(buildHref('dashboard', divId, teamId));
   };
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
@@ -201,8 +243,9 @@ export function App() {
           <div className="flex flex-col gap-3 py-3.5 lg:flex-row lg:items-center lg:justify-between">
             {/* Brand */}
             <div className="flex items-center justify-between gap-3">
-              <button
-                onClick={() => setActiveTab('dashboard')}
+              <a
+                href={hrefFor('dashboard')}
+                onClick={(e) => handleLinkClick(e, hrefFor('dashboard'))}
                 className="flex items-center gap-2.5 text-left"
               >
                 <div
@@ -219,11 +262,13 @@ export function App() {
                     {data.config.regionName} · {data.config.seasonName}
                   </div>
                 </div>
-              </button>
+              </a>
 
               {/* Quick Admin button on mobile */}
-              <button
-                onClick={() => setActiveTab('admin')}
+              <a
+                href={hrefFor('admin')}
+                onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
+                aria-current={activeTab === 'admin' ? 'page' : undefined}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold lg:hidden ${
                   activeTab === 'admin'
                     ? 'bg-slate-900 text-white'
@@ -232,7 +277,7 @@ export function App() {
               >
                 <Lock className="h-3.5 w-3.5" />
                 Admin
-              </button>
+              </a>
             </div>
 
             {/* Followed Division & Team Selector */}
@@ -285,22 +330,16 @@ export function App() {
 
           {/* Primary Navigation Tabs */}
           <nav className="-mb-px flex items-center gap-1 overflow-x-auto pb-0.5">
-            {(
-              [
-                { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
-                { id: 'standings', label: 'Classement', icon: ListOrdered },
-                { id: 'results', label: 'Résultats', icon: Trophy },
-                { id: 'schedule', label: 'Horaire', icon: Calendar },
-                { id: 'schools', label: 'Écoles', icon: Building2 },
-                { id: 'admin', label: 'Admin / PDF', icon: Lock },
-              ] as const
-            ).map((item) => {
+            {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
+              const href = hrefFor(item.id);
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => setActiveTab(item.id)}
+                  href={href}
+                  onClick={(e) => handleLinkClick(e, href)}
+                  aria-current={active ? 'page' : undefined}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition ${
                     active
                       ? 'text-slate-900'
@@ -310,7 +349,7 @@ export function App() {
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -344,7 +383,7 @@ export function App() {
             schools={data.schools}
             standings={divisionStandings}
             tournaments={divisionTournaments}
-            onNavigate={(t) => setActiveTab(t)}
+            onNavigate={goTo}
           />
         ) : activeTab === 'standings' ? (
           <StandingsView
@@ -369,7 +408,7 @@ export function App() {
             division={currentDivision}
             schools={data.schools}
             tournaments={divisionTournaments}
-            onOpenResults={() => setActiveTab('results')}
+            onOpenResults={() => goTo('results')}
           />
         )}
       </main>

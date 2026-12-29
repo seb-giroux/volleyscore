@@ -12,6 +12,10 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - Importation locale de fichiers PDF (**Calendrier maître**, **Classement général**, **Résultats de tournoi**) via extraction par coordonnées (`pdfjs-dist`) avec **écran de révision et correction manuelle** avant sauvegarde.
   - Gestion des écoles (adresses, villes, couleurs, alias) et des équipes (noms, couleurs, écoles, fusion de variantes de noms RSEQ).
   - Sauvegarde locale en fichiers JSON dans le dossier `data/` (facile à lire et versionner avec Git).
+- **Liens partageables** : chaque onglet a sa propre URL (boutons Précédent/Suivant, rechargement et partage de lien) :
+  - `/{division}/equipe|classement|resultats|horaire?equipe={équipe}` — ex. `/benjamin-feminin-d3/resultats?equipe=c-mont-notre-dame`
+  - `/ecoles`, `/admin`
+  - `/` redirige vers la dernière division/équipe suivie.
 
 ## Démarrage rapide
 
