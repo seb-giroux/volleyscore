@@ -161,15 +161,19 @@
     "id": "benjamin-feminin-d3__p-montignac-guillaume",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "p-montignac",
-    "aliases": [],
-    "name": "P. Montignac Guillaume"
+    "aliases": [
+      "P. Montignac Guillaume"
+    ],
+    "name": "Montignac (Guillaume)"
   },
   {
     "id": "benjamin-feminin-d3__p-montignac-aurele",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "p-montignac",
-    "aliases": [],
-    "name": "P. Montignac Aurèle"
+    "aliases": [
+      "P. Montignac Aurèle"
+    ],
+    "name": "Montignac (Aurèle)"
   },
   {
     "id": "benjamin-feminin-d3__poly-la-samare",
@@ -184,16 +188,19 @@
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "s-de-sherbrooke",
     "aliases": [
-      "S. de Sherbrooke JC"
+      "S. de Sherbrooke JC",
+      "S. de Sherbrooke Jean Christophe"
     ],
-    "name": "S. de Sherbrooke Jean Christophe"
+    "name": "Le Séminaire (J-C)"
   },
   {
     "id": "benjamin-feminin-d3__s-de-sherbrooke-maely",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "s-de-sherbrooke",
-    "aliases": [],
-    "name": "S. de Sherbrooke Maely"
+    "aliases": [
+      "S. de Sherbrooke Maely"
+    ],
+    "name": "Séminaire (Maely)"
   },
   {
     "id": "benjamin-feminin-d3__salesien",
@@ -1564,8 +1571,10 @@
     "id": "benjamin-feminin-d3__s-de-sherbrooke-melodie",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "s-de-sherbrooke",
-    "aliases": [],
-    "name": "S. de Sherbrooke Mélodie"
+    "aliases": [
+      "S. de Sherbrooke Mélodie"
+    ],
+    "name": "Le Séminaire (Mélodie)"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-megane",
