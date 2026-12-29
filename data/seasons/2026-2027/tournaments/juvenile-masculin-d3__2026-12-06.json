@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-masculin-d3__e-s-tandem"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,11 @@
           "teamAId": "juvenile-masculin-d3__le-boise",
           "teamBId": "juvenile-masculin-d3__e-i-du-phare"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.911Z",
+  "importedAt": "2026-12-29T18:55:40.719Z",
   "sourceFile": "Resultats-JMD3-6-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JMD3-6-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:36:23.000Z",

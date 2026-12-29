@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "B",
+      "venueName": "P. Louis-Saint-Laurent",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d3__e-s-monique-proulx"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "p-louis-saint-laurent"
     },
     {
       "sectionName": "C",
+      "venueName": "P. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "cadet-feminin-d3__e-s-la-frontaliere"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "D",
+      "venueName": "P. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -995,10 +1002,11 @@
           "teamAId": "cadet-feminin-d3__c-mont-notre-dame",
           "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.004Z",
+  "importedAt": "2026-12-29T18:55:39.471Z",
   "sourceFile": "Resultats-CFD3-24-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-CFD3-24-oct.pdf",
   "sourceUploadedAt": "2026-10-27T19:43:46.000Z",

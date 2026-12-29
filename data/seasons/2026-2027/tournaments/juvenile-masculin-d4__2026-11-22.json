@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-masculin-d4__e-s-st-marie"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -627,10 +630,11 @@
           "teamBId": "juvenile-masculin-d4__e-s-marie-rivier"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-du-bosquet"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.498Z",
+  "importedAt": "2026-12-29T18:55:40.267Z",
   "sourceFile": "Resultats-JMD4-22-nov-1.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JMD4-22-nov-1.pdf",
   "sourceUploadedAt": "2026-11-27T18:31:41.000Z",

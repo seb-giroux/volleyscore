@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "College Stanstead",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "juvenile-feminin-d4__p-montignac",
           "teamBId": "juvenile-feminin-d4__p-louis-saint-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "stanstead-college"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -438,10 +441,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-jeanne-mance",
           "teamBId": "juvenile-feminin-d4__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Bromptonville",
       "teams": [
         {
           "slot": 1,
@@ -659,10 +664,12 @@
           "teamAId": "juvenile-feminin-d4__c-mont-notre-dame",
           "teamBId": "juvenile-feminin-d4__e-sec-la-poudriere-1"
         }
-      ]
+      ],
+      "venueSchoolId": "es-bromptonville"
     },
     {
       "sectionName": "D",
+      "venueName": "College Stanstead",
       "teams": [
         {
           "slot": 1,
@@ -876,10 +883,12 @@
           "teamAId": "juvenile-feminin-d4__salesien",
           "teamBId": "juvenile-feminin-d4__e-s-du-triolet"
         }
-      ]
+      ],
+      "venueSchoolId": "stanstead-college"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -1093,10 +1102,12 @@
           "teamAId": "juvenile-feminin-d4__le-ber",
           "teamBId": "juvenile-feminin-d4__e-s-alexander-galt"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -1310,10 +1321,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-monique-proulx",
           "teamBId": "juvenile-feminin-d4__le-boise"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1527,10 +1540,11 @@
           "teamAId": "juvenile-feminin-d4__e-s-montcalm-john",
           "teamBId": "juvenile-feminin-d4__e-sec-la-poudriere-2"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.868Z",
+  "importedAt": "2026-12-29T18:55:40.676Z",
   "sourceFile": "Resultats-JFD4-6-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD4-6-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:36:06.000Z",

@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "ei-du-phare"
     },
     {
       "sectionName": "B",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__le-boise",
           "teamBId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
         }
-      ]
+      ],
+      "venueSchoolId": "ei-du-phare"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Alexandre Galt",
       "teams": [
         {
           "slot": 1,
@@ -700,10 +705,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-st-marie",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-escale"
         }
-      ]
+      ],
+      "venueSchoolId": "es-alexander-galt"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Alexandre Galt",
       "teams": [
         {
           "slot": 1,
@@ -913,10 +920,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-odyssee",
           "teamBId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "es-alexander-galt"
     },
     {
       "sectionName": "E",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -1134,10 +1143,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance",
           "teamBId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     },
     {
       "sectionName": "F",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -1351,10 +1362,11 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.690Z",
+  "importedAt": "2026-12-29T18:56:05.070Z",
   "sourceFile": "Resultats-CFD4-N1-29-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1-29-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:17.000Z",

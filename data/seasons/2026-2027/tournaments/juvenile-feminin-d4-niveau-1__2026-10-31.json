@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -369,10 +370,11 @@
           "teamBId": "juvenile-feminin-d4-niveau-1__stanstead-college"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-tandem"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.150Z",
+  "importedAt": "2026-12-29T18:55:39.765Z",
   "sourceFile": "Resultats-JFD4-N1-31-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-N1-31-oct.pdf",
   "sourceUploadedAt": "2026-11-04T18:34:09.000Z",

@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "Polyvalente Montignac",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "p-montignac"
     },
     {
       "sectionName": "B",
+      "venueName": "Polyvalente Montignac",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,11 @@
           "teamAId": "juvenile-feminin-d3__e-s-la-ruche",
           "teamBId": "juvenile-feminin-d3__e-s-du-triolet"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.561Z",
+  "importedAt": "2026-12-29T18:55:40.341Z",
   "sourceFile": "Resultats-JFD3-28-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD3-28-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:04.000Z",

@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Ruche",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "atome-feminin-d4__le-boise"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-ruche"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Ruche",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,11 @@
           "teamAId": "atome-feminin-d4__c-mont-notre-dame",
           "teamBId": "atome-feminin-d4__e-s-bromptonville"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-ruche"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.042Z",
+  "importedAt": "2026-12-29T18:55:39.555Z",
   "sourceFile": "Resultat-AFD4-1-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-AFD4-1-nov.pdf",
   "sourceUploadedAt": "2026-11-03T19:01:18.000Z",

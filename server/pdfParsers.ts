@@ -799,6 +799,7 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
 
   for (const page of pages) {
     const rows = groupItemsIntoRows(page.items, 4);
+    let pageVenue = '';
 
     // Extract metadata
     for (const r of rows) {
@@ -818,6 +819,7 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
         }
       } else if (/Lieu\s*:/i.test(r.text)) {
         const val = r.text.replace(/^.*Lieu\s*:\s*/i, '').trim();
+        if (val && !pageVenue) pageVenue = val;
         if (val && !venueName) {
           venueName = val;
         }
@@ -1043,6 +1045,7 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
     );
     sections.push({
       sectionName,
+      ...(pageVenue ? { venueName: pageVenue } : {}),
       teams: sectionTeams,
       matches,
       finals,

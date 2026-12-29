@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -369,10 +370,11 @@
           "teamBId": "juvenile-feminin-d4-niveau-1__c-claretain"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jean-raimbault"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.470Z",
+  "importedAt": "2026-12-29T18:55:40.233Z",
   "sourceFile": "Resultat-JFD4-N1-21-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-JFD4-N1-21-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:27:15.000Z",

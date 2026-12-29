@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4__e-s-escale"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d4__salesien"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "C",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -741,10 +746,12 @@
           "teamAId": "cadet-feminin-d4__e-s-jeanne-mance",
           "teamBId": "cadet-feminin-d4__e-s-la-frontaliere"
         }
-      ]
+      ],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -958,10 +965,12 @@
           "teamAId": "cadet-feminin-d4__poly-la-samare",
           "teamBId": "cadet-feminin-d4__e-s-tournesol-jonathan"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -1175,10 +1184,12 @@
           "teamAId": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie",
           "teamBId": "cadet-feminin-d4__e-s-marie-rivier"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -1392,10 +1403,11 @@
           "teamAId": "cadet-feminin-d4__e-s-monique-proulx",
           "teamBId": "cadet-feminin-d4__e-s-wilfrid-leger-1"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.759Z",
+  "importedAt": "2026-12-29T18:55:40.561Z",
   "sourceFile": "Resultats-CFD4-5-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-5-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:35:38.000Z",

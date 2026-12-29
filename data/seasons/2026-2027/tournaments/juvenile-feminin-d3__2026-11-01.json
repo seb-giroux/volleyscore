@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-feminin-d3__p-louis-saint-laurent"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,11 @@
           "teamAId": "juvenile-feminin-d3__e-s-montcalm",
           "teamBId": "juvenile-feminin-d3__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.101Z",
+  "importedAt": "2026-12-29T18:55:39.675Z",
   "sourceFile": "Resultats-JFD3-1-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD3-1-nov.pdf",
   "sourceUploadedAt": "2026-11-03T19:01:52.000Z",

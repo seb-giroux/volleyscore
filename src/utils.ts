@@ -24,6 +24,57 @@ export function formatSchoolAddress(school?: School): string {
   return parts.length > 0 ? parts.join(', ') : 'Adresse non renseignée';
 }
 
+export interface TournamentVenue {
+  name: string;
+  school?: School;
+  /** Sections played at this venue. */
+  sections: string[];
+}
+
+/** The host schools of a tournament (its sections can be played in different schools), in section order. */
+export function tournamentVenues(t: TournamentResult, schoolMap: Map<string, School>): TournamentVenue[] {
+  const venues: TournamentVenue[] = [];
+  const add = (name: string, schoolId: string | undefined, sectionName?: string) => {
+    const school = schoolId ? schoolMap.get(schoolId) : undefined;
+    let venue = venues.find((v) => (school ? v.school?.id === school.id : !v.school && v.name === name));
+    if (!venue) {
+      venue = { name, school, sections: [] };
+      venues.push(venue);
+    }
+    if (sectionName) venue.sections.push(sectionName);
+  };
+  for (const sec of t.sections) {
+    if (sec.venueName) add(sec.venueName, sec.venueSchoolId, sec.sectionName);
+    else add(t.venueName, t.venueSchoolId, sec.sectionName);
+  }
+  if (venues.length === 0) add(t.venueName, t.venueSchoolId);
+  return venues;
+}
+
+/** City of a venue (school name when the city is unknown). */
+export const venueCity = (v: TournamentVenue) => v.school?.city || v.name;
+
+/** Labels of the venues: their city, plus the school when two venues share a city. */
+export function venueLabels(venues: TournamentVenue[]): string[] {
+  const cities = venues.map(venueCity);
+  return cities.map((city, i) =>
+    cities.indexOf(city) !== cities.lastIndexOf(city) ? `${city} (${venues[i].name})` : city
+  );
+}
+
+/** "Drummondville / Victoriaville +1": the cities of a tournament in a short line. */
+export function formatVenueSummary(venues: TournamentVenue[], max = 2): string {
+  const unique = [...new Set(venues.map(venueCity))];
+  const shown = unique.slice(0, max).join(' / ');
+  return unique.length > max ? `${shown} +${unique.length - max}` : shown;
+}
+
+/** "Section B", "Sections A et C", "Sections A, B et D". */
+export function formatSectionList(names: string[]): string {
+  if (names.length <= 1) return `Section ${names[0] ?? ''}`.trim();
+  return `Sections ${names.slice(0, -1).join(', ')} et ${names[names.length - 1]}`;
+}
+
 export function getInitials(name: string): string {
   const base = name
     .trim()

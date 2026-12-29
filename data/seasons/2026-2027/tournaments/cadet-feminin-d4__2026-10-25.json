@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4__e-s-monique-proulx"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. L'Escale",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d4__e-s-tournesol-carl"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-escale"
     },
     {
       "sectionName": "C",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -733,10 +738,12 @@
           "teamAId": "cadet-feminin-d4__e-sec-du-bosquet-olivia",
           "teamBId": "cadet-feminin-d4__p-montignac"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -946,10 +953,12 @@
           "teamAId": "cadet-feminin-d4__e-s-marie-rivier",
           "teamBId": "cadet-feminin-d4__e-s-jeanne-mance"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. L'Escale",
       "teams": [
         {
           "slot": 1,
@@ -1163,10 +1172,12 @@
           "teamAId": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie",
           "teamBId": "cadet-feminin-d4__salesien"
         }
-      ]
+      ],
+      "venueSchoolId": "es-escale"
     },
     {
       "sectionName": "F",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -1380,10 +1391,11 @@
           "teamAId": "cadet-feminin-d4__e-s-wilfrid-leger-1",
           "teamBId": "cadet-feminin-d4__e-sec-la-poudriere"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.016Z",
+  "importedAt": "2026-12-29T18:55:39.500Z",
   "sourceFile": "Resultats-CFD4-25-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-CFD4-25-oct.pdf",
   "sourceUploadedAt": "2026-10-27T19:43:49.000Z",

@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Le Boisé",
       "teams": [
         {
           "slot": 1,
@@ -217,10 +218,12 @@
           "teamAId": "benjamin-feminin-d4__e-i-du-phare",
           "teamBId": "benjamin-feminin-d4__c-st-bernard"
         }
-      ]
+      ],
+      "venueSchoolId": "es-le-boise"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -438,10 +441,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-la-frontaliere-noemie",
           "teamBId": "benjamin-feminin-d4__e-s-wilfrid-leger"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Le Boisé",
       "teams": [
         {
           "slot": 1,
@@ -655,10 +660,12 @@
           "teamAId": "benjamin-feminin-d4__salesien-alice",
           "teamBId": "benjamin-feminin-d4__le-boise"
         }
-      ]
+      ],
+      "venueSchoolId": "es-le-boise"
     },
     {
       "sectionName": "D",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -872,10 +879,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
           "teamBId": "benjamin-feminin-d4__s-de-sherbrooke"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "E",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -1089,10 +1098,12 @@
           "teamAId": "benjamin-feminin-d4__poly-la-samare",
           "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -1302,10 +1313,12 @@
           "teamAId": "benjamin-feminin-d4__salesien-laurianne",
           "teamBId": "benjamin-feminin-d4__e-s-mitchell-laurie"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. Le Boisé",
       "teams": [
         {
           "slot": 1,
@@ -1519,10 +1532,11 @@
           "teamAId": "benjamin-feminin-d4__e-s-monique-proulx",
           "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-1"
         }
-      ]
+      ],
+      "venueSchoolId": "es-le-boise"
     }
   ],
-  "importedAt": "2026-12-29T15:13:22.064Z",
+  "importedAt": "2026-12-29T18:55:40.939Z",
   "sourceFile": "Resultats-BFD4-13-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-13-dec.pdf",
   "sourceUploadedAt": "2026-12-17T14:06:05.000Z",

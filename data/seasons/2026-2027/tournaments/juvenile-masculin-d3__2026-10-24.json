@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-masculin-d3__e-s-tournesol"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "p-montignac"
     },
     {
       "sectionName": "B",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,11 @@
           "teamAId": "juvenile-masculin-d3__p-montignac",
           "teamBId": "juvenile-masculin-d3__e-i-du-phare"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     }
   ],
-  "importedAt": "2026-12-29T15:13:20.993Z",
+  "importedAt": "2026-12-29T18:55:39.444Z",
   "sourceFile": "Resultats-JMD3-24-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-JMD3-24-oct.pdf",
   "sourceUploadedAt": "2026-10-27T19:43:31.000Z",

@@ -691,6 +691,9 @@ async function commitParsedPayload(payload: ParsedPdfPayload): Promise<{
       });
       return {
         ...sec,
+        venueSchoolId:
+          sec.venueSchoolId ||
+          (sec.venueName === tr.venueName ? tr.venueSchoolId : matchSchool(sec.venueName ?? '', schools)?.id),
         teams: resolvedTeams,
         matches: resolvedMatches,
         finals: resolvedFinals,

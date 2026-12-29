@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Le Boisé",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-marie-rivier",
           "teamBId": "juvenile-feminin-d4__le-boise"
         }
-      ]
+      ],
+      "venueSchoolId": "es-le-boise"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -438,10 +441,12 @@
           "teamAId": "juvenile-feminin-d4__stanstead-college",
           "teamBId": "juvenile-feminin-d4__e-s-montcalm-john"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Alexander Galt",
       "teams": [
         {
           "slot": 1,
@@ -659,10 +664,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-la-frontaliere",
           "teamBId": "juvenile-feminin-d4__e-s-alexander-galt"
         }
-      ]
+      ],
+      "venueSchoolId": "es-alexander-galt"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -876,10 +883,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-bromptonville",
           "teamBId": "juvenile-feminin-d4__e-sec-la-poudriere-2"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -1093,10 +1102,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-tandem",
           "teamBId": "juvenile-feminin-d4__le-ber"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. Le Boisé",
       "teams": [
         {
           "slot": 1,
@@ -1310,10 +1321,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-du-triolet",
           "teamBId": "juvenile-feminin-d4__e-s-monique-proulx"
         }
-      ]
+      ],
+      "venueSchoolId": "es-le-boise"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. Alexander Galt",
       "teams": [
         {
           "slot": 1,
@@ -1523,10 +1536,11 @@
           "teamAId": "juvenile-feminin-d4__e-s-odyssee",
           "teamBId": "juvenile-feminin-d4__e-s-montcalm-arianne"
         }
-      ]
+      ],
+      "venueSchoolId": "es-alexander-galt"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.117Z",
+  "importedAt": "2026-12-29T18:55:39.703Z",
   "sourceFile": "Resultats-JFD4-1-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-1-nov.pdf",
   "sourceUploadedAt": "2026-11-03T19:01:57.000Z",

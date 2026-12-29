@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. L'Escale",
       "teams": [
         {
           "slot": 1,
@@ -369,10 +370,12 @@
           "teamBId": "juvenile-masculin-d4__salesien"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-escale"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -627,10 +630,11 @@
           "teamBId": "juvenile-masculin-d4__le-ber"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jeanne-mance"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.134Z",
+  "importedAt": "2026-12-29T18:55:39.736Z",
   "sourceFile": "Resultats-JMD4-31-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JMD4-31-oct.pdf",
   "sourceUploadedAt": "2026-11-03T19:02:04.000Z",

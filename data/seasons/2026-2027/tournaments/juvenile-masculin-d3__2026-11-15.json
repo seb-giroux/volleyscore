@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-masculin-d3__s-de-sherbrooke"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "ei-du-phare"
     },
     {
       "sectionName": "B",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,11 @@
           "teamAId": "juvenile-masculin-d3__le-boise",
           "teamBId": "juvenile-masculin-d3__e-i-du-phare"
         }
-      ]
+      ],
+      "venueSchoolId": "ei-du-phare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.225Z",
+  "importedAt": "2026-12-29T18:55:39.884Z",
   "sourceFile": "Resultat-JMD3-15-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-JMD3-15-nov.pdf",
   "sourceUploadedAt": "2026-11-18T19:40:18.000Z",

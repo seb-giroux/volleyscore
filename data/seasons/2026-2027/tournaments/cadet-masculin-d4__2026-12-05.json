@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,11 @@
           "teamBId": "cadet-masculin-d4__e-s-wilfrid-leger"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jean-raimbault"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.834Z",
+  "importedAt": "2026-12-29T18:55:40.639Z",
   "sourceFile": "Resultats-CMD4-5-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CMD4-5-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:35:55.000Z",

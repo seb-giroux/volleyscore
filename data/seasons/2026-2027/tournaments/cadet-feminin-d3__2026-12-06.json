@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d3__e-s-la-poudriere"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "B",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d3__p-montignac-mike"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "C",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "cadet-feminin-d3__c-st-bernard-3b"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "D",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -999,10 +1006,11 @@
           "teamAId": "cadet-feminin-d3__p-louis-st-laurent",
           "teamBId": "cadet-feminin-d3__s-de-sherbrooke"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.725Z",
+  "importedAt": "2026-12-29T18:55:40.524Z",
   "sourceFile": "Resultats-CFD3-6-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD3-6-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:35:31.000Z",

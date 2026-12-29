@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "Séminaire de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-odyssee",
           "teamBId": "juvenile-feminin-d4__e-s-montcalm-john"
         }
-      ]
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
     },
     {
       "sectionName": "B",
+      "venueName": "Stanstead College",
       "teams": [
         {
           "slot": 1,
@@ -434,10 +437,12 @@
           "teamAId": "juvenile-feminin-d4__e-sec-du-bosquet",
           "teamBId": "juvenile-feminin-d4__e-s-montcalm-arianne"
         }
-      ]
+      ],
+      "venueSchoolId": "stanstead-college"
     },
     {
       "sectionName": "C",
+      "venueName": "Stanstead College",
       "teams": [
         {
           "slot": 1,
@@ -647,10 +652,12 @@
           "teamAId": "juvenile-feminin-d4__c-st-bernard",
           "teamBId": "juvenile-feminin-d4__e-s-monique-proulx"
         }
-      ]
+      ],
+      "venueSchoolId": "stanstead-college"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -864,10 +871,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-du-triolet",
           "teamBId": "juvenile-feminin-d4__e-sec-la-poudriere-2"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1077,10 +1086,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-alexander-galt",
           "teamBId": "juvenile-feminin-d4__e-s-marie-rivier"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1298,10 +1309,12 @@
           "teamAId": "juvenile-feminin-d4__e-s-st-marie",
           "teamBId": "juvenile-feminin-d4__le-ber"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -1511,10 +1524,11 @@
           "teamAId": "juvenile-feminin-d4__e-s-la-frontaliere",
           "teamBId": "juvenile-feminin-d4__le-boise"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.442Z",
+  "importedAt": "2026-12-29T18:55:40.197Z",
   "sourceFile": "Resultats-JFD4-22-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-22-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:27:06.000Z",

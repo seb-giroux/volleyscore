@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "Polyvalente La Samare",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,11 @@
           "teamBId": "benjamin-masculin-d4__st-francois"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "poly-la-samare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.186Z",
+  "importedAt": "2026-12-29T18:55:39.823Z",
   "sourceFile": "Resultats-BMD4-14-nov-1.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BMD4-14-nov-1.pdf",
   "sourceUploadedAt": "2026-11-18T19:39:46.000Z",

@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. de la Montée - St-François",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-2"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-de-la-montee-st-francois"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -999,10 +1006,12 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet",
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. de la Montée - St-François",
       "teams": [
         {
           "slot": 1,
@@ -1216,10 +1225,11 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane",
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tandem"
         }
-      ]
+      ],
+      "venueSchoolId": "es-de-la-montee-st-francois"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.591Z",
+  "importedAt": "2026-12-29T18:55:40.375Z",
   "sourceFile": "Resultats-BFD4-N1-29-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-N1-29-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:07.000Z",

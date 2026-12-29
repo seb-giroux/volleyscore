@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "benjamin-feminin-d4__salesien-laurianne",
           "teamBId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "B",
+      "venueName": "S. de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -434,10 +437,12 @@
           "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
           "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-1"
         }
-      ]
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -651,10 +656,12 @@
           "teamAId": "benjamin-feminin-d4__st-francois",
           "teamBId": "benjamin-feminin-d4__e-s-odyssee"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -864,10 +871,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
           "teamBId": "benjamin-feminin-d4__c-mont-notre-dame"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "E",
+      "venueName": "P. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -1077,10 +1086,12 @@
           "teamAId": "benjamin-feminin-d4__poly-la-samare",
           "teamBId": "benjamin-feminin-d4__e-s-monique-proulx"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "F",
+      "venueName": "S. de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -1294,10 +1305,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-la-ruche",
           "teamBId": "benjamin-feminin-d4__c-francois-delaplace"
         }
-      ]
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1511,10 +1524,11 @@
           "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
           "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.529Z",
+  "importedAt": "2026-12-29T18:55:40.302Z",
   "sourceFile": "Resultats-BFD4-28-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-28-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:00.000Z",

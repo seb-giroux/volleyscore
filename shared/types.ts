@@ -130,6 +130,9 @@ export interface FinalMatchResult {
 
 export interface TournamentSectionResult {
   sectionName: string; // "A", "B", "C"...
+  /** Host school of the section: the sections of one tournament can be played in different schools. */
+  venueName?: string;
+  venueSchoolId?: string;
   teams: SectionTeamStanding[];
   matches: MatchResult[];
   finals: FinalMatchResult[];

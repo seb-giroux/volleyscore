@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "S. de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -217,10 +218,11 @@
           "teamAId": "cadet-masculin-d3__p-louis-saint-laurent",
           "teamBId": "cadet-masculin-d3__c-st-bernard"
         }
-      ]
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.392Z",
+  "importedAt": "2026-12-29T18:55:40.124Z",
   "sourceFile": "Resultats-CMD3-22-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD3-22-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:26:48.000Z",

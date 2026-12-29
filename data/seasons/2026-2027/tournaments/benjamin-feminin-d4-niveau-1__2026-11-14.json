@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. L'Escale",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-escale"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-escale"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-2"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -991,10 +998,12 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia",
           "teamBId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. L'Escale",
       "teams": [
         {
           "slot": 1,
@@ -1208,10 +1217,11 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
           "teamBId": "benjamin-feminin-d4-niveau-1__st-francois"
         }
-      ]
+      ],
+      "venueSchoolId": "es-escale"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.203Z",
+  "importedAt": "2026-12-29T18:55:39.853Z",
   "sourceFile": "Resultats-BFD4-N1-14-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD4-N1-14-nov.pdf",
   "sourceUploadedAt": "2026-11-18T19:39:55.000Z",

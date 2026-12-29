@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. de la Montée - St-François",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "atome-feminin-d4__poly-la-samare"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-de-la-montee-st-francois"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. de la Montée - St-François",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,11 @@
           "teamAId": "atome-feminin-d4__e-s-la-ruche",
           "teamBId": "atome-feminin-d4__e-s-bromptonville"
         }
-      ]
+      ],
+      "venueSchoolId": "es-de-la-montee-st-francois"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.313Z",
+  "importedAt": "2026-12-29T18:55:40.018Z",
   "sourceFile": "Resultats-AFD4-22-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD4-22-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:25:55.000Z",

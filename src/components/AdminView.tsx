@@ -670,7 +670,13 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         onChange={(e) =>
                           setDraft({
                             ...draft,
-                            tournament: { ...draft.tournament, venueName: e.target.value },
+                            tournament: {
+                              ...draft.tournament,
+                              venueName: e.target.value,
+                              sections: draft.tournament.sections.map((s) =>
+                                s.venueName === draft.tournament.venueName ? { ...s, venueName: e.target.value } : s
+                              ),
+                            },
                           })
                         }
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -686,6 +692,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       <div className="font-extrabold text-slate-900">
                         Section {sec.sectionName} ({sec.teams.length} équipes, {sec.matches.length}{' '}
                         matchs, {sec.finals.length} finales)
+                        {sec.venueName && sec.venueName !== draft.tournament.venueName && (
+                          <span className="font-semibold text-amber-700"> — à {sec.venueName}</span>
+                        )}
                       </div>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {sec.teams.map((st, tIdx) => (
@@ -1271,7 +1280,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             </button>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {filteredSchools.map((s) => {
               const associatedTeams = resolvedTeams
                 .filter((t) => t.schoolId === s.id && teamMatchesSchoolFilter(t))

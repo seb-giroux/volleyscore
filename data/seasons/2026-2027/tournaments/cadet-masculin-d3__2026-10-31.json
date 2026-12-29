@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Jeanne-Mance",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,11 @@
           "teamAId": "cadet-masculin-d3__p-louis-saint-laurent",
           "teamBId": "cadet-masculin-d3__s-de-sherbrooke"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jeanne-mance"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.071Z",
+  "importedAt": "2026-12-29T18:55:39.614Z",
   "sourceFile": "Resultats-CMD3-31-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD3-31-oct.pdf",
   "sourceUploadedAt": "2026-11-03T19:01:35.000Z",

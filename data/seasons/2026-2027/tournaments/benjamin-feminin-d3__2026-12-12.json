@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "benjamin-feminin-d3__c-mont-notre-dame",
           "teamBId": "benjamin-feminin-d3__poly-la-samare"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -442,10 +445,12 @@
           "teamAId": "benjamin-feminin-d3__p-montignac-aurele",
           "teamBId": "benjamin-feminin-d3__e-s-tandem-delphine"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -663,10 +668,11 @@
           "teamAId": "benjamin-feminin-d3__e-s-du-triolet",
           "teamBId": "benjamin-feminin-d3__p-louis-saint-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     }
   ],
-  "importedAt": "2026-12-29T00:24:31.626Z",
+  "importedAt": "2026-12-29T18:55:40.896Z",
   "sourceFile": "Resultats-BFD3-12-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD3-12-dec.pdf",
   "sourceUploadedAt": "2026-12-17T14:05:58.000Z",

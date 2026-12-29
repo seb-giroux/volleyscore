@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Frontalière",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4__e-s-monique-proulx"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-frontaliere"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d4__c-st-bernard-3"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. La Frontalière",
       "teams": [
         {
           "slot": 1,
@@ -741,10 +746,12 @@
           "teamAId": "cadet-feminin-d4__poly-la-samare",
           "teamBId": "cadet-feminin-d4__e-s-wilfrid-leger-1"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-frontaliere"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -958,10 +965,12 @@
           "teamAId": "cadet-feminin-d4__e-s-marie-rivier",
           "teamBId": "cadet-feminin-d4__e-s-tournesol-carl"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -1175,10 +1184,12 @@
           "teamAId": "cadet-feminin-d4__c-st-bernard-4",
           "teamBId": "cadet-feminin-d4__e-sec-la-poudriere"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. du Bosquet",
       "teams": [
         {
           "slot": 1,
@@ -1396,10 +1407,11 @@
           "teamAId": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie",
           "teamBId": "cadet-feminin-d4__e-s-tournesol-megane"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-bosquet"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.364Z",
+  "importedAt": "2026-12-29T18:55:40.085Z",
   "sourceFile": "Resultat-CFD4-21-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-CFD4-21-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:26:25.000Z",

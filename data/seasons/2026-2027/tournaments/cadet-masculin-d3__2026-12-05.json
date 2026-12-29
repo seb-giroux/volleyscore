@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. du Triolet",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,11 @@
           "teamAId": "cadet-masculin-d3__s-de-sherbrooke",
           "teamBId": "cadet-masculin-d3__c-st-bernard"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-triolet"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.796Z",
+  "importedAt": "2026-12-29T18:55:40.602Z",
   "sourceFile": "Resultats-CMD3-5-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CMD3-5-dec.pdf",
   "sourceUploadedAt": "2026-12-09T19:35:49.000Z",

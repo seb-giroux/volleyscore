@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,11 @@
           "teamBId": "cadet-masculin-d4__e-i-du-phare"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "ei-du-phare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.416Z",
+  "importedAt": "2026-12-29T18:55:40.157Z",
   "sourceFile": "Resultats-CMD4-22-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD4-22-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:26:55.000Z",

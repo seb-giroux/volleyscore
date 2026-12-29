@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "S. de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -217,10 +218,11 @@
           "teamAId": "benjamin-masculin-d3__s-de-sherbrooke",
           "teamBId": "benjamin-masculin-d3__e-s-du-triolet"
         }
-      ]
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.626Z",
+  "importedAt": "2026-12-29T18:55:40.410Z",
   "sourceFile": "Resultats-BMD3-29-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BMD3-29-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:09.000Z",

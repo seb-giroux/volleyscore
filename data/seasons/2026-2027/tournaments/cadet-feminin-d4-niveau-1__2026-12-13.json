@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Bromptonville",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-bromptonville"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -479,10 +482,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -692,10 +697,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -905,10 +912,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1118,10 +1127,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. Jean-Raimbault",
       "teams": [
         {
           "slot": 1,
@@ -1241,10 +1252,11 @@
           "teamAId": "cadet-feminin-d4-niveau-1__le-ber-alex-al",
           "teamBId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "es-jean-raimbault"
     }
   ],
-  "importedAt": "2026-12-29T15:13:22.156Z",
+  "importedAt": "2026-12-29T18:55:41.035Z",
   "sourceFile": "Resultats-CFD4-N1.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1.pdf",
   "sourceUploadedAt": "2026-12-17T14:06:26.000Z",

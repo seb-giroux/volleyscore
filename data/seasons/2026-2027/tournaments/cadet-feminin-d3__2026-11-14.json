@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "Salésien",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d3__e-s-tandem-sonia"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "le-salesien"
     },
     {
       "sectionName": "B",
+      "venueName": "Salésien",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "cadet-feminin-d3__c-st-bernard-3a"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "le-salesien"
     },
     {
       "sectionName": "C",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "cadet-feminin-d3__p-montignac-mike"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "p-montignac"
     },
     {
       "sectionName": "D",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -995,10 +1002,11 @@
           "teamAId": "cadet-feminin-d3__s-de-sherbrooke",
           "teamBId": "cadet-feminin-d3__p-louis-st-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.268Z",
+  "importedAt": "2026-12-29T18:55:39.948Z",
   "sourceFile": "Resultats-CFD3-14-nov-1.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CFD3-14-nov-1.pdf",
   "sourceUploadedAt": "2026-11-19T14:25:50.000Z",

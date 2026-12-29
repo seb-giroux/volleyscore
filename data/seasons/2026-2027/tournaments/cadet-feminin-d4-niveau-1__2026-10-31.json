@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Ruche",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "cadet-feminin-d4-niveau-1__p-montignac"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-la-ruche"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. La Ruche",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__le-boise",
           "teamBId": "cadet-feminin-d4-niveau-1__stanstead-college"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-ruche"
     },
     {
       "sectionName": "C",
+      "venueName": "É.S. La Ruche",
       "teams": [
         {
           "slot": 1,
@@ -688,10 +693,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance",
           "teamBId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-ruche"
     },
     {
       "sectionName": "D",
+      "venueName": "É.S. Tandem",
       "teams": [
         {
           "slot": 1,
@@ -905,10 +912,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
         }
-      ]
+      ],
+      "venueSchoolId": "es-tandem"
     },
     {
       "sectionName": "E",
+      "venueName": "É.S. de la Montée - Le Ber",
       "teams": [
         {
           "slot": 1,
@@ -1118,10 +1127,12 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-st-marie",
           "teamBId": "cadet-feminin-d4-niveau-1__e-s-escale"
         }
-      ]
+      ],
+      "venueSchoolId": "es-de-la-montee-le-ber"
     },
     {
       "sectionName": "F",
+      "venueName": "É.S. de la Montée - Le Ber",
       "teams": [
         {
           "slot": 1,
@@ -1335,10 +1346,11 @@
           "teamAId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco",
           "teamBId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
         }
-      ]
+      ],
+      "venueSchoolId": "es-de-la-montee-le-ber"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.054Z",
+  "importedAt": "2026-12-29T18:55:39.584Z",
   "sourceFile": "Resultats-CFD4-N1-31-oct.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CFD4-N1-31-oct.pdf",
   "sourceUploadedAt": "2026-11-03T19:01:28.000Z",

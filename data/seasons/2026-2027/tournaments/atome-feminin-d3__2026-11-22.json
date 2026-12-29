@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "atome-feminin-d3__e-s-du-triolet-2"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "p-montignac"
     },
     {
       "sectionName": "B",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -483,10 +486,11 @@
           "teamAId": "atome-feminin-d3__e-s-la-ruche",
           "teamBId": "atome-feminin-d3__e-s-tandem"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.291Z",
+  "importedAt": "2026-12-29T18:55:39.983Z",
   "sourceFile": "Resultats-AFD3-22-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD3-22-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:25:47.000Z",

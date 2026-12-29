@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Bromptonville",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-bromptonville"
     },
     {
       "sectionName": "B",
+      "venueName": "S. de Sherbrooke",
       "teams": [
         {
           "slot": 1,
@@ -520,10 +523,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "s-de-sherbrooke"
     },
     {
       "sectionName": "C",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -778,10 +783,12 @@
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "D",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -999,10 +1006,12 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere",
           "teamBId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
         }
-      ]
+      ],
+      "venueSchoolId": "ei-du-phare"
     },
     {
       "sectionName": "E",
+      "venueName": "É.I. du Phare",
       "teams": [
         {
           "slot": 1,
@@ -1216,10 +1225,11 @@
           "teamAId": "benjamin-feminin-d4-niveau-1__e-i-du-phare",
           "teamBId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
         }
-      ]
+      ],
+      "venueSchoolId": "ei-du-phare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:22.110Z",
+  "importedAt": "2026-12-29T18:55:40.991Z",
   "sourceFile": "Resultats-BFD4-N1-12-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-N1-12-dec.pdf",
   "sourceUploadedAt": "2026-12-17T14:06:11.000Z",

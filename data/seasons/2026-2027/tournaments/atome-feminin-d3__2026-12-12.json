@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. du Triolet",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "atome-feminin-d3__c-mont-notre-dame"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-du-triolet"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. du Triolet",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,11 @@
           "teamAId": "atome-feminin-d3__e-s-du-triolet-2",
           "teamBId": "atome-feminin-d3__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-triolet"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.982Z",
+  "importedAt": "2026-12-29T18:55:40.814Z",
   "sourceFile": "Resultats-AFD3-12-decembre.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-AFD3-12-decembre.pdf",
   "sourceUploadedAt": "2026-12-17T14:05:40.000Z",

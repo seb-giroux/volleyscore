@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -221,10 +222,12 @@
           "teamAId": "benjamin-feminin-d3__salesien",
           "teamBId": "benjamin-feminin-d3__s-de-sherbrooke-maely"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     },
     {
       "sectionName": "B",
+      "venueName": "É.S. du Triolet",
       "teams": [
         {
           "slot": 1,
@@ -442,10 +445,12 @@
           "teamAId": "benjamin-feminin-d3__s-de-sherbrooke-jean-christophe",
           "teamBId": "benjamin-feminin-d3__e-s-du-triolet"
         }
-      ]
+      ],
+      "venueSchoolId": "es-du-triolet"
     },
     {
       "sectionName": "C",
+      "venueName": "P. Montignac",
       "teams": [
         {
           "slot": 1,
@@ -655,10 +660,11 @@
           "teamAId": "benjamin-feminin-d3__p-montignac-aurele",
           "teamBId": "benjamin-feminin-d3__p-louis-saint-laurent"
         }
-      ]
+      ],
+      "venueSchoolId": "p-montignac"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.339Z",
+  "importedAt": "2026-12-29T18:55:40.051Z",
   "sourceFile": "Resultats-BFD3-21-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD3-21-nov.pdf",
   "sourceUploadedAt": "2026-11-24T16:26:04.000Z",

@@ -5,12 +5,13 @@
     "nickname": "Pipers",
     "address": "1700, rue Collège",
     "city": "Sherbrooke (Lennoxville)",
-    "postalCode": "J1M 1Z9",
+    "postalCode": "J1M 0C8",
     "primaryColor": "#15803d",
     "secondaryColor": "#facc15",
     "aliases": [
       "É.S. Alexander Galt",
-      "Alexander Galt"
+      "Alexander Galt",
+      "É.S. Alexandre Galt"
     ]
   },
   {
@@ -192,7 +193,7 @@
     "nickname": "Les Carnicas",
     "address": "1255, boulevard des Étudiants",
     "city": "Magog",
-    "postalCode": "J1X 4P2",
+    "postalCode": "J1X 3Y6",
     "primaryColor": "#111827",
     "secondaryColor": "#d4af37",
     "aliases": [
@@ -330,7 +331,7 @@
     "nickname": "Les Spartiates",
     "address": "135, rue Don-Bosco Nord",
     "city": "Sherbrooke",
-    "postalCode": "J1E 3E3",
+    "postalCode": "J1L 1E5",
     "primaryColor": "#1d4ed8",
     "secondaryColor": "#0f172a",
     "aliases": [
@@ -375,9 +376,9 @@
     "id": "es-mitchell",
     "name": "École secondaire Mitchell-Montcalm — Pavillon Mitchell",
     "nickname": "Les Coyotes",
-    "address": "1075, rue Prospect",
+    "address": "955, rue de Cambridge",
     "city": "Sherbrooke",
-    "postalCode": "J1H 1B5",
+    "postalCode": "J1H 1E2",
     "primaryColor": "#b45309",
     "secondaryColor": "#1e293b",
     "aliases": [
@@ -412,6 +413,21 @@
       "É.S. Monique Proulx",
       "É.S. Monique-Proulx",
       "Monique Proulx"
+    ]
+  },
+  {
+    "id": "es-montessori-orford",
+    "name": "École secondaire Montessori Orford",
+    "shortName": "Montessori Orford",
+    "address": "3165, chemin du Parc",
+    "city": "Orford",
+    "postalCode": "J1X 7A2",
+    "primaryColor": "#8dc63f",
+    "secondaryColor": "#00a4e4",
+    "aliases": [
+      "É.S. Montessori Orford",
+      "Montessori Orford",
+      "Montessori"
     ]
   },
   {
@@ -509,6 +525,24 @@
       "P. Montignac",
       "Polyvalente Montignac",
       "Montignac"
+    ]
+  },
+  {
+    "id": "es-richmond-regional",
+    "name": "Richmond Regional High School",
+    "shortName": "Richmond Regional",
+    "nickname": "Knights",
+    "address": "375, rue Armstrong",
+    "city": "Richmond",
+    "postalCode": "J0B 2H0",
+    "primaryColor": "#72308a",
+    "secondaryColor": "#111827",
+    "aliases": [
+      "É.S. Richmond",
+      "É.S. régionale de Richmond",
+      "École secondaire régionale de Richmond",
+      "Richmond Regional",
+      "RRHS"
     ]
   },
   {

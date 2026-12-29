@@ -21,8 +21,12 @@ import {
   findTeamByIdOrName,
   formatRatio,
   formatSchoolAddress,
+  formatSectionList,
+  formatVenueSummary,
   hexToRgba,
   textColorOn,
+  tournamentVenues,
+  venueLabels,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
 import { SourcePdfLink } from './SourcePdfLink.js';
@@ -153,7 +157,8 @@ export function ResultsView({
   const section =
     tournament.sections.find((s) => s.sectionName === selectedSectionName) ??
     tournament.sections[0];
-  const venueSchool = tournament.venueSchoolId ? schoolMap.get(tournament.venueSchoolId) : undefined;
+  const venues = tournamentVenues(tournament, schoolMap);
+  const venueNames = venueLabels(venues);
 
   const isFollowedMatch = (teamId?: string, teamName?: string) => {
     if (!followedTeam) return false;
@@ -179,30 +184,38 @@ export function ResultsView({
     <div className="space-y-6">
       {/* Header & Tournament selector */}
       <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
-              Résultats des tournois — {division.name}
-            </h2>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                <Calendar className="h-4 w-4 text-sky-600" />
-                {tournament.dateLabel}
-              </span>
+        {/* Title and selector share the first row; the date and venues get the full width below. */}
+        <div className="grid grid-cols-1 gap-y-2 md:grid-cols-[minmax(0,auto)_minmax(0,auto)] md:items-center md:gap-x-4">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 md:col-start-1 md:row-start-1">
+            Résultats des tournois — {division.name}
+          </h2>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 md:col-span-2 md:row-start-2">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <Calendar className="h-4 w-4 text-sky-600" />
+              {tournament.dateLabel}
+            </span>
+            {venues.map((v, i) => (
               <a
-                href={buildGoogleMapsUrl(venueSchool, tournament.venueName)}
+                key={v.school?.id ?? v.name}
+                href={buildGoogleMapsUrl(v.school, v.name)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sky-700 hover:underline"
+                title={v.school ? `${v.school.name} (${formatSchoolAddress(v.school)})` : v.name}
+                className="inline-flex items-start gap-1.5 text-sky-700 hover:underline"
               >
-                <MapPin className="h-4 w-4 shrink-0" />
-                <span>{venueSchool ? `${venueSchool.name} (${formatSchoolAddress(venueSchool)})` : tournament.venueName}</span>
-                <ExternalLink className="h-3 w-3 opacity-70" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {venueNames[i]}
+                  {venues.length > 1 && (
+                    <span className="text-slate-500"> · {formatSectionList(v.sections)}</span>
+                  )}
+                  <ExternalLink className="ml-1.5 inline h-3 w-3 align-baseline opacity-70" />
+                </span>
               </a>
-            </div>
+            ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="mt-2 flex flex-wrap items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:mt-0">
             {tournaments.length > 1 && (
               <select
                 value={tournament.date}
@@ -212,7 +225,7 @@ export function ResultsView({
               >
                 {tournaments.map((t) => (
                   <option key={t.id} value={t.date}>
-                    {t.dateLabel} — {t.venueName}
+                    {t.dateLabel} — {formatVenueSummary(tournamentVenues(t, schoolMap))}
                   </option>
                 ))}
               </select>
@@ -269,15 +282,10 @@ export function ResultsView({
                     key={f.id}
                     className="min-w-0 rounded-3xl border border-slate-200/80 bg-surface p-4 shadow-sm sm:p-5"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
-                        <Trophy className="h-3.5 w-3.5" />
-                        Section {section.sectionName} · {f.label}
-                      </span>
-                      <span className="whitespace-nowrap text-xs font-medium text-slate-400">
-                        {f.sets.length} sets
-                      </span>
-                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+                      <Trophy className="h-3.5 w-3.5" />
+                      {f.label}
+                    </span>
 
                     <div className="mt-4 space-y-2.5">
                       {[
@@ -353,7 +361,7 @@ export function ResultsView({
           <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
             <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
               <h3 className="text-base font-bold text-slate-900">
-                Classement préliminaire — Section {section.sectionName}
+                Classement préliminaire
               </h3>
             </div>
             <div className="overflow-x-auto">
@@ -503,7 +511,7 @@ export function ResultsView({
                   return (
                     <div
                       key={m.id}
-                      className="rounded-2xl border p-4 transition"
+                      className="min-w-0 rounded-2xl border p-4 transition"
                       style={
                         highlight && followedTeam
                           ? {

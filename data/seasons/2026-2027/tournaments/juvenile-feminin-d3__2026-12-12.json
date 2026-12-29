@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,12 @@
           "teamBId": "juvenile-feminin-d3__e-s-montcalm"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "poly-la-samare"
     },
     {
       "sectionName": "B",
+      "venueName": "Poly. La Samare",
       "teams": [
         {
           "slot": 1,
@@ -475,10 +478,11 @@
           "teamAId": "juvenile-feminin-d3__c-mont-notre-dame",
           "teamBId": "juvenile-feminin-d3__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "poly-la-samare"
     }
   ],
-  "importedAt": "2026-12-29T15:13:22.203Z",
+  "importedAt": "2026-12-29T18:55:41.078Z",
   "sourceFile": "Resultats-JFD3-12-dec.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD3-12-dec.pdf",
   "sourceUploadedAt": "2026-12-17T14:06:42.000Z",

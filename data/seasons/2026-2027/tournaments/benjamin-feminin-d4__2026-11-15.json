@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -217,10 +218,12 @@
           "teamAId": "benjamin-feminin-d4__e-sec-la-poudriere-1",
           "teamBId": "benjamin-feminin-d4__e-s-la-ruche"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     },
     {
       "sectionName": "B",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -434,10 +437,12 @@
           "teamAId": "benjamin-feminin-d4__le-boise",
           "teamBId": "benjamin-feminin-d4__e-s-marie-rivier-1"
         }
-      ]
+      ],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "C",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -651,10 +656,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-monique-proulx",
           "teamBId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     },
     {
       "sectionName": "D",
+      "venueName": "C. Mont Notre-Dame",
       "teams": [
         {
           "slot": 1,
@@ -864,10 +871,12 @@
           "teamAId": "benjamin-feminin-d4__poly-la-samare",
           "teamBId": "benjamin-feminin-d4__c-mont-notre-dame"
         }
-      ]
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
     },
     {
       "sectionName": "E",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -1077,10 +1086,12 @@
           "teamAId": "benjamin-feminin-d4__e-s-mitchell-john",
           "teamBId": "benjamin-feminin-d4__e-s-odyssee"
         }
-      ]
+      ],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "F",
+      "venueName": "C. St-Bernard",
       "teams": [
         {
           "slot": 1,
@@ -1290,10 +1301,12 @@
           "teamAId": "benjamin-feminin-d4__s-de-sherbrooke",
           "teamBId": "benjamin-feminin-d4__salesien-laurianne"
         }
-      ]
+      ],
+      "venueSchoolId": "c-st-bernard"
     },
     {
       "sectionName": "G",
+      "venueName": "É.S. La Poudrière",
       "teams": [
         {
           "slot": 1,
@@ -1507,10 +1520,11 @@
           "teamAId": "benjamin-feminin-d4__e-s-mitchell-laurie",
           "teamBId": "benjamin-feminin-d4__c-francois-delaplace"
         }
-      ]
+      ],
+      "venueSchoolId": "es-la-poudriere"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.246Z",
+  "importedAt": "2026-12-29T18:55:39.915Z",
   "sourceFile": "Resultats-BFD4-15-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD4-15-nov.pdf",
   "sourceUploadedAt": "2026-11-18T19:40:35.000Z",

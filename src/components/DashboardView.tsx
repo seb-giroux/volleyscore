@@ -25,6 +25,8 @@ import {
   getQualificationCutoff,
   hexToRgba,
   textColorOn,
+  tournamentVenues,
+  venueCity,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
 
@@ -91,6 +93,11 @@ export function DashboardView({
   );
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
+  const latestVenue =
+    latestTournament &&
+    tournamentVenues(latestTournament, schoolMap).find(
+      (v) => !latestSection || v.sections.includes(latestSection.sectionName)
+    );
   // The hero card ignores the name order preference: always team name, then school (surnom).
   const heroName = team.overrideName || team.nickname || team.name;
   // Names from the PDF, displayed according to the name order preference when the team is known.
@@ -371,7 +378,7 @@ export function DashboardView({
                   </h3>
                   <p className="text-xs text-slate-500">
                     {latestTournament
-                      ? `${latestTournament.dateLabel} — ${latestTournament.venueName}`
+                      ? `${latestTournament.dateLabel} — ${latestVenue ? venueCity(latestVenue) : latestTournament.venueName}`
                       : 'Aucun résultat importé'}
                   </p>
                 </div>
@@ -500,7 +507,7 @@ export function DashboardView({
             </button>
             <button
               onClick={() => onNavigate('standings')}
-              className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
+              className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
             >
               Classement complet
               <ArrowRight className="h-4 w-4" />

@@ -1,5 +1,446 @@
 [
   {
+    "id": "imp-1798570565106-vekp",
+    "type": "results",
+    "fileName": "Resultats-CFD4-N1-29-nov.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Résultats Cadet Féminin D4 Niveau 1 du 29 novembre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:56:05.106Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1-29-nov.pdf"
+  },
+  {
+    "id": "imp-1798570541150-6mj2",
+    "type": "results",
+    "fileName": "Resultats-JMD4-13-dec.pdf",
+    "divisionId": "juvenile-masculin-d4",
+    "summary": "Résultats Juvénile Masculin D4 du dimanche 13 décembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:41.150Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JMD4-13-dec.pdf"
+  },
+  {
+    "id": "imp-1798570541107-58j0",
+    "type": "results",
+    "fileName": "Resultats-JFD3-12-dec.pdf",
+    "divisionId": "juvenile-feminin-d3",
+    "summary": "Résultats Juvénile Féminin D3 du 12 décembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:41.107Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD3-12-dec.pdf"
+  },
+  {
+    "id": "imp-1798570541065-j26u",
+    "type": "results",
+    "fileName": "Resultats-CFD4-N1.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Résultats Cadet Féminin D4 Niveau 1 du dimanche 13 décembre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:41.065Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1.pdf"
+  },
+  {
+    "id": "imp-1798570541023-itwy",
+    "type": "results",
+    "fileName": "Resultats-BFD4-N1-12-dec.pdf",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "summary": "Résultats Benjamin Féminin D4 Niveau 1 du samedi 12 décembre 2026 (5 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:41.023Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-N1-12-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540974-sx5j",
+    "type": "results",
+    "fileName": "Resultats-BFD4-13-dec.pdf",
+    "divisionId": "benjamin-feminin-d4",
+    "summary": "Résultats Benjamin Féminin D4 du dimanche 13 décembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.974Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-13-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540926-63pl",
+    "type": "results",
+    "fileName": "Resultats-BFD3-12-dec.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Résultats Benjamin Féminin D3 du 12 décembre 2026 (3 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.926Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD3-12-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540884-ogr3",
+    "type": "results",
+    "fileName": "Resultats-AFD4-12-decembre.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Résultats Atome Féminin D4 du samedi 12 décembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.884Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-AFD4-12-decembre.pdf"
+  },
+  {
+    "id": "imp-1798570540845-4kfh",
+    "type": "results",
+    "fileName": "Resultats-AFD3-12-decembre.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Résultats Atome Féminin D3 du samedi 12 décembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.845Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-AFD3-12-decembre.pdf"
+  },
+  {
+    "id": "imp-1798570540800-14aa",
+    "type": "results",
+    "fileName": "Resultats-JFD4-N1-5-dec-V2.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Résultats Juvénile Féminin D4 Niveau 1 du samedi 5 décembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.800Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD4-N1-5-dec-V2.pdf"
+  },
+  {
+    "id": "imp-1798570540747-rf68",
+    "type": "results",
+    "fileName": "Resultats-JMD3-6-dec.pdf",
+    "divisionId": "juvenile-masculin-d3",
+    "summary": "Résultats Juvénile Masculin D3 du dimanche 6 décembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.747Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JMD3-6-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540707-rf1m",
+    "type": "results",
+    "fileName": "Resultats-JFD4-6-dec.pdf",
+    "divisionId": "juvenile-feminin-d4",
+    "summary": "Résultats Juvénile Féminin D4 du 6 décembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.707Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD4-6-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540664-uius",
+    "type": "results",
+    "fileName": "Resultats-CMD4-5-dec.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Résultats Cadet Masculin D4 du samedi 5 décembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.664Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CMD4-5-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540627-jmun",
+    "type": "results",
+    "fileName": "Resultats-CMD3-5-dec.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Résultats Cadet Masculin D3 du 5 décembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.627Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CMD3-5-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540590-6x4a",
+    "type": "results",
+    "fileName": "Resultats-CFD4-5-dec.pdf",
+    "divisionId": "cadet-feminin-d4",
+    "summary": "Résultats Cadet Féminin D4 du samedi 5 décembre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.590Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-5-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540550-vwl8",
+    "type": "results",
+    "fileName": "Resultats-CFD3-6-dec.pdf",
+    "divisionId": "cadet-feminin-d3",
+    "summary": "Résultats Cadet Féminin D3 du dimanche 6 décembre 2026 (4 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.550Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD3-6-dec.pdf"
+  },
+  {
+    "id": "imp-1798570540510-mgru",
+    "type": "results",
+    "fileName": "Resultats-CFD4-N1-29-nov.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Résultats Cadet Féminin D4 Niveau 1 du 29 novembre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.510Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-CFD4-N1-29-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540472-knuw",
+    "type": "results",
+    "fileName": "Resultats-BMD4-29-nov.pdf",
+    "divisionId": "benjamin-masculin-d4",
+    "summary": "Résultats Benjamin Masculin D4 du 29 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.472Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BMD4-29-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540434-6drs",
+    "type": "results",
+    "fileName": "Resultats-BMD3-29-nov.pdf",
+    "divisionId": "benjamin-masculin-d3",
+    "summary": "Résultats Benjamin Masculin D3 du 29 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.434Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BMD3-29-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540400-ss5n",
+    "type": "results",
+    "fileName": "Resultats-BFD4-N1-29-nov.pdf",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "summary": "Résultats Benjamin Féminin D4 Niveau 1 du 29 novembre 2026 (5 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.400Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-N1-29-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540364-87mj",
+    "type": "results",
+    "fileName": "Resultats-JFD3-28-nov.pdf",
+    "divisionId": "juvenile-feminin-d3",
+    "summary": "Résultats Juvénile Féminin D3 du 28 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.364Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-JFD3-28-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540327-v8oo",
+    "type": "results",
+    "fileName": "Resultats-BFD4-28-nov.pdf",
+    "divisionId": "benjamin-feminin-d4",
+    "summary": "Résultats Benjamin Féminin D4 du 28 novembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.327Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BFD4-28-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540291-jbqi",
+    "type": "results",
+    "fileName": "Resultats-JMD4-22-nov-1.pdf",
+    "divisionId": "juvenile-masculin-d4",
+    "summary": "Résultats Juvénile Masculin D4 du 22 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.291Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JMD4-22-nov-1.pdf"
+  },
+  {
+    "id": "imp-1798570540256-2zwo",
+    "type": "results",
+    "fileName": "Resultat-JFD4-N1-21-nov.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Résultats Juvénile Féminin D4 Niveau 1 du 21 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.256Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-JFD4-N1-21-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540222-me1f",
+    "type": "results",
+    "fileName": "Resultats-JFD4-22-nov.pdf",
+    "divisionId": "juvenile-feminin-d4",
+    "summary": "Résultats Juvénile Féminin D4 du 22 novembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.222Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-22-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540183-yszn",
+    "type": "results",
+    "fileName": "Resultats-CMD4-22-nov.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Résultats Cadet Masculin D4 du 22 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.183Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD4-22-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540147-q6jj",
+    "type": "results",
+    "fileName": "Resultats-CMD3-22-nov.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Résultats Cadet Masculin D3 du 22 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.147Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD3-22-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540111-nmrb",
+    "type": "results",
+    "fileName": "Resultat-CFD4-21-nov.pdf",
+    "divisionId": "cadet-feminin-d4",
+    "summary": "Résultats Cadet Féminin D4 du samedi 21 novembre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.111Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-CFD4-21-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540075-lx6u",
+    "type": "results",
+    "fileName": "Resultats-BFD3-21-nov.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Résultats Benjamin Féminin D3 du 21 novembre 2026 (3 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.075Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD3-21-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540041-8k1c",
+    "type": "results",
+    "fileName": "Resultats-AFD4-22-nov.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Résultats Atome Féminin D4 du 22 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.041Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD4-22-nov.pdf"
+  },
+  {
+    "id": "imp-1798570540008-7hlq",
+    "type": "results",
+    "fileName": "Resultats-AFD3-22-nov.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Résultats Atome Féminin D3 du 22 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:40.008Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD3-22-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539973-rr78",
+    "type": "results",
+    "fileName": "Resultats-CFD3-14-nov-1.pdf",
+    "divisionId": "cadet-feminin-d3",
+    "summary": "Résultats Cadet Féminin D3 du 14 novembre 2026 (4 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.973Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CFD3-14-nov-1.pdf"
+  },
+  {
+    "id": "imp-1798570539938-4jzr",
+    "type": "results",
+    "fileName": "Resultats-BFD4-15-nov.pdf",
+    "divisionId": "benjamin-feminin-d4",
+    "summary": "Résultats Benjamin Féminin D4 du 15 novembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.938Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD4-15-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539905-1ly0",
+    "type": "results",
+    "fileName": "Resultat-JMD3-15-nov.pdf",
+    "divisionId": "juvenile-masculin-d3",
+    "summary": "Résultats Juvénile Masculin D3 du 15 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.905Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-JMD3-15-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539874-ubk9",
+    "type": "results",
+    "fileName": "Resultats-BFD4-N1-14-nov.pdf",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "summary": "Résultats Benjamin Féminin D4 Niveau 1 du 14 novembre 2026 (5 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.874Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BFD4-N1-14-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539842-hv9r",
+    "type": "results",
+    "fileName": "Resultats-BMD4-14-nov-1.pdf",
+    "divisionId": "benjamin-masculin-d4",
+    "summary": "Résultats Benjamin Masculin D4 du 14 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.842Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BMD4-14-nov-1.pdf"
+  },
+  {
+    "id": "imp-1798570539814-8ioe",
+    "type": "results",
+    "fileName": "Resultats-BMD3-14-nov.pdf",
+    "divisionId": "benjamin-masculin-d3",
+    "summary": "Résultats Benjamin Masculin D3 du 14 novembre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.814Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-BMD3-14-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539784-dxuc",
+    "type": "results",
+    "fileName": "Resultats-JFD4-N1-31-oct.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Résultats Juvénile Féminin D4 Niveau 1 du 31 octobre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.784Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-N1-31-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539755-s607",
+    "type": "results",
+    "fileName": "Resultats-JMD4-31-oct.pdf",
+    "divisionId": "juvenile-masculin-d4",
+    "summary": "Résultats Juvénile Masculin D4 du 31 octobre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.755Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JMD4-31-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539727-3xre",
+    "type": "results",
+    "fileName": "Resultats-JFD4-1-nov.pdf",
+    "divisionId": "juvenile-feminin-d4",
+    "summary": "Résultats Juvénile Féminin D4 du 1 novembre 2026 (7 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.727Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD4-1-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539694-i0uj",
+    "type": "results",
+    "fileName": "Resultats-JFD3-1-nov.pdf",
+    "divisionId": "juvenile-feminin-d3",
+    "summary": "Résultats Juvénile Féminin D3 du 1 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.694Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-JFD3-1-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539664-dd9s",
+    "type": "results",
+    "fileName": "Resultats-CMD4-31-oct.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Résultats Cadet Masculin D4 du 31 octobre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.664Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD4-31-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539632-ke24",
+    "type": "results",
+    "fileName": "Resultats-CMD3-31-oct.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Résultats Cadet Masculin D3 du 31 octobre 2026 (1 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.632Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CMD3-31-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539606-gkfk",
+    "type": "results",
+    "fileName": "Resultats-CFD4-N1-31-oct.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Résultats Cadet Féminin D4 Niveau 1 du 31 octobre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.606Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-CFD4-N1-31-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539572-d1rr",
+    "type": "results",
+    "fileName": "Resultat-AFD4-1-nov.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Résultats Atome Féminin D4 du 1 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.572Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultat-AFD4-1-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539546-ps5s",
+    "type": "results",
+    "fileName": "Resultats-AFD3-1-nov.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Résultats Atome Féminin D3 du 1 novembre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.546Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/Resultats-AFD3-1-nov.pdf"
+  },
+  {
+    "id": "imp-1798570539518-our7",
+    "type": "results",
+    "fileName": "Resultats-CFD4-25-oct.pdf",
+    "divisionId": "cadet-feminin-d4",
+    "summary": "Résultats Cadet Féminin D4 du 25 octobre 2026 (6 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.518Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-CFD4-25-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539489-3uzf",
+    "type": "results",
+    "fileName": "Resultats-CFD3-24-oct.pdf",
+    "divisionId": "cadet-feminin-d3",
+    "summary": "Résultats Cadet Féminin D3 du 24 octobre 2026 (4 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.489Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-CFD3-24-oct.pdf"
+  },
+  {
+    "id": "imp-1798570539461-7qby",
+    "type": "results",
+    "fileName": "Resultats-JMD3-24-oct.pdf",
+    "divisionId": "juvenile-masculin-d3",
+    "summary": "Résultats Juvénile Masculin D3 du 24 octobre 2026 (2 sections) sauvegardés.",
+    "importedAt": "2026-12-29T18:55:39.461Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Resultats-JMD3-24-oct.pdf"
+  },
+  {
     "id": "imp-1798564990753-s3q1",
     "type": "standings",
     "fileName": "BFD3-Classement-apres-2e-tournoi-1.pdf",

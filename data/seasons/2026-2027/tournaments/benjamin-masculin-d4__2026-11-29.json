@@ -8,6 +8,7 @@
   "sections": [
     {
       "sectionName": "A",
+      "venueName": "É.S. Tournesol",
       "teams": [
         {
           "slot": 1,
@@ -262,10 +263,11 @@
           "teamBId": "benjamin-masculin-d4__st-francois"
         }
       ],
-      "finals": []
+      "finals": [],
+      "venueSchoolId": "es-tournesol"
     }
   ],
-  "importedAt": "2026-12-29T15:13:21.661Z",
+  "importedAt": "2026-12-29T18:55:40.446Z",
   "sourceFile": "Resultats-BMD4-29-nov.pdf",
   "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Resultats-BMD4-29-nov.pdf",
   "sourceUploadedAt": "2026-12-01T15:31:13.000Z",
