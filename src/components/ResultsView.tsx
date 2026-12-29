@@ -22,6 +22,7 @@ import {
   formatRatio,
   formatSchoolAddress,
   hexToRgba,
+  textColorOn,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
 
@@ -399,8 +400,11 @@ export function ResultsView({
                                   </span>
                                   {isMine && (
                                     <span
-                                      className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white"
-                                      style={{ backgroundColor: followedTeam?.primaryColor || '#0284c7' }}
+                                      className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                                      style={{
+                                        backgroundColor: followedTeam?.primaryColor || '#0284c7',
+                                        color: textColorOn(followedTeam?.primaryColor || '#0284c7'),
+                                      }}
                                     >
                                       Mon équipe
                                     </span>

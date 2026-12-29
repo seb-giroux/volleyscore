@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type {
   Division,
   ResolvedTeam,
@@ -96,6 +97,81 @@ export function hexToRgba(hex: string, alpha: number): string {
   const g = parseInt(clean.slice(2, 4), 16);
   const b = parseInt(clean.slice(4, 6), 16);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+type Rgb = [number, number, number];
+
+// Backgrounds team-colored text is drawn on: light slate-50 (darkest light-theme background) and
+// the dark-theme --color-surface (lightest dark-theme background), see index.css.
+const LIGHT_BACKGROUND = '#f8fafc';
+const DARK_BACKGROUND = '#101828';
+const WHITE = '#ffffff';
+const INK = '#0f172a';
+const MIN_TEXT_CONTRAST = 4.5; // WCAG AA, normal text
+// Dark-theme muted text (slate-400) already sits near 7:1, so accent text needs more to stand out.
+const DARK_ACCENT_CONTRAST = 7;
+
+function parseHex(hex: string): Rgb | null {
+  const clean = hex.trim().replace('#', '');
+  const full = clean.length === 3 ? [...clean].map((c) => c + c).join('') : clean;
+  if (!/^[0-9a-f]{6}$/i.test(full)) return null;
+  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)) as Rgb;
+}
+
+function rgbToHex(rgb: Rgb): string {
+  return `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function luminance([r, g, b]: Rgb): number {
+  const lin = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrast(a: Rgb, b: Rgb): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/**
+ * The color, lightened (dark background) or darkened (light background) just enough to be
+ * readable as text on `background`, so team colors keep their hue without disappearing.
+ */
+export function readableOn(color: string, background: string, minContrast = MIN_TEXT_CONTRAST): string {
+  const rgb = parseHex(color);
+  const bg = parseHex(background);
+  if (!rgb || !bg) return color;
+  const target: Rgb = luminance(bg) > 0.18 ? [0, 0, 0] : [255, 255, 255];
+  for (let step = 0; step <= 20; step++) {
+    const t = step / 20;
+    const mixed = rgb.map((c, i) => c + (target[i] - c) * t) as Rgb;
+    if (contrast(mixed, bg) >= minContrast) return rgbToHex(mixed);
+  }
+  return rgbToHex(target);
+}
+
+/**
+ * CSS variables for a team color used as text, for both themes. Pair with the classes
+ * `text-(--accent-light) dark:text-(--accent-dark)`.
+ */
+export function accentTextVars(color: string): CSSProperties {
+  return {
+    '--accent-light': readableOn(color, LIGHT_BACKGROUND),
+    '--accent-dark': readableOn(color, DARK_BACKGROUND, DARK_ACCENT_CONTRAST),
+  } as CSSProperties;
+}
+
+/** White, or dark text when white isn't readable, for text drawn on a team-colored background. */
+export function textColorOn(background: string): string {
+  const bg = parseHex(background);
+  if (!bg) return WHITE;
+  const candidates = [WHITE, INK, '#000000'].map((c) => ({ c, ratio: contrast(parseHex(c)!, bg) }));
+  return (
+    candidates.find((x) => x.ratio >= MIN_TEXT_CONTRAST) ??
+    candidates.reduce((a, b) => (b.ratio > a.ratio ? b : a))
+  ).c;
 }
 
 export interface TeamSectionInfo {

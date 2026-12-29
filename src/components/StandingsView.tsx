@@ -21,6 +21,7 @@ import {
   formatRatio,
   getQualificationCutoff,
   hexToRgba,
+  textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
@@ -384,8 +385,11 @@ export function StandingsView({
                               )}
                             {isFollowed && (
                               <span
-                                className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white"
-                                style={{ backgroundColor: teamObj?.primaryColor || '#0284c7' }}
+                                className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                                style={{
+                                  backgroundColor: teamObj?.primaryColor || '#0284c7',
+                                  color: textColorOn(teamObj?.primaryColor || '#0284c7'),
+                                }}
                               >
                                 Mon équipe
                               </span>

@@ -24,6 +24,7 @@ import {
   formatSchoolAddress,
   getQualificationCutoff,
   hexToRgba,
+  textColorOn,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
 
@@ -125,8 +126,8 @@ export function DashboardView({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold text-white"
-                    style={{ backgroundColor: team.primaryColor }}
+                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                    style={{ backgroundColor: team.primaryColor, color: textColorOn(team.primaryColor) }}
                   >
                     {division.name}
                   </span>

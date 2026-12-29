@@ -19,6 +19,7 @@ import { StandingsView } from './components/StandingsView.js';
 import { TeamPicker } from './components/TeamPicker.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
+import { accentTextVars, textColorOn } from './utils.js';
 import {
   ADMIN_TAB_LABELS,
   buildAdminHref,
@@ -232,6 +233,7 @@ export function App() {
   };
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
+  const accentText = accentTextVars(accentColor);
 
   // Live example for the name order option: the followed school if its names differ, else
   // preferably a school with a surnom.
@@ -301,8 +303,8 @@ export function App() {
                 className="flex items-center gap-2.5 text-left"
               >
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-sm transition-colors"
-                  style={{ backgroundColor: accentColor }}
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm transition-colors"
+                  style={{ backgroundColor: accentColor, color: textColorOn(accentColor) }}
                 >
                   <Volleyball className="h-5 w-5" />
                 </div>
@@ -347,10 +349,10 @@ export function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition ${
                     active
-                      ? 'text-slate-900'
+                      ? 'border-(--accent-light) text-(--accent-light) dark:border-(--accent-dark) dark:text-(--accent-dark)'
                       : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800'
                   }`}
-                  style={active ? { borderColor: accentColor, color: accentColor } : undefined}
+                  style={active ? accentText : undefined}
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>

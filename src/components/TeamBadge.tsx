@@ -1,4 +1,4 @@
-import { getInitials } from '../utils.js';
+import { getInitials, textColorOn } from '../utils.js';
 
 interface TeamBadgeProps {
   name: string;
@@ -22,9 +22,10 @@ export function TeamBadge({
 
   return (
     <div
-      className={`${sizeClass} relative shrink-0 flex items-center justify-center font-display font-extrabold tracking-tight text-white shadow-sm overflow-hidden select-none`}
+      className={`${sizeClass} relative shrink-0 flex items-center justify-center font-display font-extrabold tracking-tight shadow-sm overflow-hidden select-none`}
       style={{
         backgroundColor: primaryColor,
+        color: textColorOn(primaryColor),
         boxShadow: `inset 0 0 0 2px rgba(255,255,255,0.2)`,
       }}
       title={name}
