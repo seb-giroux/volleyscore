@@ -37,24 +37,32 @@ import {
   updateConfigApi,
 } from '../api.js';
 import { TeamBadge } from './TeamBadge.js';
+import {
+  ADMIN_TAB_LABELS,
+  buildAdminHref,
+  handleLinkClick,
+  navigate,
+  type AdminTab,
+} from '../router.js';
 import { DataManagementPanel } from './DataManagementPanel.js';
 import { RseqResultsPanel } from './RseqResultsPanel.js';
 
 interface AdminViewProps {
   data: AppDataBundle;
+  /** Active tab, from the URL (/admin/{slug}). */
+  tab: AdminTab;
   onDataChange: (next: AppDataBundle) => void;
   onRefresh: () => Promise<void>;
 }
 
-type AdminTab = 'import' | 'teams' | 'schools' | 'data' | 'settings';
+const setTab = (next: AdminTab) => navigate(buildAdminHref(next));
 
-export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
+export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps) {
   const [authed, setAuthed] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [pinInput, setPinInput] = useState('');
   const [loginError, setLoginError] = useState('');
 
-  const [tab, setTab] = useState<AdminTab>('import');
   const [toast, setToast] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
   // PDF Import state
@@ -317,19 +325,24 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
       {/* Header & Tabs */}
       <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          {[
-            { id: 'import', label: 'Importer un PDF', icon: Upload },
-            { id: 'teams', label: `Équipes (${data.teams.length})`, icon: Users },
-            { id: 'schools', label: `Écoles (${data.schools.length})`, icon: Building2 },
-            { id: 'data', label: 'Saisons & versions', icon: Database },
-            { id: 'settings', label: 'Paramètres', icon: Settings },
-          ].map((item) => {
+          {(
+            [
+              { id: 'import', icon: Upload },
+              { id: 'teams', icon: Users, count: data.teams.length },
+              { id: 'schools', icon: Building2, count: data.schools.length },
+              { id: 'data', icon: Database },
+              { id: 'settings', icon: Settings },
+            ] as { id: AdminTab; icon: typeof Upload; count?: number }[]
+          ).map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
+            const href = buildAdminHref(item.id);
             return (
-              <button
+              <a
                 key={item.id}
-                onClick={() => setTab(item.id as AdminTab)}
+                href={href}
+                onClick={(e) => handleLinkClick(e, href)}
+                aria-current={active ? 'page' : undefined}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
                   active
                     ? 'bg-ink text-white'
@@ -337,8 +350,9 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                 }`}
               >
                 <Icon className="h-4 w-4" />
-                {item.label}
-              </button>
+                {ADMIN_TAB_LABELS[item.id]}
+                {item.count !== undefined && ` (${item.count})`}
+              </a>
             );
           })}
         </div>

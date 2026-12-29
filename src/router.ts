@@ -11,13 +11,35 @@ const TAB_SLUGS: Record<TabId, string> = {
   admin: 'admin',
 };
 
+export type AdminTab = 'import' | 'teams' | 'schools' | 'data' | 'settings';
+
+const ADMIN_TAB_SLUGS: Record<AdminTab, string> = {
+  import: 'importer',
+  teams: 'equipes',
+  schools: 'ecoles',
+  data: 'saisons',
+  settings: 'parametres',
+};
+
+export const ADMIN_TAB_LABELS: Record<AdminTab, string> = {
+  import: 'Importer un PDF',
+  teams: 'Équipes',
+  schools: 'Écoles',
+  data: 'Saisons & versions',
+  settings: 'Paramètres',
+};
+
 const TEAM_PARAM = 'equipe';
+const TOURNAMENT_PARAM = 'tournoi';
 const NAVIGATE_EVENT = 'volleyscore:navigate';
 
 export interface Route {
   tab: TabId;
+  adminTab?: AdminTab;
   divisionId?: string;
   teamSlug?: string;
+  /** Results tab: date (YYYY-MM-DD) of the tournament to show; the latest one when absent. */
+  tournamentDate?: string;
 }
 
 export function isDivisionTab(tab: TabId): tab is DivisionTabId {
@@ -47,20 +69,29 @@ function safeDecode(segment: string) {
 /**
  * URL scheme (below BASE_PATH, e.g. /volleyscore on GitHub Pages):
  *   /{divisionId}/{equipe|classement|resultats|horaire}?equipe={teamSlug}
- *   /admin
- * A bare tab slug (e.g. /resultats) or bare division (e.g. /benjamin-feminin-d3) is accepted
- * and later canonicalized by the app.
+ *   /{divisionId}/resultats?equipe={teamSlug}&tournoi={YYYY-MM-DD}
+ *   /admin/{importer|equipes|ecoles|saisons|parametres}
+ * A bare tab slug (e.g. /resultats), bare division (e.g. /benjamin-feminin-d3) or bare /admin
+ * is accepted and later canonicalized by the app.
  */
 export function parseRoute(pathname: string, search: string): Route {
   const segments = stripBasePath(pathname).split('/').filter(Boolean).map(safeDecode);
-  const teamSlug = new URLSearchParams(search).get(TEAM_PARAM) || undefined;
+  const params = new URLSearchParams(search);
+  const teamSlug = params.get(TEAM_PARAM) || undefined;
+  const tournamentDate = params.get(TOURNAMENT_PARAM) || undefined;
 
   if (segments.length === 0) return { tab: 'dashboard', teamSlug };
 
+  if (tabFromSlug(segments[0]) === 'admin') {
+    const adminTab = (Object.keys(ADMIN_TAB_SLUGS) as AdminTab[]).find(
+      (t) => ADMIN_TAB_SLUGS[t] === segments[1]
+    );
+    return { tab: 'admin', adminTab: adminTab ?? 'import' };
+  }
+
   if (segments.length === 1) {
     const tab = tabFromSlug(segments[0]);
-    if (tab && !isDivisionTab(tab)) return { tab };
-    if (tab) return { tab, teamSlug };
+    if (tab) return { tab, teamSlug, tournamentDate };
     return { tab: 'dashboard', divisionId: segments[0], teamSlug };
   }
 
@@ -69,6 +100,7 @@ export function parseRoute(pathname: string, search: string): Route {
     tab: tab && isDivisionTab(tab) ? tab : 'dashboard',
     divisionId: segments[0],
     teamSlug,
+    tournamentDate,
   };
 }
 
@@ -77,12 +109,24 @@ export function teamSlugFor(teamId: string, divisionId: string) {
   return teamId.startsWith(prefix) ? teamId.slice(prefix.length) : teamId;
 }
 
-export function buildHref(tab: TabId, divisionId?: string, teamId?: string) {
+export function buildAdminHref(adminTab: AdminTab = 'import') {
+  return `${BASE_PATH}/${TAB_SLUGS.admin}/${ADMIN_TAB_SLUGS[adminTab]}`;
+}
+
+export function buildHref(
+  tab: TabId,
+  divisionId?: string,
+  teamId?: string,
+  tournamentDate?: string
+) {
+  if (tab === 'admin') return buildAdminHref();
   if (!isDivisionTab(tab) || !divisionId) return `${BASE_PATH}/${TAB_SLUGS[tab]}`;
   const path = `${BASE_PATH}/${encodeURIComponent(divisionId)}/${TAB_SLUGS[tab]}`;
-  if (!teamId) return path;
-  const params = new URLSearchParams({ [TEAM_PARAM]: teamSlugFor(teamId, divisionId) });
-  return `${path}?${params}`;
+  const params = new URLSearchParams();
+  if (teamId) params.set(TEAM_PARAM, teamSlugFor(teamId, divisionId));
+  if (tab === 'results' && tournamentDate) params.set(TOURNAMENT_PARAM, tournamentDate);
+  const query = params.toString();
+  return query ? `${path}?${query}` : path;
 }
 
 function subscribe(onChange: () => void) {

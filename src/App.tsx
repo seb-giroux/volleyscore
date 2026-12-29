@@ -20,6 +20,8 @@ import { TeamPicker } from './components/TeamPicker.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
 import {
+  ADMIN_TAB_LABELS,
+  buildAdminHref,
   buildHref,
   handleLinkClick,
   isDivisionTab,
@@ -152,19 +154,37 @@ export function App() {
   useEffect(() => {
     if (!data) return;
     let canonical: string | undefined;
-    if (!isDivisionTab(activeTab)) canonical = buildHref(activeTab);
-    else if (currentDivision) canonical = buildHref(activeTab, currentDivision.id, followedTeam?.id);
+    if (activeTab === 'admin') canonical = buildAdminHref(route.adminTab);
+    else if (currentDivision) {
+      // Drop a ?tournoi= that doesn't match any imported tournament of the division
+      const tournamentDate = data.tournaments.some(
+        (t) => t.divisionId === currentDivision.id && t.date === route.tournamentDate
+      )
+        ? route.tournamentDate
+        : undefined;
+      canonical = buildHref(activeTab, currentDivision.id, followedTeam?.id, tournamentDate);
+    }
     if (canonical && canonical !== locationHref) navigate(canonical, { replace: true });
-  }, [data, activeTab, currentDivision, followedTeam, locationHref]);
+  }, [
+    data,
+    activeTab,
+    route.adminTab,
+    route.tournamentDate,
+    currentDivision,
+    followedTeam,
+    locationHref,
+  ]);
 
   useEffect(() => {
     const label =
       activeTab === 'admin'
         ? 'Administration'
         : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
-    const scope = isDivisionTab(activeTab) ? currentDivision?.name : undefined;
+    const scope = isDivisionTab(activeTab)
+      ? currentDivision?.name
+      : route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
     document.title = `${[label, scope].filter(Boolean).join(' · ')} — VolleyScore`;
-  }, [activeTab, currentDivision?.name]);
+  }, [activeTab, route.adminTab, currentDivision?.name]);
 
   const followedSchool = useMemo(
     () => data?.schools.find((s) => s.id === followedTeam?.schoolId),
@@ -194,12 +214,17 @@ export function App() {
 
   const hrefFor = (tab: TabId) => buildHref(tab, currentDivision?.id, followedTeam?.id);
   const goTo = (tab: TabId) => navigate(hrefFor(tab));
+  const resultsHref = (tournamentDate: string) =>
+    buildHref('results', currentDivision?.id, followedTeam?.id, tournamentDate);
 
   const handleSelectTeam = (teamId: string) => {
     const divisionId = resolvedTeams.find((t) => t.id === teamId)?.divisionId;
     if (!divisionId) return;
     if (isDivisionTab(activeTab)) {
-      navigate(buildHref(activeTab, divisionId, teamId));
+      // Same division: stay on the same tournament
+      const tournamentDate =
+        divisionId === currentDivision?.id ? route.tournamentDate : undefined;
+      navigate(buildHref(activeTab, divisionId, teamId, tournamentDate));
       return;
     }
     setRememberedDivisionId(divisionId);
@@ -339,7 +364,12 @@ export function App() {
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {!IS_STATIC_SITE && activeTab === 'admin' ? (
-          <AdminView data={data} onDataChange={setData} onRefresh={loadData} />
+          <AdminView
+            data={data}
+            tab={route.adminTab ?? 'import'}
+            onDataChange={setData}
+            onRefresh={loadData}
+          />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
@@ -386,16 +416,19 @@ export function App() {
           <ResultsView
             division={currentDivision}
             tournaments={divisionTournaments}
+            selectedTournamentDate={route.tournamentDate}
+            onSelectTournament={(date) => navigate(resultsHref(date))}
             teams={resolvedTeams}
             schools={data.schools}
             followedTeam={followedTeam}
           />
         ) : (
           <ScheduleView
+            key={currentDivision.id}
             division={currentDivision}
             schools={data.schools}
             tournaments={divisionTournaments}
-            onOpenResults={() => goTo('results')}
+            resultsHref={resultsHref}
           />
         )}
       </main>

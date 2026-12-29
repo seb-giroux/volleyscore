@@ -87,6 +87,9 @@ function SetScores({ sets }: { sets: SetScore[] }) {
 interface ResultsViewProps {
   division: Division;
   tournaments: TournamentResult[];
+  /** Date of the tournament to show (from the URL); the latest one when absent or unknown. */
+  selectedTournamentDate?: string;
+  onSelectTournament: (date: string) => void;
   teams: ResolvedTeam[];
   schools: School[];
   followedTeam?: ResolvedTeam;
@@ -95,27 +98,20 @@ interface ResultsViewProps {
 export function ResultsView({
   division,
   tournaments,
+  selectedTournamentDate,
+  onSelectTournament,
   teams,
   schools,
   followedTeam,
 }: ResultsViewProps) {
-  const [selectedTournamentId, setSelectedTournamentId] = useState<string>(
-    tournaments[0]?.id || ''
-  );
   const [selectedSectionName, setSelectedSectionName] = useState<string>('');
   const [viewMode, setViewMode] = useState<'cards' | 'matrix'>('cards');
   const [onlyMyTeam, setOnlyMyTeam] = useState(false);
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
 
-  // Keep selectedTournamentId synced when division changes
-  useEffect(() => {
-    if (!tournaments.some((t) => t.id === selectedTournamentId)) {
-      setSelectedTournamentId(tournaments[0]?.id || '');
-    }
-  }, [tournaments, selectedTournamentId]);
-
-  const tournament = tournaments.find((t) => t.id === selectedTournamentId) ?? tournaments[0];
+  const tournament =
+    tournaments.find((t) => t.date === selectedTournamentDate) ?? tournaments[0];
 
   // Auto-select the followed team's section whenever tournament or team changes
   useEffect(() => {
@@ -206,12 +202,12 @@ export function ResultsView({
 
           {tournaments.length > 1 && (
             <select
-              value={tournament.id}
-              onChange={(e) => setSelectedTournamentId(e.target.value)}
+              value={tournament.date}
+              onChange={(e) => onSelectTournament(e.target.value)}
               className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
             >
               {tournaments.map((t) => (
-                <option key={t.id} value={t.id}>
+                <option key={t.id} value={t.date}>
                   {t.dateLabel} — {t.venueName}
                 </option>
               ))}

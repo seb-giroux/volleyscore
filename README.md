@@ -17,7 +17,8 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - **Saisons & versions** : plusieurs saisons conservées (une seule active), classements gardés pour chaque tournoi, et historique complet des versions avec restauration en un clic (voir [Données](#données-saisons-et-historique)).
 - **Liens partageables** : chaque onglet a sa propre URL (boutons Précédent/Suivant, rechargement et partage de lien) :
   - `/{division}/equipe|classement|resultats|horaire?equipe={équipe}` — ex. `/benjamin-feminin-d3/resultats?equipe=c-mont-notre-dame`
-  - `/admin` — administration
+  - `/{division}/resultats?tournoi=AAAA-MM-JJ` — résultats d'un tournoi précis (par défaut : le plus récent); c'est le lien « Voir les résultats » de l'Horaire
+  - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importer un PDF »)
   - `/` redirige vers la dernière division/équipe suivie.
 
 ## Démarrage rapide
