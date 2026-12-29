@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import type { Division, ResolvedTeam } from '../../shared/types.js';
 import { TeamBadge } from './TeamBadge.js';
 
@@ -46,13 +46,15 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
   const hoverTimer = useRef<number | undefined>(undefined);
   const panelId = useId();
 
+  const followedDivisionId = selectedTeam?.divisionId;
+  const followedDivision = groups.find((g) => g.division.id === followedDivisionId)?.division;
   const browsed =
     groups.find((g) => g.division.id === browsedId) ??
-    groups.find((g) => g.division.id === currentDivision?.id) ??
+    groups.find((g) => g.division.id === (followedDivisionId ?? currentDivision?.id)) ??
     groups[0];
 
   const openPanel = () => {
-    setBrowsedId(currentDivision?.id);
+    setBrowsedId(followedDivisionId ?? currentDivision?.id);
     setMobileStep('teams');
     setOpen(true);
   };
@@ -160,27 +162,35 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        title={[currentDivision?.name, selectedTeam && teamOptionLabel(selectedTeam)]
-          .filter(Boolean)
-          .join(' · ')}
+        title={
+          selectedTeam
+            ? [followedDivision?.name, teamOptionLabel(selectedTeam)].filter(Boolean).join(' · ')
+            : 'Choisir une équipe à suivre'
+        }
         onClick={() => (open ? close() : openPanel())}
         className={`flex w-full min-w-0 items-center gap-2 rounded-2xl border py-1 pl-1 pr-2.5 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
           open
             ? 'border-sky-300 bg-surface'
-            : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-surface'
+            : selectedTeam
+              ? 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-surface'
+              : 'border-sky-300 bg-sky-50 hover:border-sky-400'
         }`}
       >
-        {selectedTeam && (
+        {selectedTeam ? (
           <TeamBadge
             name={selectedTeam.displayName}
             primaryColor={selectedTeam.primaryColor}
             secondaryColor={selectedTeam.secondaryColor}
             size="sm"
           />
+        ) : (
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white">
+            <Star className="h-3.5 w-3.5" />
+          </span>
         )}
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[10px] font-bold uppercase tracking-wide text-slate-400">
-            {currentDivision?.name}
+            {selectedTeam ? followedDivision?.name : 'Mon équipe'}
           </span>
           <span className="block truncate text-xs font-bold text-slate-800">
             {selectedTeam ? teamOptionLabel(selectedTeam) : 'Choisir une équipe'}
@@ -214,7 +224,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             </div>
             {groups.map(({ division, teams }) => {
               const isBrowsed = division.id === browsed.division.id;
-              const isCurrent = division.id === currentDivision?.id;
+              const isCurrent = division.id === followedDivisionId;
               return (
                 <button
                   key={division.id}

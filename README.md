@@ -5,6 +5,7 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 ## Fonctionnalités
 
 - **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi (écoles hôtes, itinéraire, section projetée) et récapitulatif du dernier tournoi.
+- **Première visite** : aucune équipe n'est choisie d'office. L'accueil (« Bienvenue sur VolleyScore ») propose une recherche (école, ville, nom ou surnom d'équipe, catégorie; sans accents ni majuscules) et deux façons de parcourir : *Par école* (école → ses équipes) ou *Par catégorie* (niveau → division → équipes). Un message confirme l'équipe suivie. Sur le classement et les tournois, un bandeau invite à choisir son équipe, ou à revenir à la sienne si elle ne joue pas dans la catégorie affichée : parcourir une autre catégorie ne remplace plus l'équipe suivie.
 - **Classement général** : Tableau complet (Rang, Équipe, Section, PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement), triable par colonne, avec démarcation visuelle de la zone de qualification et légende sous le tableau. Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent. Le bouton « PDF du RSEQ » ouvre le classement officiel affiché.
   - **Zone Finale régionale (Top N)** : N est le premier nombre de la règle « Finale régionale » du calendrier maître (ex. *8 premières équipes au classement* → Top 8; 8 par défaut).
   - **Section** (catégories à plusieurs sections) : section au dernier tournoi → section projetée au prochain. Le nombre d'équipes qui montent ou descendent vient de la règle « Semage saison » du calendrier (ex. *Progression-régression deux équipes* → 2); l'ordre dans la section est le rang préliminaire, corrigé par les finales de section. Avant le premier tournoi, ce sont les sections initiales du calendrier.
@@ -26,7 +27,7 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - `/{division}/tournois?tournoi=AAAA-MM-JJ` — un tournoi précis de la saison (joué ou à venir)
   - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importer un PDF »)
   - `/a-propos` — page « À propos »
-  - `/` redirige vers la dernière division/équipe suivie; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
+  - `/` mène à l'équipe suivie, ou à l'accueil de choix d'équipe lors d'une première visite; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Un lien avec `?equipe=` fait suivre cette équipe. Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
 
 ## Démarrage rapide
 

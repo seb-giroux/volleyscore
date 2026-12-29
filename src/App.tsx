@@ -11,12 +11,13 @@ import {
 import type { AppDataBundle, ResolvedTeam, School } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
 import { fetchAppData } from './api.js';
-import { IS_STATIC_SITE } from './site.js';
+import { BASE_PATH, IS_STATIC_SITE } from './site.js';
 import { AdminView } from './components/AdminView.js';
 import { AboutView } from './components/AboutView.js';
 import { DashboardView } from './components/DashboardView.js';
 import { StandingsView } from './components/StandingsView.js';
 import { TeamPicker } from './components/TeamPicker.js';
+import { FollowConfirmation, FollowPrompt, TeamChooser } from './components/TeamChooser.js';
 import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
@@ -108,13 +109,15 @@ export function App() {
   const currentDivision = useMemo(() => {
     if (!data) return undefined;
     const byId = (id?: string) => (id ? data.divisions.find((d) => d.id === id) : undefined);
+    const savedTeamDivisionId = data.teams.find((t) => t.id === rememberedTeamId)?.divisionId;
     return (
       byId(route.divisionId) ??
+      byId(savedTeamDivisionId) ??
       byId(rememberedDivisionId) ??
       byId(DEFAULT_DIVISION_ID) ??
       data.divisions[0]
     );
-  }, [data, route.divisionId, rememberedDivisionId]);
+  }, [data, route.divisionId, rememberedTeamId, rememberedDivisionId]);
 
   const divisionTeams = useMemo(
     () =>
@@ -139,14 +142,28 @@ export function App() {
     [data, resolvedTeams]
   );
 
+  // Only a team from the URL or one the visitor chose: never a default team, so that a first
+  // visit leads to the team chooser.
   const followedTeam = useMemo(() => {
     const fromRoute = route.teamSlug
       ? divisionTeams.find(
           (t) => t.id === route.teamSlug || teamSlugFor(t.id, t.divisionId) === route.teamSlug
         )
       : undefined;
-    return fromRoute ?? divisionTeams.find((t) => t.id === rememberedTeamId) ?? divisionTeams[0];
+    return fromRoute ?? divisionTeams.find((t) => t.id === rememberedTeamId);
   }, [divisionTeams, route.teamSlug, rememberedTeamId]);
+
+  // Team followed in another division than the one being viewed (if any)
+  const savedTeam = useMemo(
+    () => followedTeam ?? resolvedTeams.find((t) => t.id === rememberedTeamId),
+    [followedTeam, resolvedTeams, rememberedTeamId]
+  );
+  const [justFollowedId, setJustFollowedId] = useState<string>();
+  const [followPromptDismissed, setFollowPromptDismissed] = useState(false);
+
+  useEffect(() => {
+    if (activeTab !== 'dashboard') setJustFollowedId(undefined);
+  }, [activeTab]);
 
   useEffect(() => {
     if (!currentDivision) return;
@@ -165,7 +182,10 @@ export function App() {
     if (!data) return;
     let canonical: string | undefined;
     if (activeTab === 'admin') canonical = buildAdminHref(route.adminTab);
-    else if (currentDivision) {
+    else if (activeTab === 'dashboard' && !route.divisionId && !followedTeam) {
+      // First visit on the home page: stay there (team chooser) instead of picking a division
+      canonical = undefined;
+    } else if (currentDivision) {
       // Drop a ?tournoi= that is neither a scheduled date nor an imported tournament of the division
       const tournamentDate =
         route.tournamentDate &&
@@ -225,7 +245,16 @@ export function App() {
     [data, currentDivision]
   );
 
-  const hrefFor = (tab: TabId) => buildHref(tab, currentDivision?.id, followedTeam?.id);
+  const hrefFor = (tab: TabId) => {
+    // "Mon équipe" always leads back to the followed team, even from another division
+    if (tab === 'dashboard' && !followedTeam) {
+      if (savedTeam) return buildHref('dashboard', savedTeam.divisionId, savedTeam.id);
+      if (!route.divisionId) return `${BASE_PATH}/`;
+    }
+    return buildHref(tab, currentDivision?.id, followedTeam?.id);
+  };
+  const savedTeamHref =
+    savedTeam && buildHref(isDivisionTab(activeTab) ? activeTab : 'dashboard', savedTeam.divisionId, savedTeam.id);
   const tournamentHref = (tournamentDate: string) =>
     buildHref('tournaments', currentDivision?.id, followedTeam?.id, tournamentDate);
   const goTo = (tab: TabId, tournamentDate?: string) =>
@@ -245,7 +274,7 @@ export function App() {
     setRememberedTeamId(teamId);
   };
 
-  const accentColor = followedTeam?.primaryColor || '#0369a1';
+  const accentColor = (followedTeam ?? savedTeam)?.primaryColor || '#0369a1';
   const accentText = accentTextVars(accentColor);
 
   // Live example for the name order option: the followed school if its names differ, else
@@ -338,7 +367,7 @@ export function App() {
               <TeamPicker
                 groups={teamsByDivision}
                 currentDivision={currentDivision}
-                selectedTeam={followedTeam}
+                selectedTeam={savedTeam}
                 onSelect={handleSelectTeam}
               />
             </div>
@@ -418,39 +447,73 @@ export function App() {
             )}
           </div>
         ) : activeTab === 'dashboard' && followedTeam ? (
-          <DashboardView
-            division={currentDivision}
-            team={followedTeam}
-            teams={divisionTeams}
-            school={followedSchool}
-            schools={data.schools}
-            standings={divisionStandings}
-            tournaments={divisionTournaments}
-            onNavigate={goTo}
-          />
-        ) : activeTab === 'standings' ? (
-          <StandingsView
+          <>
+            {justFollowedId === followedTeam.id && (
+              <FollowConfirmation team={followedTeam} onClose={() => setJustFollowedId(undefined)} />
+            )}
+            <DashboardView
+              division={currentDivision}
+              team={followedTeam}
+              teams={divisionTeams}
+              school={followedSchool}
+              schools={data.schools}
+              standings={divisionStandings}
+              tournaments={divisionTournaments}
+              onNavigate={goTo}
+            />
+          </>
+        ) : activeTab === 'dashboard' ? (
+          <TeamChooser
             key={currentDivision.id}
-            division={currentDivision}
-            standings={divisionStandings}
-            standingsHistory={divisionStandingsHistory}
-            tournaments={divisionTournaments}
-            teams={resolvedTeams}
+            regionName={data.config.regionName}
+            groups={teamsByDivision}
             schools={data.schools}
-            followedTeamId={followedTeam?.id || ''}
+            initialDivisionId={route.divisionId}
+            savedTeam={savedTeam}
+            savedTeamDivisionName={data.divisions.find((d) => d.id === savedTeam?.divisionId)?.name}
+            savedTeamHref={savedTeamHref}
+            browseHref={buildHref('standings', currentDivision.id)}
+            onSelect={(teamId) => {
+              setJustFollowedId(teamId);
+              handleSelectTeam(teamId);
+              window.scrollTo(0, 0);
+            }}
           />
         ) : (
-          <TournamentsView
-            key={currentDivision.id}
-            division={currentDivision}
-            tournaments={divisionTournaments}
-            selectedDate={route.tournamentDate}
-            tournamentHref={tournamentHref}
-            teams={resolvedTeams}
-            divisionTeams={divisionTeams}
-            schools={data.schools}
-            followedTeam={followedTeam}
-          />
+          <>
+            {!followedTeam && !followPromptDismissed && (
+              <FollowPrompt
+                savedTeam={savedTeam}
+                savedTeamHref={savedTeamHref}
+                chooseHref={buildHref('dashboard', currentDivision.id)}
+                onClose={() => setFollowPromptDismissed(true)}
+              />
+            )}
+            {activeTab === 'standings' ? (
+              <StandingsView
+                key={currentDivision.id}
+                division={currentDivision}
+                standings={divisionStandings}
+                standingsHistory={divisionStandingsHistory}
+                tournaments={divisionTournaments}
+                teams={resolvedTeams}
+                schools={data.schools}
+                followedTeamId={followedTeam?.id || ''}
+              />
+            ) : (
+              <TournamentsView
+                key={currentDivision.id}
+                division={currentDivision}
+                tournaments={divisionTournaments}
+                selectedDate={route.tournamentDate}
+                tournamentHref={tournamentHref}
+                teams={resolvedTeams}
+                divisionTeams={divisionTeams}
+                schools={data.schools}
+                followedTeam={followedTeam}
+              />
+            )}
+          </>
         )}
       </main>
 
