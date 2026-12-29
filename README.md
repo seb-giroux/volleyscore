@@ -4,10 +4,12 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 
 ## Fonctionnalités
 
-- **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi et récapitulatif du dernier tournoi.
-- **Classement général** : Tableau complet (PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement) avec démarcation visuelle de la zone de qualification (Top 8 / Top 4) et légende sous le tableau. Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent. Le bouton « PDF du RSEQ » ouvre le classement officiel affiché.
-- **Résultats des tournois** : Feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (filtrables par équipe) ou en grille matricielle RSEQ. Le bouton « PDF du RSEQ » ouvre la feuille de résultats officielle du tournoi.
-- **Horaire des prochains tournois** : Calendrier complet de la saison et du CRS (Championnat régional scolaire), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
+- **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi (écoles hôtes, itinéraire, section projetée) et récapitulatif du dernier tournoi.
+- **Classement général** : Tableau complet (Rang, Équipe, Section, PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement), triable par colonne, avec démarcation visuelle de la zone de qualification et légende sous le tableau. Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent. Le bouton « PDF du RSEQ » ouvre le classement officiel affiché.
+  - **Zone Finale régionale (Top N)** : N est le premier nombre de la règle « Finale régionale » du calendrier maître (ex. *8 premières équipes au classement* → Top 8; 8 par défaut).
+  - **Section** (catégories à plusieurs sections) : section au dernier tournoi → section projetée au prochain. Le nombre d'équipes qui montent ou descendent vient de la règle « Semage saison » du calendrier (ex. *Progression-régression deux équipes* → 2); l'ordre dans la section est le rang préliminaire, corrigé par les finales de section. Avant le premier tournoi, ce sont les sections initiales du calendrier.
+- **Résultats des tournois** : sélecteur de tournoi (le plus récent par défaut), feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (option « Mon équipe seulement ») ou en grille matricielle RSEQ. Le bouton « PDF du RSEQ » ouvre la feuille de résultats officielle du tournoi.
+- **Horaire de la saison** : tous les tournois et le CRS (Championnat régional scolaire) en blocs dépliables (les tournois passés sont repliés, avec « Voir les résultats » dans l'en-tête; le prochain est identifié), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**, format de saison et sections initiales.
 - **Préférences** (bouton en haut à droite, mémorisées dans le navigateur) : thème Clair, Sombre ou Système (par défaut), et ordre d'affichage des équipes — nom d'équipe en premier (ex. *Les Spartiates*, puis *Le Salésien*) ou nom d'école en premier (surnom s'il existe, ex. *Le Salé*, puis *Les Spartiates*). Les équipes dont le nom a été personnalisé gardent ce nom dans les deux modes.
 - **À propos** (onglet après « Horaire ») : auteurs, source des données (RSEQ), date de publication des données (site publié) et lien vers ce dépôt pour toute demande ou rétroaction (issues GitHub).
 - **Administration protégée par NIP** (onglet « Admin » après « À propos », ou directement via `/admin`; absente du site publié) :
@@ -21,19 +23,48 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - `/{division}/resultats?tournoi=AAAA-MM-JJ` — résultats d'un tournoi précis (par défaut : le plus récent); c'est le lien « Voir les résultats » de l'Horaire
   - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importer un PDF »)
   - `/a-propos` — page « À propos »
-  - `/` redirige vers la dernière division/équipe suivie.
+  - `/` redirige vers la dernière division/équipe suivie; une adresse incomplète (ex. `/resultats` ou `/benjamin-feminin-d3`) est complétée automatiquement.
 
 ## Démarrage rapide
 
 ```bash
 npm install
-npm run seed   # Importe les 3 PDF d'exemple dans la saison active
 npm run dev    # Démarre l'API (port 3001) + le frontend Vite (port 5173)
 ```
 
-Ouvrez ensuite `http://localhost:5173`.
+Ouvrez ensuite `http://localhost:5173`. Les données de la saison sont versionnées dans `data/` : rien à importer pour démarrer. Pour les mettre à jour : **Admin → Importer un PDF → Vérifier les nouveaux fichiers**.
 
 - **NIP administrateur par défaut** : `1234` (modifiable dans **Admin → Paramètres** ou via la variable d'environnement `ADMIN_PIN`).
+- `npm run seed` importe les 3 PDF d'exemple de `samples/` (calendrier, un classement, une feuille de résultats). À réserver à un dossier de données vide (ex. avec `VOLLEYSCORE_DATA_DIR`) : sur les données existantes, il remplace ce classement et ces résultats par des versions sans lien vers le PDF du RSEQ.
+- `npm run typecheck` vérifie les types du frontend et du serveur.
+
+## Structure du code
+
+```text
+src/                     # Frontend React 19 + Vite + Tailwind CSS 4
+├── App.tsx              # En-tête, onglets, choix de la vue selon l'URL
+├── router.ts            # URL ↔ onglet, division, équipe, tournoi
+├── api.ts               # /api/* (serveur local) ou data.json (site publié)
+├── site.ts              # IS_STATIC_SITE, BASE_PATH
+├── utils.ts             # Seuil de la finale régionale, sections projetées, contraste des couleurs
+├── preferences.ts       # Thème et ordre des noms (localStorage)
+└── components/          # Une vue par onglet (DashboardView, StandingsView, ResultsView,
+                         # ScheduleView, AboutView, AdminView) + RseqImportPanel, DataManagementPanel…
+server/                  # API Express 5 et scripts (exécutés avec tsx)
+├── index.ts             # Routes /api/data et /api/admin/*, sert dist/ en production
+├── store.ts             # Saisons, imports, équipes, écoles, migration de l'ancien format
+├── fsStore.ts           # Dossier de données et écritures atomiques
+├── history.ts           # Historique des versions
+├── pdfExtract.ts        # Extraction du texte des PDF par coordonnées (pdfjs-dist)
+├── pdfParsers.ts        # Calendrier maître, classement, feuille de résultats
+├── rseqSource.ts        # Recherche des PDF publiés sur le site du RSEQ
+├── exportPublic.ts      # Site public (data.json + pages HTML)
+├── defaultSchools.ts    # Écoles par défaut
+└── seed.ts, dataCli.ts  # npm run seed, npm run data
+shared/                  # Commun au client et au serveur : types, slugs d'URL, normalisation
+                         # (noms, dates françaises, association des noms RSEQ aux écoles et équipes)
+samples/                 # PDF d'exemple pour npm run seed
+```
 
 ## Données, saisons et historique
 
@@ -77,7 +108,7 @@ data/
 
 ```bash
 npm run build
-npm start      # Sert l'API et le site compilé sur http://localhost:3001
+npm start      # Sert l'API et le site compilé sur http://localhost:3001 (variable PORT pour changer)
 ```
 
 ## Publication publique (GitHub Pages)
