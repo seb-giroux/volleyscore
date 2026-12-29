@@ -257,6 +257,7 @@ app.post('/api/admin/schools', requireAdmin, async (req, res) => {
     const school: School = {
       id,
       name: body.name.trim(),
+      shortName: body.shortName?.trim() || undefined,
       nickname: body.nickname?.trim() || undefined,
       address: (body.address || '').trim(),
       city: (body.city || '').trim(),

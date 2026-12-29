@@ -123,20 +123,24 @@ export function parseFrenchNumber(raw: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+function schoolNames(s: School): string[] {
+  return s.shortName ? [s.name, s.shortName, ...s.aliases] : [s.name, ...s.aliases];
+}
+
 export function matchSchool(rawName: string, schools: School[]): School | undefined {
   const target = normalizeKey(rawName);
   if (!target) return undefined;
 
   // 1. Exact alias/name match
   for (const s of schools) {
-    const candidates = [s.name, ...s.aliases].map(normalizeKey);
+    const candidates = schoolNames(s).map(normalizeKey);
     if (candidates.includes(target)) return s;
   }
 
   // 2. Longest prefix/substring match (e.g. "P. Montignac Guillaume" -> Polyvalente Montignac)
   let best: { school: School; score: number } | undefined;
   for (const s of schools) {
-    const candidates = [s.name, ...s.aliases]
+    const candidates = schoolNames(s)
       .map(normalizeKey)
       .filter((c) => c.length >= 4);
     for (const c of candidates) {

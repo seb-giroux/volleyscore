@@ -1,6 +1,9 @@
 export interface School {
   id: string;
   name: string;
+  /** Name people commonly use for the school (e.g. "Le Triolet", "Mont Notre-Dame"). */
+  shortName?: string;
+  /** Sports team name (e.g. "Les Harfangs"). */
   nickname?: string;
   address: string;
   city: string;

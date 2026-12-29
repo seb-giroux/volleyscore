@@ -304,6 +304,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
     if (!q) return true;
     return (
       s.name.toLowerCase().includes(q) ||
+      (s.shortName?.toLowerCase().includes(q) ?? false) ||
       s.city.toLowerCase().includes(q) ||
       (s.nickname?.toLowerCase().includes(q) ?? false) ||
       s.aliases.some((a) => a.toLowerCase().includes(q)) ||
@@ -1227,6 +1228,7 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
               onClick={() =>
                 setEditingSchool({
                   name: '',
+                  shortName: '',
                   nickname: '',
                   address: '',
                   city: '',
@@ -1262,7 +1264,12 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                         size="md"
                       />
                       <div className="min-w-0">
-                        <div className="truncate font-bold text-slate-900">{s.name}</div>
+                        <div className="truncate font-bold text-slate-900">
+                          {s.name}
+                          {s.shortName && (
+                            <span className="ml-1.5 text-xs font-semibold text-slate-500">« {s.shortName} »</span>
+                          )}
+                        </div>
                         <div className="truncate text-xs text-slate-500">
                           {s.address}, {s.city} {s.postalCode}
                         </div>
@@ -1342,9 +1349,22 @@ export function AdminView({ data, onDataChange, onRefresh }: AdminViewProps) {
                 </div>
 
                 <div>
+                  <label className="text-xs font-bold text-slate-600">Surnom (optionnel)</label>
+                  <input
+                    value={editingSchool.shortName || ''}
+                    onChange={(e) => setEditingSchool({ ...editingSchool, shortName: e.target.value })}
+                    placeholder="ex: Le Triolet, Mont Notre-Dame"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Le nom couramment utilisé pour parler de l'école. Il sert aussi à reconnaître
+                    l'école dans les PDF.
+                  </p>
+                </div>
+
+                <div>
                   <label className="text-xs font-bold text-slate-600">
-                    Nom d'équipe par défaut (ex. Les Harfangs)
-                  </label>
+                    Nom d'équipe par défaut (ex. Les Harfangs)                  </label>
                   <input
                     value={editingSchool.nickname || ''}
                     onChange={(e) =>
