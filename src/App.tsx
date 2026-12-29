@@ -17,7 +17,7 @@ import { ResultsView } from './components/ResultsView.js';
 import { ScheduleView } from './components/ScheduleView.js';
 import { SchoolsView } from './components/SchoolsView.js';
 import { StandingsView } from './components/StandingsView.js';
-import { TeamBadge } from './components/TeamBadge.js';
+import { TeamPicker } from './components/TeamPicker.js';
 import {
   buildHref,
   handleLinkClick,
@@ -41,12 +41,6 @@ const NAV_ITEMS = [
   { id: 'schools', label: 'Écoles', icon: Building2 },
   { id: 'admin', label: 'Admin / PDF', icon: Lock },
 ] as const satisfies readonly { id: TabId; label: string; icon: unknown }[];
-
-function teamOptionLabel(team: ResolvedTeam) {
-  return !team.hasNameOverride && team.nickname
-    ? `${team.nickname} (${team.name})`
-    : team.displayName;
-}
 
 export function App() {
   const [data, setData] = useState<AppDataBundle | null>(null);
@@ -115,6 +109,19 @@ export function App() {
     [resolvedTeams, currentDivision]
   );
 
+  const teamsByDivision = useMemo(
+    () =>
+      (data?.divisions ?? [])
+        .map((division) => ({
+          division,
+          teams: resolvedTeams
+            .filter((t) => t.divisionId === division.id)
+            .sort((a, b) => a.displayName.localeCompare(b.displayName, 'fr')),
+        }))
+        .filter((group) => group.teams.length > 0),
+    [data, resolvedTeams]
+  );
+
   const followedTeam = useMemo(() => {
     const fromRoute = route.teamSlug
       ? divisionTeams.find(
@@ -174,21 +181,14 @@ export function App() {
   const hrefFor = (tab: TabId) => buildHref(tab, currentDivision?.id, followedTeam?.id);
   const goTo = (tab: TabId) => navigate(hrefFor(tab));
 
-  const handleSelectDivision = (divId: string) => {
-    const firstTeam = data?.teams.find((t) => t.divisionId === divId);
-    if (isDivisionTab(activeTab)) {
-      navigate(buildHref(activeTab, divId, firstTeam?.id));
-      return;
-    }
-    setRememberedDivisionId(divId);
-    if (firstTeam) setRememberedTeamId(firstTeam.id);
-  };
-
   const handleSelectTeam = (teamId: string) => {
+    const divisionId = resolvedTeams.find((t) => t.id === teamId)?.divisionId;
+    if (!divisionId) return;
     if (isDivisionTab(activeTab)) {
-      navigate(buildHref(activeTab, currentDivision?.id, teamId));
+      navigate(buildHref(activeTab, divisionId, teamId));
       return;
     }
+    setRememberedDivisionId(divisionId);
     setRememberedTeamId(teamId);
   };
 
@@ -280,52 +280,12 @@ export function App() {
               </a>
             </div>
 
-            {/* Followed Division & Team Selector */}
-            {data.divisions.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-1 pl-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
-                    Niveau
-                  </span>
-                  <select
-                    value={currentDivision?.id || ''}
-                    onChange={(e) => handleSelectDivision(e.target.value)}
-                    className="rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:outline-none"
-                  >
-                    {data.divisions.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {divisionTeams.length > 0 && (
-                  <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-1 pl-2">
-                    {followedTeam && (
-                      <TeamBadge
-                        name={followedTeam.displayName}
-                        primaryColor={followedTeam.primaryColor}
-                        secondaryColor={followedTeam.secondaryColor}
-                        size="sm"
-                      />
-                    )}
-                    <select
-                      value={followedTeam?.id || ''}
-                      title={followedTeam && teamOptionLabel(followedTeam)}
-                      onChange={(e) => handleSelectTeam(e.target.value)}
-                      className="min-w-0 max-w-[260px] truncate rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:outline-none"
-                    >
-                      {divisionTeams.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {teamOptionLabel(t)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </div>
-            )}
+            <TeamPicker
+              groups={teamsByDivision}
+              currentDivision={currentDivision}
+              selectedTeam={followedTeam}
+              onSelect={handleSelectTeam}
+            />
           </div>
 
           {/* Primary Navigation Tabs */}

@@ -4,8 +4,8 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 
 ## Fonctionnalités
 
-- **Suivi de mon équipe** : Sélection du niveau/division (ex. *Benjamin Féminin D3*) et de l'équipe (mémorisée localement). Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi et récapitulatif du dernier tournoi.
 - **Classement général** : Tableau complet (PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement, Total) avec démarcation visuelle de la zone de qualification (Top 8 / Top 4).
+- **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Interface colorée aux couleurs de l'équipe avec nom de l'école, rang actuel, statut de qualification pour la finale régionale, prochain tournoi et récapitulatif du dernier tournoi.
 - **Résultats des tournois** : Feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (filtrables par équipe) ou en grille matricielle RSEQ.
 - **Horaire des prochains tournois** : Calendrier complet de la saison et du CRS (Championnat régional scolaire), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
 - **Administration protégée par NIP** :
