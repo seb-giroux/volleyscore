@@ -8,14 +8,14 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
 - **Classement général** : Tableau complet (PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement, Total) avec démarcation visuelle de la zone de qualification (Top 8 / Top 4). Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent.
 - **Résultats des tournois** : Feuilles par section (A, B, C…), finales de section (1re–2e et 3e–4e), matchs préliminaires en cartes (filtrables par équipe) ou en grille matricielle RSEQ.
 - **Horaire des prochains tournois** : Calendrier complet de la saison et du CRS (Championnat régional scolaire), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**.
-- **Administration protégée par NIP** :
+- **Administration protégée par NIP** (accessible par le petit cadenas au bas de la page, ou directement via `/admin`) :
   - Importation locale de fichiers PDF (**Calendrier maître**, **Classement général**, **Résultats de tournoi**) via extraction par coordonnées (`pdfjs-dist`) avec **écran de révision et correction manuelle** avant sauvegarde.
   - Gestion des écoles (adresses, villes, couleurs, alias) et des équipes (noms, couleurs, écoles, fusion de variantes de noms RSEQ).
   - Sauvegarde locale en fichiers JSON dans le dossier `data/` (facile à lire et versionner avec Git).
   - **Saisons & versions** : plusieurs saisons conservées (une seule active), classements gardés pour chaque tournoi, et historique complet des versions avec restauration en un clic (voir [Données](#données-saisons-et-historique)).
 - **Liens partageables** : chaque onglet a sa propre URL (boutons Précédent/Suivant, rechargement et partage de lien) :
   - `/{division}/equipe|classement|resultats|horaire?equipe={équipe}` — ex. `/benjamin-feminin-d3/resultats?equipe=c-mont-notre-dame`
-  - `/ecoles`, `/admin`
+  - `/admin` — administration
   - `/` redirige vers la dernière division/équipe suivie.
 
 ## Démarrage rapide

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Building2,
   Calendar,
   LayoutDashboard,
   ListOrdered,
@@ -15,7 +14,6 @@ import { AdminView } from './components/AdminView.js';
 import { DashboardView } from './components/DashboardView.js';
 import { ResultsView } from './components/ResultsView.js';
 import { ScheduleView } from './components/ScheduleView.js';
-import { SchoolsView } from './components/SchoolsView.js';
 import { StandingsView } from './components/StandingsView.js';
 import { TeamPicker } from './components/TeamPicker.js';
 import {
@@ -38,8 +36,6 @@ const NAV_ITEMS = [
   { id: 'standings', label: 'Classement', icon: ListOrdered },
   { id: 'results', label: 'Résultats', icon: Trophy },
   { id: 'schedule', label: 'Horaire', icon: Calendar },
-  { id: 'schools', label: 'Écoles', icon: Building2 },
-  { id: 'admin', label: 'Admin / PDF', icon: Lock },
 ] as const satisfies readonly { id: TabId; label: string; icon: unknown }[];
 
 export function App() {
@@ -54,7 +50,7 @@ export function App() {
   }, [locationHref]);
   const activeTab = route.tab;
 
-  // Last division/team viewed: used for "/" and for the global tabs (Écoles, Admin)
+  // Last division/team viewed: used for "/" and while on the admin page
   const [rememberedDivisionId, setRememberedDivisionId] = useState<string>(
     () => localStorage.getItem(STORAGE_DIV) || DEFAULT_DIVISION_ID
   );
@@ -153,7 +149,10 @@ export function App() {
   }, [data, activeTab, currentDivision, followedTeam, locationHref]);
 
   useEffect(() => {
-    const label = NAV_ITEMS.find((item) => item.id === activeTab)?.label;
+    const label =
+      activeTab === 'admin'
+        ? 'Administration'
+        : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
     const scope = isDivisionTab(activeTab) ? currentDivision?.name : undefined;
     document.title = `${[label, scope].filter(Boolean).join(' · ')} — VolleyScore`;
   }, [activeTab, currentDivision?.name]);
@@ -196,10 +195,6 @@ export function App() {
     }
     setRememberedDivisionId(divisionId);
     setRememberedTeamId(teamId);
-  };
-
-  const handleFollowFromDirectory = (divId: string, teamId: string) => {
-    navigate(buildHref('dashboard', divId, teamId));
   };
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
@@ -269,21 +264,6 @@ export function App() {
                   </div>
                 </div>
               </a>
-
-              {/* Quick Admin button on mobile */}
-              <a
-                href={hrefFor('admin')}
-                onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
-                aria-current={activeTab === 'admin' ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold lg:hidden ${
-                  activeTab === 'admin'
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700'
-                }`}
-              >
-                <Lock className="h-3.5 w-3.5" />
-                Admin
-              </a>
             </div>
 
             <TeamPicker
@@ -326,18 +306,19 @@ export function App() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'admin' ? (
           <AdminView data={data} onDataChange={setData} onRefresh={loadData} />
-        ) : activeTab === 'schools' ? (
-          <SchoolsView
-            schools={data.schools}
-            teams={resolvedTeams}
-            divisions={data.divisions}
-            onFollowTeam={handleFollowFromDirectory}
-          />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Rendez-vous dans <strong>Admin / PDF</strong> pour importer votre calendrier maître.
+              Rendez-vous dans l'
+              <a
+                href={hrefFor('admin')}
+                onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
+                className="font-bold text-sky-700 hover:underline"
+              >
+                administration
+              </a>{' '}
+              pour importer votre calendrier maître.
             </p>
           </div>
         ) : activeTab === 'dashboard' && followedTeam ? (
@@ -383,6 +364,15 @@ export function App() {
 
       <footer className="border-t border-slate-200/80 bg-white py-4 text-center text-xs text-slate-500">
         VolleyScore · Données sauvegardées localement (JSON) · {data.config.regionName}
+        <a
+          href={hrefFor('admin')}
+          onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
+          aria-label="Administration"
+          title="Administration"
+          className="ml-2 inline-flex rounded p-1 align-middle text-slate-300 transition hover:text-slate-600 focus-visible:text-slate-600"
+        >
+          <Lock className="h-3 w-3" />
+        </a>
       </footer>
     </div>
   );

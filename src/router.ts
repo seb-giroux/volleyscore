@@ -1,15 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
 
-export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'schools' | 'admin';
-export type DivisionTabId = Exclude<TabId, 'schools' | 'admin'>;
+export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'admin';
+export type DivisionTabId = Exclude<TabId, 'admin'>;
 
 const TAB_SLUGS: Record<TabId, string> = {
   dashboard: 'equipe',
   standings: 'classement',
   results: 'resultats',
   schedule: 'horaire',
-  schools: 'ecoles',
   admin: 'admin',
 };
 
@@ -23,7 +22,7 @@ export interface Route {
 }
 
 export function isDivisionTab(tab: TabId): tab is DivisionTabId {
-  return tab !== 'schools' && tab !== 'admin';
+  return tab !== 'admin';
 }
 
 function tabFromSlug(slug: string): TabId | undefined {
@@ -41,7 +40,7 @@ function safeDecode(segment: string) {
 /**
  * URL scheme:
  *   /{divisionId}/{equipe|classement|resultats|horaire}?equipe={teamSlug}
- *   /ecoles, /admin
+ *   /admin
  * A bare tab slug (e.g. /resultats) or bare division (e.g. /benjamin-feminin-d3) is accepted
  * and later canonicalized by the app.
  */
