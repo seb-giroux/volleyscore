@@ -205,7 +205,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
           <div
             ref={levelsRef}
             data-column
-            className={`relative max-h-[min(65vh,30rem)] w-full overflow-y-auto p-1.5 sm:block sm:w-auto sm:max-w-[18rem] sm:shrink-0 sm:border-r sm:border-slate-100 ${
+            className={`relative max-h-[min(65dvh,30rem)] w-full overflow-y-auto p-1.5 sm:block sm:w-auto sm:max-w-[18rem] sm:shrink-0 sm:border-r sm:border-slate-100 ${
               mobileStep === 'levels' ? 'block' : 'hidden'
             }`}
           >
@@ -229,7 +229,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
                   onFocus={() => setBrowsedId(division.id)}
                   onPointerEnter={(e) => handleLevelPointerEnter(e, division.id)}
                   onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
-                  className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+                  className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-bold sm:py-2 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
                     isBrowsed ? 'bg-sky-50 text-sky-800' : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -251,7 +251,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
           <div
             ref={teamsRef}
             data-column
-            className={`relative max-h-[min(65vh,30rem)] min-w-0 flex-1 overflow-y-auto px-1.5 pb-1.5 sm:block ${
+            className={`relative max-h-[min(65dvh,30rem)] min-w-0 flex-1 overflow-y-auto px-1.5 pb-1.5 sm:block ${
               mobileStep === 'teams' ? 'block' : 'hidden'
             }`}
           >
@@ -262,7 +262,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
                   setMobileStep('levels');
                   focusIn(levelsRef.current, '[data-active="true"]');
                 }}
-                className="inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-xs font-bold text-sky-700 hover:bg-sky-50 sm:hidden"
+                className="touch-target inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-xs font-bold text-sky-700 hover:bg-sky-50 sm:hidden"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Niveaux
@@ -284,7 +284,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
                     onSelect(team.id);
                     close(true);
                   }}
-                  className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition sm:py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
                     isSelected ? 'bg-sky-50' : 'hover:bg-slate-50 focus-visible:bg-slate-50'
                   }`}
                 >

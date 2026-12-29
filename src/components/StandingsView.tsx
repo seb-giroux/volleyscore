@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Trophy } from 'lucide-react';
 import type {
   Division,
@@ -178,14 +178,14 @@ export function StandingsView({
     const align = opts?.align ?? 'center';
     return (
       <th
-        className={`py-3 ${opts?.className ?? 'px-2'} ${align === 'left' ? 'text-left' : 'text-center'}`}
+        className={`py-0 sm:py-3 ${opts?.className ?? 'px-2'} ${align === 'left' ? 'text-left' : 'text-center'}`}
         title={opts?.title}
         aria-sort={active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
       >
         <button
           type="button"
           onClick={() => handleSort(key)}
-          className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 uppercase tracking-wider transition select-none ${
+          className={`touch-target inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 uppercase tracking-wider transition select-none ${
             active
               ? 'bg-slate-200/80 text-slate-900 font-extrabold'
               : 'text-slate-500 hover:bg-slate-200/50 hover:text-slate-800'
@@ -202,6 +202,24 @@ export function StandingsView({
       </th>
     );
   };
+
+  const rankBadge = (rank: number) => (
+    <span
+      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
+        rank === 1
+          ? 'bg-amber-100 text-amber-800'
+          : rank === 2
+            ? 'bg-slate-200 text-slate-800'
+            : rank === 3
+              ? 'bg-orange-100 text-orange-800'
+              : rank <= cutoff
+                ? 'bg-emerald-50 text-emerald-700'
+                : 'bg-slate-100 text-slate-500'
+      }`}
+    >
+      {rank}
+    </span>
+  );
 
   return (
     <div className="space-y-4">
@@ -223,7 +241,7 @@ export function StandingsView({
                   }
                 }}
                 aria-label="Classement à afficher"
-                className="mr-1 rounded-lg border border-slate-300 bg-surface py-1 pl-3 text-sm font-semibold text-slate-800"
+                className="mr-1 mb-1 max-w-full rounded-lg border border-slate-300 bg-surface py-1 pl-3 text-sm font-semibold text-slate-800 sm:mb-0"
               >
                 {[...standingsHistory].reverse().map((s) => (
                   <option key={s.tournamentNumber} value={s.tournamentNumber}>
@@ -244,7 +262,7 @@ export function StandingsView({
               <button
                 type="button"
                 onClick={() => setSelectedTournament(null)}
-                className="font-bold underline hover:text-amber-950"
+                className="touch-target font-bold underline hover:text-amber-950"
               >
                 Voir le classement après le tournoi #{latestStandings.tournamentNumber}
               </button>
@@ -259,7 +277,7 @@ export function StandingsView({
                 setSortKey('rank');
                 setSortDir('asc');
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="touch-target inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3 w-3" />
               Tri officiel (Rang)
@@ -275,11 +293,14 @@ export function StandingsView({
 
       <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[740px] border-collapse text-left text-sm">
+          <table className="w-full border-collapse sm:min-w-[740px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold">
-                {renderSortHeader('rank', 'Rang', { className: 'pl-4 pr-2 w-20' })}
-                {renderSortHeader('teamName', 'Équipe', { align: 'left', className: 'px-3' })}
+                {renderSortHeader('rank', 'Rang', { className: 'pl-4 pr-2 w-20 max-sm:hidden' })}
+                {renderSortHeader('teamName', 'Équipe', {
+                  align: 'left',
+                  className: 'px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-slate-50',
+                })}
                 {hasSections &&
                   renderSortHeader('section', 'Section', {
                     title: 'Section actuelle → Section projetée au prochain tournoi',
@@ -326,34 +347,31 @@ export function StandingsView({
                         : undefined
                     }
                   >
-                    <td className="py-3 pl-4 pr-2 text-center">
-                      <span
-                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
-                          row.rank === 1
-                            ? 'bg-amber-100 text-amber-800'
-                            : row.rank === 2
-                              ? 'bg-slate-200 text-slate-800'
-                              : row.rank === 3
-                                ? 'bg-orange-100 text-orange-800'
-                                : row.rank <= cutoff
-                                  ? 'bg-emerald-50 text-emerald-700'
-                                  : 'bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        {row.rank}
-                      </span>
-                    </td>
-                    <td className="py-3 px-3">
+                    <td className="py-3 pl-4 pr-2 text-center max-sm:hidden">{rankBadge(row.rank)}</td>
+                    {/* On phones, this column stays visible while the stats scroll, and shows the rank. */}
+                    <td
+                      className="py-3 px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-surface max-sm:bg-(image:--row-tint) max-sm:shadow-[6px_0_6px_-6px_rgb(0_0_0/0.25)]"
+                      style={
+                        isFollowed && teamObj
+                          ? ({
+                              '--row-tint': `linear-gradient(${hexToRgba(teamObj.primaryColor, 0.08)}, ${hexToRgba(teamObj.primaryColor, 0.08)})`,
+                            } as CSSProperties)
+                          : undefined
+                      }
+                    >
                       <div className="flex items-center gap-3">
-                        <TeamBadge
-                          name={teamObj?.displayName || row.teamName}
-                          primaryColor={teamObj?.primaryColor}
-                          secondaryColor={teamObj?.secondaryColor}
-                          size="sm"
-                        />
-                        <div className="min-w-0">
+                        <span className="sm:hidden">{rankBadge(row.rank)}</span>
+                        <span className="max-sm:hidden">
+                          <TeamBadge
+                            name={teamObj?.displayName || row.teamName}
+                            primaryColor={teamObj?.primaryColor}
+                            secondaryColor={teamObj?.secondaryColor}
+                            size="sm"
+                          />
+                        </span>
+                        <div className="min-w-0 max-sm:w-32">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-bold text-slate-900 truncate">
+                            <span className="font-bold text-slate-900 sm:truncate">
                               {teamObj?.displayName || row.teamName}
                             </span>
                             {teamObj?.hasNameOverride &&

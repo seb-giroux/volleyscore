@@ -18,7 +18,7 @@ function formatPublishedAt(iso: string) {
 
 function Card({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+    <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
       <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
         <span className="text-sky-600">{icon}</span>
         {title}
@@ -81,7 +81,7 @@ export function AboutView({
           href={RSEQ_VOLLEYBALL_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline"
+          className="touch-target inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline"
         >
           Volleyball sur le site du RSEQ
           <ExternalLink className="h-3.5 w-3.5 opacity-70" />
@@ -106,7 +106,7 @@ export function AboutView({
             href={NEW_ISSUE_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
+            className="touch-target inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
           >
             <MessageSquarePlus className="h-4 w-4" />
             Faire une demande
@@ -115,7 +115,7 @@ export function AboutView({
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+            className="touch-target inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
           >
             <Github className="h-4 w-4" />
             Voir le dépôt GitHub

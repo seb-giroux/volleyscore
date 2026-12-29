@@ -248,6 +248,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               NIP administrateur
             </label>
             <input
+              autoComplete="current-password"
               type="password"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
@@ -524,6 +525,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     <div>
                       <label className="text-xs font-bold text-slate-600">Tournoi #</label>
                       <input
+                        inputMode="numeric"
                         type="number"
                         value={draft.standings.tournamentNumber}
                         onChange={(e) =>
@@ -561,6 +563,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                           <tr key={idx}>
                             <td className="p-1.5 text-center">
                               <input
+                                inputMode="numeric"
                                 type="number"
                                 value={row.rank}
                                 onChange={(e) => {
@@ -596,6 +599,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                             ).map((field) => (
                               <td key={field} className="p-1.5 text-center">
                                 <input
+                                  inputMode="numeric"
                                   type="number"
                                   value={row[field]}
                                   onChange={(e) => {
@@ -1101,6 +1105,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                                 className="h-9 w-12 cursor-pointer rounded border border-slate-300"
                               />
                               <input
+                                spellCheck={false}
+                                autoCapitalize="off"
+                                autoComplete="off"
                                 value={editingTeam.primaryColor || ''}
                                 onChange={(e) =>
                                   setEditingTeam({
@@ -1129,6 +1136,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                                 className="h-9 w-12 cursor-pointer rounded border border-slate-300"
                               />
                               <input
+                                spellCheck={false}
+                                autoCapitalize="off"
+                                autoComplete="off"
                                 value={editingTeam.secondaryColor || ''}
                                 onChange={(e) =>
                                   setEditingTeam({
@@ -1205,7 +1215,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center flex-1">
               <input
-                type="text"
+                enterKeyHint="search"
+                aria-label="Filtrer les écoles ou équipes"
+                type="search"
                 value={schoolSearch}
                 onChange={(e) => setSchoolSearch(e.target.value)}
                 placeholder="Filtrer les écoles ou équipes..."
@@ -1398,6 +1410,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 <div>
                   <label className="text-xs font-bold text-slate-600">Adresse civique</label>
                   <input
+                    autoComplete="off"
                     value={editingSchool.address || ''}
                     onChange={(e) =>
                       setEditingSchool({ ...editingSchool, address: e.target.value })
@@ -1410,6 +1423,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                   <div>
                     <label className="text-xs font-bold text-slate-600">Ville</label>
                     <input
+                      autoComplete="off"
                       value={editingSchool.city || ''}
                       onChange={(e) => setEditingSchool({ ...editingSchool, city: e.target.value })}
                       className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -1418,6 +1432,8 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                   <div>
                     <label className="text-xs font-bold text-slate-600">Code postal</label>
                     <input
+                      autoComplete="off"
+                      autoCapitalize="characters"
                       value={editingSchool.postalCode || ''}
                       onChange={(e) =>
                         setEditingSchool({ ...editingSchool, postalCode: e.target.value })
@@ -1533,6 +1549,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               Nouveau NIP administrateur (laisser vide pour conserver l'actuel)
             </label>
             <input
+              autoComplete="new-password"
               type="password"
               value={newPin}
               onChange={(e) => setNewPin(e.target.value)}

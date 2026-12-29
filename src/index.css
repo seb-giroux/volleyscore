@@ -1,6 +1,60 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Phones in landscape: too short for a sticky header. */
+@custom-variant short (@media (max-height: 30rem));
+
+/* Page side padding that also clears the notch in landscape (viewport-fit=cover). */
+@utility px-gutter {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  @variant sm {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Fades the edges of a horizontal scroller where content is hidden (data-fade-start/end set from JS). */
+@utility scroll-fade-x {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+  &[data-fade-start] {
+    --fade-start: 2.5rem;
+  }
+  &[data-fade-end] {
+    --fade-end: 2.5rem;
+  }
+}
+
+/* Widens the tap area of a small link or button to 44x44 on touch screens, without changing its look. */
+@utility touch-target {
+  position: relative;
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
 
 @theme {
   /* Card/panel background (use instead of bg-white so it follows the theme; text-white stays white). */

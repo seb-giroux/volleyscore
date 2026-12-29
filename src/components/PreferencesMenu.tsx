@@ -56,7 +56,7 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
         aria-label="Préférences"
         title="Préférences"
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-10 w-10 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+        className={`touch-target flex h-10 w-10 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
           open
             ? 'border-sky-300 bg-surface text-slate-800'
             : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:bg-surface hover:text-slate-800'
@@ -83,7 +83,7 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
                     type="button"
                     aria-pressed={active}
                     onClick={() => onChange({ theme: id })}
-                    className={`flex flex-col items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+                    className={`flex flex-col items-center gap-1 rounded-lg px-2 py-2 text-[11px] font-bold sm:py-1.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
                       active ? 'bg-surface text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >

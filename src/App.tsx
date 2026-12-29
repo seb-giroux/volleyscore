@@ -40,6 +40,42 @@ const STORAGE_DIV = 'volleyscore_division_id';
 const STORAGE_TEAM = 'volleyscore_team_id';
 const DEFAULT_DIVISION_ID = 'benjamin-feminin-d3';
 
+// Keeps the active tab visible when the nav scrolls horizontally (narrow or landscape phones).
+function scrollIntoViewIfNeeded(el: HTMLElement | null) {
+  el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+/**
+ * Ref for a horizontal scroller with a hidden scrollbar (see scroll-fade-x in index.css): flags the
+ * edges that hide content so they fade out, and lets a mouse wheel scroll it sideways.
+ */
+function horizontalScroller(el: HTMLElement | null) {
+  if (!el) return;
+  const update = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.toggleAttribute('data-fade-start', el.scrollLeft > 1);
+    el.toggleAttribute('data-fade-end', el.scrollLeft < max - 1);
+  };
+  const onWheel = (e: WheelEvent) => {
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 0 || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const atLimit = e.deltaY < 0 ? el.scrollLeft <= 0 : el.scrollLeft >= max - 1;
+    if (atLimit) return;
+    e.preventDefault();
+    el.scrollLeft += e.deltaY;
+  };
+  const observer = new ResizeObserver(update);
+  observer.observe(el);
+  el.addEventListener('scroll', update, { passive: true });
+  el.addEventListener('wheel', onWheel, { passive: false });
+  update();
+  return () => {
+    observer.disconnect();
+    el.removeEventListener('scroll', update);
+    el.removeEventListener('wheel', onWheel);
+  };
+}
+
 const NAV_ITEMS: readonly { id: TabId; label: string; icon: LucideIcon }[] = [
   { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
   { id: 'standings', label: 'Classement', icon: ListOrdered },
@@ -294,31 +330,31 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-surface/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-surface/95 backdrop-blur-md short:static">
         <div
           className="h-1 w-full transition-colors duration-300"
           style={{ backgroundColor: accentColor }}
         />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3 py-3.5">
+        <div className="mx-auto max-w-7xl px-gutter">
+          <div className="flex flex-wrap items-center gap-3 py-3.5 short:py-2">
             {/* Brand */}
-            <div className="mr-auto flex items-center gap-3">
+            <div className="mr-auto flex min-w-0 flex-1 items-center gap-3 lg:flex-none">
               <a
                 href={hrefFor('dashboard')}
                 onClick={(e) => handleLinkClick(e, hrefFor('dashboard'))}
-                className="flex items-center gap-2.5 text-left"
+                className="flex min-w-0 items-center gap-2.5 text-left"
               >
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm transition-colors"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-colors"
                   style={{ backgroundColor: accentColor, color: textColorOn(accentColor) }}
                 >
                   <Volleyball className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="font-display text-lg font-extrabold leading-none tracking-tight text-slate-900">
                     VolleyScore
                   </div>
-                  <div className="mt-0.5 text-[11px] font-semibold text-slate-500">
+                  <div className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
                     {data.config.regionName} · {data.config.seasonName}
                   </div>
                 </div>
@@ -342,7 +378,11 @@ export function App() {
           </div>
 
           {/* Primary Navigation Tabs */}
-          <nav className="-mb-px flex items-center gap-1 overflow-x-auto pb-0.5">
+          <nav
+            ref={horizontalScroller}
+            aria-label="Navigation principale"
+            className="scrollbar-none scroll-fade-x -mb-px flex items-center gap-1 overflow-x-auto overscroll-x-contain pb-0.5"
+          >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -353,7 +393,8 @@ export function App() {
                   href={href}
                   onClick={(e) => handleLinkClick(e, href)}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition ${
+                  ref={active ? scrollIntoViewIfNeeded : undefined}
+                  className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-3 text-sm font-bold transition sm:px-4 ${
                     active
                       ? 'border-(--accent-light) text-(--accent-light) dark:border-(--accent-dark) dark:text-(--accent-dark)'
                       : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800'
@@ -370,7 +411,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-gutter pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pt-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))]">
         {!IS_STATIC_SITE && activeTab === 'admin' ? (
           <AdminView
             data={data}

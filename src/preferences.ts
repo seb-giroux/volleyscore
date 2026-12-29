@@ -27,9 +27,15 @@ function loadPreferences(): UserPreferences {
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
+// Browser UI color (status bar on mobile): the --color-surface value of each theme, see index.css.
+const THEME_COLORS = { light: '#ffffff', dark: '#101828' };
+
 function applyTheme(theme: ThemePreference) {
   const dark = theme === 'dark' || (theme === 'system' && darkQuery().matches);
   document.documentElement.classList.toggle('dark', dark);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', dark ? THEME_COLORS.dark : THEME_COLORS.light);
 }
 
 export function usePreferences() {

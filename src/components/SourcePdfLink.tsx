@@ -4,7 +4,7 @@ import { ExternalLink, FileText } from 'lucide-react';
 export function SourcePdfLink({
   url,
   title,
-  className = 'rounded-xl px-3.5 py-2',
+  className = 'rounded-xl px-3 py-2 sm:px-3.5',
 }: {
   url?: string;
   title: string;
@@ -18,10 +18,12 @@ export function SourcePdfLink({
       target="_blank"
       rel="noreferrer"
       title={title}
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-300 bg-surface text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 ${className}`}
+      className={`touch-target inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-300 bg-surface text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 ${className}`}
     >
       <FileText className="h-4 w-4 text-rose-600" />
-      PDF du RSEQ
+      <span>
+        PDF<span className="max-sm:hidden"> du RSEQ</span>
+      </span>
       <ExternalLink className="h-3 w-3 opacity-60" />
     </a>
   );

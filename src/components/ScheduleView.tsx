@@ -133,7 +133,7 @@ export function ScheduleView({
 
                       <div className="flex items-center gap-2">
                         {isNext && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">
                             <Clock className="h-3.5 w-3.5" />
                             {days !== null && days > 0 ? `Prochain (dans ${days} j)` : 'Prochain'}
                           </span>
@@ -148,7 +148,7 @@ export function ScheduleView({
                           <a
                             href={resultsHref(matchingResult.date)}
                             onClick={(e) => handleLinkClick(e, resultsHref(matchingResult.date))}
-                            className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-200"
+                            className="touch-target inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-200"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Voir les résultats
@@ -195,7 +195,7 @@ export function ScheduleView({
                                 href={buildGoogleMapsUrl(hostSchool, v.hostName)}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline"
+                                className="touch-target inline-flex w-fit items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-900 hover:underline"
                               >
                                 <MapPin className="h-3.5 w-3.5" />
                                 Ouvrir dans Google Maps
