@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUp,
-  RotateCcw,
-  Star,
-  Trophy,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Trophy } from 'lucide-react';
 import type {
   Division,
   DivisionStandings,
@@ -37,7 +30,6 @@ interface StandingsViewProps {
   teams: ResolvedTeam[];
   schools: School[];
   followedTeamId: string;
-  onSelectTeam: (teamId: string) => void;
 }
 
 type SortKey =
@@ -52,8 +44,7 @@ type SortKey =
   | 'pointsAgainst'
   | 'pointsRatio'
   | 'ethics'
-  | 'rankingPoints'
-  | 'totalPoints';
+  | 'rankingPoints';
 
 type SortDir = 'asc' | 'desc';
 
@@ -70,7 +61,6 @@ const DEFAULT_DIR: Record<SortKey, SortDir> = {
   pointsRatio: 'desc',
   ethics: 'desc',
   rankingPoints: 'desc',
-  totalPoints: 'desc',
 };
 
 function sectionPillColor(letter: string): string {
@@ -94,7 +84,6 @@ export function StandingsView({
   teams,
   schools,
   followedTeamId,
-  onSelectTeam,
 }: StandingsViewProps) {
   const [sortKey, setSortKey] = useState<SortKey>('rank');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
@@ -248,11 +237,6 @@ export function StandingsView({
               </>
             )}
             {division.format.regionalFinals ? ` · ${division.format.regionalFinals}` : ''}
-            <SourcePdfLink
-              url={standings.sourceUrl}
-              title={`Ouvrir le PDF officiel du RSEQ : ${standings.label}`}
-              className="ml-2 rounded-lg px-2.5 py-1 align-middle"
-            />
           </p>
           {!isLatest && latestStandings && (
             <p className="mt-1.5 inline-flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
@@ -267,7 +251,7 @@ export function StandingsView({
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-end gap-2 sm:shrink-0">
           {!isDefaultSort && (
             <button
               type="button"
@@ -275,30 +259,23 @@ export function StandingsView({
                 setSortKey('rank');
                 setSortDir('asc');
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3 w-3" />
               Tri officiel (Rang)
             </button>
           )}
-          {hasSections && (
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-emerald-700">↑ Montée</span>
-              <span>·</span>
-              <span className="font-semibold text-rose-600">↓ Descente</span>
-              <span>(prochain tournoi)</span>
-            </div>
-          )}
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            <span>Zone Finale régionale (Top {cutoff})</span>
-          </div>
+          <SourcePdfLink
+            url={standings.sourceUrl}
+            title={`Ouvrir le PDF officiel du RSEQ : ${standings.label}`}
+            className="rounded-lg px-2.5 py-1"
+          />
         </div>
       </div>
 
       <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[740px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold">
                 {renderSortHeader('rank', 'Rang', { className: 'pl-4 pr-2 w-20' })}
@@ -320,11 +297,10 @@ export function StandingsView({
                   title: 'Quotient points pour / contre',
                 })}
                 {renderSortHeader('ethics', 'Éthique')}
-                {renderSortHeader('rankingPoints', 'Pts clas.', { title: 'Points classement' })}
-                {renderSortHeader('totalPoints', 'Total', { className: 'pl-2 pr-4' })}
-                <th className="py-3.5 pr-4 text-right w-14 text-[11px] uppercase tracking-wider text-slate-500">
-                  Suivi
-                </th>
+                {renderSortHeader('rankingPoints', 'Pts clas.', {
+                  title: 'Points classement',
+                  className: 'pl-2 pr-4',
+                })}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -481,28 +457,8 @@ export function StandingsView({
                     <td className="py-3 px-2 text-center tabular-nums text-slate-700">
                       {row.ethics}
                     </td>
-                    <td className="py-3 px-2 text-center tabular-nums font-semibold text-slate-800">
+                    <td className="py-3 pl-2 pr-4 text-center tabular-nums font-semibold text-slate-800">
                       {row.rankingPoints}
-                    </td>
-                    <td className="py-3 pl-2 pr-4 text-center">
-                      <span className="inline-flex min-w-[2.2rem] justify-center rounded-lg bg-ink px-2 py-1 text-xs font-extrabold tabular-nums text-white">
-                        {row.totalPoints}
-                      </span>
-                    </td>
-                    <td className="py-3 pr-4 text-right">
-                      {teamObj && (
-                        <button
-                          onClick={() => onSelectTeam(teamObj.id)}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
-                            isFollowed
-                              ? 'bg-amber-100 text-amber-600'
-                              : 'text-slate-300 hover:bg-slate-100 hover:text-amber-500'
-                          }`}
-                          title={isFollowed ? 'Équipe suivie' : 'Suivre cette équipe'}
-                        >
-                          <Star className={`h-4 w-4 ${isFollowed ? 'fill-current' : ''}`} />
-                        </button>
-                      )}
                     </td>
                   </tr>
                 );
@@ -510,6 +466,21 @@ export function StandingsView({
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-slate-500">
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span>Zone Finale régionale (Top {cutoff})</span>
+        </div>
+        {hasSections && (
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-emerald-700">↑ Montée</span>
+            <span>·</span>
+            <span className="font-semibold text-rose-600">↓ Descente</span>
+            <span>(prochain tournoi)</span>
+          </div>
+        )}
       </div>
     </div>
   );

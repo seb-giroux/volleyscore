@@ -429,7 +429,6 @@ export function App() {
             teams={resolvedTeams}
             schools={data.schools}
             followedTeamId={followedTeam?.id || ''}
-            onSelectTeam={handleSelectTeam}
           />
         ) : activeTab === 'results' ? (
           <ResultsView
