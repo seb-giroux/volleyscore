@@ -1,13 +1,14 @@
 /**
  * Completes the public static site built by `vite build --mode static` (dist-public/):
  *   - data.json: what /api/data returns, without the admin-only import log;
- *   - one HTML entry per division/tab so shared links answer 200 on hosts without SPA rewrites
- *     (GitHub Pages serves /a/b from a/b.html), plus 404.html as the fallback for other paths.
+ *   - one HTML entry per division/tab and for the "À propos" page so shared links answer 200 on
+ *     hosts without SPA rewrites (GitHub Pages serves /a/b from a/b.html), plus 404.html as the
+ *     fallback for other paths.
  * Read-only on data/.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import { ABOUT_SLUG, DIVISION_TAB_SLUGS } from '../shared/routes.js';
 import type { AppDataBundle } from '../shared/types.js';
 import { DATA_DIR } from './fsStore.js';
 import { getAllData } from './store.js';
@@ -26,6 +27,7 @@ async function main() {
   const tabSlugs = Object.values(DIVISION_TAB_SLUGS);
   const pages = [
     '404.html',
+    `${ABOUT_SLUG}.html`,
     ...tabSlugs.map((slug) => `${slug}.html`),
     ...bundle.divisions.flatMap((division) => [
       `${division.id}/index.html`,

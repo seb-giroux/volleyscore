@@ -12,6 +12,7 @@ import { resolveTeam } from '../shared/normalize.js';
 import { fetchAppData } from './api.js';
 import { IS_STATIC_SITE } from './site.js';
 import { AdminView } from './components/AdminView.js';
+import { AboutView } from './components/AboutView.js';
 import { DashboardView } from './components/DashboardView.js';
 import { ResultsView } from './components/ResultsView.js';
 import { ScheduleView } from './components/ScheduleView.js';
@@ -180,7 +181,9 @@ export function App() {
     const label =
       activeTab === 'admin'
         ? 'Administration'
-        : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
+        : activeTab === 'about'
+          ? 'À propos'
+          : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
     const scope = isDivisionTab(activeTab)
       ? currentDivision?.name
       : route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
@@ -234,6 +237,18 @@ export function App() {
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
   const accentText = accentTextVars(accentColor);
+
+  const aboutHref = buildHref('about');
+  const aboutLink = (
+    <a
+      href={aboutHref}
+      onClick={(e) => handleLinkClick(e, aboutHref)}
+      aria-current={activeTab === 'about' ? 'page' : undefined}
+      className="font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
+    >
+      À propos
+    </a>
+  );
 
   // Live example for the name order option: the followed school if its names differ, else
   // preferably a school with a surnom.
@@ -372,6 +387,8 @@ export function App() {
             onDataChange={setData}
             onRefresh={loadData}
           />
+        ) : activeTab === 'about' ? (
+          <AboutView regionName={data.config.regionName} />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
@@ -440,10 +457,14 @@ export function App() {
           <>
             VolleyScore · {data.config.regionName}
             {data.publishedAt && <> · Mis à jour le {formatPublishedAt(data.publishedAt)}</>}
+            {' · '}
+            {aboutLink}
           </>
         ) : (
           <>
             VolleyScore · Données sauvegardées localement (JSON) · {data.config.regionName}
+            {' · '}
+            {aboutLink}
             <a
               href={hrefFor('admin')}
               onClick={(e) => handleLinkClick(e, hrefFor('admin'))}

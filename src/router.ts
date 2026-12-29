@@ -1,14 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
-import { DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import { ABOUT_SLUG, DIVISION_TAB_SLUGS } from '../shared/routes.js';
 import { BASE_PATH, IS_STATIC_SITE } from './site.js';
 
-export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'admin';
-export type DivisionTabId = Exclude<TabId, 'admin'>;
+export type TabId = 'dashboard' | 'standings' | 'results' | 'schedule' | 'admin' | 'about';
+export type DivisionTabId = Exclude<TabId, 'admin' | 'about'>;
 
 const TAB_SLUGS: Record<TabId, string> = {
   ...DIVISION_TAB_SLUGS,
   admin: 'admin',
+  about: ABOUT_SLUG,
 };
 
 export type AdminTab = 'import' | 'teams' | 'schools' | 'data' | 'settings';
@@ -43,7 +44,7 @@ export interface Route {
 }
 
 export function isDivisionTab(tab: TabId): tab is DivisionTabId {
-  return tab !== 'admin';
+  return tab !== 'admin' && tab !== 'about';
 }
 
 function tabFromSlug(slug: string): TabId | undefined {
@@ -71,6 +72,7 @@ function safeDecode(segment: string) {
  *   /{divisionId}/{equipe|classement|resultats|horaire}?equipe={teamSlug}
  *   /{divisionId}/resultats?equipe={teamSlug}&tournoi={YYYY-MM-DD}
  *   /admin/{importer|equipes|ecoles|saisons|parametres}
+ *   /a-propos
  * A bare tab slug (e.g. /resultats), bare division (e.g. /benjamin-feminin-d3) or bare /admin
  * is accepted and later canonicalized by the app.
  */

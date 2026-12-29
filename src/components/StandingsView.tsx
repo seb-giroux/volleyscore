@@ -25,6 +25,7 @@ import {
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { SourcePdfLink } from './SourcePdfLink.js';
 
 interface StandingsViewProps {
   division: Division;
@@ -247,6 +248,11 @@ export function StandingsView({
               </>
             )}
             {division.format.regionalFinals ? ` · ${division.format.regionalFinals}` : ''}
+            <SourcePdfLink
+              url={standings.sourceUrl}
+              title={`Ouvrir le PDF officiel du RSEQ : ${standings.label}`}
+              className="ml-2 rounded-lg px-2.5 py-1 align-middle"
+            />
           </p>
           {!isLatest && latestStandings && (
             <p className="mt-1.5 inline-flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">

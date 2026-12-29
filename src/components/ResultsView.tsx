@@ -25,6 +25,7 @@ import {
   textColorOn,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { SourcePdfLink } from './SourcePdfLink.js';
 
 const TIE_BREAK_RULES = [
   {
@@ -201,19 +202,25 @@ export function ResultsView({
             </div>
           </div>
 
-          {tournaments.length > 1 && (
-            <select
-              value={tournament.date}
-              onChange={(e) => onSelectTournament(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
-            >
-              {tournaments.map((t) => (
-                <option key={t.id} value={t.date}>
-                  {t.dateLabel} — {t.venueName}
-                </option>
-              ))}
-            </select>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {tournaments.length > 1 && (
+              <select
+                value={tournament.date}
+                onChange={(e) => onSelectTournament(e.target.value)}
+                className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
+              >
+                {tournaments.map((t) => (
+                  <option key={t.id} value={t.date}>
+                    {t.dateLabel} — {t.venueName}
+                  </option>
+                ))}
+              </select>
+            )}
+            <SourcePdfLink
+              url={tournament.sourceUrl}
+              title={`Ouvrir la feuille de résultats officielle du RSEQ : ${tournament.dateLabel}`}
+            />
+          </div>
         </div>
 
         {/* Section Tabs */}

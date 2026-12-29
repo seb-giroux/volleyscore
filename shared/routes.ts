@@ -5,3 +5,6 @@ export const DIVISION_TAB_SLUGS = {
   results: 'resultats',
   schedule: 'horaire',
 } as const;
+
+/** URL slug of the "À propos" page: /{slug}, outside any division. */
+export const ABOUT_SLUG = 'a-propos';
