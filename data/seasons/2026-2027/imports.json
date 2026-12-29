@@ -1,5 +1,284 @@
 [
   {
+    "id": "imp-1798564990753-s3q1",
+    "type": "standings",
+    "fileName": "BFD3-Classement-apres-2e-tournoi-1.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Classement Benjamin Féminin D3 (Classement après 2e tournoi) mis à jour (12 équipes).",
+    "importedAt": "2026-12-29T17:23:10.753Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BFD3-Classement-apres-2e-tournoi-1.pdf"
+  },
+  {
+    "id": "imp-1798564990736-2ufa",
+    "type": "standings",
+    "fileName": "JMD4-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "juvenile-masculin-d4",
+    "summary": "Classement Juvénile Masculin D4 (Classement après 3e tournoi) mis à jour (11 équipes).",
+    "importedAt": "2026-12-29T17:23:10.736Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JMD4-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990720-e7oq",
+    "type": "standings",
+    "fileName": "JFD3-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "juvenile-feminin-d3",
+    "summary": "Classement Juvénile Féminin D3 (Classement après 3e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.720Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JFD3-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990702-7upy",
+    "type": "standings",
+    "fileName": "CFD4-N1-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Classement Cadet Féminin D4 Niveau 1 (Classement après 3e tournoi) mis à jour (25 équipes).",
+    "importedAt": "2026-12-29T17:23:10.702Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD4-N1-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990684-cjtn",
+    "type": "standings",
+    "fileName": "BFD4-N1-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "summary": "Classement Benjamin Féminin D4 Niveau 1 (Classement après 3e tournoi) mis à jour (23 équipes).",
+    "importedAt": "2026-12-29T17:23:10.684Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BFD4-N1-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990661-rpub",
+    "type": "standings",
+    "fileName": "BFD4-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "benjamin-feminin-d4",
+    "summary": "Classement Benjamin Féminin D4 (Classement après 3e tournoi) mis à jour (28 équipes).",
+    "importedAt": "2026-12-29T17:23:10.661Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BFD4-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990643-lsgk",
+    "type": "standings",
+    "fileName": "AFD4-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Classement Atome Féminin D4 (Classement après 3e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.643Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/AFD4-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990628-8psp",
+    "type": "standings",
+    "fileName": "AFD3-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Classement Atome Féminin D3 (Classement après 3e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.628Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/AFD3-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990613-dqz9",
+    "type": "standings",
+    "fileName": "JFD4-N1-Classement-apres-3e-tournoi-V2.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Classement Juvénile Féminin D4 Niveau 1 (Classement après 3e tournoi) mis à jour (6 équipes).",
+    "importedAt": "2026-12-29T17:23:10.613Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JFD4-N1-Classement-apres-3e-tournoi-V2.pdf"
+  },
+  {
+    "id": "imp-1798564990598-a4wl",
+    "type": "standings",
+    "fileName": "CFD4-Classement-apres-3e-tournoi-1.pdf",
+    "divisionId": "cadet-feminin-d4",
+    "summary": "Classement Cadet Féminin D4 (Classement après 3e tournoi) mis à jour (26 équipes).",
+    "importedAt": "2026-12-29T17:23:10.598Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD4-Classement-apres-3e-tournoi-1.pdf"
+  },
+  {
+    "id": "imp-1798564990580-npii",
+    "type": "standings",
+    "fileName": "JMD3-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "juvenile-masculin-d3",
+    "summary": "Classement Juvénile Masculin D3 (Classement après 3e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.580Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JMD3-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990565-4w2k",
+    "type": "standings",
+    "fileName": "JFD4-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "juvenile-feminin-d4",
+    "summary": "Classement Juvénile Féminin D4 (Classement après 3e tournoi) mis à jour (28 équipes).",
+    "importedAt": "2026-12-29T17:23:10.565Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JFD4-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990545-i4hp",
+    "type": "standings",
+    "fileName": "CMD4-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Classement Cadet Masculin D4 (Classement après 3e tournoi) mis à jour (5 équipes).",
+    "importedAt": "2026-12-29T17:23:10.545Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CMD4-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990530-hpmp",
+    "type": "standings",
+    "fileName": "CMD3-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Classement Cadet Masculin D3 (Classement après 3e tournoi) mis à jour (4 équipes).",
+    "importedAt": "2026-12-29T17:23:10.530Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CMD3-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990511-2949",
+    "type": "standings",
+    "fileName": "CFD3-Classement-apres-3e-tournoi.pdf",
+    "divisionId": "cadet-feminin-d3",
+    "summary": "Classement Cadet Féminin D3 (Classement après 3e tournoi) mis à jour (19 équipes).",
+    "importedAt": "2026-12-29T17:23:10.511Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD3-Classement-apres-3e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990493-fnka",
+    "type": "standings",
+    "fileName": "BMD4-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "benjamin-masculin-d4",
+    "summary": "Classement Benjamin Masculin D4 (Classement après 2e tournoi) mis à jour (5 équipes).",
+    "importedAt": "2026-12-29T17:23:10.493Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BMD4-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990475-r4ge",
+    "type": "standings",
+    "fileName": "BMD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "benjamin-masculin-d3",
+    "summary": "Classement Benjamin Masculin D3 (Classement après 2e tournoi) mis à jour (4 équipes).",
+    "importedAt": "2026-12-29T17:23:10.475Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BMD3-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990458-coly",
+    "type": "standings",
+    "fileName": "JFD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "juvenile-feminin-d3",
+    "summary": "Classement Juvénile Féminin D3 (Classement après 2e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.458Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JFD3-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990441-dphc",
+    "type": "standings",
+    "fileName": "JMD4-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "juvenile-masculin-d4",
+    "summary": "Classement Juvénile Masculin D4 (Classement après 2e tournoi) mis à jour (11 équipes).",
+    "importedAt": "2026-12-29T17:23:10.441Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/JMD4-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990426-y9yk",
+    "type": "standings",
+    "fileName": "JFD4N1-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Classement Juvénile Féminin D4 Niveau 1 (Classement après 2e tournoi) mis à jour (6 équipes).",
+    "importedAt": "2026-12-29T17:23:10.426Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/JFD4N1-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990411-dgr8",
+    "type": "standings",
+    "fileName": "CMD4-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Classement Cadet Masculin D4 (Classement après 2e tournoi) mis à jour (5 équipes).",
+    "importedAt": "2026-12-29T17:23:10.411Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CMD4-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990395-qbzy",
+    "type": "standings",
+    "fileName": "CMD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Classement Cadet Masculin D3 (Classement après 2e tournoi) mis à jour (4 équipes).",
+    "importedAt": "2026-12-29T17:23:10.395Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CMD3-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990380-3uk4",
+    "type": "standings",
+    "fileName": "AFD4-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Classement Atome Féminin D4 (Classement après 2e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.380Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/AFD4-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990364-q47c",
+    "type": "standings",
+    "fileName": "AFD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Classement Atome Féminin D3 (Classement après 2e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.364Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/AFD3-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990346-c2qw",
+    "type": "standings",
+    "fileName": "CFD3-Classement-apres-2e-tournoi-1.pdf",
+    "divisionId": "cadet-feminin-d3",
+    "summary": "Classement Cadet Féminin D3 (Classement après 2e tournoi) mis à jour (19 équipes).",
+    "importedAt": "2026-12-29T17:23:10.346Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CFD3-Classement-apres-2e-tournoi-1.pdf"
+  },
+  {
+    "id": "imp-1798564990330-t5gc",
+    "type": "standings",
+    "fileName": "JMD3-Classement-apres-2e-tournoi.pdf",
+    "divisionId": "juvenile-masculin-d3",
+    "summary": "Classement Juvénile Masculin D3 (Classement après 2e tournoi) mis à jour (9 équipes).",
+    "importedAt": "2026-12-29T17:23:10.330Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/JMD3-Classement-apres-2e-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990316-r95b",
+    "type": "standings",
+    "fileName": "BMD4-Classement-apres-1er-tournoi.pdf",
+    "divisionId": "benjamin-masculin-d4",
+    "summary": "Classement Benjamin Masculin D4 (Classement après 1er tournoi) mis à jour (5 équipes).",
+    "importedAt": "2026-12-29T17:23:10.316Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/BMD4-Classement-apres-1er-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990301-dlrz",
+    "type": "standings",
+    "fileName": "BMD3-Classement-apres-1er-tournoi.pdf",
+    "divisionId": "benjamin-masculin-d3",
+    "summary": "Classement Benjamin Masculin D3 (Classement après 1er tournoi) mis à jour (4 équipes).",
+    "importedAt": "2026-12-29T17:23:10.301Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/BMD3-Classement-apres-1er-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990285-r573",
+    "type": "standings",
+    "fileName": "JFD4-N1-Classement-apres-1er-tournoi.pdf",
+    "divisionId": "juvenile-feminin-d4-niveau-1",
+    "summary": "Classement Juvénile Féminin D4 Niveau 1 (Classement après 1er tournoi) mis à jour (6 équipes).",
+    "importedAt": "2026-12-29T17:23:10.285Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/JFD4-N1-Classement-apres-1er-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990270-no5m",
+    "type": "standings",
+    "fileName": "CMD4-Classement-apres-1er-tournoi.pdf",
+    "divisionId": "cadet-masculin-d4",
+    "summary": "Classement Cadet Masculin D4 (Classement après 1er tournoi) mis à jour (5 équipes).",
+    "importedAt": "2026-12-29T17:23:10.270Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CMD4-Classement-apres-1er-tournoi.pdf"
+  },
+  {
+    "id": "imp-1798564990249-61f7",
+    "type": "standings",
+    "fileName": "CMD3-Classement-apres-1er-tournoi.pdf",
+    "divisionId": "cadet-masculin-d3",
+    "summary": "Classement Cadet Masculin D3 (Classement après 1er tournoi) mis à jour (4 équipes).",
+    "importedAt": "2026-12-29T17:23:10.249Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CMD3-Classement-apres-1er-tournoi.pdf"
+  },
+  {
     "id": "imp-1798563387062-8j3a",
     "type": "standings",
     "fileName": "BFD3-Classement-apres-2e-tournoi-1.pdf",

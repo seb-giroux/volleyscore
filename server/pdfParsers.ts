@@ -471,6 +471,81 @@ function parseCalendarPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayl
   };
 }
 
+interface RawStandingsRow {
+  items: PdfTextItem[];
+  teamName?: string;
+}
+
+/**
+ * Collects the numeric rows of one standings page with the team name beside each of them. Large
+ * divisions (20+ teams) continue on the following pages, which do not repeat the header.
+ */
+function collectStandingsRows(page: PdfPageData, isFirstPage: boolean): RawStandingsRow[] {
+  const rangHeader = page.items.find((it) => /^Rang$/i.test(it.str));
+  const equipesHeader = page.items.find((it) => /^[ÉE]quipes$/i.test(it.str));
+  const headerBottomY =
+    isFirstPage || rangHeader || equipesHeader
+      ? Math.max(rangHeader?.y ?? 135, equipesHeader?.y ?? 135) + 12
+      : 0;
+
+  const dataItems = page.items.filter((it) => it.y > headerBottomY);
+  const isNumericToken = (s: string) => /^-?\d+(?:[.,]\d+)?$/.test(s.trim());
+
+  // Numeric rows; zero cells are sometimes left blank, so a row may miss a few values
+  const numericItems = dataItems.filter((it) => it.x > 110 && isNumericToken(it.str));
+  const numericRows = groupItemsIntoRows(numericItems, 5).filter((r) => r.items.length >= 7);
+
+  // Team name items: on the left side (x < 120), non-numeric
+  const nameItems = dataItems.filter((it) => it.x < 120 && !isNumericToken(it.str));
+  const nameRows = groupItemsIntoRows(nameItems, 6);
+
+  return numericRows.map((nr) => {
+    // Match closest team name row (typically ~10px below nr.y, or same y)
+    let bestName: { text: string; dist: number } | undefined;
+    for (const nm of nameRows) {
+      const diff = nm.y - nr.y;
+      if (diff >= -8 && diff <= 20) {
+        const dist = Math.abs(diff - 9); // prefer ~9px below as in RSEQ Excel export
+        if (!bestName || dist < bestName.dist) {
+          bestName = { text: nm.text.trim(), dist };
+        }
+      }
+    }
+    return { items: nr.items, teamName: bestName?.text };
+  });
+}
+
+/**
+ * Places the values of each row in their column. The columns are those of the complete rows;
+ * a value missing from a row is a zero left blank by the RSEQ spreadsheet.
+ */
+function alignStandingsColumns(rows: RawStandingsRow[]): Array<{ nums: number[]; teamName?: string }> {
+  const width = Math.max(0, ...rows.map((r) => r.items.length));
+  const complete = rows.filter((r) => r.items.length === width);
+  const anchors = Array.from({ length: width }, (_, col) => {
+    const xs = complete.map((r) => r.items[col].x).sort((a, b) => a - b);
+    return xs[Math.floor(xs.length / 2)];
+  });
+
+  const aligned: Array<{ nums: number[]; teamName?: string }> = [];
+  for (const row of rows) {
+    const nums = new Array<number>(width).fill(0);
+    const filled = new Array<boolean>(width).fill(false);
+    for (const it of row.items) {
+      let col = 0;
+      for (let c = 1; c < width; c++) {
+        if (Math.abs(anchors[c] - it.x) < Math.abs(anchors[col] - it.x)) col = c;
+      }
+      if (filled[col]) continue;
+      nums[col] = parseFrenchNumber(it.str);
+      filled[col] = true;
+    }
+    // The rank (last column) is never blank on a real standings row
+    if (filled[width - 1]) aligned.push({ nums, teamName: row.teamName });
+  }
+  return aligned;
+}
+
 function parseStandingsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
   const warnings: string[] = [];
   const page = pages[0];
@@ -505,37 +580,9 @@ function parseStandingsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPay
     1;
   const label = labelItem?.str.trim() || `Classement après ${tournamentNumber}e tournoi`;
 
-  // Locate header row containing "Rang" or "SG/SJ"
-  const rangHeader = page.items.find((it) => /^Rang$/i.test(it.str));
-  const equipesHeader = page.items.find((it) => /^[ÉE]quipes$/i.test(it.str));
-  const headerBottomY = Math.max(rangHeader?.y ?? 135, equipesHeader?.y ?? 135) + 12;
-
-  const dataItems = page.items.filter((it) => it.y > headerBottomY);
-  const isNumericToken = (s: string) => /^-?\d+(?:[.,]\d+)?$/.test(s.trim());
-
-  // Numeric rows: rows having >= 10 numeric tokens
-  const numericItems = dataItems.filter((it) => it.x > 110 && isNumericToken(it.str));
-  const numericRows = groupItemsIntoRows(numericItems, 5).filter((r) => r.items.length >= 10);
-
-  // Team name items: on the left side (x < 120), non-numeric
-  const nameItems = dataItems.filter((it) => it.x < 120 && !isNumericToken(it.str));
-  const nameRows = groupItemsIntoRows(nameItems, 6);
-
+  const rawRows = pages.flatMap((p, pageIndex) => collectStandingsRows(p, pageIndex === 0));
   const rows: StandingRow[] = [];
-  for (const nr of numericRows) {
-    // Match closest team name row (typically ~10px below nr.y, or same y)
-    let bestName: { text: string; dist: number } | undefined;
-    for (const nm of nameRows) {
-      const diff = nm.y - nr.y;
-      if (diff >= -8 && diff <= 20) {
-        const dist = Math.abs(diff - 9); // prefer ~9px below as in RSEQ Excel export
-        if (!bestName || dist < bestName.dist) {
-          bestName = { text: nm.text.trim(), dist };
-        }
-      }
-    }
-
-    const nums = nr.items.map((it) => parseFrenchNumber(it.str));
+  for (const { nums, teamName } of alignStandingsColumns(rawRows)) {
     if (nums.length < 11) continue;
 
     // Last 11 numbers are cumulative standings:
@@ -545,7 +592,7 @@ function parseStandingsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPay
 
     const row: StandingRow = {
       rank: Math.round(cum[10]),
-      teamName: bestName?.text || `Équipe #${rows.length + 1}`,
+      teamName: teamName || `Équipe #${rows.length + 1}`,
       gamesPlayed: Math.round(cum[0]),
       setsWon: Math.round(cum[1]),
       setsLost: Math.round(cum[2]),

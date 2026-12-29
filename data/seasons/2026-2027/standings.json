@@ -4,7 +4,7 @@
     "divisionName": "Atome Féminin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.641Z",
+    "updatedAt": "2026-12-29T17:23:10.358Z",
     "sourceFile": "AFD3-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -223,7 +223,7 @@
     "divisionName": "Atome Féminin D3",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.920Z",
+    "updatedAt": "2026-12-29T17:23:10.622Z",
     "sourceFile": "AFD3-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -442,7 +442,7 @@
     "divisionName": "Atome Féminin D4",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.656Z",
+    "updatedAt": "2026-12-29T17:23:10.373Z",
     "sourceFile": "AFD4-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -661,7 +661,7 @@
     "divisionName": "Atome Féminin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.938Z",
+    "updatedAt": "2026-12-29T17:23:10.637Z",
     "sourceFile": "AFD4-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -815,6 +815,14 @@
         "ethics": 8,
         "rankingPoints": 8,
         "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 141,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
         "teamId": "atome-feminin-d4__c-mont-notre-dame"
       },
       {
@@ -872,7 +880,7 @@
     "divisionName": "Benjamin Féminin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:27.049Z",
+    "updatedAt": "2026-12-29T17:23:10.745Z",
     "sourceFile": "BFD3-Classement-apres-2e-tournoi-1.pdf",
     "rows": [
       {
@@ -1160,7 +1168,7 @@
     "divisionName": "Benjamin Féminin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.956Z",
+    "updatedAt": "2026-12-29T17:23:10.651Z",
     "sourceFile": "BFD4-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -1484,6 +1492,328 @@
           "rankingPoints": 15
         },
         "teamId": "benjamin-feminin-d4__e-s-escale"
+      },
+      {
+        "rank": 15,
+        "teamName": "É.S. Mitchell John",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 156,
+        "pointsAgainst": 171,
+        "pointsRatio": 0.9123,
+        "ethics": 4,
+        "rankingPoints": 14,
+        "totalPoints": 18,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 156,
+          "pointsAgainst": 171,
+          "ethics": 4,
+          "rankingPoints": 14
+        },
+        "teamId": "benjamin-feminin-d4__e-s-mitchell-john"
+      },
+      {
+        "rank": 16,
+        "teamName": "S. de Sherbrooke",
+        "gamesPlayed": 4,
+        "setsWon": 1,
+        "setsLost": 7,
+        "setsRatio": 0.125,
+        "pointsFor": 159,
+        "pointsAgainst": 193,
+        "pointsRatio": 0.8238,
+        "ethics": 4,
+        "rankingPoints": 13,
+        "totalPoints": 17,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 159,
+          "pointsAgainst": 193,
+          "ethics": 4,
+          "rankingPoints": 13
+        },
+        "teamId": "benjamin-feminin-d4__s-de-sherbrooke"
+      },
+      {
+        "rank": 17,
+        "teamName": "É.S. La Ruche",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 195,
+        "pointsAgainst": 168,
+        "pointsRatio": 1.1607,
+        "ethics": 4,
+        "rankingPoints": 12,
+        "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 195,
+          "pointsAgainst": 168,
+          "ethics": 4,
+          "rankingPoints": 12
+        },
+        "teamId": "benjamin-feminin-d4__e-s-la-ruche"
+      },
+      {
+        "rank": 18,
+        "teamName": "St-François",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 192,
+        "pointsAgainst": 198,
+        "pointsRatio": 0.9697,
+        "ethics": 4,
+        "rankingPoints": 11,
+        "totalPoints": 15,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 192,
+          "pointsAgainst": 198,
+          "ethics": 4,
+          "rankingPoints": 11
+        },
+        "teamId": "benjamin-feminin-d4__st-francois"
+      },
+      {
+        "rank": 19,
+        "teamName": "Poly La Samare",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 188,
+        "pointsAgainst": 167,
+        "pointsRatio": 1.1257,
+        "ethics": 4,
+        "rankingPoints": 10,
+        "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 188,
+          "pointsAgainst": 167,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
+        "teamId": "benjamin-feminin-d4__poly-la-samare"
+      },
+      {
+        "rank": 20,
+        "teamName": "É. sec. du Bosquet Marilou",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 151,
+        "pointsAgainst": 193,
+        "pointsRatio": 0.7824,
+        "ethics": 4,
+        "rankingPoints": 9,
+        "totalPoints": 13,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 151,
+          "pointsAgainst": 193,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
+        "teamId": "benjamin-feminin-d4__e-sec-du-bosquet-marilou"
+      },
+      {
+        "rank": 21,
+        "teamName": "É. sec. La Poudrière 2",
+        "gamesPlayed": 4,
+        "setsWon": 6,
+        "setsLost": 2,
+        "setsRatio": 0.75,
+        "pointsFor": 196,
+        "pointsAgainst": 171,
+        "pointsRatio": 1.1462,
+        "ethics": 4,
+        "rankingPoints": 8,
+        "totalPoints": 12,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 196,
+          "pointsAgainst": 171,
+          "ethics": 4,
+          "rankingPoints": 8
+        },
+        "teamId": "benjamin-feminin-d4__e-sec-la-poudriere-2"
+      },
+      {
+        "rank": 22,
+        "teamName": "C. François Delaplace",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 169,
+        "pointsAgainst": 169,
+        "pointsRatio": 1,
+        "ethics": 4,
+        "rankingPoints": 7,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 169,
+          "pointsAgainst": 169,
+          "ethics": 4,
+          "rankingPoints": 7
+        },
+        "teamId": "benjamin-feminin-d4__c-francois-delaplace"
+      },
+      {
+        "rank": 23,
+        "teamName": "Salésien Laurianne",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 175,
+        "pointsAgainst": 176,
+        "pointsRatio": 0.9943,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 175,
+          "pointsAgainst": 176,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "benjamin-feminin-d4__salesien-laurianne"
+      },
+      {
+        "rank": 24,
+        "teamName": "É.S. Mitchell Laurie",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 167,
+        "pointsAgainst": 191,
+        "pointsRatio": 0.8743,
+        "ethics": 4,
+        "rankingPoints": 5,
+        "totalPoints": 9,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 167,
+          "pointsAgainst": 191,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "benjamin-feminin-d4__e-s-mitchell-laurie"
+      },
+      {
+        "rank": 25,
+        "teamName": "É.S. Odyssée",
+        "gamesPlayed": 4,
+        "setsWon": 6,
+        "setsLost": 2,
+        "setsRatio": 0.75,
+        "pointsFor": 196,
+        "pointsAgainst": 162,
+        "pointsRatio": 1.2099,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 196,
+          "pointsAgainst": 162,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "benjamin-feminin-d4__e-s-odyssee"
+      },
+      {
+        "rank": 26,
+        "teamName": "C. Mont Notre-Dame",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 187,
+        "pointsAgainst": 170,
+        "pointsRatio": 1.1,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 187,
+          "pointsAgainst": 170,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "benjamin-feminin-d4__c-mont-notre-dame"
+      },
+      {
+        "rank": 27,
+        "teamName": "É.S. Monique Proulx",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 178,
+        "pointsAgainst": 196,
+        "pointsRatio": 0.9082,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 178,
+          "pointsAgainst": 196,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "benjamin-feminin-d4__e-s-monique-proulx"
+      },
+      {
+        "rank": 28,
+        "teamName": "É.S. Marie-Rivier 1",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 7,
+        "setsRatio": 0.2222,
+        "pointsFor": 164,
+        "pointsAgainst": 197,
+        "pointsRatio": 0.8325,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 7,
+          "pointsFor": 164,
+          "pointsAgainst": 197,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "benjamin-feminin-d4__e-s-marie-rivier-1"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BFD4-Classement-apres-3e-tournoi.pdf",
@@ -1494,7 +1824,7 @@
     "divisionName": "Benjamin Féminin D4 Niveau 1",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.974Z",
+    "updatedAt": "2026-12-29T17:23:10.672Z",
     "sourceFile": "BFD4-N1-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -1795,6 +2125,236 @@
           "rankingPoints": 11
         },
         "teamId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+      },
+      {
+        "rank": 14,
+        "teamName": "C. St-Bernard M",
+        "gamesPlayed": 4,
+        "setsWon": 3,
+        "setsLost": 5,
+        "setsRatio": 0.375,
+        "pointsFor": 169,
+        "pointsAgainst": 191,
+        "pointsRatio": 0.8848,
+        "ethics": 4,
+        "rankingPoints": 10,
+        "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 169,
+          "pointsAgainst": 191,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m"
+      },
+      {
+        "rank": 15,
+        "teamName": "É.S. Mitchell Liliane",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 170,
+        "pointsAgainst": 205,
+        "pointsRatio": 0.8293,
+        "ethics": 4,
+        "rankingPoints": 9,
+        "totalPoints": 13,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 170,
+          "pointsAgainst": 205,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. Mitchell Jeanne",
+        "gamesPlayed": 5,
+        "setsWon": 6,
+        "setsLost": 3,
+        "setsRatio": 0.6667,
+        "pointsFor": 190,
+        "pointsAgainst": 176,
+        "pointsRatio": 1.0795,
+        "ethics": 4,
+        "rankingPoints": 8,
+        "totalPoints": 12,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 3,
+          "pointsFor": 190,
+          "pointsAgainst": 176,
+          "ethics": 4,
+          "rankingPoints": 8
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne"
+      },
+      {
+        "rank": 17,
+        "teamName": "É.S. Jean-Raimbault Livia",
+        "gamesPlayed": 5,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 198,
+        "pointsAgainst": 189,
+        "pointsRatio": 1.0476,
+        "ethics": 4,
+        "rankingPoints": 7,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 198,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 7
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia"
+      },
+      {
+        "rank": 18,
+        "teamName": "É.S. Tournesol Marley",
+        "gamesPlayed": 5,
+        "setsWon": 4,
+        "setsLost": 5,
+        "setsRatio": 0.4444,
+        "pointsFor": 188,
+        "pointsAgainst": 194,
+        "pointsRatio": 0.9691,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 5,
+          "pointsFor": 188,
+          "pointsAgainst": 194,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+      },
+      {
+        "rank": 19,
+        "teamName": "É.S. La Frontalière",
+        "gamesPlayed": 5,
+        "setsWon": 3,
+        "setsLost": 6,
+        "setsRatio": 0.3333,
+        "pointsFor": 175,
+        "pointsAgainst": 192,
+        "pointsRatio": 0.9115,
+        "ethics": 4,
+        "rankingPoints": 5,
+        "totalPoints": 9,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 175,
+          "pointsAgainst": 192,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+      },
+      {
+        "rank": 20,
+        "teamName": "É.S. St-Marie",
+        "gamesPlayed": 5,
+        "setsWon": 8,
+        "setsLost": 1,
+        "setsRatio": 0.8889,
+        "pointsFor": 212,
+        "pointsAgainst": 140,
+        "pointsRatio": 1.5143,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 1,
+          "pointsFor": 212,
+          "pointsAgainst": 140,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-st-marie"
+      },
+      {
+        "rank": 21,
+        "teamName": "É.S. Tandem",
+        "gamesPlayed": 5,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 188,
+        "pointsAgainst": 162,
+        "pointsRatio": 1.1605,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 188,
+          "pointsAgainst": 162,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-s-tandem"
+      },
+      {
+        "rank": 22,
+        "teamName": "É.I. Du Phare",
+        "gamesPlayed": 4,
+        "setsWon": 3,
+        "setsLost": 5,
+        "setsRatio": 0.375,
+        "pointsFor": 161,
+        "pointsAgainst": 173,
+        "pointsRatio": 0.9306,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 161,
+          "pointsAgainst": 173,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__e-i-du-phare"
+      },
+      {
+        "rank": 23,
+        "teamName": "C. St-Bernard J",
+        "gamesPlayed": 4,
+        "setsWon": 1,
+        "setsLost": 7,
+        "setsRatio": 0.125,
+        "pointsFor": 112,
+        "pointsAgainst": 198,
+        "pointsRatio": 0.5657,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 112,
+          "pointsAgainst": 198,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/BFD4-N1-Classement-apres-3e-tournoi.pdf",
@@ -1805,7 +2365,7 @@
     "divisionName": "Benjamin Masculin D3",
     "tournamentNumber": 1,
     "label": "Classement après 1er tournoi",
-    "updatedAt": "2026-12-29T16:56:26.571Z",
+    "updatedAt": "2026-12-29T17:23:10.295Z",
     "sourceFile": "BMD3-Classement-apres-1er-tournoi.pdf",
     "rows": [
       {
@@ -1852,6 +2412,21 @@
         "rankingPoints": 2,
         "totalPoints": 6,
         "teamId": "benjamin-masculin-d3__e-s-tournesol"
+      },
+      {
+        "rank": 4,
+        "teamName": "É.S. du Triolet",
+        "gamesPlayed": 4,
+        "setsWon": 0,
+        "setsLost": 8,
+        "setsRatio": 0,
+        "pointsFor": 110,
+        "pointsAgainst": 200,
+        "pointsRatio": 0.55,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "teamId": "benjamin-masculin-d3__e-s-du-triolet"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/BMD3-Classement-apres-1er-tournoi.pdf",
@@ -1862,7 +2437,7 @@
     "divisionName": "Benjamin Masculin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.757Z",
+    "updatedAt": "2026-12-29T17:23:10.466Z",
     "sourceFile": "BMD3-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -1934,7 +2509,7 @@
     "divisionName": "Benjamin Masculin D4",
     "tournamentNumber": 1,
     "label": "Classement après 1er tournoi",
-    "updatedAt": "2026-12-29T16:56:26.590Z",
+    "updatedAt": "2026-12-29T17:23:10.309Z",
     "sourceFile": "BMD4-Classement-apres-1er-tournoi.pdf",
     "rows": [
       {
@@ -1996,6 +2571,21 @@
         "rankingPoints": 2,
         "totalPoints": 6,
         "teamId": "benjamin-masculin-d4__le-salesien"
+      },
+      {
+        "rank": 5,
+        "teamName": "St-François",
+        "gamesPlayed": 4,
+        "setsWon": 0,
+        "setsLost": 8,
+        "setsRatio": 0,
+        "pointsFor": 124,
+        "pointsAgainst": 200,
+        "pointsRatio": 0.62,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "teamId": "benjamin-masculin-d4__st-francois"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/BMD4-Classement-apres-1er-tournoi.pdf",
@@ -2006,7 +2596,7 @@
     "divisionName": "Benjamin Masculin D4",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.776Z",
+    "updatedAt": "2026-12-29T17:23:10.484Z",
     "sourceFile": "BMD4-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -2104,8 +2694,8 @@
       {
         "rank": 5,
         "teamName": "St-François",
-        "gamesPlayed": 1,
-        "setsWon": 8,
+        "gamesPlayed": 8,
+        "setsWon": 0,
         "setsLost": 16,
         "setsRatio": 0,
         "pointsFor": 248,
@@ -2114,6 +2704,14 @@
         "ethics": 8,
         "rankingPoints": 2,
         "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 124,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
         "teamId": "benjamin-masculin-d4__st-francois"
       }
     ],
@@ -2125,7 +2723,7 @@
     "divisionName": "Cadet Féminin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.624Z",
+    "updatedAt": "2026-12-29T17:23:10.339Z",
     "sourceFile": "CFD3-Classement-apres-2e-tournoi-1.pdf",
     "rows": [
       {
@@ -2338,8 +2936,8 @@
       {
         "rank": 10,
         "teamName": "P. La Samare Martin",
-        "gamesPlayed": 10,
-        "setsWon": 4,
+        "gamesPlayed": 4,
+        "setsWon": 0,
         "setsLost": 8,
         "setsRatio": 0,
         "pointsFor": 121,
@@ -2348,6 +2946,14 @@
         "ethics": 4,
         "rankingPoints": 10,
         "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 121,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
         "teamId": "cadet-feminin-d3__poly-la-samare-martin"
       },
       {
@@ -2418,6 +3024,144 @@
           "rankingPoints": 7
         },
         "teamId": "cadet-feminin-d3__e-s-du-triolet"
+      },
+      {
+        "rank": 14,
+        "teamName": "C. Mont Notre-Dame",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 157,
+        "pointsAgainst": 181,
+        "pointsRatio": 0.8674,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 157,
+          "pointsAgainst": 181,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "cadet-feminin-d3__c-mont-notre-dame"
+      },
+      {
+        "rank": 15,
+        "teamName": "É.S. Monique Proulx",
+        "gamesPlayed": 4,
+        "setsWon": 1,
+        "setsLost": 7,
+        "setsRatio": 0.125,
+        "pointsFor": 151,
+        "pointsAgainst": 198,
+        "pointsRatio": 0.7626,
+        "ethics": 4,
+        "rankingPoints": 5,
+        "totalPoints": 9,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 151,
+          "pointsAgainst": 198,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "cadet-feminin-d3__e-s-monique-proulx"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. La Frontalière",
+        "gamesPlayed": 4,
+        "setsWon": 8,
+        "setsLost": 0,
+        "setsRatio": 1,
+        "pointsFor": 200,
+        "pointsAgainst": 116,
+        "pointsRatio": 1.7241,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 200,
+          "pointsAgainst": 116,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "cadet-feminin-d3__e-s-la-frontaliere"
+      },
+      {
+        "rank": 17,
+        "teamName": "C. St-Bernard 3B",
+        "gamesPlayed": 4,
+        "setsWon": 3,
+        "setsLost": 5,
+        "setsRatio": 0.375,
+        "pointsFor": 160,
+        "pointsAgainst": 189,
+        "pointsRatio": 0.8466,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 160,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "cadet-feminin-d3__c-st-bernard-3b"
+      },
+      {
+        "rank": 18,
+        "teamName": "P. Louis St-Laurent",
+        "gamesPlayed": 2,
+        "setsWon": 3,
+        "setsLost": 6,
+        "setsRatio": 0.3333,
+        "pointsFor": 184,
+        "pointsAgainst": 194,
+        "pointsRatio": 0.9485,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 184,
+          "pointsAgainst": 194,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "cadet-feminin-d3__p-louis-st-laurent"
+      },
+      {
+        "rank": 19,
+        "teamName": "S. de Sherbrooke",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 154,
+        "pointsAgainst": 199,
+        "pointsRatio": 0.7739,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 154,
+          "pointsAgainst": 199,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "cadet-feminin-d3__s-de-sherbrooke"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/11/CFD3-Classement-apres-2e-tournoi-1.pdf",
@@ -2428,7 +3172,7 @@
     "divisionName": "Cadet Féminin D3",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.792Z",
+    "updatedAt": "2026-12-29T17:23:10.504Z",
     "sourceFile": "CFD3-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -2444,6 +3188,14 @@
         "ethics": 8,
         "rankingPoints": 38,
         "totalPoints": 46,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 200,
+          "pointsAgainst": 139,
+          "ethics": 4,
+          "rankingPoints": 19
+        },
         "teamId": "cadet-feminin-d3__p-montignac-pascal"
       },
       {
@@ -2620,6 +3372,14 @@
         "ethics": 8,
         "rankingPoints": 23,
         "totalPoints": 31,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 203,
+          "pointsAgainst": 143,
+          "ethics": 4,
+          "rankingPoints": 14
+        },
         "teamId": "cadet-feminin-d3__poly-la-samare-audrey"
       },
       {
@@ -2713,6 +3473,144 @@
           "rankingPoints": 9
         },
         "teamId": "cadet-feminin-d3__e-s-la-frontaliere"
+      },
+      {
+        "rank": 14,
+        "teamName": "É.S. du Triolet",
+        "gamesPlayed": 8,
+        "setsWon": 7,
+        "setsLost": 9,
+        "setsRatio": 0.4375,
+        "pointsFor": 344,
+        "pointsAgainst": 350,
+        "pointsRatio": 0.9829,
+        "ethics": 8,
+        "rankingPoints": 13,
+        "totalPoints": 21,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 173,
+          "pointsAgainst": 185,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "cadet-feminin-d3__e-s-du-triolet"
+      },
+      {
+        "rank": 15,
+        "teamName": "C. Mont Notre-Dame",
+        "gamesPlayed": 8,
+        "setsWon": 8,
+        "setsLost": 9,
+        "setsRatio": 0.4706,
+        "pointsFor": 366,
+        "pointsAgainst": 350,
+        "pointsRatio": 1.0457,
+        "ethics": 8,
+        "rankingPoints": 10,
+        "totalPoints": 18,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 3,
+          "pointsFor": 209,
+          "pointsAgainst": 169,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "cadet-feminin-d3__c-mont-notre-dame"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. Monique Proulx",
+        "gamesPlayed": 8,
+        "setsWon": 7,
+        "setsLost": 10,
+        "setsRatio": 0.4118,
+        "pointsFor": 347,
+        "pointsAgainst": 387,
+        "pointsRatio": 0.8966,
+        "ethics": 8,
+        "rankingPoints": 8,
+        "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 3,
+          "pointsFor": 196,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "cadet-feminin-d3__e-s-monique-proulx"
+      },
+      {
+        "rank": 17,
+        "teamName": "C. St-Bernard 3B",
+        "gamesPlayed": 8,
+        "setsWon": 3,
+        "setsLost": 13,
+        "setsRatio": 0.1875,
+        "pointsFor": 306,
+        "pointsAgainst": 389,
+        "pointsRatio": 0.7866,
+        "ethics": 8,
+        "rankingPoints": 8,
+        "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 146,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "cadet-feminin-d3__c-st-bernard-3b"
+      },
+      {
+        "rank": 18,
+        "teamName": "P. Louis St-Laurent",
+        "gamesPlayed": 8,
+        "setsWon": 6,
+        "setsLost": 12,
+        "setsRatio": 0.3333,
+        "pointsFor": 368,
+        "pointsAgainst": 390,
+        "pointsRatio": 0.9436,
+        "ethics": 8,
+        "rankingPoints": 3,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 184,
+          "pointsAgainst": 196,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "cadet-feminin-d3__p-louis-st-laurent"
+      },
+      {
+        "rank": 19,
+        "teamName": "S. de Sherbrooke",
+        "gamesPlayed": 8,
+        "setsWon": 5,
+        "setsLost": 12,
+        "setsRatio": 0.2941,
+        "pointsFor": 324,
+        "pointsAgainst": 404,
+        "pointsRatio": 0.802,
+        "ethics": 8,
+        "rankingPoints": 3,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 170,
+          "pointsAgainst": 205,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "cadet-feminin-d3__s-de-sherbrooke"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD3-Classement-apres-3e-tournoi.pdf",
@@ -2723,15 +3621,15 @@
     "divisionName": "Cadet Féminin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.882Z",
+    "updatedAt": "2026-12-29T17:23:10.588Z",
     "sourceFile": "CFD4-Classement-apres-3e-tournoi-1.pdf",
     "rows": [
       {
         "rank": 1,
         "teamName": "É.S. Bromptonville",
-        "gamesPlayed": 26,
-        "setsWon": 4,
-        "setsLost": 8,
+        "gamesPlayed": 4,
+        "setsWon": 8,
+        "setsLost": 0,
         "setsRatio": 1,
         "pointsFor": 200,
         "pointsAgainst": 134,
@@ -2739,6 +3637,14 @@
         "ethics": 4,
         "rankingPoints": 26,
         "totalPoints": 30,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 200,
+          "pointsAgainst": 134,
+          "ethics": 4,
+          "rankingPoints": 26
+        },
         "teamId": "cadet-feminin-d4__e-s-bromptonville"
       },
       {
@@ -2814,15 +3720,23 @@
         "rank": 5,
         "teamName": "É.S. La Ruche",
         "gamesPlayed": 4,
-        "setsWon": 22,
-        "setsLost": 4,
-        "setsRatio": 8,
+        "setsWon": 0,
+        "setsLost": 8,
+        "setsRatio": 0,
         "pointsFor": 144,
         "pointsAgainst": 200,
         "pointsRatio": 0.72,
         "ethics": 4,
         "rankingPoints": 22,
         "totalPoints": 26,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 144,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 22
+        },
         "teamId": "cadet-feminin-d4__e-s-la-ruche"
       },
       {
@@ -2921,15 +3835,23 @@
         "rank": 10,
         "teamName": "É.S. Wilfrid Léger 2",
         "gamesPlayed": 4,
-        "setsWon": 17,
-        "setsLost": 4,
-        "setsRatio": 8,
+        "setsWon": 0,
+        "setsLost": 8,
+        "setsRatio": 0,
         "pointsFor": 139,
         "pointsAgainst": 203,
         "pointsRatio": 0.6847,
         "ethics": 4,
         "rankingPoints": 17,
         "totalPoints": 21,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 139,
+          "pointsAgainst": 203,
+          "ethics": 4,
+          "rankingPoints": 17
+        },
         "teamId": "cadet-feminin-d4__e-s-wilfrid-leger-2"
       },
       {
@@ -3046,6 +3968,259 @@
           "rankingPoints": 12
         },
         "teamId": "cadet-feminin-d4__p-montignac"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. Tournesol Mégane",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 192,
+        "pointsAgainst": 175,
+        "pointsRatio": 1.0971,
+        "ethics": 4,
+        "rankingPoints": 11,
+        "totalPoints": 15,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 192,
+          "pointsAgainst": 175,
+          "ethics": 4,
+          "rankingPoints": 11
+        },
+        "teamId": "cadet-feminin-d4__e-s-tournesol-megane"
+      },
+      {
+        "rank": 17,
+        "teamName": "Poly La Samare",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 206,
+        "pointsAgainst": 196,
+        "pointsRatio": 1.051,
+        "ethics": 4,
+        "rankingPoints": 10,
+        "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 206,
+          "pointsAgainst": 196,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
+        "teamId": "cadet-feminin-d4__poly-la-samare"
+      },
+      {
+        "rank": 18,
+        "teamName": "É.S. Tournesol Jonathan",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 7,
+        "setsRatio": 0.2222,
+        "pointsFor": 179,
+        "pointsAgainst": 208,
+        "pointsRatio": 0.8606,
+        "ethics": 4,
+        "rankingPoints": 9,
+        "totalPoints": 13,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 7,
+          "pointsFor": 179,
+          "pointsAgainst": 208,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
+        "teamId": "cadet-feminin-d4__e-s-tournesol-jonathan"
+      },
+      {
+        "rank": 19,
+        "teamName": "É. sec. du Bosquet Olivia",
+        "gamesPlayed": 4,
+        "setsWon": 7,
+        "setsLost": 2,
+        "setsRatio": 0.7778,
+        "pointsFor": 192,
+        "pointsAgainst": 175,
+        "pointsRatio": 1.0971,
+        "ethics": 4,
+        "rankingPoints": 8,
+        "totalPoints": 12,
+        "lastTournament": {
+          "setsWon": 7,
+          "setsLost": 2,
+          "pointsFor": 192,
+          "pointsAgainst": 175,
+          "ethics": 4,
+          "rankingPoints": 8
+        },
+        "teamId": "cadet-feminin-d4__e-sec-du-bosquet-olivia"
+      },
+      {
+        "rank": 20,
+        "teamName": "C. François Delaplace",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 5,
+        "setsRatio": 0.4444,
+        "pointsFor": 190,
+        "pointsAgainst": 189,
+        "pointsRatio": 1.0053,
+        "ethics": 4,
+        "rankingPoints": 7,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 5,
+          "pointsFor": 190,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 7
+        },
+        "teamId": "cadet-feminin-d4__c-francois-delaplace"
+      },
+      {
+        "rank": 21,
+        "teamName": "É. sec. du Bosquet Anne-Sophie",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 172,
+        "pointsAgainst": 164,
+        "pointsRatio": 1.0488,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 172,
+          "pointsAgainst": 164,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie"
+      },
+      {
+        "rank": 22,
+        "teamName": "É.S. Marie-Rivier",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 6,
+        "setsRatio": 0.25,
+        "pointsFor": 163,
+        "pointsAgainst": 189,
+        "pointsRatio": 0.8624,
+        "ethics": 4,
+        "rankingPoints": 5,
+        "totalPoints": 9,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 6,
+          "pointsFor": 163,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "cadet-feminin-d4__e-s-marie-rivier"
+      },
+      {
+        "rank": 23,
+        "teamName": "C. St-Bernard 3",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 170,
+        "pointsAgainst": 163,
+        "pointsRatio": 1.0429,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 170,
+          "pointsAgainst": 163,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "cadet-feminin-d4__c-st-bernard-3"
+      },
+      {
+        "rank": 24,
+        "teamName": "É. sec. La Poudrière",
+        "gamesPlayed": 4,
+        "setsWon": 6,
+        "setsLost": 2,
+        "setsRatio": 0.75,
+        "pointsFor": 186,
+        "pointsAgainst": 152,
+        "pointsRatio": 1.2237,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 186,
+          "pointsAgainst": 152,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "cadet-feminin-d4__e-sec-la-poudriere"
+      },
+      {
+        "rank": 25,
+        "teamName": "É.S. Monique Proulx",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 5,
+        "setsRatio": 0.4444,
+        "pointsFor": 188,
+        "pointsAgainst": 172,
+        "pointsRatio": 1.093,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 5,
+          "pointsFor": 188,
+          "pointsAgainst": 172,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "cadet-feminin-d4__e-s-monique-proulx"
+      },
+      {
+        "rank": 26,
+        "teamName": "É.S. Wilfrid Léger 1",
+        "gamesPlayed": 4,
+        "setsWon": 2,
+        "setsLost": 7,
+        "setsRatio": 0.2222,
+        "pointsFor": 148,
+        "pointsAgainst": 205,
+        "pointsRatio": 0.722,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 7,
+          "pointsFor": 148,
+          "pointsAgainst": 205,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "cadet-feminin-d4__e-s-wilfrid-leger-1"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD4-Classement-apres-3e-tournoi-1.pdf",
@@ -3056,7 +4231,7 @@
     "divisionName": "Cadet Féminin D4 Niveau 1",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.993Z",
+    "updatedAt": "2026-12-29T17:23:10.693Z",
     "sourceFile": "CFD4-N1-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -3269,9 +4444,9 @@
       {
         "rank": 10,
         "teamName": "É.S. Odyssée",
-        "gamesPlayed": 16,
-        "setsWon": 4,
-        "setsLost": 8,
+        "gamesPlayed": 4,
+        "setsWon": 8,
+        "setsLost": 0,
         "setsRatio": 1,
         "pointsFor": 201,
         "pointsAgainst": 160,
@@ -3279,6 +4454,14 @@
         "ethics": 4,
         "rankingPoints": 16,
         "totalPoints": 20,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 201,
+          "pointsAgainst": 160,
+          "ethics": 4,
+          "rankingPoints": 16
+        },
         "teamId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
       },
       {
@@ -3349,6 +4532,282 @@
           "rankingPoints": 13
         },
         "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+      },
+      {
+        "rank": 14,
+        "teamName": "Le Boisé",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 175,
+        "pointsAgainst": 166,
+        "pointsRatio": 1.0542,
+        "ethics": 4,
+        "rankingPoints": 12,
+        "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 175,
+          "pointsAgainst": 166,
+          "ethics": 4,
+          "rankingPoints": 12
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__le-boise"
+      },
+      {
+        "rank": 15,
+        "teamName": "É.S. Montcalm Rémy",
+        "gamesPlayed": 4,
+        "setsWon": 6,
+        "setsLost": 2,
+        "setsRatio": 0.75,
+        "pointsFor": 193,
+        "pointsAgainst": 147,
+        "pointsRatio": 1.3129,
+        "ethics": 4,
+        "rankingPoints": 11,
+        "totalPoints": 15,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 193,
+          "pointsAgainst": 147,
+          "ethics": 4,
+          "rankingPoints": 11
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. Tandem Élody",
+        "gamesPlayed": 4,
+        "setsWon": 4,
+        "setsLost": 4,
+        "setsRatio": 0.5,
+        "pointsFor": 161,
+        "pointsAgainst": 171,
+        "pointsRatio": 0.9415,
+        "ethics": 4,
+        "rankingPoints": 10,
+        "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 4,
+          "pointsFor": 161,
+          "pointsAgainst": 171,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
+      },
+      {
+        "rank": 17,
+        "teamName": "É.S. Jeanne-Mance",
+        "gamesPlayed": 4,
+        "setsWon": 1,
+        "setsLost": 7,
+        "setsRatio": 0.125,
+        "pointsFor": 135,
+        "pointsAgainst": 180,
+        "pointsRatio": 0.75,
+        "ethics": 4,
+        "rankingPoints": 9,
+        "totalPoints": 13,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 135,
+          "pointsAgainst": 180,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+      },
+      {
+        "rank": 18,
+        "teamName": "É.S. St-Marie",
+        "gamesPlayed": 5,
+        "setsWon": 7,
+        "setsLost": 2,
+        "setsRatio": 0.7778,
+        "pointsFor": 206,
+        "pointsAgainst": 185,
+        "pointsRatio": 1.1135,
+        "ethics": 4,
+        "rankingPoints": 8,
+        "totalPoints": 12,
+        "lastTournament": {
+          "setsWon": 7,
+          "setsLost": 2,
+          "pointsFor": 206,
+          "pointsAgainst": 185,
+          "ethics": 4,
+          "rankingPoints": 8
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+      },
+      {
+        "rank": 19,
+        "teamName": "É.S. Jean-Raimbault Daven",
+        "gamesPlayed": 3,
+        "setsWon": 2,
+        "setsLost": 4,
+        "setsRatio": 0.3333,
+        "pointsFor": 171,
+        "pointsAgainst": 182,
+        "pointsRatio": 0.9396,
+        "ethics": 4,
+        "rankingPoints": 7,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 2,
+          "setsLost": 4,
+          "pointsFor": 171,
+          "pointsAgainst": 182,
+          "ethics": 4,
+          "rankingPoints": 7
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+      },
+      {
+        "rank": 20,
+        "teamName": "É.I. Du Phare Maika",
+        "gamesPlayed": 5,
+        "setsWon": 4,
+        "setsLost": 6,
+        "setsRatio": 0.4,
+        "pointsFor": 149,
+        "pointsAgainst": 189,
+        "pointsRatio": 0.7884,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 6,
+          "pointsFor": 149,
+          "pointsAgainst": 189,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika"
+      },
+      {
+        "rank": 21,
+        "teamName": "P. Louis-Saint-Laurent",
+        "gamesPlayed": 3,
+        "setsWon": 4,
+        "setsLost": 2,
+        "setsRatio": 0.6667,
+        "pointsFor": 146,
+        "pointsAgainst": 136,
+        "pointsRatio": 1.0735,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 2,
+          "pointsFor": 146,
+          "pointsAgainst": 136,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
+      },
+      {
+        "rank": 22,
+        "teamName": "Le Ber Alex-AL",
+        "gamesPlayed": 3,
+        "setsWon": 3,
+        "setsLost": 3,
+        "setsRatio": 0.5,
+        "pointsFor": 141,
+        "pointsAgainst": 141,
+        "pointsRatio": 1,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 3,
+          "pointsFor": 141,
+          "pointsAgainst": 141,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
+      },
+      {
+        "rank": 23,
+        "teamName": "É.I. Du Phare Anais",
+        "gamesPlayed": 2,
+        "setsWon": 1,
+        "setsLost": 3,
+        "setsRatio": 0.25,
+        "pointsFor": 89,
+        "pointsAgainst": 99,
+        "pointsRatio": 0.899,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 3,
+          "pointsFor": 89,
+          "pointsAgainst": 99,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
+      },
+      {
+        "rank": 24,
+        "teamName": "É.S. Escale",
+        "gamesPlayed": 5,
+        "setsWon": 6,
+        "setsLost": 3,
+        "setsRatio": 0.6667,
+        "pointsFor": 205,
+        "pointsAgainst": 175,
+        "pointsRatio": 1.1714,
+        "ethics": 0,
+        "rankingPoints": 5,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 3,
+          "pointsFor": 205,
+          "pointsAgainst": 175,
+          "ethics": 0,
+          "rankingPoints": 5
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__e-s-escale"
+      },
+      {
+        "rank": 25,
+        "teamName": "Stanstead College",
+        "gamesPlayed": 0,
+        "setsWon": 0,
+        "setsLost": 0,
+        "setsRatio": 0,
+        "pointsFor": 0,
+        "pointsAgainst": 0,
+        "pointsRatio": 0,
+        "ethics": 0,
+        "rankingPoints": 1,
+        "totalPoints": 1,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 0,
+          "pointsFor": 0,
+          "pointsAgainst": 0,
+          "ethics": 0,
+          "rankingPoints": 1
+        },
+        "teamId": "cadet-feminin-d4-niveau-1__stanstead-college"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/CFD4-N1-Classement-apres-3e-tournoi.pdf",
@@ -3359,7 +4818,7 @@
     "divisionName": "Cadet Masculin D3",
     "tournamentNumber": 1,
     "label": "Classement après 1er tournoi",
-    "updatedAt": "2026-12-29T16:56:26.514Z",
+    "updatedAt": "2026-12-29T17:23:10.242Z",
     "sourceFile": "CMD3-Classement-apres-1er-tournoi.pdf",
     "rows": [
       {
@@ -3463,7 +4922,7 @@
     "divisionName": "Cadet Masculin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.672Z",
+    "updatedAt": "2026-12-29T17:23:10.389Z",
     "sourceFile": "CMD3-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -3567,7 +5026,7 @@
     "divisionName": "Cadet Masculin D3",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.811Z",
+    "updatedAt": "2026-12-29T17:23:10.521Z",
     "sourceFile": "CMD3-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -3671,7 +5130,7 @@
     "divisionName": "Cadet Masculin D4",
     "tournamentNumber": 1,
     "label": "Classement après 1er tournoi",
-    "updatedAt": "2026-12-29T16:56:26.535Z",
+    "updatedAt": "2026-12-29T17:23:10.260Z",
     "sourceFile": "CMD4-Classement-apres-1er-tournoi.pdf",
     "rows": [
       {
@@ -3798,7 +5257,7 @@
     "divisionName": "Cadet Masculin D4",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.690Z",
+    "updatedAt": "2026-12-29T17:23:10.404Z",
     "sourceFile": "CMD4-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -3925,7 +5384,7 @@
     "divisionName": "Cadet Masculin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.830Z",
+    "updatedAt": "2026-12-29T17:23:10.539Z",
     "sourceFile": "CMD4-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -4052,7 +5511,7 @@
     "divisionName": "Juvénile Féminin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.742Z",
+    "updatedAt": "2026-12-29T17:23:10.451Z",
     "sourceFile": "JFD3-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -4271,7 +5730,7 @@
     "divisionName": "Juvénile Féminin D3",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:27.012Z",
+    "updatedAt": "2026-12-29T17:23:10.713Z",
     "sourceFile": "JFD3-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -4287,6 +5746,14 @@
         "ethics": 8,
         "rankingPoints": 18,
         "totalPoints": 26,
+        "lastTournament": {
+          "setsWon": 8,
+          "setsLost": 0,
+          "pointsFor": 201,
+          "pointsAgainst": 130,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
         "teamId": "juvenile-feminin-d3__p-montignac"
       },
       {
@@ -4348,6 +5815,14 @@
         "ethics": 8,
         "rankingPoints": 10,
         "totalPoints": 18,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 0,
+          "pointsFor": 150,
+          "pointsAgainst": 92,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
         "teamId": "juvenile-feminin-d3__poly-la-samare"
       },
       {
@@ -4455,6 +5930,14 @@
         "ethics": 8,
         "rankingPoints": 2,
         "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 6,
+          "pointsFor": 92,
+          "pointsAgainst": 150,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
         "teamId": "juvenile-feminin-d3__e-s-la-ruche"
       }
     ],
@@ -4466,7 +5949,7 @@
     "divisionName": "Juvénile Féminin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.846Z",
+    "updatedAt": "2026-12-29T17:23:10.553Z",
     "sourceFile": "JFD4-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -4767,6 +6250,351 @@
           "rankingPoints": 16
         },
         "teamId": "juvenile-feminin-d4__e-s-odyssee"
+      },
+      {
+        "rank": 14,
+        "teamName": "Stanstead College",
+        "gamesPlayed": 5,
+        "setsWon": 5,
+        "setsLost": 4,
+        "setsRatio": 0.5556,
+        "pointsFor": 199,
+        "pointsAgainst": 178,
+        "pointsRatio": 1.118,
+        "ethics": 4,
+        "rankingPoints": 15,
+        "totalPoints": 19,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 4,
+          "pointsFor": 199,
+          "pointsAgainst": 178,
+          "ethics": 4,
+          "rankingPoints": 15
+        },
+        "teamId": "juvenile-feminin-d4__stanstead-college"
+      },
+      {
+        "rank": 15,
+        "teamName": "Salésien",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 188,
+        "pointsAgainst": 169,
+        "pointsRatio": 1.1124,
+        "ethics": 4,
+        "rankingPoints": 14,
+        "totalPoints": 18,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 188,
+          "pointsAgainst": 169,
+          "ethics": 4,
+          "rankingPoints": 14
+        },
+        "teamId": "juvenile-feminin-d4__salesien"
+      },
+      {
+        "rank": 16,
+        "teamName": "É.S. du Triolet",
+        "gamesPlayed": 4,
+        "setsWon": 0,
+        "setsLost": 8,
+        "setsRatio": 0,
+        "pointsFor": 121,
+        "pointsAgainst": 200,
+        "pointsRatio": 0.605,
+        "ethics": 4,
+        "rankingPoints": 13,
+        "totalPoints": 17,
+        "lastTournament": {
+          "setsWon": 0,
+          "setsLost": 8,
+          "pointsFor": 121,
+          "pointsAgainst": 200,
+          "ethics": 4,
+          "rankingPoints": 13
+        },
+        "teamId": "juvenile-feminin-d4__e-s-du-triolet"
+      },
+      {
+        "rank": 17,
+        "teamName": "É.S. La Frontalière",
+        "gamesPlayed": 5,
+        "setsWon": 6,
+        "setsLost": 3,
+        "setsRatio": 0.6667,
+        "pointsFor": 196,
+        "pointsAgainst": 178,
+        "pointsRatio": 1.1011,
+        "ethics": 4,
+        "rankingPoints": 12,
+        "totalPoints": 16,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 3,
+          "pointsFor": 196,
+          "pointsAgainst": 178,
+          "ethics": 4,
+          "rankingPoints": 12
+        },
+        "teamId": "juvenile-feminin-d4__e-s-la-frontaliere"
+      },
+      {
+        "rank": 18,
+        "teamName": "É. sec. du Bosquet",
+        "gamesPlayed": 5,
+        "setsWon": 7,
+        "setsLost": 2,
+        "setsRatio": 0.7778,
+        "pointsFor": 209,
+        "pointsAgainst": 152,
+        "pointsRatio": 1.375,
+        "ethics": 4,
+        "rankingPoints": 11,
+        "totalPoints": 15,
+        "lastTournament": {
+          "setsWon": 7,
+          "setsLost": 2,
+          "pointsFor": 209,
+          "pointsAgainst": 152,
+          "ethics": 4,
+          "rankingPoints": 11
+        },
+        "teamId": "juvenile-feminin-d4__e-sec-du-bosquet"
+      },
+      {
+        "rank": 19,
+        "teamName": "É.S. Alexander Galt",
+        "gamesPlayed": 4,
+        "setsWon": 3,
+        "setsLost": 5,
+        "setsRatio": 0.375,
+        "pointsFor": 156,
+        "pointsAgainst": 190,
+        "pointsRatio": 0.8211,
+        "ethics": 4,
+        "rankingPoints": 10,
+        "totalPoints": 14,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 5,
+          "pointsFor": 156,
+          "pointsAgainst": 190,
+          "ethics": 4,
+          "rankingPoints": 10
+        },
+        "teamId": "juvenile-feminin-d4__e-s-alexander-galt"
+      },
+      {
+        "rank": 20,
+        "teamName": "Le Ber",
+        "gamesPlayed": 4,
+        "setsWon": 1,
+        "setsLost": 7,
+        "setsRatio": 0.125,
+        "pointsFor": 152,
+        "pointsAgainst": 193,
+        "pointsRatio": 0.7876,
+        "ethics": 4,
+        "rankingPoints": 9,
+        "totalPoints": 13,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 7,
+          "pointsFor": 152,
+          "pointsAgainst": 193,
+          "ethics": 4,
+          "rankingPoints": 9
+        },
+        "teamId": "juvenile-feminin-d4__le-ber"
+      },
+      {
+        "rank": 21,
+        "teamName": "C. St-Bernard",
+        "gamesPlayed": 4,
+        "setsWon": 7,
+        "setsLost": 1,
+        "setsRatio": 0.875,
+        "pointsFor": 198,
+        "pointsAgainst": 149,
+        "pointsRatio": 1.3289,
+        "ethics": 4,
+        "rankingPoints": 8,
+        "totalPoints": 12,
+        "lastTournament": {
+          "setsWon": 7,
+          "setsLost": 1,
+          "pointsFor": 198,
+          "pointsAgainst": 149,
+          "ethics": 4,
+          "rankingPoints": 8
+        },
+        "teamId": "juvenile-feminin-d4__c-st-bernard"
+      },
+      {
+        "rank": 22,
+        "teamName": "É.S. St-Marie",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 180,
+        "pointsAgainst": 167,
+        "pointsRatio": 1.0778,
+        "ethics": 4,
+        "rankingPoints": 7,
+        "totalPoints": 11,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 180,
+          "pointsAgainst": 167,
+          "ethics": 4,
+          "rankingPoints": 7
+        },
+        "teamId": "juvenile-feminin-d4__e-s-st-marie"
+      },
+      {
+        "rank": 23,
+        "teamName": "É.S. Monique Proulx",
+        "gamesPlayed": 5,
+        "setsWon": 4,
+        "setsLost": 5,
+        "setsRatio": 0.4444,
+        "pointsFor": 186,
+        "pointsAgainst": 198,
+        "pointsRatio": 0.9394,
+        "ethics": 4,
+        "rankingPoints": 6,
+        "totalPoints": 10,
+        "lastTournament": {
+          "setsWon": 4,
+          "setsLost": 5,
+          "pointsFor": 186,
+          "pointsAgainst": 198,
+          "ethics": 4,
+          "rankingPoints": 6
+        },
+        "teamId": "juvenile-feminin-d4__e-s-monique-proulx"
+      },
+      {
+        "rank": 24,
+        "teamName": "Le Boisé",
+        "gamesPlayed": 5,
+        "setsWon": 1,
+        "setsLost": 8,
+        "setsRatio": 0.1111,
+        "pointsFor": 162,
+        "pointsAgainst": 212,
+        "pointsRatio": 0.7642,
+        "ethics": 4,
+        "rankingPoints": 5,
+        "totalPoints": 9,
+        "lastTournament": {
+          "setsWon": 1,
+          "setsLost": 8,
+          "pointsFor": 162,
+          "pointsAgainst": 212,
+          "ethics": 4,
+          "rankingPoints": 5
+        },
+        "teamId": "juvenile-feminin-d4__le-boise"
+      },
+      {
+        "rank": 25,
+        "teamName": "É.S. Marie-Rivier",
+        "gamesPlayed": 4,
+        "setsWon": 6,
+        "setsLost": 2,
+        "setsRatio": 0.75,
+        "pointsFor": 196,
+        "pointsAgainst": 163,
+        "pointsRatio": 1.2025,
+        "ethics": 4,
+        "rankingPoints": 4,
+        "totalPoints": 8,
+        "lastTournament": {
+          "setsWon": 6,
+          "setsLost": 2,
+          "pointsFor": 196,
+          "pointsAgainst": 163,
+          "ethics": 4,
+          "rankingPoints": 4
+        },
+        "teamId": "juvenile-feminin-d4__e-s-marie-rivier"
+      },
+      {
+        "rank": 26,
+        "teamName": "É.S. Montcalm Arianne",
+        "gamesPlayed": 4,
+        "setsWon": 5,
+        "setsLost": 3,
+        "setsRatio": 0.625,
+        "pointsFor": 194,
+        "pointsAgainst": 183,
+        "pointsRatio": 1.0601,
+        "ethics": 4,
+        "rankingPoints": 3,
+        "totalPoints": 7,
+        "lastTournament": {
+          "setsWon": 5,
+          "setsLost": 3,
+          "pointsFor": 194,
+          "pointsAgainst": 183,
+          "ethics": 4,
+          "rankingPoints": 3
+        },
+        "teamId": "juvenile-feminin-d4__e-s-montcalm-arianne"
+      },
+      {
+        "rank": 27,
+        "teamName": "É. sec. La Poudrière 2",
+        "gamesPlayed": 5,
+        "setsWon": 3,
+        "setsLost": 6,
+        "setsRatio": 0.3333,
+        "pointsFor": 182,
+        "pointsAgainst": 198,
+        "pointsRatio": 0.9192,
+        "ethics": 4,
+        "rankingPoints": 2,
+        "totalPoints": 6,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 182,
+          "pointsAgainst": 198,
+          "ethics": 4,
+          "rankingPoints": 2
+        },
+        "teamId": "juvenile-feminin-d4__e-sec-la-poudriere-2"
+      },
+      {
+        "rank": 28,
+        "teamName": "É.S. Montcalm John",
+        "gamesPlayed": 5,
+        "setsWon": 3,
+        "setsLost": 6,
+        "setsRatio": 0.3333,
+        "pointsFor": 174,
+        "pointsAgainst": 202,
+        "pointsRatio": 0.8614,
+        "ethics": 4,
+        "rankingPoints": 1,
+        "totalPoints": 5,
+        "lastTournament": {
+          "setsWon": 3,
+          "setsLost": 6,
+          "pointsFor": 174,
+          "pointsAgainst": 202,
+          "ethics": 4,
+          "rankingPoints": 1
+        },
+        "teamId": "juvenile-feminin-d4__e-s-montcalm-john"
       }
     ],
     "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/JFD4-Classement-apres-3e-tournoi.pdf",
@@ -4777,7 +6605,7 @@
     "divisionName": "Juvénile Féminin D4 Niveau 1",
     "tournamentNumber": 1,
     "label": "Classement après 1er tournoi",
-    "updatedAt": "2026-12-29T16:56:26.553Z",
+    "updatedAt": "2026-12-29T17:23:10.280Z",
     "sourceFile": "JFD4-N1-Classement-apres-1er-tournoi.pdf",
     "rows": [
       {
@@ -4927,7 +6755,7 @@
     "divisionName": "Juvénile Féminin D4 Niveau 1",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.706Z",
+    "updatedAt": "2026-12-29T17:23:10.420Z",
     "sourceFile": "JFD4N1-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -5077,7 +6905,7 @@
     "divisionName": "Juvénile Féminin D4 Niveau 1",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.902Z",
+    "updatedAt": "2026-12-29T17:23:10.606Z",
     "sourceFile": "JFD4-N1-Classement-apres-3e-tournoi-V2.pdf",
     "rows": [
       {
@@ -5093,6 +6921,14 @@
         "ethics": 15,
         "rankingPoints": 18,
         "totalPoints": 33,
+        "lastTournament": {
+          "setsWon": 10,
+          "setsLost": 0,
+          "pointsFor": 250,
+          "pointsAgainst": 150,
+          "ethics": 5,
+          "rankingPoints": 6
+        },
         "teamId": "juvenile-feminin-d4-niveau-1__e-s-jean-raimbault"
       },
       {
@@ -5219,7 +7055,7 @@
     "divisionName": "Juvénile Masculin D3",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.606Z",
+    "updatedAt": "2026-12-29T17:23:10.324Z",
     "sourceFile": "JMD3-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -5438,7 +7274,7 @@
     "divisionName": "Juvénile Masculin D3",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.866Z",
+    "updatedAt": "2026-12-29T17:23:10.574Z",
     "sourceFile": "JMD3-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
@@ -5657,7 +7493,7 @@
     "divisionName": "Juvénile Masculin D4",
     "tournamentNumber": 2,
     "label": "Classement après 2e tournoi",
-    "updatedAt": "2026-12-29T16:56:26.723Z",
+    "updatedAt": "2026-12-29T17:23:10.435Z",
     "sourceFile": "JMD4-Classement-apres-2e-tournoi.pdf",
     "rows": [
       {
@@ -5922,7 +7758,7 @@
     "divisionName": "Juvénile Masculin D4",
     "tournamentNumber": 3,
     "label": "Classement après 3e tournoi",
-    "updatedAt": "2026-12-29T16:56:27.033Z",
+    "updatedAt": "2026-12-29T17:23:10.729Z",
     "sourceFile": "JMD4-Classement-apres-3e-tournoi.pdf",
     "rows": [
       {
