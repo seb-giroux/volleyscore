@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
+  Info,
   LayoutDashboard,
   ListOrdered,
   Lock,
   Trophy,
   Volleyball,
+  type LucideIcon,
 } from 'lucide-react';
 import type { AppDataBundle, ResolvedTeam, School } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
@@ -38,12 +40,15 @@ const STORAGE_DIV = 'volleyscore_division_id';
 const STORAGE_TEAM = 'volleyscore_team_id';
 const DEFAULT_DIVISION_ID = 'benjamin-feminin-d3';
 
-const NAV_ITEMS = [
+const NAV_ITEMS: readonly { id: TabId; label: string; icon: LucideIcon }[] = [
   { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
   { id: 'standings', label: 'Classement', icon: ListOrdered },
   { id: 'results', label: 'Résultats', icon: Trophy },
   { id: 'schedule', label: 'Horaire', icon: Calendar },
-] as const satisfies readonly { id: TabId; label: string; icon: unknown }[];
+  { id: 'about', label: 'À propos', icon: Info },
+  // The admin portal only exists on the local server, never on the published static site
+  ...(IS_STATIC_SITE ? [] : [{ id: 'admin' as const, label: 'Admin', icon: Lock }]),
+];
 
 export function App() {
   const [data, setData] = useState<AppDataBundle | null>(null);
@@ -181,9 +186,7 @@ export function App() {
     const label =
       activeTab === 'admin'
         ? 'Administration'
-        : activeTab === 'about'
-          ? 'À propos'
-          : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
+        : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
     const scope = isDivisionTab(activeTab)
       ? currentDivision?.name
       : route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
@@ -237,18 +240,6 @@ export function App() {
 
   const accentColor = followedTeam?.primaryColor || '#0369a1';
   const accentText = accentTextVars(accentColor);
-
-  const aboutHref = buildHref('about');
-  const aboutLink = (
-    <a
-      href={aboutHref}
-      onClick={(e) => handleLinkClick(e, aboutHref)}
-      aria-current={activeTab === 'about' ? 'page' : undefined}
-      className="font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
-    >
-      À propos
-    </a>
-  );
 
   // Live example for the name order option: the followed school if its names differ, else
   // preferably a school with a surnom.
@@ -388,7 +379,7 @@ export function App() {
             onRefresh={loadData}
           />
         ) : activeTab === 'about' ? (
-          <AboutView regionName={data.config.regionName} />
+          <AboutView regionName={data.config.regionName} publishedAt={data.publishedAt} />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
             <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
@@ -450,39 +441,8 @@ export function App() {
           />
         )}
       </main>
-
-      <footer className="border-t border-slate-200/80 bg-surface py-4 text-center text-xs text-slate-500">
-        {IS_STATIC_SITE ? (
-          <>
-            VolleyScore · {data.config.regionName}
-            {data.publishedAt && <> · Mis à jour le {formatPublishedAt(data.publishedAt)}</>}
-            {' · '}
-            {aboutLink}
-          </>
-        ) : (
-          <>
-            VolleyScore · Données sauvegardées localement (JSON) · {data.config.regionName}
-            {' · '}
-            {aboutLink}
-            <a
-              href={hrefFor('admin')}
-              onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
-              aria-label="Administration"
-              title="Administration"
-              className="ml-2 inline-flex rounded p-1 align-middle text-slate-300 transition hover:text-slate-600 focus-visible:text-slate-600"
-            >
-              <Lock className="h-3 w-3" />
-            </a>
-          </>
-        )}
-      </footer>
     </div>
   );
 }
 
-function formatPublishedAt(iso: string) {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
-}
 export default App;
