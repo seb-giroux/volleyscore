@@ -98,6 +98,7 @@
   {
     "id": "ei-du-phare",
     "name": "École internationale du Phare",
+    "shortName": "Du Phare",
     "nickname": "Les Patriotes",
     "address": "405, rue Sara",
     "city": "Sherbrooke",
@@ -128,6 +129,7 @@
   {
     "id": "es-escale",
     "name": "École secondaire de l'Escale",
+    "shortName": "L'escale",
     "nickname": "Le Phénix",
     "address": "430, 5e Avenue",
     "city": "Val-des-Sources",
@@ -143,6 +145,7 @@
   {
     "id": "es-odyssee",
     "name": "École secondaire de l'Odyssée",
+    "shortName": "Odyssée",
     "nickname": "Le Spyder",
     "address": "900, rue Montcalm",
     "city": "Valcourt",
@@ -174,6 +177,7 @@
   {
     "id": "es-de-la-montee-st-francois",
     "name": "École secondaire de la Montée — Pavillon Saint-François",
+    "shortName": "Saint-François",
     "nickname": "Les Rebel",
     "address": "825, rue Bowen Sud",
     "city": "Sherbrooke",
@@ -207,6 +211,7 @@
   {
     "id": "es-du-bosquet",
     "name": "École secondaire du Bosquet",
+    "shortName": "Du Bosquet",
     "nickname": "Les Vikings",
     "address": "135, rue Charlemagne",
     "city": "Drummondville",
@@ -223,6 +228,7 @@
   {
     "id": "es-tournesol",
     "name": "École secondaire du Tournesol",
+    "shortName": "Tournesol",
     "nickname": "Les Rafales",
     "address": "250, rue Saint-Georges",
     "city": "Windsor",
@@ -255,6 +261,7 @@
   {
     "id": "es-jean-raimbault",
     "name": "École secondaire Jean-Raimbault",
+    "shortName": "Jean-Raimbault",
     "nickname": "Les Lynx",
     "address": "175, rue Pelletier",
     "city": "Drummondville",
@@ -269,6 +276,7 @@
   {
     "id": "es-jeanne-mance",
     "name": "École secondaire Jeanne-Mance",
+    "shortName": "Jeanne-Mance",
     "nickname": "Les Panthères",
     "address": "45, avenue des Frères-de-la-Charité",
     "city": "Drummondville",
@@ -283,6 +291,7 @@
   {
     "id": "es-la-frontaliere",
     "name": "École secondaire La Frontalière",
+    "shortName": "La Frontalière",
     "nickname": "Le Summum",
     "address": "311, rue Saint-Paul Est",
     "city": "Coaticook",
@@ -297,6 +306,7 @@
   {
     "id": "es-la-poudriere",
     "name": "École secondaire La Poudrière",
+    "shortName": "La Poudrière",
     "nickname": "Les Patriotes",
     "address": "1125, boulevard Jean-de-Brébeuf",
     "city": "Drummondville",
@@ -361,6 +371,7 @@
   {
     "id": "es-marie-rivier",
     "name": "École secondaire Marie-Rivier",
+    "shortName": "Marie-Rivier",
     "nickname": "Les Lions",
     "address": "265, rue Saint-Félix",
     "city": "Drummondville",
@@ -375,6 +386,7 @@
   {
     "id": "es-mitchell",
     "name": "École secondaire Mitchell-Montcalm — Pavillon Mitchell",
+    "shortName": "Mitchell",
     "nickname": "Les Cavaliers",
     "address": "955, rue de Cambridge",
     "city": "Sherbrooke",
@@ -389,6 +401,7 @@
   {
     "id": "es-montcalm",
     "name": "École secondaire Mitchell-Montcalm — Pavillon Montcalm",
+    "shortName": "Montcalm",
     "nickname": "Les Cavaliers",
     "address": "2050, boulevard de Portland",
     "city": "Sherbrooke",
@@ -403,6 +416,7 @@
   {
     "id": "es-monique-proulx",
     "name": "École secondaire Monique-Proulx",
+    "shortName": "Monique-Proulx",
     "nickname": "Le Duc",
     "address": "11, rue Sainte-Jeanne-d'Arc",
     "city": "Warwick",
@@ -433,6 +447,7 @@
   {
     "id": "es-ste-anne",
     "name": "École secondaire Sainte-Anne",
+    "shortName": "Sainte-Anne",
     "nickname": "Les Sharks",
     "address": "111, 7e Avenue",
     "city": "Daveluyville",
@@ -447,6 +462,7 @@
   {
     "id": "es-ste-marie",
     "name": "École secondaire Sainte-Marie",
+    "shortName": "Sainte-Marie",
     "nickname": "Les Pionniers",
     "address": "75, rue Monseigneur-Poirier",
     "city": "Princeville",
@@ -462,6 +478,7 @@
   {
     "id": "es-wilfrid-leger",
     "name": "École secondaire Wilfrid-Léger",
+    "shortName": "Wilfrid-Léger",
     "nickname": "Les Patriotes",
     "address": "185, rue Lewis Ouest",
     "city": "Waterloo",
@@ -567,6 +584,7 @@
   {
     "id": "stanstead-college",
     "name": "Stanstead College",
+    "shortName": "Stanstead",
     "nickname": "Spartans",
     "address": "450, rue Dufferin",
     "city": "Stanstead",
