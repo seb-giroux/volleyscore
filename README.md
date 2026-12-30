@@ -51,6 +51,7 @@ src/                     # Frontend React 19 + Vite + Tailwind CSS 4
 ├── router.ts            # URL ↔ onglet, division, équipe, tournoi
 ├── api.ts               # /api/* (serveur local) ou data.json (site publié)
 ├── site.ts              # IS_STATIC_SITE, BASE_PATH
+├── seo.ts               # Titre, description et adresse canonique de la page affichée (<head>)
 ├── utils.ts             # Seuil de la finale régionale, sections projetées, contraste des couleurs
 ├── preferences.ts       # Thème et ordre des noms (localStorage)
 ├── scrollers.ts         # Défilement horizontal (onglets, bande des tournois)
@@ -64,11 +65,13 @@ server/                  # API Express 5 et scripts (exécutés avec tsx)
 ├── pdfExtract.ts        # Extraction du texte des PDF par coordonnées (pdfjs-dist)
 ├── pdfParsers.ts        # Calendrier maître, horaire, classement, feuille de résultats
 ├── rseqSource.ts        # Recherche des PDF publiés sur le site du RSEQ
-├── exportPublic.ts      # Site public (data.json + pages HTML)
+├── exportPublic.ts      # Site public (data.json, pages HTML, sitemap.xml, robots.txt, CNAME)
 ├── defaultSchools.ts    # Écoles par défaut
 └── seed.ts, dataCli.ts  # npm run seed, npm run data
 shared/                  # Commun au client et au serveur : types, slugs d'URL, normalisation
-                         # (noms, dates françaises, association des noms RSEQ aux écoles et équipes)
+                         # (noms, dates françaises, association des noms RSEQ aux écoles et équipes),
+                         # textes pour les moteurs de recherche (seo.ts)
+public/                  # Icônes et image d'aperçu des liens, copiées telles quelles dans le build
 samples/                 # PDF d'exemple pour npm run seed
 ```
 
@@ -131,11 +134,22 @@ npm run deploy
 gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=gh-pages" -f "source[path]=/"
 ```
 
-Le site est ensuite accessible à `https://<utilisateur>.github.io/volleyscore/` (la première mise en ligne peut prendre quelques minutes).
+Le site est ensuite accessible à https://volleydescantons.com/ (la première mise en ligne peut prendre quelques minutes). Ce domaine personnalisé pointe vers GitHub Pages depuis le DNS du registraire, et `npm run deploy` publie le fichier `CNAME` correspondant.
 
 Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. Le pied de page du site indique la date du dernier import. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
 
-- Aperçu local avant de publier : `npm run build:public`, puis `npm run preview:public` (http://localhost:4173/volleyscore/).
-- Le site est servi sous `/volleyscore/`. Pour un autre nom de dépôt ou un domaine personnalisé, définissez `VOLLEYSCORE_BASE_PATH` avant le build (PowerShell : `$env:VOLLEYSCORE_BASE_PATH = "/"`).
-- Une page HTML est générée pour chaque catégorie, chaque onglet et la page « À propos » : les liens partagés répondent normalement. `404.html` sert de repli pour les autres adresses.
-- Le même dossier `dist-public/` peut être publié ailleurs (Cloudflare Pages, Netlify) avec `VOLLEYSCORE_BASE_PATH = "/"`.
+- Aperçu local avant de publier : `npm run build:public`, puis `npm run preview:public` (http://localhost:4173/).
+- L'adresse publique vient de `VOLLEYSCORE_SITE_URL` (par défaut `https://volleydescantons.com/`). Elle sert aux liens canoniques, au sitemap, aux aperçus de liens, au fichier `CNAME` et au chemin de base du site. Sans domaine personnalisé (PowerShell) : `$env:VOLLEYSCORE_SITE_URL = "https://<utilisateur>.github.io/volleyscore/"`. Changez le domaine avec cette variable plutôt que seulement dans les paramètres GitHub : `npm run deploy` remplace toute la branche `gh-pages`, y compris le `CNAME`.
+- Une page HTML est générée pour chaque catégorie, chaque onglet et la page « À propos », avec son propre titre et sa propre description : les liens partagés répondent normalement et affichent un aperçu. `404.html` sert de repli pour les autres adresses.
+- Le même dossier `dist-public/` peut être publié ailleurs (Cloudflare Pages, Netlify) en définissant `VOLLEYSCORE_SITE_URL` sur la bonne adresse.
+
+### Référencement (Google, Bing)
+
+Chaque page publiée a un titre, une description, des mots-clés, une adresse canonique et un aperçu pour les réseaux sociaux (Facebook, Messenger, Teams). En navigation, l'application met ces informations à jour (le nom de l'équipe sur la page d'une équipe). Les textes sont dans `shared/seo.ts`. `sitemap.xml` liste l'accueil, « À propos », les pages de chaque catégorie et chaque équipe, avec la date du dernier import ; `robots.txt` l'indique aux moteurs de recherche.
+
+À faire une seule fois, après la mise en ligne :
+
+1. [Google Search Console](https://search.google.com/search-console) : ajoutez une propriété de type « Domaine » `volleydescantons.com` et validez-la avec l'enregistrement DNS TXT proposé (chez le registraire du domaine). Dans « Sitemaps », envoyez `https://volleydescantons.com/sitemap.xml`. L'outil « Inspection de l'URL » permet ensuite de demander l'indexation de l'accueil.
+2. [Bing Webmaster Tools](https://www.bing.com/webmasters) : importez le site depuis Search Console. L'index de Bing sert aussi à DuckDuckGo et Yahoo.
+
+L'indexation prend de quelques jours à quelques semaines. Les liens vers le site depuis d'autres sites (écoles, pages Facebook d'équipes ou de parents) aident le plus à le faire apparaître dans les résultats.

@@ -10,7 +10,10 @@ import {
 } from 'lucide-react';
 import type { AppDataBundle, ResolvedTeam, School } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
+import { DEFAULT_DIVISION_ID } from '../shared/routes.js';
+import { pageMeta, SITE_NAME, type SeoPage } from '../shared/seo.js';
 import { fetchAppData } from './api.js';
+import { applyPageMeta } from './seo.js';
 import { BASE_PATH, IS_STATIC_SITE } from './site.js';
 import { AdminView } from './components/AdminView.js';
 import { AboutView } from './components/AboutView.js';
@@ -38,7 +41,6 @@ import {
 
 const STORAGE_DIV = 'volleyscore_division_id';
 const STORAGE_TEAM = 'volleyscore_team_id';
-const DEFAULT_DIVISION_ID = 'benjamin-feminin-d3';
 
 // Keeps the active tab visible when the nav scrolls horizontally (narrow or landscape phones).
 function scrollIntoViewIfNeeded(el: HTMLElement | null) {
@@ -208,21 +210,29 @@ export function App() {
     locationHref,
   ]);
 
-  useEffect(() => {
-    const label =
-      activeTab === 'admin'
-        ? 'Administration'
-        : NAV_ITEMS.find((item) => item.id === activeTab)?.label;
-    const scope = isDivisionTab(activeTab)
-      ? currentDivision?.name
-      : route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
-    document.title = `${[label, scope].filter(Boolean).join(' · ')} — VolleyScore`;
-  }, [activeTab, route.adminTab, currentDivision?.name]);
-
   const followedSchool = useMemo(
     () => data?.schools.find((s) => s.id === followedTeam?.schoolId),
     [data, followedTeam]
   );
+
+  // Browser tab title, and the description and canonical address search engines read
+  useEffect(() => {
+    if (activeTab === 'admin') {
+      const scope = route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
+      document.title = `${['Administration', scope].filter(Boolean).join(' · ')} — ${SITE_NAME}`;
+      return;
+    }
+    if (!data) return;
+    let page: SeoPage;
+    if (activeTab === 'about') page = { kind: 'about' };
+    else if (!currentDivision) page = { kind: 'home' };
+    else if (activeTab !== 'dashboard') page = { kind: activeTab, division: currentDivision };
+    else if (followedTeam) {
+      page = { kind: 'team', division: currentDivision, team: followedTeam, school: followedSchool };
+    } else if (route.divisionId) page = { kind: 'teams', division: currentDivision };
+    else page = { kind: 'home' };
+    applyPageMeta(pageMeta(page, data));
+  }, [data, activeTab, route.adminTab, route.divisionId, currentDivision, followedTeam, followedSchool]);
 
   const divisionStandingsHistory = useMemo(
     () =>
@@ -362,9 +372,9 @@ export function App() {
                   <Volleyball className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display text-lg font-extrabold leading-none tracking-tight text-slate-900">
+                  <h1 className="font-display text-lg font-extrabold leading-none tracking-tight text-slate-900">
                     VolleyScore
-                  </div>
+                  </h1>
                   <div className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
                     {data.config.regionName} · {data.config.seasonName}
                   </div>

@@ -1,7 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
-import { ABOUT_SLUG, DIVISION_TAB_SLUGS, LEGACY_DIVISION_TAB_SLUGS } from '../shared/routes.js';
+import {
+  ABOUT_SLUG,
+  DIVISION_TAB_SLUGS,
+  LEGACY_DIVISION_TAB_SLUGS,
+  TEAM_QUERY_PARAM,
+  teamSlugFor,
+} from '../shared/routes.js';
 import { BASE_PATH, IS_STATIC_SITE } from './site.js';
+
+export { teamSlugFor };
 
 export type TabId = 'dashboard' | 'standings' | 'tournaments' | 'admin' | 'about';
 export type DivisionTabId = Exclude<TabId, 'admin' | 'about'>;
@@ -30,7 +38,6 @@ export const ADMIN_TAB_LABELS: Record<AdminTab, string> = {
   settings: 'Paramètres',
 };
 
-const TEAM_PARAM = 'equipe';
 const TOURNAMENT_PARAM = 'tournoi';
 const NAVIGATE_EVENT = 'volleyscore:navigate';
 
@@ -70,7 +77,7 @@ function safeDecode(segment: string) {
 }
 
 /**
- * URL scheme (below BASE_PATH, e.g. /volleyscore on GitHub Pages):
+ * URL scheme (below BASE_PATH: '' at a domain root, /volleyscore for a GitHub Pages project site):
  *   /{divisionId}/{equipe|classement|tournois}?equipe={teamSlug}
  *   /{divisionId}/tournois?equipe={teamSlug}&tournoi={YYYY-MM-DD}
  *   /admin/{importer|equipes|ecoles|saisons|parametres}
@@ -81,7 +88,7 @@ function safeDecode(segment: string) {
 export function parseRoute(pathname: string, search: string): Route {
   const segments = stripBasePath(pathname).split('/').filter(Boolean).map(safeDecode);
   const params = new URLSearchParams(search);
-  const teamSlug = params.get(TEAM_PARAM) || undefined;
+  const teamSlug = params.get(TEAM_QUERY_PARAM) || undefined;
   const tournamentDate = params.get(TOURNAMENT_PARAM) || undefined;
 
   if (segments.length === 0) return { tab: 'dashboard', teamSlug };
@@ -108,11 +115,6 @@ export function parseRoute(pathname: string, search: string): Route {
   };
 }
 
-export function teamSlugFor(teamId: string, divisionId: string) {
-  const prefix = `${divisionId}__`;
-  return teamId.startsWith(prefix) ? teamId.slice(prefix.length) : teamId;
-}
-
 export function buildAdminHref(adminTab: AdminTab = 'import') {
   return `${BASE_PATH}/${TAB_SLUGS.admin}/${ADMIN_TAB_SLUGS[adminTab]}`;
 }
@@ -127,7 +129,7 @@ export function buildHref(
   if (!isDivisionTab(tab) || !divisionId) return `${BASE_PATH}/${TAB_SLUGS[tab]}`;
   const path = `${BASE_PATH}/${encodeURIComponent(divisionId)}/${TAB_SLUGS[tab]}`;
   const params = new URLSearchParams();
-  if (teamId) params.set(TEAM_PARAM, teamSlugFor(teamId, divisionId));
+  if (teamId) params.set(TEAM_QUERY_PARAM, teamSlugFor(teamId, divisionId));
   if (tab === 'tournaments' && tournamentDate) params.set(TOURNAMENT_PARAM, tournamentDate);
   const query = params.toString();
   return query ? `${path}?${query}` : path;
