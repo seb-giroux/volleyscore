@@ -181,9 +181,7 @@ export function TournamentsView({
                 className={`relative flex min-w-[7.25rem] flex-1 shrink-0 flex-col rounded-2xl border px-3 py-2 transition ${
                   active
                     ? 'border-transparent bg-ink text-white shadow-sm'
-                    : status === 'next'
-                      ? 'border-sky-300 bg-sky-50 text-slate-900 hover:bg-sky-100'
-                      : 'border-slate-200 bg-surface text-slate-900 hover:bg-slate-50'
+                    : 'border-slate-200 bg-surface text-slate-900 hover:bg-slate-50'
                 }`}
               >
                 <span
