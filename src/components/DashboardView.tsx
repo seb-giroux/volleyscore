@@ -27,6 +27,7 @@ import {
   findTeamByIdOrName,
   getQualificationCutoff,
   hexToRgba,
+  sectionPlace,
   textColorOn,
   tournamentVenues,
   venueSectionLetters,
@@ -95,6 +96,7 @@ export function DashboardView({
   const latestFinal = latestSection?.finals.find(
     (f) => isMyTeam(f.teamAId, f.teamAName) || isMyTeam(f.teamBId, f.teamBName)
   );
+  const latestPlace = latestSection && latestTeamRow && sectionPlace(latestSection, latestTeamRow.rank, isMyTeam);
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
   const latestVenue =
@@ -271,37 +273,35 @@ export function DashboardView({
                 </InfoRow>
                 {latestSection && latestTeamRow && (
                   <InfoRow icon={Users}>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <InfoLine
+                      aside={
+                        latestPlace !== undefined && (
+                          <StatusChip
+                            title={ui.finalPlaceTitle(latestSection.sectionName)}
+                            tone={MEDAL_TONES[latestPlace]}
+                          >
+                            {ui.finalPlace(ui.ordinal(latestPlace, true))}
+                          </StatusChip>
+                        )
+                      }
+                    >
                       <SectionChip>
                         {ui.section} {latestSection.sectionName}
                       </SectionChip>
-                      <span className="text-xs font-semibold text-slate-600">
-                        {ui.afterPrelims(ui.ordinal(latestTeamRow.rank))}
-                      </span>
-                    </div>
+                      {/* Without a final, the preliminary round decided the final position */}
+                      {latestTeamRow.rank > 0 && (latestFinal || latestPlace === undefined) && (
+                        <span className="text-xs font-semibold text-slate-600">
+                          {ui.afterPrelims(ui.ordinal(latestTeamRow.rank))}
+                        </span>
+                      )}
+                    </InfoLine>
                   </InfoRow>
                 )}
               </InfoBlock>
 
               {latestSection && latestTeamRow ? (
                 <div className="space-y-2.5">
-                  <ListHeader title={ui.myResults}>
-                    <span className="text-xs tabular-nums text-slate-500">
-                      <span title={ui.setsRecord}>
-                        {ui.setsLabel}{' '}
-                        <strong className="font-bold text-slate-800">
-                          {latestTeamRow.setsWon}-{latestTeamRow.setsLost}
-                        </strong>
-                      </span>
-                      {' · '}
-                      <span title={ui.pointsRecord}>
-                        {ui.pointsLabel}{' '}
-                        <strong className="font-bold text-slate-800">
-                          {latestTeamRow.pointsFor}-{latestTeamRow.pointsAgainst}
-                        </strong>
-                      </span>
-                    </span>
-                  </ListHeader>
+                  <ListHeader title={ui.myResults} />
                   <GameList>
                     {latestMatches.map((m) => {
                       const isA = m.teamAId === team.id || m.teamASlot === latestTeamRow.slot;
@@ -413,14 +413,11 @@ export function DashboardView({
                 )}
                 {sectionInfo?.projectedSection && (nextSpot || !nextTournament.isCRS) && (
                   <InfoRow icon={Users}>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <InfoLine aside={<StatusChip>{nextSpot ? ui.confirmed : ui.projected}</StatusChip>}>
                       <SectionChip>
                         {ui.section} {sectionInfo.projectedSection}
                         {nextSpot && ` · ${nextSpot.entry.seed}`}
                       </SectionChip>
-                      <span className="text-xs font-semibold text-slate-600">
-                        {nextSpot ? ui.confirmed : ui.projected}
-                      </span>
                       {(sectionInfo.movement === 'up' || sectionInfo.movement === 'down') && (
                         <span
                           className={`text-xs font-bold ${
@@ -435,7 +432,7 @@ export function DashboardView({
                           {sectionInfo.movement === 'up' ? '↑' : '↓'} {ui.from} {sectionInfo.currentSection}
                         </span>
                       )}
-                    </div>
+                    </InfoLine>
                   </InfoRow>
                 )}
               </InfoBlock>
@@ -534,14 +531,41 @@ function DateLine({ date, days }: { date: string; days: number | null }) {
               ? ui.inDays(days)
               : ui.daysAgo(-days);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+    <InfoLine aside={relative && <StatusChip>{relative}</StatusChip>}>
       <span className="font-extrabold text-slate-900">{date}</span>
-      {relative && (
-        <span className="whitespace-nowrap rounded-lg border border-slate-200 bg-surface px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-          {relative}
-        </span>
-      )}
+    </InfoLine>
+  );
+}
+
+/** A fact about the tournament, and its status on the right: how far away it is, where the team finished… */
+function InfoLine({ aside, children }: { aside?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">{children}</div>
+      {aside}
     </div>
+  );
+}
+
+/** Gold, silver and bronze for the first three places. */
+const MEDAL_TONES: Partial<Record<number, string>> = {
+  1: 'border-amber-300 bg-amber-50 text-amber-800',
+  2: 'border-slate-400 bg-slate-100 text-slate-800',
+  3: 'border-orange-300 bg-orange-50 text-orange-800',
+};
+
+interface StatusChipProps {
+  title?: string;
+  /** Border, background and text colors. */
+  tone?: string;
+  children: ReactNode;
+}
+
+function StatusChip({ title, tone = 'border-slate-200 bg-surface text-slate-700', children }: StatusChipProps) {
+  return (
+    <span title={title} className={`whitespace-nowrap rounded-lg border px-2.5 py-0.5 text-xs font-semibold ${tone}`}>
+      {children}
+    </span>
   );
 }
 
@@ -575,13 +599,8 @@ function SectionChip({ children }: { children: ReactNode }) {
   );
 }
 
-function ListHeader({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h4>
-      {children}
-    </div>
-  );
+function ListHeader({ title }: { title: string }) {
+  return <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h4>;
 }
 
 interface PlayedGameProps {

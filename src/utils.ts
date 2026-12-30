@@ -5,6 +5,7 @@ import type {
   School,
   ScheduledTournament,
   TournamentResult,
+  TournamentSectionResult,
 } from '../shared/types.js';
 
 export function buildGoogleMapsUrl(school?: School, fallbackName?: string): string {
@@ -241,6 +242,33 @@ function getProgressionCount(seasonSeeding?: string): number {
   if (/\bune\s+[ée]quipe\b|\b1\s+[ée]quipe\b/.test(low)) return 1;
   if (/progression/.test(low)) return 1;
   return 0;
+}
+
+/** The two places a section final decides, from its label: "Finale 3e–4e place" → [3, 4]. */
+function finalPlaces(label: string): [number, number] | undefined {
+  const ranks = /(\d+)\D+(\d+)/.exec(label);
+  return ranks ? [Number(ranks[1]), Number(ranks[2])] : undefined;
+}
+
+/**
+ * Where a team finished in its section: the place won or lost in its final, otherwise its
+ * preliminary rank. Unknown while its final has no winner, when the results sheet ranks no team
+ * (rank 0), or when a final decides that rank without the team.
+ */
+export function sectionPlace(
+  section: Pick<TournamentSectionResult, 'finals'>,
+  prelimRank: number,
+  isTeam: (id: string | undefined, name: string) => boolean
+): number | undefined {
+  const final = section.finals.find((f) => isTeam(f.teamAId, f.teamAName) || isTeam(f.teamBId, f.teamBName));
+  if (!final) {
+    const decidedByFinal = section.finals.some((f) => finalPlaces(f.label)?.includes(prelimRank));
+    return prelimRank < 1 || decidedByFinal ? undefined : prelimRank;
+  }
+  const places = finalPlaces(final.label);
+  if (!places || !final.winnerSide) return undefined;
+  const side = isTeam(final.teamAId, final.teamAName) ? 'A' : 'B';
+  return final.winnerSide === side ? places[0] : places[1];
 }
 
 /**
