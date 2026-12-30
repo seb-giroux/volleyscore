@@ -176,7 +176,11 @@ export function resolveTeam(team: Team, school?: School, order: NameOrder = 'tea
 
   let displayName: string;
   let secondaryName: string | undefined;
-  if (individualName) {
+  if (school && suffix && nickname && order === 'team') {
+    // The school-based individual name stays in `name`, which matches RSEQ documents.
+    displayName = `${nickname} (${suffix})`;
+    secondaryName = school.name;
+  } else if (individualName) {
     displayName = individualName;
   } else if (order === 'school') {
     displayName = shortName || baseName;

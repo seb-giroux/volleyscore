@@ -16,15 +16,22 @@ const school: School = {
 };
 const team: Team = { id: 'a', divisionId: 'd3', schoolId: school.id, aliases: [] };
 
-test('a suffix follows the current school name in either display order', () => {
+test('a suffix follows the school name, or the team nickname when the team comes first', () => {
   const named = { ...team, suffix: ' (1) ' };
   for (const order of ['school', 'team'] as const) {
-    const resolved = resolveTeam(named, school, order);
-    assert.equal(resolved.displayName, 'Jeanne-Mance (1)');
-    assert.equal(resolved.secondaryName, undefined);
-    assert.equal(resolveTeam(named, { ...school, shortName: 'JM' }, order).displayName, 'JM (1)');
-    assert.equal(resolveTeam(named, { ...school, shortName: '' }, order).displayName, `${school.name} (1)`);
+    assert.equal(resolveTeam(named, school, order).name, 'Jeanne-Mance (1)');
+    const noNickname = { ...school, nickname: '' };
+    assert.equal(resolveTeam(named, noNickname, order).displayName, 'Jeanne-Mance (1)');
+    assert.equal(resolveTeam(named, noNickname, order).secondaryName, undefined);
   }
+  const schoolFirst = resolveTeam(named, school, 'school');
+  assert.equal(schoolFirst.displayName, 'Jeanne-Mance (1)');
+  assert.equal(schoolFirst.secondaryName, undefined);
+  assert.equal(resolveTeam(named, { ...school, shortName: 'JM' }, 'school').displayName, 'JM (1)');
+  assert.equal(resolveTeam(named, { ...school, shortName: '' }, 'school').displayName, `${school.name} (1)`);
+  const teamFirst = resolveTeam(named, school, 'team');
+  assert.equal(teamFirst.displayName, 'Les Panthères (1)');
+  assert.equal(teamFirst.secondaryName, school.name);
   const cleared = { ...team, suffix: ' ' };
   assert.equal(resolveTeam(cleared, school, 'school').displayName, 'Jeanne-Mance');
   assert.equal(resolveTeam(cleared, school, 'team').displayName, 'Les Panthères');

@@ -374,15 +374,6 @@ export function StandingsView({
                             <span className="font-bold text-slate-900 sm:truncate">
                               {teamObj?.displayName || row.teamName}
                             </span>
-                            {teamObj?.suffix &&
-                              teamObj.nickname &&
-                              !teamObj.displayName
-                                .toLowerCase()
-                                .includes(teamObj.nickname.toLowerCase()) && (
-                                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
-                                  {teamObj.nickname}
-                                </span>
-                              )}
                             {isFollowed && (
                               <span
                                 className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"

@@ -157,7 +157,7 @@ export function DashboardView({
                           } ${ui.section} ${sectionInfo.projectedSection}`}
                     </span>
                   )}
-                  {school?.nickname && heroName !== school.nickname && (
+                  {school?.nickname && !heroName.startsWith(school.nickname) && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
                       <Shield className="h-3 w-3" />
                       {school.nickname}
