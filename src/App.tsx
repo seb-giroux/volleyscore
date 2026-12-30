@@ -378,7 +378,7 @@ export function App() {
                 </div>
                 <div className="min-w-0">
                   <h1 className="font-display text-lg font-extrabold leading-none tracking-tight text-slate-900">
-                    VolleyScore
+                    {SITE_NAME}
                   </h1>
                   <div className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
                     {data.config.regionName} · {ui.season(data.config.seasonName)}

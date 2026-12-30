@@ -121,7 +121,6 @@ function websiteStructuredData(home: PageMeta) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    alternateName: 'Volley des Cantons',
     url: SITE_URL,
     inLanguage: 'fr-CA',
     description: home.description,

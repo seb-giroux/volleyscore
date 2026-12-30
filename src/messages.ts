@@ -1,4 +1,5 @@
 import type { Translate } from '../shared/language.js';
+import { SITE_NAME } from '../shared/seo.js';
 
 export function messages(tr: Translate) {
   const teams = tr('Équipes', 'Teams', 'Equipos');
@@ -10,7 +11,7 @@ export function messages(tr: Translate) {
     tournaments: tr('Tournois', 'Tournaments', 'Torneos'),
     about: tr('À propos', 'About', 'Acerca de'),
     navigation: tr('Navigation principale', 'Main navigation', 'Navegación principal'),
-    loading: tr('Chargement de VolleyScore...', 'Loading VolleyScore...', 'Cargando VolleyScore...'),
+    loading: tr(`Chargement de ${SITE_NAME}...`, `Loading ${SITE_NAME}...`, `Cargando ${SITE_NAME}...`),
     unavailable: tr('Données indisponibles', 'Data unavailable', 'Datos no disponibles'),
     serverUnavailable: tr('Serveur local indisponible', 'Local server unavailable', 'Servidor local no disponible'),
     loadError: tr('Impossible de charger les données.', 'Could not load the data.', 'No se pudieron cargar los datos.'),
@@ -52,7 +53,7 @@ export function messages(tr: Translate) {
     inDivision: tr('en', 'in', 'en'),
     chooseAnother: tr('. Choisissez ci-dessous une autre équipe à suivre, ou revenez à la vôtre.', '. Choose another team below or go back to yours.', '. Elige otro equipo a continuación o vuelve al tuyo.'),
     backToTeam: tr('Retour à mon équipe', 'Back to my team', 'Volver a mi equipo'),
-    welcome: tr('Bienvenue sur VolleyScore', 'Welcome to VolleyScore', 'Te damos la bienvenida a VolleyScore'),
+    welcome: tr(`Bienvenue sur ${SITE_NAME}`, `Welcome to ${SITE_NAME}`, `Te damos la bienvenida a ${SITE_NAME}`),
     introduction: (region: string) => tr(
       `Suivez une équipe de volleyball scolaire du ${region} : son classement, ses résultats de tournoi et son prochain tournoi, au même endroit. Pour commencer, choisissez l'équipe que vous voulez suivre.`,
       `Follow a school volleyball team in ${region}. See its standings, tournament results and next tournament in one place. Choose a team to get started.`,
@@ -262,13 +263,14 @@ export function messages(tr: Translate) {
     ],
 
     // About
+    developmentTeam: tr('Équipe de développement', 'Development team', 'Equipo de desarrollo'),
     creator: tr('Créateur', 'Creator', 'Creador'),
     contributor: tr('Contributrice', 'Contributor', 'Colaboradora'),
-    aboutTitle: tr('À propos de VolleyScore', 'About VolleyScore', 'Acerca de VolleyScore'),
+    aboutTitle: tr(`À propos de ${SITE_NAME}`, `About ${SITE_NAME}`, `Acerca de ${SITE_NAME}`),
     aboutText: (region: string) => tr(
-      `VolleyScore permet de suivre une équipe de volleyball scolaire du ${region} tout au long de la saison : classements, résultats des tournois et horaire.`,
-      `Follow a school volleyball team in ${region} all season with VolleyScore: standings, tournament results and schedules.`,
-      `Con VolleyScore puedes seguir a un equipo de voleibol escolar de ${region} durante toda la temporada: clasificaciones, resultados y horarios de los torneos.`
+      `${SITE_NAME} permet de suivre une équipe de volleyball scolaire du ${region} tout au long de la saison : classements, résultats des tournois et horaire.`,
+      `Follow a school volleyball team in ${region} all season with ${SITE_NAME}: standings, tournament results and schedules.`,
+      `Con ${SITE_NAME} puedes seguir a un equipo de voleibol escolar de ${region} durante toda la temporada: clasificaciones, resultados y horarios de los torneos.`
     ),
     source: tr('Source des données', 'Data source', 'Fuente de los datos'),
     sourceText: (region: string) => tr(
@@ -277,11 +279,16 @@ export function messages(tr: Translate) {
       `El calendario, los resultados de los torneos y las clasificaciones proceden del ${region}. Cada clasificación y hoja de resultados incluye un enlace al PDF oficial del RSEQ. En caso de discrepancia, prevalecen los documentos del RSEQ.`
     ),
     rseqSite: tr('Volleyball sur le site du RSEQ', 'Volleyball on the RSEQ website', 'Voleibol en el sitio del RSEQ'),
-    development: tr('Développement', 'Development', 'Desarrollo'),
+    aiTitle: tr('IA', 'AI', 'IA'),
     developmentText: tr(
-      "Le portail est développé avec l'aide de l'intelligence artificielle. Son code source est public sur GitHub.",
-      'The site is developed with the help of artificial intelligence. Its source code is public on GitHub.',
-      'El sitio se desarrolla con la ayuda de la inteligencia artificial. Su código fuente está disponible en GitHub.'
+      "Le portail est développé avec l'aide de l'intelligence artificielle (IA). Son code source est public sur GitHub.",
+      'The site is developed with the help of artificial intelligence (AI). Its source code is public on GitHub.',
+      'El sitio se desarrolla con la ayuda de la inteligencia artificial (IA). Su código fuente está disponible en GitHub.'
+    ),
+    translationNotice: tr(
+      'L’IA a aussi servi à traduire en anglais et en espagnol l’interface du site et les informations publiées par le RSEQ. Des erreurs d’interprétation ou de traduction peuvent survenir. En cas de doute, consultez les documents officiels du RSEQ.',
+      'AI was also used to translate the site’s interface and information published by the RSEQ into English and Spanish. Some details may have been misinterpreted or mistranslated. If in doubt, check the official RSEQ documents.',
+      'También se utilizó la IA para traducir al inglés y al español la interfaz del sitio y la información publicada por el RSEQ. Puede haber errores de interpretación o de traducción. En caso de duda, consulta los documentos oficiales del RSEQ.'
     ),
     feedback: tr('Une demande ou un commentaire?', 'Requests or feedback?', '¿Tienes alguna solicitud o comentario?'),
     feedbackText: tr(

@@ -8,7 +8,7 @@ import { ABOUT_SLUG, divisionTabPath } from './routes.js';
 import { DEFAULT_LANGUAGE, divisionName, seasonName, translator, type Language } from './language.js';
 import type { AppDataBundle, Division, ResolvedTeam, School } from './types.js';
 
-export const SITE_NAME = 'VolleyScore';
+export const SITE_NAME = 'Volley des Cantons';
 
 /** Address of the public site; the VOLLEYSCORE_SITE_URL environment variable overrides it at build time. */
 export const DEFAULT_SITE_URL = 'https://volleydescantons.com/';
@@ -122,9 +122,9 @@ export function pageMeta(page: SeoPage, data: SeoData, language: Language = DEFA
       return {
         title: withSiteName(tr('À propos', 'About', 'Acerca de')),
         description: tr(
-          `${SITE_NAME} suit le volleyball scolaire du ${region} : classements, résultats et horaires des tournois, d'après les documents officiels du RSEQ.`,
+          `${SITE_NAME} suit le volleyball scolaire du ${region} : classements, résultats et horaires des tournois selon les PDF officiels du RSEQ.`,
           `${SITE_NAME} tracks ${regionScope}: standings, tournament results and schedules from official RSEQ documents.`,
-          `${SITE_NAME} sigue el ${regionScope}: clasificaciones, resultados y horarios de los torneos según los documentos oficiales del RSEQ.`
+          `${SITE_NAME} sigue el ${regionScope}: clasificaciones, resultados y horarios de los torneos según los PDF oficiales del RSEQ.`
         ),
         keywords: keywords(),
         path: ABOUT_SLUG,

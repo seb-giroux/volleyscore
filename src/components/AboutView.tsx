@@ -34,7 +34,7 @@ export function AboutView({ regionName }: { regionName: string }) {
         </p>
       </div>
 
-      <Card icon={<Users className="h-5 w-5" />} title={ui.team}>
+      <Card icon={<Users className="h-5 w-5" />} title={ui.developmentTeam}>
         <ul className="grid gap-3 sm:grid-cols-2">
           {PEOPLE.map((person) => (
             <li
@@ -73,10 +73,9 @@ export function AboutView({ regionName }: { regionName: string }) {
         </a>
       </Card>
 
-      <Card icon={<Sparkles className="h-5 w-5" />} title={ui.development}>
-        <p>
-          {ui.developmentText}
-        </p>
+      <Card icon={<Sparkles className="h-5 w-5" />} title={ui.aiTitle}>
+        <p>{ui.developmentText}</p>
+        <p>{ui.translationNotice}</p>
       </Card>
 
       <Card icon={<MessageSquarePlus className="h-5 w-5" />} title={ui.feedback}>

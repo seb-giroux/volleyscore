@@ -6,6 +6,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import multer from 'multer';
 import type { ParsedPdfPayload, School, Team } from '../shared/types.js';
 import { linkTeamToSchool, normalizeTeamSuffix, resolveTeam, slugify } from '../shared/normalize.js';
+import { SITE_NAME } from '../shared/seo.js';
 import { DataFileError } from './fsStore.js';
 import {
   createCheckpoint,
@@ -535,7 +536,7 @@ if (fs.existsSync(distDir)) {
 ensureInitialized()
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`VolleyScore API running on http://localhost:${PORT}`);
+      console.log(`${SITE_NAME} API running on http://localhost:${PORT}`);
     });
   })
   .catch((err) => {
