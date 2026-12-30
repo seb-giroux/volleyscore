@@ -145,7 +145,7 @@ function MyTeamPill({ color }: { color: string }) {
   );
 }
 
-function MapsLink({ school, name }: { school?: School; name: string }) {
+export function MapsLink({ school, name }: { school?: School; name: string }) {
   return (
     <a
       href={buildGoogleMapsUrl(school, name)}
@@ -160,19 +160,21 @@ function MapsLink({ school, name }: { school?: School; name: string }) {
   );
 }
 
-interface MyScheduleProps {
+interface MyScheduleGamesProps {
   spot: ScheduleSpot;
-  team: ResolvedTeam;
   divisionId: string;
   /** Teams of the division, to name the opponents. */
   teams: ResolvedTeam[];
+}
+
+interface MyScheduleProps extends MyScheduleGamesProps {
+  team: ResolvedTeam;
   schools: School[];
 }
 
 /** The followed team's day: its host school, its section and its games with their opponents. */
 export function MySchedule({ spot, team, divisionId, teams, schools }: MyScheduleProps) {
   const school = schools.find((s) => s.id === spot.venue.venueSchoolId);
-  const games = spot.venue.games.filter((g) => isSpotGame(spot, g)).sort(byTime);
 
   return (
     <div className="space-y-3">
@@ -192,56 +194,63 @@ export function MySchedule({ spot, team, divisionId, teams, schools }: MySchedul
         <MapsLink school={school} name={spot.venue.venueName} />
       </div>
 
-      {games.length > 0 ? (
-        <ol className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80">
-          {games.map((g, idx) => {
-            const opponent = g.placement
-              ? undefined
-              : resolveSide(spot.venue, g.sideA === spot.entry.seed ? g.sideB : g.sideA, divisionId, teams);
-            const [low, high] = placementRanks(g);
-            return (
-              <li key={`${g.time}-${g.number ?? idx}`} className="flex items-center gap-3 px-3.5 py-2.5">
-                <div className="w-[4.25rem] shrink-0">
-                  <div className="text-sm font-extrabold tabular-nums text-slate-900">
-                    {formatGameTime(g.time)}
-                  </div>
-                  {g.court && <div className="truncate text-[11px] text-slate-500">{g.court}</div>}
-                </div>
-                <div className="min-w-0 flex-1">
-                  {opponent ? (
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="shrink-0 text-xs text-slate-500">contre</span>
-                      <TeamBadge
-                        name={opponent.name}
-                        primaryColor={opponent.team?.primaryColor}
-                        secondaryColor={opponent.team?.secondaryColor}
-                        size="sm"
-                      />
-                      <div className="min-w-0">
-                        <div className="line-clamp-2 text-sm font-bold text-slate-900">{opponent.name}</div>
-                        {opponent.team?.secondaryName && (
-                          <div className="truncate text-[11px] text-slate-500">{opponent.team.secondaryName}</div>
-                        )}
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="text-sm font-bold text-slate-800">{placementLabel(g)}</div>
-                      <div className="text-[11px] text-slate-500">
-                        Si l’équipe termine {ordinal(low)} ou {ordinal(high)} de la section {g.section}
-                      </div>
-                    </>
-                  )}
-                </div>
-                {g.bestOfThree && <BestOfThree />}
-              </li>
-            );
-          })}
-        </ol>
-      ) : (
-        <p className="text-sm text-slate-500">Aucun match de l’équipe dans l’horaire.</p>
-      )}
+      <MyScheduleGames spot={spot} divisionId={divisionId} teams={teams} />
     </div>
+  );
+}
+
+export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProps) {
+  const games = spot.venue.games.filter((g) => isSpotGame(spot, g)).sort(byTime);
+  if (!games.length) {
+    return <p className="text-sm text-slate-500">Aucun match de l’équipe dans l’horaire.</p>;
+  }
+
+  return (
+    <ol className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80">
+      {games.map((g, idx) => {
+        const opponent = g.placement
+          ? undefined
+          : resolveSide(spot.venue, g.sideA === spot.entry.seed ? g.sideB : g.sideA, divisionId, teams);
+        const [low, high] = placementRanks(g);
+        return (
+          <li key={`${g.time}-${g.number ?? idx}`} className="flex items-center gap-3 px-3.5 py-2.5">
+            <div className="w-[4.25rem] shrink-0">
+              <div className="text-sm font-extrabold tabular-nums text-slate-900">
+                {formatGameTime(g.time)}
+              </div>
+              {g.court && <div className="truncate text-[11px] text-slate-500">{g.court}</div>}
+            </div>
+            <div className="min-w-0 flex-1">
+              {opponent ? (
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 text-xs text-slate-500">contre</span>
+                  <TeamBadge
+                    name={opponent.name}
+                    primaryColor={opponent.team?.primaryColor}
+                    secondaryColor={opponent.team?.secondaryColor}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <div className="line-clamp-2 text-sm font-bold text-slate-900">{opponent.name}</div>
+                    {opponent.team?.secondaryName && (
+                      <div className="truncate text-[11px] text-slate-500">{opponent.team.secondaryName}</div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="text-sm font-bold text-slate-800">{placementLabel(g)}</div>
+                  <div className="text-[11px] text-slate-500">
+                    Si l’équipe termine {ordinal(low)} ou {ordinal(high)} de la section {g.section}
+                  </div>
+                </>
+              )}
+            </div>
+            {g.bestOfThree && <BestOfThree />}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
