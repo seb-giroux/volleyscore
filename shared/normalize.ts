@@ -159,18 +159,25 @@ export function matchSchool(rawName: string, schools: School[]): School | undefi
 /** Which name comes first when displaying a team: its team nickname or its school. */
 export type NameOrder = 'team' | 'school';
 
+export function normalizeTeamSuffix(value?: string): string | undefined {
+  return value?.replace(/[()]/g, '').trim() || undefined;
+}
+
 export function resolveTeam(team: Team, school?: School, order: NameOrder = 'team'): ResolvedTeam {
-  const overrideName = team.name?.trim() || undefined;
+  const suffix = normalizeTeamSuffix(team.suffix);
+  const shortName = school?.shortName?.trim() || undefined;
+  const individualName = school && suffix
+    ? `${shortName || school.name} (${suffix})`
+    : team.name?.trim() || undefined;
   const overridePrimaryColor = team.primaryColor?.trim() || undefined;
   const overrideSecondaryColor = team.secondaryColor?.trim() || undefined;
-  const baseName = overrideName || school?.name || team.id;
+  const baseName = individualName || school?.name || team.id;
   const nickname = school?.nickname?.trim() || undefined;
-  const shortName = school?.shortName?.trim() || undefined;
 
   let displayName: string;
   let secondaryName: string | undefined;
-  if (overrideName) {
-    displayName = overrideName;
+  if (individualName) {
+    displayName = individualName;
   } else if (order === 'school') {
     displayName = shortName || baseName;
     secondaryName = nickname || (shortName ? baseName : undefined);
@@ -181,28 +188,43 @@ export function resolveTeam(team: Team, school?: School, order: NameOrder = 'tea
 
   return {
     ...team,
+    suffix,
     name: baseName,
     nickname,
     displayName,
     secondaryName: secondaryName === displayName ? undefined : secondaryName,
     primaryColor: overridePrimaryColor || school?.primaryColor || '#1d4ed8',
     secondaryColor: overrideSecondaryColor || school?.secondaryColor || '#facc15',
-    hasNameOverride: Boolean(overrideName),
     hasColorOverride: Boolean(overridePrimaryColor || overrideSecondaryColor),
-    overrideName,
     overridePrimaryColor,
     overrideSecondaryColor,
   };
 }
 
-export function isSchoolExactName(rawName: string, school: School): boolean {
-  const stripArticle = (s: string) => s.replace(/^(le|la|les)\s+/, '');
-  const target = stripArticle(normalizeKey(rawName));
-  if (!target) return false;
-  const schoolKeys = [school.name, ...school.aliases].map((x) =>
-    stripArticle(normalizeKey(x))
-  );
-  return schoolKeys.includes(target);
+const stripArticle = (s: string) => s.replace(/^(le|la|les)\s+/, '');
+const schoolKey = (name: string) => stripArticle(normalizeKey(name));
+
+/** Match the longest school prefix, but keep the original spelling of the suffix. */
+export function extractTeamSuffix(rawName: string, school: School): string | undefined {
+  const keys = schoolNames(school).map(schoolKey);
+  const words = rawName.trim().split(/\s+/);
+  for (let end = words.length; end > 0; end--) {
+    if (keys.includes(schoolKey(words.slice(0, end).join(' ')))) {
+      return normalizeTeamSuffix(words.slice(end).join(' '));
+    }
+  }
+  return normalizeTeamSuffix(rawName);
+}
+
+/** Keep a standalone or legacy name available for matching the original RSEQ sheets. */
+export function linkTeamToSchool(team: Team, school: School): Team {
+  const { name, ...linked } = team;
+  linked.schoolId = school.id;
+  if (name) {
+    linked.suffix ??= extractTeamSuffix(name, school);
+    if (!linked.aliases.includes(name)) linked.aliases = [...linked.aliases, name];
+  }
+  return linked;
 }
 
 /**
@@ -223,16 +245,17 @@ export function matchTeamInDivision(
   const target = normalizeKey(rawName);
   if (!target) return undefined;
 
-  const stripArticle = (s: string) => s.replace(/^(le|la|les)\s+/, '');
   const targetNoArt = stripArticle(target);
 
   const getTeamCandidates = (t: Team): string[] => {
     const sc = t.schoolId ? schoolMap.get(t.schoolId) : undefined;
     const base: string[] = [...t.aliases];
-    if (t.name) {
+    if (sc && t.suffix) {
+      base.unshift(resolveTeam(t, sc).name);
+    } else if (t.name) {
       base.unshift(t.name);
     } else if (sc) {
-      base.unshift(sc.name, ...sc.aliases);
+      base.unshift(...schoolNames(sc));
     }
     return base;
   };
@@ -252,22 +275,8 @@ export function matchTeamInDivision(
   // 3. School-aware matching (only when one side has no extra suffix, or suffixes match by initials)
   const targetSchool = matchSchool(rawName, schools);
   if (targetSchool) {
-    const extractSuffix = (name: string) => {
-      const nk = stripArticle(normalizeKey(name));
-      const schoolKeys = [targetSchool.name, ...targetSchool.aliases]
-        .map((x) => stripArticle(normalizeKey(x)))
-        .sort((a, b) => b.length - a.length);
-      for (const sk of schoolKeys) {
-        if (nk === sk) return '';
-        if (nk.startsWith(sk + ' ')) {
-          return nk.slice(sk.length).trim();
-        }
-      }
-      return nk;
-    };
-
     const sameSchoolTeams = divTeams.filter((t) => t.schoolId === targetSchool.id);
-    const targetSuffix = extractSuffix(rawName);
+    const targetSuffix = normalizeKey(extractTeamSuffix(rawName, targetSchool) ?? '');
     const targetInitials = targetSuffix
       .split(/\s+/)
       .filter(Boolean)
@@ -276,8 +285,7 @@ export function matchTeamInDivision(
 
     // 3a. Exact suffix or initials match (e.g. "S. de Sherbrooke JC" <-> "S. de Sherbrooke Jean Christophe")
     for (const t of sameSchoolTeams) {
-      const resolvedName = t.name || targetSchool.name;
-      const tSuffix = extractSuffix(resolvedName);
+      const tSuffix = normalizeKey(t.suffix ?? '');
       const tInitials = tSuffix
         .split(/\s+/)
         .filter(Boolean)
@@ -295,10 +303,7 @@ export function matchTeamInDivision(
     // 3b. Only match when there is a single team from this school AND at least one side has no suffix
     // (e.g. "É.S. Tandem" <-> "É.S. Tandem Delphine", or "Le Salésien" <-> "Salésien")
     if (sameSchoolTeams.length === 1) {
-      const existingSuffix = sameSchoolTeams[0].name
-        ? extractSuffix(sameSchoolTeams[0].name)
-        : '';
-      if (!targetSuffix || !existingSuffix) {
+      if (!targetSuffix || !sameSchoolTeams[0].suffix) {
         return sameSchoolTeams[0];
       }
     }

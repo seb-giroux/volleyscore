@@ -24,6 +24,12 @@ const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').to
 const schoolLabel = (s: School) => s.shortName || s.name;
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
+function supplementarySchoolName(team: ResolvedTeam, school?: School) {
+  if (!school || team.suffix) return undefined;
+  const label = schoolLabel(school);
+  return label !== team.displayName ? label : undefined;
+}
+
 interface Entry {
   team: ResolvedTeam;
   division: Division;
@@ -152,10 +158,7 @@ export function TeamChooser({
               key={team.id}
               team={team}
               primary={team.displayName}
-              secondary={[
-                school && schoolLabel(school) !== team.displayName ? schoolLabel(school) : team.secondaryName,
-                division.name,
-              ]
+              secondary={[supplementarySchoolName(team, school) ?? team.secondaryName, division.name]
                 .filter(Boolean)
                 .join(' · ')}
               onSelect={onSelect}
@@ -228,7 +231,7 @@ export function TeamChooser({
               key={team.id}
               team={team}
               primary={team.displayName}
-              secondary={team.secondaryName ?? (school && schoolLabel(school) !== team.displayName ? schoolLabel(school) : undefined)}
+              secondary={team.secondaryName ?? supplementarySchoolName(team, school)}
               onSelect={onSelect}
             />
           );

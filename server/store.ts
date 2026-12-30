@@ -20,7 +20,8 @@ import type {
   TournamentSchedule,
 } from '../shared/types.js';
 import {
-  isSchoolExactName,
+  extractTeamSuffix,
+  linkTeamToSchool,
   matchSchool,
   matchTeamInDivision,
   resolveTeam,
@@ -191,7 +192,7 @@ function inferTournamentNumber(division: Division | undefined, date: string): nu
 /**
  * Brings data/ to the current layout. Idempotent; runs inside `withMutation` so every change it
  * makes is versioned: default config and schools, seasons index (moving the legacy flat files
- * into a first season), missing season files, tournament numbers on older results.
+ * into a first season), missing season files, team suffixes and tournament numbers on older results.
  */
 async function ensureLayout(): Promise<string | undefined> {
   const actions: string[] = [];
@@ -233,6 +234,7 @@ async function ensureLayout(): Promise<string | undefined> {
   }
 
   const index = await readSeasonsIndex();
+  const schools = await getSchools();
   for (const season of index.seasons) {
     // Before one file per tournament, a season kept all its results in tournaments.json
     const legacyTournaments = seasonFile(season.id, 'tournaments');
@@ -248,10 +250,24 @@ async function ensureLayout(): Promise<string | undefined> {
       if (isDirKey(key)) continue;
       if (!(await fileExists(seasonFile(season.id, key)))) await writeSeason(season.id, key, []);
     }
-    const [divisions, tournaments] = await Promise.all([
+    const [divisions, tournaments, teams] = await Promise.all([
       readSeason<Division>(season.id, 'divisions'),
       readSeason<TournamentResult>(season.id, 'tournaments'),
+      readSeason<Team>(season.id, 'teams'),
     ]);
+    let converted = 0;
+    for (const [i, team] of teams.entries()) {
+      if (!team.name || !team.schoolId) continue;
+      const school = schools.find((s) => s.id === team.schoolId);
+      if (!school) continue;
+      teams[i] = linkTeamToSchool(team, school);
+      converted++;
+    }
+    if (converted) {
+      await writeSeason(season.id, 'teams', teams);
+      actions.push(`conversion de ${converted} nom(s) d'équipe en suffixes (${season.name})`);
+    }
+
     let filled = 0;
     for (const t of tournaments) {
       if (t.tournamentNumber == null) {
@@ -467,18 +483,14 @@ function createTeamRecord(
   const cleanName = rawName.trim();
   const school = matchSchool(cleanName, schools);
   if (school) {
-    // Only set a name override if the team name differs from the school's canonical names/aliases
-    const needsNameOverride = !isSchoolExactName(cleanName, school);
-    const team: Team = {
+    const suffix = extractTeamSuffix(cleanName, school);
+    return {
       id: `${divisionId}__${slugify(cleanName)}`,
       divisionId,
       schoolId: school.id,
-      aliases: [],
+      aliases: suffix ? [cleanName] : [],
+      suffix,
     };
-    if (needsNameOverride) {
-      team.name = cleanName;
-    }
-    return team;
   }
 
   // Fallback when no school is matched yet
@@ -504,10 +516,10 @@ function ensureTeamInList(
   const existing = matchTeamInDivision(cleanName, divisionId, teams, schools);
   if (existing) {
     const school = existing.schoolId ? schools.find((s) => s.id === existing.schoolId) : undefined;
-    const effectiveName = resolveTeam(existing, school).name;
+    const isInheritedName = school && !existing.suffix && !extractTeamSuffix(cleanName, school);
     if (
-      effectiveName.toLowerCase() !== cleanName.toLowerCase() &&
-      !(school && isSchoolExactName(cleanName, school) && !existing.name) &&
+      !isInheritedName &&
+      existing.name?.toLowerCase() !== cleanName.toLowerCase() &&
       !existing.aliases.some((a) => a.toLowerCase() === cleanName.toLowerCase())
     ) {
       existing.aliases.push(cleanName);

@@ -56,12 +56,9 @@ export function DashboardView({
   schedules,
   onNavigate,
 }: DashboardViewProps) {
-  const standingRow = standings?.rows.find(
-    (r) =>
-      r.teamId === team.id ||
-      r.teamName.toLowerCase() === team.name.toLowerCase() ||
-      team.aliases.some((a) => a.toLowerCase() === r.teamName.toLowerCase())
-  );
+  const isMyTeam = (id: string | undefined, name: string) =>
+    findTeamByIdOrName(teams, division.id, id, name)?.id === team.id;
+  const standingRow = standings?.rows.find((r) => isMyTeam(r.teamId, r.teamName));
 
   const cutoff = getQualificationCutoff(division.format.regionalFinals);
   const isQualified = standingRow ? standingRow.rank <= cutoff : false;
@@ -83,29 +80,15 @@ export function DashboardView({
   // Find latest tournament where this team played
   const latestTournament = tournaments[0];
   const latestSection = latestTournament?.sections.find((sec) =>
-    sec.teams.some(
-      (t) =>
-        t.teamId === team.id ||
-        t.teamName.toLowerCase() === team.name.toLowerCase() ||
-        team.aliases.some((a) => a.toLowerCase() === t.teamName.toLowerCase())
-    )
+    sec.teams.some((t) => isMyTeam(t.teamId, t.teamName))
   );
-  const latestTeamRow = latestSection?.teams.find(
-    (t) =>
-      t.teamId === team.id ||
-      t.teamName.toLowerCase() === team.name.toLowerCase() ||
-      team.aliases.some((a) => a.toLowerCase() === t.teamName.toLowerCase())
-  );
+  const latestTeamRow = latestSection?.teams.find((t) => isMyTeam(t.teamId, t.teamName));
   const latestMatches =
     latestSection?.matches.filter(
       (m) => m.teamAId === team.id || m.teamBId === team.id || m.teamASlot === latestTeamRow?.slot || m.teamBSlot === latestTeamRow?.slot
     ) ?? [];
   const latestFinal = latestSection?.finals.find(
-    (f) =>
-      f.teamAId === team.id ||
-      f.teamBId === team.id ||
-      f.teamAName.toLowerCase() === team.name.toLowerCase() ||
-      f.teamBName.toLowerCase() === team.name.toLowerCase()
+    (f) => isMyTeam(f.teamAId, f.teamAName) || isMyTeam(f.teamBId, f.teamBName)
   );
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
@@ -114,8 +97,7 @@ export function DashboardView({
     tournamentVenues(latestTournament, schoolMap).find(
       (v) => !latestSection || v.sections.includes(latestSection.sectionName)
     );
-  // The hero card ignores the name order preference: always team name, then school (surnom).
-  const heroName = team.overrideName || team.nickname || team.name;
+  const heroName = team.suffix ? team.displayName : team.nickname || team.name;
   // Names from the PDF, displayed according to the name order preference when the team is known.
   const teamLabel = (id: string | undefined, rawName: string) => {
     const matchTeam = findTeamByIdOrName(teams, division.id, id, rawName);
@@ -187,7 +169,7 @@ export function DashboardView({
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-slate-700">
                   {school?.name ?? 'École non associée'}
-                  {school?.shortName && school.shortName !== heroName && ` (${school.shortName})`}
+                  {!team.suffix && school?.shortName && school.shortName !== heroName && ` (${school.shortName})`}
                 </p>
               </div>
             </div>
@@ -352,12 +334,8 @@ export function DashboardView({
                       <div className="flex items-center justify-between text-xs font-bold text-amber-900">
                         <span>{latestFinal.label}</span>
                         <span>
-                          {(latestFinal.winnerSide === 'A' &&
-                            (latestFinal.teamAId === team.id ||
-                              latestFinal.teamAName.toLowerCase() === team.name.toLowerCase())) ||
-                          (latestFinal.winnerSide === 'B' &&
-                            (latestFinal.teamBId === team.id ||
-                              latestFinal.teamBName.toLowerCase() === team.name.toLowerCase()))
+                          {(latestFinal.winnerSide === 'A' && isMyTeam(latestFinal.teamAId, latestFinal.teamAName)) ||
+                          (latestFinal.winnerSide === 'B' && isMyTeam(latestFinal.teamBId, latestFinal.teamBName))
                             ? 'Victoire'
                             : 'Défaite'}
                         </span>

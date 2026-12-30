@@ -5,7 +5,7 @@ import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import multer from 'multer';
 import type { ParsedPdfPayload, School, Team } from '../shared/types.js';
-import { slugify } from '../shared/normalize.js';
+import { linkTeamToSchool, normalizeTeamSuffix, resolveTeam, slugify } from '../shared/normalize.js';
 import { DataFileError } from './fsStore.js';
 import {
   createCheckpoint,
@@ -312,7 +312,7 @@ app.post('/api/admin/teams', requireAdmin, async (req, res) => {
   try {
     const body = req.body as Partial<Team>;
     const schoolId = body.schoolId?.trim() || undefined;
-    const overrideName = body.name?.trim() || undefined;
+    const name = body.name?.trim() || undefined;
     const overridePrimary = body.primaryColor?.trim() || undefined;
     const overrideSecondary = body.secondaryColor?.trim() || undefined;
 
@@ -320,7 +320,13 @@ app.post('/api/admin/teams', requireAdmin, async (req, res) => {
       res.status(400).json({ error: "La catégorie de l'équipe est requise." });
       return;
     }
-    if (!schoolId && !overrideName) {
+    if (body.suffix != null && typeof body.suffix !== 'string') {
+      throw new UserError("Le suffixe de l'équipe doit être du texte.");
+    }
+    if (!schoolId && body.suffix?.trim()) {
+      throw new UserError("Associez une école à l'équipe pour utiliser un suffixe.");
+    }
+    if (!schoolId && !name) {
       res.status(400).json({
         error: "Veuillez associer une école ou fournir un nom d'équipe.",
       });
@@ -334,22 +340,26 @@ app.post('/api/admin/teams', requireAdmin, async (req, res) => {
       async () => {
         const [schools, teams] = await Promise.all([getSchools(), getTeams()]);
         const school = schoolId ? schools.find((s) => s.id === schoolId) : undefined;
-        const id =
-          body.id?.trim() || `${divisionId}__${slugify(overrideName || school?.name || 'equipe')}`;
+        if (schoolId && !school) throw new UserError('École introuvable.');
+        const suffix = normalizeTeamSuffix(body.suffix);
+        const idName = name || [school?.name, suffix].filter(Boolean).join(' ');
+        const id = body.id?.trim() || `${divisionId}__${slugify(idName)}`;
+        const idx = teams.findIndex((t) => t.id === id);
+        if (idx >= 0 && !body.id?.trim()) throw new UserError('Cette équipe existe déjà.');
 
-        const team: Team = {
+        const input: Team = {
           id,
           divisionId,
           schoolId,
+          name,
           aliases: Array.isArray(body.aliases)
             ? body.aliases.map((a) => String(a).trim()).filter(Boolean)
-            : [],
+            : teams[idx]?.aliases ?? [],
+          suffix,
+          primaryColor: overridePrimary,
+          secondaryColor: overrideSecondary,
         };
-        if (overrideName) team.name = overrideName;
-        if (overridePrimary) team.primaryColor = overridePrimary;
-        if (overrideSecondary) team.secondaryColor = overrideSecondary;
-
-        const idx = teams.findIndex((t) => t.id === id);
+        const team = school ? linkTeamToSchool(input, school) : input;
         if (idx >= 0) teams[idx] = team;
         else teams.push(team);
         await saveTeams(teams);
@@ -357,7 +367,7 @@ app.post('/api/admin/teams', requireAdmin, async (req, res) => {
           team,
           teams,
           created: idx < 0,
-          displayName: overrideName || school?.nickname || school?.name || id,
+          displayName: resolveTeam(team, school).displayName,
         };
       }
     );

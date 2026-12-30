@@ -23,6 +23,7 @@ import {
   formatSchoolAddress,
   formatSectionList,
   hexToRgba,
+  teamSheetLabel,
   textColorOn,
   tournamentVenues,
   venueLabels,
@@ -542,7 +543,7 @@ export function ResultsView({
                       <tr key={rowTeam.slot}>
                         <td className="border border-slate-200 px-3 py-2.5 text-left font-bold text-slate-900">
                           <span className="mr-2 text-slate-400">{rowTeam.slot}.</span>
-                          {rowTeam.teamName}
+                          {teamSheetLabel(teams, division.id, rowTeam.teamName, rowTeam.teamId)}
                         </td>
                         {section.teams.map((colTeam) => {
                           if (rowTeam.slot === colTeam.slot) {

@@ -138,6 +138,17 @@ export function findTeamByIdOrName(
   return undefined;
 }
 
+/** RSEQ grids keep the original labels except for teams distinguished by a suffix. */
+export function teamSheetLabel(
+  teams: ResolvedTeam[],
+  divisionId: string,
+  rawName: string,
+  teamId?: string
+): string {
+  const team = findTeamByIdOrName(teams, divisionId, teamId, rawName);
+  return team?.suffix ? team.displayName : rawName;
+}
+
 /** In compact match labels, only repeat the school when a nickname is ambiguous. */
 export function schoolForSharedNickname(team: ResolvedTeam, teams: ResolvedTeam[]): string | undefined {
   if (team.displayName !== team.nickname || !team.secondaryName) return undefined;

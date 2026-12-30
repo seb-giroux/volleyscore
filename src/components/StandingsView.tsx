@@ -374,7 +374,7 @@ export function StandingsView({
                             <span className="font-bold text-slate-900 sm:truncate">
                               {teamObj?.displayName || row.teamName}
                             </span>
-                            {teamObj?.hasNameOverride &&
+                            {teamObj?.suffix &&
                               teamObj.nickname &&
                               !teamObj.displayName
                                 .toLowerCase()

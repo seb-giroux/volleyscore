@@ -24,7 +24,7 @@ import type {
   School,
   Team,
 } from '../../shared/types.js';
-import { resolveTeam } from '../../shared/normalize.js';
+import { linkTeamToSchool, normalizeTeamSuffix, resolveTeam } from '../../shared/normalize.js';
 import {
   adminLogin,
   adminLogout,
@@ -163,15 +163,16 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
         id: editingTeam.id,
         divisionId: editingTeam.divisionId,
         schoolId: editingTeam.schoolId || undefined,
-        name: editingTeam.name?.trim() || undefined,
+        name: editingTeam.schoolId ? undefined : editingTeam.name?.trim(),
+        suffix: editingTeam.schoolId ? normalizeTeamSuffix(editingTeam.suffix) : undefined,
         primaryColor: editingTeam.primaryColor?.trim() || undefined,
         secondaryColor: editingTeam.secondaryColor?.trim() || undefined,
         aliases: editingTeam.aliases,
       };
-      await saveTeamApi(payload);
+      const { team } = await saveTeamApi(payload);
       await onRefresh();
-      const sc = data.schools.find((s) => s.id === payload.schoolId);
-      const displayName = payload.name || sc?.nickname || sc?.name || editingTeam.id;
+      const sc = data.schools.find((s) => s.id === team.schoolId);
+      const { displayName } = resolveTeam(team, sc);
       setEditingTeam(null);
       notify('success', `Équipe « ${displayName} » enregistrée.`);
     } catch (err) {
@@ -846,8 +847,8 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             <div>
               <h3 className="font-extrabold text-slate-900">Équipes par catégorie</h3>
               <p className="text-xs text-slate-500">
-                Par défaut, chaque équipe hérite du nom et des couleurs de son école. Surchargez-les
-                uniquement pour les cas d'exception (ex. deux équipes d'une même école).
+                Chaque équipe hérite du nom et des couleurs de son école. Ajoutez un suffixe pour
+                distinguer plusieurs équipes d'une même école.
               </p>
             </div>
             <select
@@ -927,12 +928,12 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="truncate font-bold text-slate-900">{t.displayName}</span>
-                        {t.hasNameOverride || t.hasColorOverride ? (
+                        {t.suffix || t.hasColorOverride ? (
                           <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 border border-sky-200">
-                            {t.hasNameOverride && t.hasColorOverride
-                              ? 'Nom & couleurs surchargés'
-                              : t.hasNameOverride
-                                ? 'Nom personnalisé'
+                            {t.suffix && t.hasColorOverride
+                              ? 'Suffixe et couleurs personnalisées'
+                              : t.suffix
+                                ? 'Suffixe'
                                 : 'Couleurs personnalisées'}
                           </span>
                         ) : (
@@ -970,18 +971,13 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               const linkedSchool = editingTeam.schoolId
                 ? schoolMap.get(editingTeam.schoolId)
                 : undefined;
-              const hasCustomColors = Boolean(
-                editingTeam.primaryColor || editingTeam.secondaryColor
-              );
-              const previewPrimary =
-                editingTeam.primaryColor || linkedSchool?.primaryColor || '#1d4ed8';
-              const previewSecondary =
-                editingTeam.secondaryColor || linkedSchool?.secondaryColor || '#facc15';
-              const previewName =
-                editingTeam.name?.trim() ||
-                linkedSchool?.nickname ||
-                linkedSchool?.name ||
-                'Équipe';
+              const {
+                displayName,
+                primaryColor: previewPrimary,
+                secondaryColor: previewSecondary,
+                hasColorOverride: hasCustomColors,
+              } = resolveTeam(editingTeam, linkedSchool);
+              const previewName = linkedSchool || editingTeam.name?.trim() ? displayName : 'Équipe';
 
               return (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -1001,7 +997,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                           <h4 className="text-lg font-extrabold text-slate-900">
                             Modifier l'équipe
                           </h4>
-                          <p className="text-xs text-slate-500">{previewName}</p>
+                          <p className="break-words text-xs text-slate-500" aria-live="polite">
+                            Aperçu : {previewName}
+                          </p>
                         </div>
                       </div>
                       <button type="button" onClick={() => setEditingTeam(null)}>
@@ -1010,12 +1008,20 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-slate-600">École associée</label>
+                      <label htmlFor="team-school" className="text-xs font-bold text-slate-600">
+                        École associée
+                      </label>
                       <select
+                        id="team-school"
                         value={editingTeam.schoolId || ''}
-                        onChange={(e) =>
-                          setEditingTeam({ ...editingTeam, schoolId: e.target.value || undefined })
-                        }
+                        onChange={(e) => {
+                          const school = schoolMap.get(e.target.value);
+                          setEditingTeam(
+                            school
+                              ? linkTeamToSchool(editingTeam, school)
+                              : { ...editingTeam, schoolId: undefined, suffix: undefined }
+                          );
+                        }}
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                       >
                         <option value="">Aucune école</option>
@@ -1028,42 +1034,37 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     </div>
 
                     <div>
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-slate-600">
-                          Nom personnalisé (override)
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <label htmlFor="team-name" className="text-xs font-bold text-slate-600">
+                          {linkedSchool ? "Suffixe de l'équipe (optionnel)" : "Nom de l'équipe"}
                         </label>
-                        {editingTeam.name && linkedSchool && (
+                        {linkedSchool && editingTeam.suffix && (
                           <button
                             type="button"
-                            onClick={() => setEditingTeam({ ...editingTeam, name: undefined })}
+                            onClick={() => setEditingTeam({ ...editingTeam, suffix: undefined })}
                             className="text-[11px] font-bold text-sky-700 hover:underline"
                           >
-                            Hériter de l'école ({linkedSchool.nickname || linkedSchool.name})
+                            Retirer le suffixe
                           </button>
                         )}
                       </div>
                       <input
-                        value={editingTeam.name || ''}
+                        id="team-name"
+                        value={(linkedSchool ? editingTeam.suffix : editingTeam.name) ?? ''}
                         onChange={(e) =>
                           setEditingTeam({
                             ...editingTeam,
-                            name: e.target.value || undefined,
+                            [linkedSchool ? 'suffix' : 'name']: e.target.value || undefined,
                           })
                         }
-                        placeholder={
-                          linkedSchool
-                            ? `Hérité de l'école : ${linkedSchool.nickname || linkedSchool.name}`
-                            : "Nom de l'équipe"
-                        }
+                        placeholder={linkedSchool ? 'Ex. : 1, 3A, Maely' : "Nom de l'équipe"}
                         required={!linkedSchool}
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400"
                       />
                       <p className="mt-1 text-[11px] text-slate-500">
-                        {editingTeam.name
-                          ? "Surcharge active : ce nom remplace celui de l'école pour cette équipe."
-                          : linkedSchool
-                            ? `Vide = hérite automatiquement de « ${linkedSchool.nickname || linkedSchool.name} ».`
-                            : "Associez une école ou saisissez un nom d'équipe."}
+                        {linkedSchool
+                          ? "Les parenthèses sont ajoutées automatiquement. Laissez ce champ vide pour utiliser le nom par défaut."
+                          : "Associez une école ou saisissez un nom d'équipe."}
                       </p>
                     </div>
 
@@ -1420,8 +1421,8 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 </div>
 
                 <p className="rounded-xl bg-sky-50 px-3 py-2 text-[11px] text-sky-900">
-                  Le nom d'équipe par défaut et les couleurs de l'école s'appliquent automatiquement
-                  à toutes ses équipes (sauf celles avec un override personnalisé). Utilisez les{' '}
+                  Les équipes avec un suffixe utilisent le surnom de l'école ou, à défaut, son nom complet.
+                  Les couleurs sont héritées sauf si elles sont personnalisées. Utilisez les{' '}
                   <strong>Alias PDF</strong> ci-dessous pour les abréviations RSEQ.
                 </p>
 

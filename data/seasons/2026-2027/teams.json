@@ -27,15 +27,19 @@
     "id": "atome-feminin-d3__e-s-du-triolet-1",
     "divisionId": "atome-feminin-d3",
     "schoolId": "es-du-triolet",
-    "aliases": [],
-    "name": "É.S. du Triolet 1"
+    "aliases": [
+      "É.S. du Triolet 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "atome-feminin-d3__e-s-du-triolet-2",
     "divisionId": "atome-feminin-d3",
     "schoolId": "es-du-triolet",
-    "aliases": [],
-    "name": "É.S. du Triolet 2"
+    "aliases": [
+      "É.S. du Triolet 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "atome-feminin-d3__e-s-la-ruche",
@@ -73,15 +77,19 @@
     "id": "atome-feminin-d4__e-s-la-frontaliere-1",
     "divisionId": "atome-feminin-d4",
     "schoolId": "es-la-frontaliere",
-    "aliases": [],
-    "name": "É.S. La Frontalière 1"
+    "aliases": [
+      "É.S. La Frontalière 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "atome-feminin-d4__e-s-la-frontaliere-2",
     "divisionId": "atome-feminin-d4",
     "schoolId": "es-la-frontaliere",
-    "aliases": [],
-    "name": "É.S. La Frontalière 2"
+    "aliases": [
+      "É.S. La Frontalière 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "atome-feminin-d4__e-s-la-ruche",
@@ -107,15 +115,19 @@
     "id": "atome-feminin-d4__st-francois-thierno",
     "divisionId": "atome-feminin-d4",
     "schoolId": "es-de-la-montee-st-francois",
-    "aliases": [],
-    "name": "St-François Thierno"
+    "aliases": [
+      "St-François Thierno"
+    ],
+    "suffix": "Thierno"
   },
   {
     "id": "atome-feminin-d4__st-francois-maelie",
     "divisionId": "atome-feminin-d4",
     "schoolId": "es-de-la-montee-st-francois",
-    "aliases": [],
-    "name": "St-François Maélie"
+    "aliases": [
+      "St-François Maélie"
+    ],
+    "suffix": "Maélie"
   },
   {
     "id": "benjamin-feminin-d3__c-mont-notre-dame",
@@ -147,9 +159,10 @@
     "schoolId": "es-tandem",
     "aliases": [
       "É.S. Tandem",
-      "É.S. Tandem Delphine"
+      "É.S. Tandem Delphine",
+      "Tandem (Delphine)"
     ],
-    "name": "Tandem (Delphine)"
+    "suffix": "Delphine"
   },
   {
     "id": "benjamin-feminin-d3__p-louis-saint-laurent",
@@ -162,18 +175,20 @@
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "p-montignac",
     "aliases": [
-      "P. Montignac Guillaume"
+      "P. Montignac Guillaume",
+      "Montignac (Guillaume)"
     ],
-    "name": "Montignac (Guillaume)"
+    "suffix": "Guillaume"
   },
   {
     "id": "benjamin-feminin-d3__p-montignac-aurele",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "p-montignac",
     "aliases": [
-      "P. Montignac Aurèle"
+      "P. Montignac Aurèle",
+      "Montignac (Aurèle)"
     ],
-    "name": "Montignac (Aurèle)"
+    "suffix": "Aurèle"
   },
   {
     "id": "benjamin-feminin-d3__poly-la-samare",
@@ -189,18 +204,20 @@
     "schoolId": "s-de-sherbrooke",
     "aliases": [
       "S. de Sherbrooke JC",
-      "S. de Sherbrooke Jean Christophe"
+      "S. de Sherbrooke Jean Christophe",
+      "Le Séminaire (J-C)"
     ],
-    "name": "Le Séminaire (J-C)"
+    "suffix": "J-C"
   },
   {
     "id": "benjamin-feminin-d3__s-de-sherbrooke-maely",
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "s-de-sherbrooke",
     "aliases": [
-      "S. de Sherbrooke Maely"
+      "S. de Sherbrooke Maely",
+      "Le Séminaire (Maely)"
     ],
-    "name": "Le Séminaire (Maely)"
+    "suffix": "Maely"
   },
   {
     "id": "benjamin-feminin-d3__salesien",
@@ -232,29 +249,37 @@
     "id": "benjamin-feminin-d4__e-sec-du-bosquet-marilou",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-du-bosquet",
-    "aliases": [],
-    "name": "É. sec. du Bosquet Marilou"
+    "aliases": [
+      "É. sec. du Bosquet Marilou"
+    ],
+    "suffix": "Marilou"
   },
   {
     "id": "benjamin-feminin-d4__e-sec-du-bosquet-rosalie",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-du-bosquet",
-    "aliases": [],
-    "name": "É. sec. du Bosquet Rosalie"
+    "aliases": [
+      "É. sec. du Bosquet Rosalie"
+    ],
+    "suffix": "Rosalie"
   },
   {
     "id": "benjamin-feminin-d4__e-sec-la-poudriere-1",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-la-poudriere",
-    "aliases": [],
-    "name": "É. sec. La Poudrière 1"
+    "aliases": [
+      "É. sec. La Poudrière 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "benjamin-feminin-d4__e-sec-la-poudriere-2",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-la-poudriere",
-    "aliases": [],
-    "name": "É. sec. La Poudrière 2"
+    "aliases": [
+      "É. sec. La Poudrière 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "benjamin-feminin-d4__e-i-du-phare",
@@ -286,15 +311,19 @@
     "id": "benjamin-feminin-d4__e-s-la-frontaliere-kyla",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-la-frontaliere",
-    "aliases": [],
-    "name": "É.S. La Frontalière Kyla"
+    "aliases": [
+      "É.S. La Frontalière Kyla"
+    ],
+    "suffix": "Kyla"
   },
   {
     "id": "benjamin-feminin-d4__e-s-la-frontaliere-noemie",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-la-frontaliere",
-    "aliases": [],
-    "name": "É.S. La Frontalière Noémie"
+    "aliases": [
+      "É.S. La Frontalière Noémie"
+    ],
+    "suffix": "Noémie"
   },
   {
     "id": "benjamin-feminin-d4__e-s-la-ruche",
@@ -306,29 +335,37 @@
     "id": "benjamin-feminin-d4__e-s-marie-rivier-1",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-marie-rivier",
-    "aliases": [],
-    "name": "É.S. Marie-Rivier 1"
+    "aliases": [
+      "É.S. Marie-Rivier 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "benjamin-feminin-d4__e-s-marie-rivier-2",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-marie-rivier",
-    "aliases": [],
-    "name": "É.S. Marie-Rivier 2"
+    "aliases": [
+      "É.S. Marie-Rivier 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "benjamin-feminin-d4__e-s-mitchell-john",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-mitchell",
-    "aliases": [],
-    "name": "É.S. Mitchell John"
+    "aliases": [
+      "É.S. Mitchell John"
+    ],
+    "suffix": "John"
   },
   {
     "id": "benjamin-feminin-d4__e-s-mitchell-laurie",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "es-mitchell",
-    "aliases": [],
-    "name": "É.S. Mitchell Laurie"
+    "aliases": [
+      "É.S. Mitchell Laurie"
+    ],
+    "suffix": "Laurie"
   },
   {
     "id": "benjamin-feminin-d4__e-s-monique-proulx",
@@ -384,15 +421,19 @@
     "id": "benjamin-feminin-d4__salesien-alice",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "le-salesien",
-    "aliases": [],
-    "name": "Salésien Alice"
+    "aliases": [
+      "Salésien Alice"
+    ],
+    "suffix": "Alice"
   },
   {
     "id": "benjamin-feminin-d4__salesien-laurianne",
     "divisionId": "benjamin-feminin-d4",
     "schoolId": "le-salesien",
-    "aliases": [],
-    "name": "Salésien Laurianne"
+    "aliases": [
+      "Salésien Laurianne"
+    ],
+    "suffix": "Laurianne"
   },
   {
     "id": "benjamin-feminin-d4__st-francois",
@@ -406,17 +447,20 @@
     "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-1",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 1"
+    "aliases": [
+      "C. St-Bernard 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-2",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "c-st-bernard",
     "aliases": [
-      "Collège St-Bernard 2"
+      "Collège St-Bernard 2",
+      "C. St-Bernard 2"
     ],
-    "name": "C. St-Bernard 2"
+    "suffix": "2"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet",
@@ -450,22 +494,28 @@
     "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-1",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-jeanne-mance",
-    "aliases": [],
-    "name": "É.S. Jeanne-Mance 1"
+    "aliases": [
+      "É.S. Jeanne-Mance 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-2",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-jeanne-mance",
-    "aliases": [],
-    "name": "É.S. Jeanne-Mance 2"
+    "aliases": [
+      "É.S. Jeanne-Mance 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-jean-raimbault",
-    "aliases": [],
-    "name": "É.S. Jean-Raimbault Livia"
+    "aliases": [
+      "É.S. Jean-Raimbault Livia"
+    ],
+    "suffix": "Livia"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere",
@@ -477,22 +527,28 @@
     "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-mitchell",
-    "aliases": [],
-    "name": "É.S. Mitchell Josiane"
+    "aliases": [
+      "É.S. Mitchell Josiane"
+    ],
+    "suffix": "Josiane"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-mitchell",
-    "aliases": [],
-    "name": "É.S. Mitchell Jeanne"
+    "aliases": [
+      "É.S. Mitchell Jeanne"
+    ],
+    "suffix": "Jeanne"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-mitchell",
-    "aliases": [],
-    "name": "É.S. Mitchell Liliane"
+    "aliases": [
+      "É.S. Mitchell Liliane"
+    ],
+    "suffix": "Liliane"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-st-marie",
@@ -510,36 +566,46 @@
     "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Marie-Pierre"
+    "aliases": [
+      "É.S. Tournesol Marie-Pierre"
+    ],
+    "suffix": "Marie-Pierre"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Emma"
+    "aliases": [
+      "É.S. Tournesol Emma"
+    ],
+    "suffix": "Emma"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-jonathan",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Jonathan"
+    "aliases": [
+      "É.S. Tournesol Jonathan"
+    ],
+    "suffix": "Jonathan"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-wilfrid-leger",
-    "aliases": [],
-    "name": "É.S. Wilfrid-Léger 1"
+    "aliases": [
+      "É.S. Wilfrid-Léger 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-wilfrid-leger",
-    "aliases": [],
-    "name": "É.S. Wilfrid-Léger 2"
+    "aliases": [
+      "É.S. Wilfrid-Léger 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent",
@@ -633,22 +699,28 @@
     "id": "cadet-feminin-d3__c-st-bernard-4",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 4"
+    "aliases": [
+      "C. St-Bernard 4"
+    ],
+    "suffix": "4"
   },
   {
     "id": "cadet-feminin-d3__c-st-bernard-3a",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 3A"
+    "aliases": [
+      "C. St-Bernard 3A"
+    ],
+    "suffix": "3A"
   },
   {
     "id": "cadet-feminin-d3__c-st-bernard-3b",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 3B"
+    "aliases": [
+      "C. St-Bernard 3B"
+    ],
+    "suffix": "3B"
   },
   {
     "id": "cadet-feminin-d3__e-s-la-poudriere",
@@ -692,15 +764,19 @@
     "id": "cadet-feminin-d3__e-s-tandem-sonia",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Sonia"
+    "aliases": [
+      "É.S. Tandem Sonia"
+    ],
+    "suffix": "Sonia"
   },
   {
     "id": "cadet-feminin-d3__e-s-tandem-antoine",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Antoine"
+    "aliases": [
+      "É.S. Tandem Antoine"
+    ],
+    "suffix": "Antoine"
   },
   {
     "id": "cadet-feminin-d3__p-louis-st-laurent",
@@ -714,33 +790,39 @@
     "id": "cadet-feminin-d3__p-montignac-pascal",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "p-montignac",
-    "aliases": [],
-    "name": "P. Montignac Pascal"
+    "aliases": [
+      "P. Montignac Pascal"
+    ],
+    "suffix": "Pascal"
   },
   {
     "id": "cadet-feminin-d3__p-montignac-mike",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "p-montignac",
-    "aliases": [],
-    "name": "P. Montignac Mike"
+    "aliases": [
+      "P. Montignac Mike"
+    ],
+    "suffix": "Mike"
   },
   {
     "id": "cadet-feminin-d3__poly-la-samare-audrey",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "poly-la-samare",
     "aliases": [
-      "P. La Samare Audrey"
+      "P. La Samare Audrey",
+      "Poly La Samare Audrey"
     ],
-    "name": "Poly La Samare Audrey"
+    "suffix": "Audrey"
   },
   {
     "id": "cadet-feminin-d3__poly-la-samare-martin",
     "divisionId": "cadet-feminin-d3",
     "schoolId": "poly-la-samare",
     "aliases": [
-      "P. La Samare Martin"
+      "P. La Samare Martin",
+      "Poly La Samare Martin"
     ],
-    "name": "Poly La Samare Martin"
+    "suffix": "Martin"
   },
   {
     "id": "cadet-feminin-d3__s-de-sherbrooke",
@@ -772,29 +854,37 @@
     "id": "cadet-feminin-d4__c-st-bernard-3",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 3"
+    "aliases": [
+      "C. St-Bernard 3"
+    ],
+    "suffix": "3"
   },
   {
     "id": "cadet-feminin-d4__c-st-bernard-4",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard 4"
+    "aliases": [
+      "C. St-Bernard 4"
+    ],
+    "suffix": "4"
   },
   {
     "id": "cadet-feminin-d4__e-sec-du-bosquet-olivia",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-du-bosquet",
-    "aliases": [],
-    "name": "É. sec. du Bosquet Olivia"
+    "aliases": [
+      "É. sec. du Bosquet Olivia"
+    ],
+    "suffix": "Olivia"
   },
   {
     "id": "cadet-feminin-d4__e-sec-du-bosquet-anne-sophie",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-du-bosquet",
-    "aliases": [],
-    "name": "É. sec. du Bosquet Anne-Sophie"
+    "aliases": [
+      "É. sec. du Bosquet Anne-Sophie"
+    ],
+    "suffix": "Anne-Sophie"
   },
   {
     "id": "cadet-feminin-d4__e-sec-la-poudriere",
@@ -860,47 +950,57 @@
     "id": "cadet-feminin-d4__e-s-tandem-maude",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Maude"
+    "aliases": [
+      "É.S. Tandem Maude"
+    ],
+    "suffix": "Maude"
   },
   {
     "id": "cadet-feminin-d4__e-s-tandem-valeria",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Valeria"
+    "aliases": [
+      "É.S. Tandem Valeria"
+    ],
+    "suffix": "Valeria"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-1",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol 1"
+    "aliases": [
+      "É.S. Tournesol 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-2",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol 2"
+    "aliases": [
+      "É.S. Tournesol 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "cadet-feminin-d4__e-s-wilfrid-leger-1",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-wilfrid-leger",
     "aliases": [
-      "É.S. Wilfrid Léger 1"
+      "É.S. Wilfrid Léger 1",
+      "É.S. Wilfrid-Léger 1"
     ],
-    "name": "É.S. Wilfrid-Léger 1"
+    "suffix": "1"
   },
   {
     "id": "cadet-feminin-d4__e-s-wilfrid-leger-2",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-wilfrid-leger",
     "aliases": [
-      "É.S. Wilfrid Léger 2"
+      "É.S. Wilfrid Léger 2",
+      "É.S. Wilfrid-Léger 2"
     ],
-    "name": "É.S. Wilfrid-Léger 2"
+    "suffix": "2"
   },
   {
     "id": "cadet-feminin-d4__le-ber",
@@ -958,15 +1058,19 @@
     "id": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "ei-du-phare",
-    "aliases": [],
-    "name": "É.I. Du Phare Maika"
+    "aliases": [
+      "É.I. Du Phare Maika"
+    ],
+    "suffix": "Maika"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "ei-du-phare",
-    "aliases": [],
-    "name": "É.I. Du Phare Anais"
+    "aliases": [
+      "É.I. Du Phare Anais"
+    ],
+    "suffix": "Anais"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-alexander-galt",
@@ -998,15 +1102,19 @@
     "id": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-jean-raimbault",
-    "aliases": [],
-    "name": "É.S. Jean-Raimbault Léa-Maude"
+    "aliases": [
+      "É.S. Jean-Raimbault Léa-Maude"
+    ],
+    "suffix": "Léa-Maude"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-jean-raimbault",
-    "aliases": [],
-    "name": "É.S. Jean-Raimbault Daven"
+    "aliases": [
+      "É.S. Jean-Raimbault Daven"
+    ],
+    "suffix": "Daven"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-la-ruche",
@@ -1018,15 +1126,19 @@
     "id": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-montcalm",
-    "aliases": [],
-    "name": "É.S. Montcalm Stella"
+    "aliases": [
+      "É.S. Montcalm Stella"
+    ],
+    "suffix": "Stella"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-montcalm",
-    "aliases": [],
-    "name": "É.S. Montcalm Rémy"
+    "aliases": [
+      "É.S. Montcalm Rémy"
+    ],
+    "suffix": "Rémy"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-odyssee",
@@ -1050,36 +1162,46 @@
     "id": "cadet-feminin-d4-niveau-1__e-s-tandem-marco",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Marco"
+    "aliases": [
+      "É.S. Tandem Marco"
+    ],
+    "suffix": "Marco"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__e-s-tandem-elody",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-tandem",
-    "aliases": [],
-    "name": "É.S. Tandem Élody"
+    "aliases": [
+      "É.S. Tandem Élody"
+    ],
+    "suffix": "Élody"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__le-ber-lili",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-de-la-montee-le-ber",
-    "aliases": [],
-    "name": "Le Ber Lili"
+    "aliases": [
+      "Le Ber Lili"
+    ],
+    "suffix": "Lili"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__le-ber-lau-ro",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-de-la-montee-le-ber",
-    "aliases": [],
-    "name": "Le Ber Lau-Ro"
+    "aliases": [
+      "Le Ber Lau-Ro"
+    ],
+    "suffix": "Lau-Ro"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__le-ber-alex-al",
     "divisionId": "cadet-feminin-d4-niveau-1",
     "schoolId": "es-de-la-montee-le-ber",
-    "aliases": [],
-    "name": "Le Ber Alex-AL"
+    "aliases": [
+      "Le Ber Alex-AL"
+    ],
+    "suffix": "Alex-AL"
   },
   {
     "id": "cadet-feminin-d4-niveau-1__le-boise",
@@ -1241,15 +1363,19 @@
     "id": "juvenile-feminin-d4__e-sec-la-poudriere-1",
     "divisionId": "juvenile-feminin-d4",
     "schoolId": "es-la-poudriere",
-    "aliases": [],
-    "name": "É. sec. La Poudrière 1"
+    "aliases": [
+      "É. sec. La Poudrière 1"
+    ],
+    "suffix": "1"
   },
   {
     "id": "juvenile-feminin-d4__e-sec-la-poudriere-2",
     "divisionId": "juvenile-feminin-d4",
     "schoolId": "es-la-poudriere",
-    "aliases": [],
-    "name": "É. sec. La Poudrière 2"
+    "aliases": [
+      "É. sec. La Poudrière 2"
+    ],
+    "suffix": "2"
   },
   {
     "id": "juvenile-feminin-d4__e-s-alexander-galt",
@@ -1319,15 +1445,19 @@
     "id": "juvenile-feminin-d4__e-s-montcalm-john",
     "divisionId": "juvenile-feminin-d4",
     "schoolId": "es-montcalm",
-    "aliases": [],
-    "name": "É.S. Montcalm John"
+    "aliases": [
+      "É.S. Montcalm John"
+    ],
+    "suffix": "John"
   },
   {
     "id": "juvenile-feminin-d4__e-s-montcalm-arianne",
     "divisionId": "juvenile-feminin-d4",
     "schoolId": "es-montcalm",
-    "aliases": [],
-    "name": "É.S. Montcalm Arianne"
+    "aliases": [
+      "É.S. Montcalm Arianne"
+    ],
+    "suffix": "Arianne"
   },
   {
     "id": "juvenile-feminin-d4__e-s-odyssee",
@@ -1576,64 +1706,81 @@
     "divisionId": "benjamin-feminin-d3",
     "schoolId": "s-de-sherbrooke",
     "aliases": [
-      "S. de Sherbrooke Mélodie"
+      "S. de Sherbrooke Mélodie",
+      "Le Séminaire (Mélodie)"
     ],
-    "name": "Le Séminaire (Mélodie)"
+    "suffix": "Mélodie"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-megane",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Mégane"
+    "aliases": [
+      "É.S. Tournesol Mégane"
+    ],
+    "suffix": "Mégane"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-carl",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Carl"
+    "aliases": [
+      "É.S. Tournesol Carl"
+    ],
+    "suffix": "Carl"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Marley"
+    "aliases": [
+      "É.S. Tournesol Marley"
+    ],
+    "suffix": "Marley"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-jeanne-mance",
-    "aliases": [],
-    "name": "É.S. Jeanne-Mance Mégane"
+    "aliases": [
+      "É.S. Jeanne-Mance Mégane"
+    ],
+    "suffix": "Mégane"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "es-jeanne-mance",
-    "aliases": [],
-    "name": "É.S. Jeanne-Mance Carl"
+    "aliases": [
+      "É.S. Jeanne-Mance Carl"
+    ],
+    "suffix": "Carl"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-m",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard M"
+    "aliases": [
+      "C. St-Bernard M"
+    ],
+    "suffix": "M"
   },
   {
     "id": "cadet-feminin-d4__e-s-tournesol-jonathan",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-tournesol",
-    "aliases": [],
-    "name": "É.S. Tournesol Jonathan"
+    "aliases": [
+      "É.S. Tournesol Jonathan"
+    ],
+    "suffix": "Jonathan"
   },
   {
     "id": "benjamin-feminin-d4-niveau-1__c-st-bernard-j",
     "divisionId": "benjamin-feminin-d4-niveau-1",
     "schoolId": "c-st-bernard",
-    "aliases": [],
-    "name": "C. St-Bernard J"
+    "aliases": [
+      "C. St-Bernard J"
+    ],
+    "suffix": "J"
   }
 ]

@@ -59,8 +59,10 @@ export interface Team {
   id: string;
   divisionId: string;
   schoolId?: string;
-  /** Optional override: when omitted, inherits `nickname` (or `name`) from the linked School. */
+  /** Standalone name when the team has no linked school. */
   name?: string;
+  /** Distinguishes teams of the same school, e.g. "3A" or "Anne-Sophie", without parentheses. */
+  suffix?: string;
   /** Optional override: when omitted, inherits `primaryColor` from the linked School. */
   primaryColor?: string;
   /** Optional override: when omitted, inherits `secondaryColor` from the linked School. */
@@ -69,23 +71,17 @@ export interface Team {
 }
 
 export interface ResolvedTeam extends Team {
-  /** Override name if set, otherwise school name. */
+  /** School and suffix, standalone team name, or full school name. */
   name: string;
   /** School team name / mascot (e.g. "Les Harfangs", "Les Patriotes"). */
   nickname?: string;
-  /**
-   * Primary display name. With the default 'team' order: override name if set, else school
-   * nickname, else school name. With the 'school' order: override name if set, else school
-   * surnom (shortName), else school name.
-   */
+  /** A suffix always uses the school's short name, regardless of the preferred name order. */
   displayName: string;
   /** Secondary line shown under displayName (school name or team nickname, depending on order). */
   secondaryName?: string;
   primaryColor: string;
   secondaryColor: string;
-  hasNameOverride: boolean;
   hasColorOverride: boolean;
-  overrideName?: string;
   overridePrimaryColor?: string;
   overrideSecondaryColor?: string;
 }

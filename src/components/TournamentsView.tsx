@@ -28,6 +28,7 @@ import {
   formatSchoolAddress,
   getTodayIso,
   hexToRgba,
+  teamSheetLabel,
   textColorOn,
   venueSectionLetters,
 } from '../utils.js';
@@ -246,7 +247,7 @@ export function TournamentsView({
         />
       )}
 
-      <SeasonFormat division={division} />
+      <SeasonFormat division={division} teams={divisionTeams} />
     </div>
   );
 }
@@ -472,7 +473,7 @@ function UpcomingTournament({
 }
 
 /** Season format and initial sections, folded: reference information rarely needed. */
-function SeasonFormat({ division }: { division: Division }) {
+function SeasonFormat({ division, teams }: { division: Division; teams: ResolvedTeam[] }) {
   const fields = [
     ['Nombre d’équipes', division.format.teamCountLabel || `${division.teamCount}`],
     ['Formule de classement', division.format.rankingFormula],
@@ -523,7 +524,7 @@ function SeasonFormat({ division }: { division: Division }) {
                     {division.initialSections[letter].map((teamName, i) => (
                       <li key={i} className="flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
-                        <span>{teamName}</span>
+                        <span>{teamSheetLabel(teams, division.id, teamName)}</span>
                       </li>
                     ))}
                   </ul>
