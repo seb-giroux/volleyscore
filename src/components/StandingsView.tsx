@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import { useMemo, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Trophy } from 'lucide-react';
 import type {
@@ -11,7 +12,6 @@ import type {
 import {
   computeTeamSections,
   findTeamByIdOrName,
-  formatRatio,
   getQualificationCutoff,
   hexToRgba,
   textColorOn,
@@ -85,6 +85,7 @@ export function StandingsView({
   schools,
   followedTeamId,
 }: StandingsViewProps) {
+  const ui = useI18n();
   const [sortKey, setSortKey] = useState<SortKey>('rank');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
   const [selectedTournament, setSelectedTournament] = useState<number | null>(null);
@@ -136,13 +137,13 @@ export function StandingsView({
     copy.sort((a: StandingRow, b: StandingRow) => {
       let cmp = 0;
       if (sortKey === 'teamName') {
-        cmp = getRowDisplayName(a).localeCompare(getRowDisplayName(b), 'fr', {
+        cmp = getRowDisplayName(a).localeCompare(getRowDisplayName(b), ui.locale, {
           sensitivity: 'base',
         });
       } else if (sortKey === 'section') {
         const secA = getRowSection(a)?.projectedSection || getRowSection(a)?.currentSection || 'ZZ';
         const secB = getRowSection(b)?.projectedSection || getRowSection(b)?.currentSection || 'ZZ';
-        cmp = secA.localeCompare(secB, 'fr');
+        cmp = secA.localeCompare(secB, ui.locale);
       } else {
         cmp = a[sortKey] - b[sortKey];
       }
@@ -150,7 +151,7 @@ export function StandingsView({
       return a.rank - b.rank;
     });
     return copy;
-  }, [standings, sortKey, sortDir, teams, division.id, sectionMap]);
+  }, [standings, sortKey, sortDir, teams, division.id, sectionMap, ui.locale]);
 
   const isDefaultSort = sortKey === 'rank' && sortDir === 'asc';
 
@@ -159,11 +160,10 @@ export function StandingsView({
       <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
         <Trophy className="mx-auto h-10 w-10 text-slate-300" />
         <h3 className="mt-3 text-lg font-bold text-slate-900">
-          Aucun classement disponible pour {division.name}
+          {ui.unavailableFor} {ui.division(division.name)}
         </h3>
         <p className="mt-1 text-sm text-slate-500">
-          Importez un fichier PDF de classement dans l'onglet <strong>Admin</strong> pour afficher le
-          classement général de cette division.
+          {ui.importStandings} <strong>Admin</strong> {ui.displayStandings}
         </p>
       </div>
     );
@@ -226,7 +226,7 @@ export function StandingsView({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Classement général — {division.name}
+            {ui.overall} — {ui.division(division.name)}
           </h2>
           <p className="text-sm text-slate-600">
             {standingsHistory.length > 1 ? (
@@ -240,31 +240,31 @@ export function StandingsView({
                     setSortDir('asc');
                   }
                 }}
-                aria-label="Classement à afficher"
+                aria-label={ui.chooseStandings}
                 className="mr-1 mb-1 max-w-full rounded-lg border border-slate-300 bg-surface py-1 pl-3 text-sm font-semibold text-slate-800 sm:mb-0"
               >
                 {[...standingsHistory].reverse().map((s) => (
                   <option key={s.tournamentNumber} value={s.tournamentNumber}>
-                    {s.label} · Tournoi #{s.tournamentNumber}
+                    {ui.standingsLabel(s.label)} · {ui.tournament} #{s.tournamentNumber}
                   </option>
                 ))}
               </select>
             ) : (
               <>
-                {standings.label} · Tournoi #{standings.tournamentNumber}
+                {ui.standingsLabel(standings.label)} · {ui.tournament} #{standings.tournamentNumber}
               </>
             )}
-            {division.format.regionalFinals ? ` · ${division.format.regionalFinals}` : ''}
+            {division.format.regionalFinals ? ` · ${ui.calendar(division.format.regionalFinals)}` : ''}
           </p>
           {!isLatest && latestStandings && (
             <p className="mt-1.5 inline-flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
-              Classement historique — ce n'est pas le plus récent.
+              {ui.historical}
               <button
                 type="button"
                 onClick={() => setSelectedTournament(null)}
                 className="touch-target font-bold underline hover:text-amber-950"
               >
-                Voir le classement après le tournoi #{latestStandings.tournamentNumber}
+                {ui.viewLatest}{latestStandings.tournamentNumber}
               </button>
             </p>
           )}
@@ -280,12 +280,12 @@ export function StandingsView({
               className="touch-target inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="h-3 w-3" />
-              Tri officiel (Rang)
+              {ui.officialOrder}
             </button>
           )}
           <SourcePdfLink
             url={standings.sourceUrl}
-            title={`Ouvrir le PDF officiel du RSEQ : ${standings.label}`}
+            title={`${ui.openPdf} ${ui.standingsLabel(standings.label)}`}
             className="rounded-lg px-2.5 py-1"
           />
         </div>
@@ -296,30 +296,30 @@ export function StandingsView({
           <table className="w-full border-collapse sm:min-w-[740px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold">
-                {renderSortHeader('rank', 'Rang', { className: 'pl-4 pr-2 w-20 max-sm:hidden' })}
-                {renderSortHeader('teamName', 'Équipe', {
+                {renderSortHeader('rank', ui.rank, { className: 'pl-4 pr-2 w-20 max-sm:hidden' })}
+                {renderSortHeader('teamName', ui.team, {
                   align: 'left',
                   className: 'px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-slate-50',
                 })}
                 {hasSections &&
-                  renderSortHeader('section', 'Section', {
-                    title: 'Section actuelle → Section projetée au prochain tournoi',
+                  renderSortHeader('section', ui.section, {
+                    title: ui.sectionHint,
                     className: 'px-2',
                   })}
-                {renderSortHeader('gamesPlayed', 'PJ', { title: 'Parties jouées' })}
-                {renderSortHeader('setsWon', 'SG', { title: 'Sets gagnés' })}
-                {renderSortHeader('setsLost', 'SP', { title: 'Sets perdus' })}
-                {renderSortHeader('setsRatio', 'SG/SJ', {
-                  title: 'Quotient sets gagnés / joués',
+                {renderSortHeader('gamesPlayed', ui.gamesAbbr, { title: ui.gamesPlayed })}
+                {renderSortHeader('setsWon', ui.wonAbbr, { title: ui.setsWon })}
+                {renderSortHeader('setsLost', ui.lostAbbr, { title: ui.setsLost })}
+                {renderSortHeader('setsRatio', ui.setsRatioAbbr, {
+                  title: ui.setsRatio,
                 })}
-                {renderSortHeader('pointsFor', 'PP', { title: 'Points pour' })}
-                {renderSortHeader('pointsAgainst', 'PC', { title: 'Points contre' })}
-                {renderSortHeader('pointsRatio', 'PP/PC', {
-                  title: 'Quotient points pour / contre',
+                {renderSortHeader('pointsFor', ui.forAbbr, { title: ui.pointsFor })}
+                {renderSortHeader('pointsAgainst', ui.againstAbbr, { title: ui.pointsAgainst })}
+                {renderSortHeader('pointsRatio', ui.pointsRatioAbbr, {
+                  title: ui.pointsRatio,
                 })}
-                {renderSortHeader('ethics', 'Éthique')}
-                {renderSortHeader('rankingPoints', 'Pts clas.', {
-                  title: 'Points classement',
+                {renderSortHeader('ethics', ui.ethics)}
+                {renderSortHeader('rankingPoints', ui.rankingAbbr, {
+                  title: ui.rankingPoints,
                   className: 'pl-2 pr-4',
                 })}
               </tr>
@@ -391,7 +391,7 @@ export function StandingsView({
                                   color: textColorOn(teamObj?.primaryColor || '#0284c7'),
                                 }}
                               >
-                                Mon équipe
+                                {ui.myTeam}
                               </span>
                             )}
                           </div>
@@ -413,8 +413,8 @@ export function StandingsView({
                               )}`}
                               title={
                                 secInfo.source === 'tournament'
-                                  ? `Section ${secInfo.currentSection} (maintien au prochain tournoi)`
-                                  : `Section ${secInfo.currentSection} (1er tournoi)`
+                                  ? `${ui.section} ${secInfo.currentSection} ${ui.stays}`
+                                  : `${ui.section} ${secInfo.currentSection} ${ui.first}`
                               }
                             >
                               {secInfo.currentSection}
@@ -422,9 +422,7 @@ export function StandingsView({
                           ) : (
                             <div
                               className="inline-flex items-center gap-1"
-                              title={`Section ${secInfo.currentSection} au dernier tournoi → ${
-                                secInfo.movement === 'up' ? 'monte' : 'descend'
-                              } en Section ${secInfo.projectedSection} au prochain tournoi`}
+                              title={ui.movement(secInfo.currentSection, secInfo.projectedSection, secInfo.movement === 'up')}
                             >
                               <span
                                 className={`inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-md border px-1 text-[11px] font-bold opacity-75 ${sectionPillColor(
@@ -461,7 +459,7 @@ export function StandingsView({
                       {row.setsLost}
                     </td>
                     <td className="py-3 px-2 text-center tabular-nums text-xs text-slate-600">
-                      {formatRatio(row.setsRatio)}
+                      {ui.ratio(row.setsRatio)}
                     </td>
                     <td className="py-3 px-2 text-center tabular-nums text-slate-700">
                       {row.pointsFor}
@@ -470,7 +468,7 @@ export function StandingsView({
                       {row.pointsAgainst}
                     </td>
                     <td className="py-3 px-2 text-center tabular-nums text-xs text-slate-600">
-                      {formatRatio(row.pointsRatio)}
+                      {ui.ratio(row.pointsRatio)}
                     </td>
                     <td className="py-3 px-2 text-center tabular-nums text-slate-700">
                       {row.ethics}
@@ -489,14 +487,14 @@ export function StandingsView({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-slate-500">
         <div className="flex items-center gap-2">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          <span>Zone Finale régionale (Top {cutoff})</span>
+          <span>{ui.qualifyingZone(cutoff)}</span>
         </div>
         {hasSections && (
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-emerald-700">↑ Montée</span>
+            <span className="font-semibold text-emerald-700">{ui.up}</span>
             <span>·</span>
-            <span className="font-semibold text-rose-600">↓ Descente</span>
-            <span>(prochain tournoi)</span>
+            <span className="font-semibold text-rose-600">{ui.down}</span>
+            <span>{ui.next}</span>
           </div>
         )}
       </div>

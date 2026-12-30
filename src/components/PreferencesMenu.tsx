@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Monitor, Moon, Settings2, Sun } from 'lucide-react';
+import { LANGUAGES } from '../../shared/language.js';
+import { useI18n } from '../i18n.js';
 import type { NameOrder } from '../../shared/normalize.js';
 import type { ThemePreference, UserPreferences } from '../preferences.js';
 
@@ -10,13 +12,16 @@ interface PreferencesMenuProps {
   example: { team: string; school: string };
 }
 
-const THEME_OPTIONS: { id: ThemePreference; label: string; icon: typeof Sun }[] = [
-  { id: 'light', label: 'Clair', icon: Sun },
-  { id: 'dark', label: 'Sombre', icon: Moon },
-  { id: 'system', label: 'Système', icon: Monitor },
+const SECTION_LABEL_CLASS = 'text-[10px] font-bold uppercase tracking-wide text-slate-400';
+
+const THEME_OPTIONS: { id: ThemePreference; icon: typeof Sun }[] = [
+  { id: 'light', icon: Sun },
+  { id: 'dark', icon: Moon },
+  { id: 'system', icon: Monitor },
 ];
 
 export function PreferencesMenu({ preferences, onChange, example }: PreferencesMenuProps) {
+  const ui = useI18n();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -41,8 +46,8 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
   }, [open]);
 
   const nameOptions: { id: NameOrder; label: string; primary: string; secondary: string }[] = [
-    { id: 'team', label: "Nom d'équipe en premier", primary: example.team, secondary: example.school },
-    { id: 'school', label: "Nom d'école en premier", primary: example.school, secondary: example.team },
+    { id: 'team', label: ui.teamFirst, primary: example.team, secondary: example.school },
+    { id: 'school', label: ui.schoolFirst, primary: example.school, secondary: example.team },
   ];
 
   return (
@@ -53,8 +58,8 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        aria-label="Préférences"
-        title="Préférences"
+        aria-label={ui.preferences}
+        title={ui.preferences}
         onClick={() => setOpen((v) => !v)}
         className={`touch-target flex h-11 w-11 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
           open
@@ -69,13 +74,30 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
         <div
           id={panelId}
           role="dialog"
-          aria-label="Préférences"
-          className="absolute right-0 top-full z-50 mt-2 w-72 space-y-4 rounded-2xl border border-slate-200 bg-surface p-4 shadow-xl"
+          aria-label={ui.preferences}
+          className="absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] w-72 max-w-[calc(100vw-2rem)] space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-surface p-4 shadow-xl"
         >
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Thème</div>
+          <div role="group" aria-label={ui.languageLabel}>
+            <div className={SECTION_LABEL_CLASS}>{ui.languageLabel}</div>
             <div className="mt-2 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
-              {THEME_OPTIONS.map(({ id, label, icon: Icon }) => {
+              {LANGUAGES.map(({ id, name, locale }) => (
+                <button
+                  key={id}
+                  type="button"
+                  lang={locale}
+                  aria-pressed={preferences.language === id}
+                  onClick={() => onChange({ language: id })}
+                  className="touch-target rounded-lg px-1 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-sky-200 aria-pressed:bg-surface aria-pressed:text-slate-900 aria-pressed:shadow-sm"
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div className={SECTION_LABEL_CLASS}>{ui.theme}</div>
+            <div className="mt-2 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+              {THEME_OPTIONS.map(({ id, icon: Icon }) => {
                 const active = preferences.theme === id;
                 return (
                   <button
@@ -88,7 +110,7 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
                     }`}
                   >
                     <Icon className="h-4 w-4" />
-                    {label}
+                    {ui[id]}
                   </button>
                 );
               })}
@@ -96,10 +118,8 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
           </div>
 
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
-              Affichage des équipes
-            </div>
-            <div role="radiogroup" aria-label="Affichage des équipes" className="mt-2 space-y-1.5">
+            <div className={SECTION_LABEL_CLASS}>{ui.nameOrder}</div>
+            <div role="radiogroup" aria-label={ui.nameOrder} className="mt-2 space-y-1.5">
               {nameOptions.map((option) => {
                 const active = preferences.nameOrder === option.id;
                 return (

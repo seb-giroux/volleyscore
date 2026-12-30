@@ -15,6 +15,9 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - **Horaire publié** : dès que l'horaire du tournoi est importé, il remplace les écoles hôtes. La section de l'équipe suivie devient confirmée (ex. *Section B · B2*), « Horaire de {équipe} » donne son école (itinéraire), ses matchs (heure, terrain, adversaire) et ses finales de section possibles (1re–2e ou 3e–4e place), puis **Horaire des matchs** présente tout le tournoi : un onglet par école hôte (celle de l'équipe suivie présélectionnée), les sections et leurs équipes, et les matchs par heure, une colonne par terrain, avec les matchs 2 de 3 indiqués. Le bouton « PDF du RSEQ » ouvre l'horaire officiel. L'horaire laisse sa place aux résultats dès qu'ils sont importés.
   - **Format de la saison** (bloc repliable en bas de page) : formule de classement, finale régionale, semage et sections initiales.
 - **Préférences** (bouton en haut à droite, mémorisées dans le navigateur) : thème Clair, Sombre ou Système (par défaut), et ordre d'affichage des équipes — nom d'école en premier par défaut (nom court s'il existe, ex. *Le Salésien*, puis *Les Spartiates*) ou nom d'équipe en premier (ex. *Les Spartiates*, puis *École secondaire Le Salésien*). Une équipe avec un [suffixe](GLOSSARY.md) s'affiche dans les deux modes sous la forme *Jeanne-Mance (1)* : surnom de l'école ou, à défaut, son nom complet, suivi du suffixe entre parenthèses. Sans suffixe, l'ordre choisi s'applique. Les noms identiques ne sont pas répétés. Si deux équipes d'une même division affichent le même nom sportif, l'horaire et le récapitulatif des matchs précisent leur école.
+- **Langue** : dans **Préférences → Langue**, choisissez **Français** (par défaut), **English** ou **Español**. Le changement est immédiat, sans quitter la page ni changer d’équipe ou de tournoi. Le choix est enregistré dans ce navigateur, indépendamment de la langue du système. La recherche accepte la catégorie en français ou dans la langue affichée.
+ - Les dates, les heures, les statistiques, les règles reconnues du calendrier et les libellés de l’administration locale suivent la langue choisie. Les noms officiels des catégories d’âge (Atome, Benjamin, Cadet, Juvénile), les écoles, les équipes, les PDF et les données saisies restent dans leur forme d’origine. Les textes libres, les journaux et certains diagnostics techniques peuvent rester en français.
+ - Les liens ne changent pas. Les pages HTML publiées et les aperçus de liens restent en français par défaut ; le titre et la description s’adaptent à la langue du visiteur dans le navigateur.
 - **À propos** (onglet après « Tournois ») : auteurs, source des données (RSEQ) et lien vers ce dépôt pour toute demande ou rétroaction (issues GitHub).
 - **Date de mise à jour** (pied de page, sur toutes les pages) : moment du dernier import de la saison active — résultats, classement, horaire ou calendrier (`dataUpdatedAt`, calculé par le serveur). Le site publié se rabat sur sa date de publication si aucun import n'a d'horodatage.
 - **Administration protégée par NIP** (onglet « Admin » après « À propos », ou directement via `/admin`; absente du site publié) :
@@ -54,7 +57,10 @@ src/                     # Frontend React 19 + Vite + Tailwind CSS 4
 ├── site.ts              # IS_STATIC_SITE, BASE_PATH
 ├── seo.ts               # Titre, description et adresse canonique de la page affichée (<head>)
 ├── utils.ts             # Seuil de la finale régionale, sections projetées, contraste des couleurs
-├── preferences.ts       # Thème et ordre des noms (localStorage)
+├── preferences.ts       # Langue, thème et ordre des noms (localStorage)
+├── i18n.ts              # Contexte React et formats locaux (dates, heures, rangs, ratios)
+├── messages.ts          # Libellés FR/EN/ES du site ; adminMessages.ts pour l’administration
+├── rseqLabels.ts        # Affichage multilingue des règles reconnues du calendrier
 ├── scrollers.ts         # Défilement horizontal (onglets, bande des tournois)
 └── components/          # Une vue par onglet (DashboardView, StandingsView, TournamentsView,
                          # AboutView, AdminView) + ResultsView, TournamentScheduleView, RseqImportPanel…

@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import {
   ArrowRight,
   Calendar,
@@ -19,8 +20,6 @@ import {
   daysUntil,
   findNextTournament,
   findTeamByIdOrName,
-  formatRatio,
-  formatSchoolAddress,
   getQualificationCutoff,
   hexToRgba,
   schoolForSharedNickname,
@@ -56,6 +55,7 @@ export function DashboardView({
   schedules,
   onNavigate,
 }: DashboardViewProps) {
+  const ui = useI18n();
   const isMyTeam = (id: string | undefined, name: string) =>
     findTeamByIdOrName(teams, division.id, id, name)?.id === team.id;
   const standingRow = standings?.rows.find((r) => isMyTeam(r.teamId, r.teamName));
@@ -138,7 +138,7 @@ export function DashboardView({
                     className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
                     style={{ backgroundColor: team.primaryColor, color: textColorOn(team.primaryColor) }}
                   >
-                    {division.name}
+                    {ui.division(division.name)}
                   </span>
                   {sectionInfo && (
                     <span
@@ -151,10 +151,10 @@ export function DashboardView({
                       }`}
                     >
                       {sectionInfo.movement === 'stay' || !sectionInfo.projectedSection
-                        ? `Section ${sectionInfo.currentSection}`
-                        : `Section ${sectionInfo.currentSection} → ${
+                        ? `${ui.section} ${sectionInfo.currentSection}`
+                        : `${ui.section} ${sectionInfo.currentSection} → ${
                             sectionInfo.movement === 'up' ? '↑' : '↓'
-                          } Section ${sectionInfo.projectedSection}`}
+                          } ${ui.section} ${sectionInfo.projectedSection}`}
                     </span>
                   )}
                   {school?.nickname && heroName !== school.nickname && (
@@ -168,7 +168,7 @@ export function DashboardView({
                   {heroName}
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-slate-700">
-                  {school?.name ?? 'École non associée'}
+                  {school?.name ?? ui.noSchool}
                   {!team.suffix && school?.shortName && school.shortName !== heroName && ` (${school.shortName})`}
                 </p>
               </div>
@@ -179,25 +179,25 @@ export function DashboardView({
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>Classement</span>
+                <span>{ui.standings}</span>
                 <Trophy className="h-4 w-4 text-amber-500" />
               </div>
               <div className="mt-2 flex items-baseline gap-1.5">
                 <span className="text-3xl font-extrabold tabular-nums text-slate-900">
-                  {standingRow ? `${standingRow.rank}e` : '—'}
+                  {standingRow ? ui.ordinal(standingRow.rank) : '—'}
                 </span>
                 <span className="text-sm text-slate-500">
                   / {standings?.rows.length || division.teamCount}
                 </span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                {standings?.label || 'Classement non importé'}
+                {standings?.label ? ui.standingsLabel(standings.label) : ui.noStandings}
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>Fiche sets</span>
+                <span>{ui.setRecord}</span>
                 <TrendingUp className="h-4 w-4 text-emerald-600" />
               </div>
               <div className="mt-2 flex items-baseline gap-1.5">
@@ -207,14 +207,14 @@ export function DashboardView({
               </div>
               <p className="mt-1 text-xs tabular-nums text-slate-500">
                 {standingRow
-                  ? `PP/PC : ${formatRatio(standingRow.pointsRatio)}`
-                  : 'Aucune manche compilée'}
+                  ? `${ui.pointsRatioAbbr}${ui.colon} ${ui.ratio(standingRow.pointsRatio)}`
+                  : ui.noSets}
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4 max-sm:col-span-2">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>Finale régionale</span>
+                <span>{ui.regionalFinal}</span>
                 <Medal className="h-4 w-4 text-indigo-600" />
               </div>
               <div className="mt-2">
@@ -226,14 +226,14 @@ export function DashboardView({
                         : 'bg-amber-100 text-amber-800'
                     }`}
                   >
-                    {isQualified ? `Qualifiée (Top ${cutoff})` : `Hors Top ${cutoff}`}
+                    {isQualified ? ui.qualified(cutoff) : ui.outside(cutoff)}
                   </span>
                 ) : (
                   <span className="text-2xl font-bold text-slate-400">—</span>
                 )}
               </div>
               <p className="mt-1.5 text-xs text-slate-500">
-                {division.format.regionalFinals || `${cutoff} premières équipes`}
+                {division.format.regionalFinals ? ui.calendar(division.format.regionalFinals) : ui.topTeams(cutoff)}
               </p>
             </div>
           </div>
@@ -251,12 +251,12 @@ export function DashboardView({
               </div>
               <div>
                 <h3 className="text-base font-bold text-slate-900">
-                  Dernier tournoi disputé
+                  {ui.lastTournament}
                 </h3>
                 <p className="text-xs text-slate-500">
                   {latestTournament
-                    ? `${latestTournament.dateLabel} — ${latestVenue ? venueCity(latestVenue) : latestTournament.venueName}`
-                    : 'Aucun résultat importé'}
+                    ? `${ui.date(latestTournament)} — ${latestVenue ? venueCity(latestVenue) : latestTournament.venueName}`
+                    : ui.noResults}
                 </p>
               </div>
             </div>
@@ -267,15 +267,15 @@ export function DashboardView({
                 <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-50 p-3 text-center border border-slate-200/70">
                   <div>
                     <div className="text-[11px] font-semibold uppercase text-slate-500">
-                      Rang prélim.
+                      {ui.prelimRank}
                     </div>
                     <div className="text-base font-extrabold text-slate-900 min-[360px]:text-lg sm:text-xl">
-                      {latestTeamRow.rank}e
+                      {ui.ordinal(latestTeamRow.rank)}
                     </div>
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase text-slate-500">
-                      Sets (G-P)
+                      {ui.setsRecord}
                     </div>
                     <div className="whitespace-nowrap text-base font-extrabold tabular-nums text-slate-900 min-[360px]:text-lg sm:text-xl">
                       {latestTeamRow.setsWon}-{latestTeamRow.setsLost}
@@ -283,7 +283,7 @@ export function DashboardView({
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase text-slate-500">
-                      Points (P/C)
+                      {ui.pointsRecord}
                     </div>
                     <div className="whitespace-nowrap text-base font-extrabold tabular-nums text-slate-900 min-[360px]:text-lg sm:text-xl">
                       {latestTeamRow.pointsFor}-{latestTeamRow.pointsAgainst}
@@ -293,7 +293,7 @@ export function DashboardView({
 
                 <div className="space-y-2">
                   <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Matchs préliminaires
+                    {ui.prelimMatches}
                   </div>
                   {latestMatches.map((m) => {
                     const isA = m.teamAId === team.id || m.teamASlot === latestTeamRow.slot;
@@ -332,12 +332,12 @@ export function DashboardView({
                   {latestFinal && (
                     <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5">
                       <div className="flex items-center justify-between text-xs font-bold text-amber-900">
-                        <span>{latestFinal.label}</span>
+                        <span>{ui.finalLabel(latestFinal.label)}</span>
                         <span>
                           {(latestFinal.winnerSide === 'A' && isMyTeam(latestFinal.teamAId, latestFinal.teamAName)) ||
                           (latestFinal.winnerSide === 'B' && isMyTeam(latestFinal.teamBId, latestFinal.teamBName))
-                            ? 'Victoire'
-                            : 'Défaite'}
+                            ? ui.win
+                            : ui.loss}
                         </span>
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2 text-sm">
@@ -356,8 +356,8 @@ export function DashboardView({
             ) : (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
                 {latestTournament
-                  ? "Votre équipe n'apparaît pas dans la feuille du dernier tournoi importé. Vérifiez les alias dans la section Admin."
-                  : 'Aucun fichier PDF de résultats importé pour cette catégorie.'}
+                  ? ui.missingTeam
+                  : ui.noResultsPdf}
               </div>
             )}
           </div>
@@ -367,14 +367,14 @@ export function DashboardView({
               onClick={() => onNavigate('tournaments', latestTournament?.date)}
               className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
             >
-              Feuille complète du tournoi
+              {ui.fullResults}
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
               onClick={() => onNavigate('standings')}
               className="touch-target inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
             >
-              Classement complet
+              {ui.fullStandings}
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -389,9 +389,9 @@ export function DashboardView({
               </div>
               <div>
                 <h3 className="text-base font-bold text-slate-900">
-                  Prochain tournoi à l'horaire
+                  {ui.nextTournament}
                 </h3>
-                <p className="text-xs text-slate-500">{division.name}</p>
+                <p className="text-xs text-slate-500">{ui.division(division.name)}</p>
               </div>
             </div>
 
@@ -400,27 +400,27 @@ export function DashboardView({
                 <div className="rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-lg font-extrabold text-slate-900">
-                      {nextTournament.dateLabel}
+                      {ui.date(nextTournament)}
                     </span>
                     {daysToNext !== null && (
                       <span className="whitespace-nowrap rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
                         {daysToNext === 0
-                          ? "Aujourd'hui !"
+                          ? ui.todayEmphasis
                           : daysToNext === 1
-                            ? 'Demain'
-                            : `Dans ${daysToNext} jours`}
+                            ? ui.tomorrow
+                            : ui.inDays(daysToNext)}
                       </span>
                     )}
                   </div>
                   {nextTournament.isCRS && (
-                    <p className="mt-1.5 text-xs font-semibold text-slate-700">Finale régionale (CRS)</p>
+                    <p className="mt-1.5 text-xs font-semibold text-slate-700">{ui.regionalCRS}</p>
                   )}
                   {nextTournament.notes && (
-                    <p className="mt-1.5 text-xs text-slate-600">{nextTournament.notes}</p>
+                    <p className="mt-1.5 text-xs text-slate-600">{ui.calendar(nextTournament.notes)}</p>
                   )}
                   {sectionInfo?.projectedSection && (nextSpot || !nextTournament.isCRS) && (
                     <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-semibold text-slate-700">
-                      <span>{nextSpot ? 'Section confirmée :' : 'Section projetée :'}</span>
+                      <span>{nextSpot ? ui.confirmed : ui.projected}</span>
                       <span
                         className={`font-extrabold ${
                           sectionInfo.movement === 'up'
@@ -430,12 +430,12 @@ export function DashboardView({
                               : 'text-slate-900'
                         }`}
                       >
-                        Section {sectionInfo.projectedSection}
+                        {ui.section} {sectionInfo.projectedSection}
                         {nextSpot && ` · ${nextSpot.entry.seed}`}
                         {sectionInfo.movement === 'up'
-                          ? ` (↑ de ${sectionInfo.currentSection})`
+                          ? ` (↑ ${ui.from} ${sectionInfo.currentSection})`
                           : sectionInfo.movement === 'down'
-                            ? ` (↓ de ${sectionInfo.currentSection})`
+                            ? ` (↓ ${ui.from} ${sectionInfo.currentSection})`
                             : ''}
                       </span>
                     </div>
@@ -444,7 +444,7 @@ export function DashboardView({
                     <div className="mt-3 space-y-3 border-t border-slate-200 pt-3">
                       {!nextSpot && (
                         <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                          Écoles hôtes prévues
+                          {ui.expectedHosts}
                         </div>
                       )}
                       {nextVenues.map((v, idx) => {
@@ -463,22 +463,22 @@ export function DashboardView({
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                                 {v.sectionsLabel && (
                                   <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-                                    {v.sectionsLabel}
+                                    {ui.calendar(v.sectionsLabel)}
                                   </span>
                                 )}
-                                {isTeamVenue && (
+                                {isTeamVenue && sectionInfo.projectedSection && (
                                   <span
                                     className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
                                     style={{ backgroundColor: team.primaryColor, color: textColorOn(team.primaryColor) }}
-                                    title={`Selon la section projetée de l'équipe (Section ${sectionInfo.projectedSection})`}
+                                    title={ui.basedOnProjection(sectionInfo.projectedSection)}
                                   >
-                                    Mon équipe
+                                    {ui.myTeam}
                                   </span>
                                 )}
-                                <span className="font-bold text-slate-900">{hostSchool?.name || v.hostName}</span>
+                                <span className="font-bold text-slate-900">{hostSchool?.name || ui.calendar(v.hostName)}</span>
                               </div>
                               {hostSchool && (
-                                <p className="mt-1 text-xs text-slate-600">{formatSchoolAddress(hostSchool)}</p>
+                                <p className="mt-1 text-xs text-slate-600">{ui.address(hostSchool)}</p>
                               )}
                             </div>
                             {v.hostName !== 'À confirmer' && <MapsLink school={hostSchool} name={v.hostName} />}
@@ -492,7 +492,7 @@ export function DashboardView({
                 {nextSpot && (
                   <div className="space-y-2.5">
                     <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Mon horaire
+                      {ui.mySchedule}
                     </div>
                     <MyScheduleGames spot={nextSpot} divisionId={division.id} teams={teams} />
                   </div>
@@ -500,7 +500,7 @@ export function DashboardView({
               </div>
             ) : (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
-                Aucun tournoi à venir dans le calendrier pour cette catégorie.
+                {ui.noNext}
               </div>
             )}
           </div>
@@ -509,7 +509,7 @@ export function DashboardView({
             onClick={() => onNavigate('tournaments', nextTournament?.date || undefined)}
             className="touch-target mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-sky-700 hover:text-sky-900"
           >
-            {nextSchedule ? 'Horaire complet du tournoi' : 'Voir tous les tournois de la saison'}
+            {nextSchedule ? ui.fullSchedule : ui.allTournaments}
             <ArrowRight className="h-4 w-4" />
           </button>
         </section>

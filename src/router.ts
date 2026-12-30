@@ -30,14 +30,6 @@ const ADMIN_TAB_SLUGS: Record<AdminTab, string> = {
   settings: 'parametres',
 };
 
-export const ADMIN_TAB_LABELS: Record<AdminTab, string> = {
-  import: 'Importer un PDF',
-  teams: 'Équipes',
-  schools: 'Écoles',
-  data: 'Saisons & versions',
-  settings: 'Paramètres',
-};
-
 const TOURNAMENT_PARAM = 'tournoi';
 const NAVIGATE_EVENT = 'volleyscore:navigate';
 

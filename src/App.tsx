@@ -24,10 +24,10 @@ import { FollowConfirmation, FollowPrompt, TeamChooser } from './components/Team
 import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
+import { createI18n, LanguageContext } from './i18n.js';
 import { horizontalScroller } from './scrollers.js';
-import { accentTextVars, formatDateTime, textColorOn } from './utils.js';
+import { accentTextVars, textColorOn } from './utils.js';
 import {
-  ADMIN_TAB_LABELS,
   buildAdminHref,
   buildHref,
   handleLinkClick,
@@ -47,13 +47,13 @@ function scrollIntoViewIfNeeded(el: HTMLElement | null) {
   el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
-const NAV_ITEMS: readonly { id: TabId; label: string; icon: LucideIcon }[] = [
-  { id: 'dashboard', label: 'Mon équipe', icon: LayoutDashboard },
-  { id: 'standings', label: 'Classement', icon: ListOrdered },
-  { id: 'tournaments', label: 'Tournois', icon: Trophy },
-  { id: 'about', label: 'À propos', icon: Info },
+const NAV_ITEMS: readonly { id: TabId; icon: LucideIcon }[] = [
+  { id: 'dashboard', icon: LayoutDashboard },
+  { id: 'standings', icon: ListOrdered },
+  { id: 'tournaments', icon: Trophy },
+  { id: 'about', icon: Info },
   // The admin portal only exists on the local server, never on the published static site
-  ...(IS_STATIC_SITE ? [] : [{ id: 'admin' as const, label: 'Admin', icon: Lock }]),
+  ...(IS_STATIC_SITE ? [] : [{ id: 'admin' as const, icon: Lock }]),
 ];
 
 export function App() {
@@ -61,6 +61,10 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [preferences, updatePreferences] = usePreferences();
+  const ui = useMemo(() => createI18n(preferences.language), [preferences.language]);
+  const navLabels: Record<TabId, string> = {
+    dashboard: ui.myTeam, standings: ui.standings, tournaments: ui.tournaments, about: ui.about, admin: 'Admin',
+  };
 
   const locationHref = useLocationHref();
   const route = useMemo(() => {
@@ -83,7 +87,7 @@ export function App() {
       setData(bundle);
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur de chargement.');
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
@@ -126,9 +130,9 @@ export function App() {
       currentDivision
         ? resolvedTeams
             .filter((t) => t.divisionId === currentDivision.id)
-            .sort((a, b) => a.displayName.localeCompare(b.displayName, 'fr'))
+            .sort((a, b) => a.displayName.localeCompare(b.displayName, ui.locale))
         : [],
-    [resolvedTeams, currentDivision]
+    [resolvedTeams, currentDivision, ui.locale]
   );
 
   const teamsByDivision = useMemo(
@@ -138,10 +142,10 @@ export function App() {
           division,
           teams: resolvedTeams
             .filter((t) => t.divisionId === division.id)
-            .sort((a, b) => a.displayName.localeCompare(b.displayName, 'fr')),
+            .sort((a, b) => a.displayName.localeCompare(b.displayName, ui.locale)),
         }))
         .filter((group) => group.teams.length > 0),
-    [data, resolvedTeams]
+    [data, resolvedTeams, ui.locale]
   );
 
   // Only a team from the URL or one the visitor chose: never a default team, so that a first
@@ -218,8 +222,8 @@ export function App() {
   // Browser tab title, and the description and canonical address search engines read
   useEffect(() => {
     if (activeTab === 'admin') {
-      const scope = route.adminTab && ADMIN_TAB_LABELS[route.adminTab];
-      document.title = `${['Administration', scope].filter(Boolean).join(' · ')} — ${SITE_NAME}`;
+      const scope = route.adminTab && ui.adminTabs[route.adminTab];
+      document.title = `${[ui.tr('Administration', 'Administration', 'Administración'), scope].filter(Boolean).join(' · ')} — ${SITE_NAME}`;
       return;
     }
     if (!data) return;
@@ -231,8 +235,8 @@ export function App() {
       page = { kind: 'team', division: currentDivision, team: followedTeam, school: followedSchool };
     } else if (route.divisionId) page = { kind: 'teams', division: currentDivision };
     else page = { kind: 'home' };
-    applyPageMeta(pageMeta(page, data));
-  }, [data, activeTab, route.adminTab, route.divisionId, currentDivision, followedTeam, followedSchool]);
+    applyPageMeta(pageMeta(page, data, ui.language), ui.locale);
+  }, [data, activeTab, route.adminTab, route.divisionId, currentDivision, followedTeam, followedSchool, ui]);
 
   const divisionStandingsHistory = useMemo(
     () =>
@@ -315,7 +319,7 @@ export function App() {
         <div className="text-center">
           <Volleyball className="mx-auto h-10 w-10 animate-spin text-sky-600" />
           <p className="mt-3 text-sm font-semibold text-slate-600">
-            Chargement de VolleyScore...
+            {ui.loading}
           </p>
         </div>
       </div>
@@ -327,11 +331,12 @@ export function App() {
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-3xl border border-rose-200 bg-surface p-8 text-center shadow-sm">
           <h1 className="text-lg font-extrabold text-slate-900">
-            {IS_STATIC_SITE ? 'Données indisponibles' : 'Serveur local indisponible'}
+            {IS_STATIC_SITE ? ui.unavailable : ui.serverUnavailable}
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            {error || (IS_STATIC_SITE ? 'Impossible de charger les données.' : 'Impossible de joindre /api/data.')}
+            {IS_STATIC_SITE ? ui.loadError : ui.serverError}
           </p>
+          {error && <p className="mt-2 break-words text-xs text-slate-500">{error}</p>}
           <button
             onClick={() => {
               setLoading(true);
@@ -339,7 +344,7 @@ export function App() {
             }}
             className="mt-5 rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white"
           >
-            Réessayer
+            {ui.retry}
           </button>
         </div>
       </div>
@@ -348,7 +353,7 @@ export function App() {
 
   const dataUpdatedAt = data.dataUpdatedAt ?? data.publishedAt;
 
-  return (
+  const content = (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-surface/95 backdrop-blur-md short:static">
@@ -376,7 +381,7 @@ export function App() {
                     VolleyScore
                   </h1>
                   <div className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
-                    {data.config.regionName} · {data.config.seasonName}
+                    {data.config.regionName} · {ui.season(data.config.seasonName)}
                   </div>
                 </div>
               </a>
@@ -401,7 +406,7 @@ export function App() {
           {/* Primary Navigation Tabs */}
           <nav
             ref={horizontalScroller}
-            aria-label="Navigation principale"
+            aria-label={ui.navigation}
             className="scrollbar-none scroll-fade-x -mb-px flex items-center gap-1 overflow-x-auto overscroll-x-contain pb-0.5"
           >
             {NAV_ITEMS.map((item) => {
@@ -423,7 +428,7 @@ export function App() {
                   style={active ? accentText : undefined}
                 >
                   <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
+                  <span>{navLabels[item.id]}</span>
                 </a>
               );
             })}
@@ -448,20 +453,20 @@ export function App() {
           <AboutView regionName={data.config.regionName} />
         ) : !currentDivision ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
-            <h2 className="text-lg font-extrabold text-slate-900">Aucune donnée importée</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">{ui.noData}</h2>
             {IS_STATIC_SITE ? (
-              <p className="mt-1 text-sm text-slate-500">Revenez bientôt : les données n'ont pas encore été publiées.</p>
+              <p className="mt-1 text-sm text-slate-500">{ui.checkBack}</p>
             ) : (
               <p className="mt-1 text-sm text-slate-500">
-                Rendez-vous dans l'
+                {ui.goToAdmin}
                 <a
                   href={hrefFor('admin')}
                   onClick={(e) => handleLinkClick(e, hrefFor('admin'))}
                   className="font-bold text-sky-700 hover:underline"
                 >
-                  administration
+                  {ui.adminLink}
                 </a>{' '}
-                pour importer votre calendrier maître.
+                {ui.importCalendar}
               </p>
             )}
           </div>
@@ -541,12 +546,13 @@ export function App() {
       {dataUpdatedAt && (
         <footer className="border-t border-slate-200/80">
           <p className="mx-auto max-w-7xl px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs text-slate-500 sm:text-left">
-            Données mises à jour le <time dateTime={dataUpdatedAt}>{formatDateTime(dataUpdatedAt)}</time>
+            {ui.updated} <time dateTime={dataUpdatedAt}>{ui.dateTime(dataUpdatedAt)}</time>
           </p>
         </footer>
       )}
     </div>
   );
+  return <LanguageContext value={ui}>{content}</LanguageContext>;
 }
 
 export default App;

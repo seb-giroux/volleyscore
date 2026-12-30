@@ -1,3 +1,4 @@
+import { useAdminI18n } from '../adminMessages.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Download, ExternalLink, Eye, Globe, LoaderCircle, RefreshCw } from 'lucide-react';
 import type {
@@ -19,97 +20,87 @@ interface RseqImportPanelProps {
   notify: (kind: 'success' | 'error', text: string) => void;
 }
 
-const STATUS_META: Record<RemoteFileStatus, { label: string; className: string }> = {
-  new: { label: 'Nouveau', className: 'bg-emerald-100 text-emerald-800' },
-  update: { label: 'Mise à jour', className: 'bg-amber-100 text-amber-800' },
-  imported: { label: 'Déjà importé', className: 'bg-slate-100 text-slate-600' },
-  played: { label: 'Tournoi passé', className: 'bg-slate-100 text-slate-500' },
-  superseded: { label: 'Remplacé', className: 'bg-slate-100 text-slate-500' },
-  unmatched: { label: 'Non reconnu', className: 'bg-rose-100 text-rose-700' },
-};
-
-const COUNT_LABELS: Record<RemoteFileStatus, [string, string]> = {
-  new: ['nouveau', 'nouveaux'],
-  update: ['mise à jour', 'mises à jour'],
-  imported: ['déjà importé', 'déjà importés'],
-  played: ['tournoi passé', 'tournois passés'],
-  superseded: ['remplacé', 'remplacés'],
-  unmatched: ['non reconnu', 'non reconnus'],
+const STATUS_CLASSES: Record<RemoteFileStatus, string> = {
+  new: 'bg-emerald-100 text-emerald-800',
+  update: 'bg-amber-100 text-amber-800',
+  imported: 'bg-slate-100 text-slate-600',
+  played: 'bg-slate-100 text-slate-500',
+  superseded: 'bg-slate-100 text-slate-500',
+  unmatched: 'bg-rose-100 text-rose-700',
 };
 
 const STATUS_ORDER: RemoteFileStatus[] = ['new', 'update', 'imported', 'played', 'superseded', 'unmatched'];
 
-const SECTIONS: Array<{
+type AdminI18n = ReturnType<typeof useAdminI18n>;
+
+const scanSections = (ui: AdminI18n): Array<{
   kind: RemoteFileKind;
   title: string;
   column: string;
   allImported: string;
   noneFound?: string;
   missingTitle?: string;
-}> = [
+}> => [
   {
     kind: 'calendar',
-    title: 'Calendrier maître',
-    column: 'Calendrier',
-    allImported: 'Le calendrier maître publié est déjà importé.',
-    noneFound: 'Aucun calendrier maître de la saison trouvé sur le site RSEQ.',
+    title: ui.pdfTypes.calendar,
+    column: ui.calendarLabel,
+    allImported: ui.tr('Le calendrier maître publié est déjà importé.', 'The published master calendar has already been imported.', 'El calendario general publicado ya se ha importado.'),
+    noneFound: ui.tr('Aucun calendrier maître de la saison trouvé sur le site RSEQ.', 'No master calendar for this season found on the RSEQ website.', 'No se encontró el calendario general de esta temporada en el sitio del RSEQ.'),
   },
   {
     kind: 'schedule',
-    title: 'Horaires de tournoi',
-    column: 'Tournoi',
-    allImported: 'Aucun nouvel horaire de tournoi à venir.',
-    missingTitle: 'Horaires pas encore publiés',
+    title: ui.tr('Horaires de tournoi', 'Tournament schedules', 'Horarios de torneos'),
+    column: ui.tournament,
+    allImported: ui.tr('Aucun nouvel horaire de tournoi à venir.', 'No new schedules for upcoming tournaments.', 'No hay horarios nuevos para los próximos torneos.'),
+    missingTitle: ui.tr('Horaires pas encore publiés', 'Schedules not yet published', 'Horarios aún no publicados'),
   },
   {
     kind: 'results',
-    title: 'Résultats de tournoi',
-    column: 'Tournoi',
-    allImported: 'Tous les résultats publiés sont déjà importés.',
-    missingTitle: 'Tournois passés sans résultats publiés',
+    title: ui.pdfTypes.results,
+    column: ui.tournament,
+    allImported: ui.tr('Tous les résultats publiés sont déjà importés.', 'All published results have already been imported.', 'Todos los resultados publicados ya se han importado.'),
+    missingTitle: ui.tr('Tournois passés sans résultats publiés', 'Past tournaments with no published results', 'Torneos anteriores sin resultados publicados'),
   },
   {
     kind: 'standings',
-    title: 'Classements',
-    column: 'Classement',
-    allImported: 'Tous les classements publiés sont déjà importés.',
-    missingTitle: 'Classements pas encore publiés',
+    title: ui.standingsTables,
+    column: ui.standings,
+    allImported: ui.tr('Tous les classements publiés sont déjà importés.', 'All published standings have already been imported.', 'Todas las clasificaciones publicadas ya se han importado.'),
+    missingTitle: ui.tr('Classements pas encore publiés', 'Standings not yet published', 'Clasificaciones aún no publicadas'),
   },
 ];
 
 const isActionable = (f: RemoteFile) => f.status === 'new' || f.status === 'update';
 
-function formatDay(iso?: string): string {
+function formatDay(ui: AdminI18n, iso?: string): string {
   if (!iso) return '—';
-  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('fr-CA', {
+  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(ui.locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
 }
 
-function fileTitle(f: RemoteFile): string {
-  if (f.kind === 'calendar') return 'Calendrier maître';
-  return f.divisionName ?? f.divisionCode ?? f.fileName;
+function fileTitle(ui: AdminI18n, f: RemoteFile): string {
+  if (f.kind === 'calendar') return ui.pdfTypes.calendar;
+  return f.divisionName ? ui.division(f.divisionName) : f.divisionCode ?? f.fileName;
 }
 
-function fileDetail(f: RemoteFile): string {
-  if (f.kind === 'calendar') {
-    const season = f.season ? `Saison ${f.season}` : 'Saison non indiquée';
-    return `${season} · ${f.status === 'unmatched' ? 'autre saison' : 'horaire, écoles hôtes et sections'}`;
+function fileDetail(ui: AdminI18n, kind: RemoteFileKind, f: RemoteFile | RemoteMissingTournament): string {
+  if (kind === 'calendar' && 'status' in f) {
+    const season = f.season ? ui.season(`Saison ${f.season}`) : ui.tr('Saison non indiquée', 'Season not specified', 'Temporada sin especificar');
+    const detail = f.status === 'unmatched'
+      ? ui.tr('autre saison', 'different season', 'otra temporada')
+      : ui.tr('horaire, écoles hôtes et sections', 'schedule, host schools and pools', 'horario, escuelas anfitrionas y grupos');
+    return `${season} · ${detail}`;
   }
-  if (f.kind === 'standings') {
-    return `Après le tournoi ${f.tournamentNumber ?? '?'}${f.date ? ` (${formatDay(f.date)})` : ''}`;
+  if (kind === 'standings') {
+    const after = ui.tr('Après le tournoi', 'After tournament', 'Tras el torneo');
+    return `${after} ${f.tournamentNumber ?? '?'}${f.date ? ` (${formatDay(ui, f.date)})` : ''}`;
   }
-  return `${formatDay(f.date)}${f.tournamentNumber ? ` · tournoi ${f.tournamentNumber}` : ''}`;
+  return `${formatDay(ui, f.date)}${f.tournamentNumber ? ` · ${ui.tournament} ${f.tournamentNumber}` : ''}`;
 }
-
-function missingDetail(kind: RemoteFileKind, m: RemoteMissingTournament): string {
-  if (kind === 'standings') return `après le tournoi ${m.tournamentNumber ?? '?'} (${formatDay(m.date)})`;
-  return `${formatDay(m.date)}${m.tournamentNumber ? ` (tournoi ${m.tournamentNumber})` : ''}`;
-}
-
-const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
 /** The data a scan compares with: when it changes, the statuses are stale. */
 const savedData = (d: AppDataBundle) => ({
@@ -121,6 +112,16 @@ const savedData = (d: AppDataBundle) => ({
 
 /** Master calendar, results, standings and schedule PDFs published on the RSEQ website: one scan, one import for all. */
 export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqImportPanelProps) {
+  const ui = useAdminI18n();
+  const { tr } = ui;
+  const statusLabels: Record<RemoteFileStatus, [string, string]> = {
+    new: [tr('Nouveau', 'New', 'Nuevo'), tr('Nouveaux', 'New', 'Nuevos')],
+    update: [tr('Mise à jour', 'Update', 'Actualización'), tr('Mises à jour', 'Updates', 'Actualizaciones')],
+    imported: [tr('Déjà importé', 'Already imported', 'Ya importado'), tr('Déjà importés', 'Already imported', 'Ya importados')],
+    played: [tr('Tournoi passé', 'Past tournament', 'Torneo anterior'), tr('Tournois passés', 'Past tournaments', 'Torneos anteriores')],
+    superseded: [tr('Remplacé', 'Superseded', 'Sustituido'), tr('Remplacés', 'Superseded', 'Sustituidos')],
+    unmatched: [tr('Non reconnu', 'Unrecognized', 'Sin identificar'), tr('Non reconnus', 'Unrecognized', 'Sin identificar')],
+  };
   const [scan, setScan] = useState<RemoteScan | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<'scan' | 'import' | string | null>(null);
@@ -133,11 +134,11 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
       setScan(result);
       setSelected(new Set(result.files.filter(isActionable).map((f) => f.url)));
     } catch (err) {
-      notify('error', errorText(err, 'Vérification du site RSEQ impossible.'));
+      notify('error', ui.errorText(err, ui.scanError));
     } finally {
       setBusy(null);
     }
-  }, [notify]);
+  }, [notify, ui]);
 
   // Data saved elsewhere (manual upload, review panel): refresh the statuses
   const lastSaved = useRef(savedData(data));
@@ -151,7 +152,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
 
   const sections = useMemo(
     () =>
-      SECTIONS.map((section) => {
+      scanSections(ui).map((section) => {
         const files = scan?.files.filter((f) => f.kind === section.kind) ?? [];
         const counts = Object.fromEntries(STATUS_ORDER.map((s) => [s, 0])) as Record<RemoteFileStatus, number>;
         for (const f of files) counts[f.status]++;
@@ -172,7 +173,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
           missing: missing ?? [],
         };
       }),
-    [scan]
+    [scan, ui]
   );
   const allActionable = useMemo(() => sections.flatMap((s) => s.actionable), [sections]);
   const selectedCount = allActionable.filter((f) => selected.has(f.url)).length;
@@ -217,14 +218,13 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
       const ok = res.outcomes.filter((o) => o.ok).length;
       const failed = res.outcomes.length - ok;
       const calendar = res.outcomes.find((o) => o.ok && o.summary && calendarUrls.has(o.url));
-      notify(
-        failed ? 'error' : 'success',
-        `${ok} fichier(s) importé(s)${failed ? `, ${failed} en erreur` : ''}.${calendar ? ` ${calendar.summary}` : ''}`
-      );
+      const imported = ui.count(ok, tr('fichier importé', 'file imported', 'archivo importado'), tr('fichiers importés', 'files imported', 'archivos importados'));
+      const errors = failed ? `, ${failed} ${tr('en erreur', 'failed', 'con errores')}` : '';
+      notify(failed ? 'error' : 'success', `${imported}${errors}.${calendar ? ` ${calendar.summary}` : ''}`);
       setBusy(null);
       await runScan();
     } catch (err) {
-      notify('error', errorText(err, "Erreur lors de l'import."));
+      notify('error', ui.errorText(err, ui.importError));
       setBusy(null);
     }
   };
@@ -234,14 +234,13 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
     try {
       onReview(await parseRseqFileApi(file.url));
     } catch (err) {
-      notify('error', errorText(err, "Erreur d'analyse du fichier."));
+      notify('error', ui.errorText(err, ui.fileError));
     } finally {
       setBusy(null);
     }
   };
 
   const fileRow = (f: RemoteFile, withCheckbox: boolean) => {
-    const status = STATUS_META[f.status];
     return (
       <tr key={f.url} className="border-t border-slate-100 align-top">
         {withCheckbox && (
@@ -250,14 +249,14 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
               type="checkbox"
               checked={selected.has(f.url)}
               onChange={() => toggle(f.url)}
-              aria-label={`Sélectionner ${f.fileName}`}
+              aria-label={`${tr('Sélectionner', 'Select', 'Seleccionar')} ${f.fileName}`}
               className="h-4 w-4 rounded border-slate-300"
             />
           </td>
         )}
         <td className="px-3 py-2">
-          <div className="font-semibold text-slate-900">{fileTitle(f)}</div>
-          <div className="text-xs text-slate-500">{fileDetail(f)}</div>
+          <div className="font-semibold text-slate-900">{fileTitle(ui, f)}</div>
+          <div className="text-xs text-slate-500">{fileDetail(ui, f.kind, f)}</div>
         </td>
         <td className="px-3 py-2">
           <a
@@ -269,13 +268,13 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
             {f.fileName}
             <ExternalLink className="h-3 w-3 shrink-0" />
           </a>
-          <div className="text-[11px] text-slate-400">Publié le {formatDay(f.uploadedAt)}</div>
+          <div className="text-[11px] text-slate-400">{ui.published} {formatDay(ui, f.uploadedAt)}</div>
         </td>
         <td className="px-3 py-2">
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${status.className}`}>{status.label}</span>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${STATUS_CLASSES[f.status]}`}>{statusLabels[f.status][0]}</span>
           {f.status === 'update' && f.currentSource && (
             <div className="mt-1 break-all text-[11px] text-slate-400">
-              Actuel : {f.currentSource.split('/').pop()}
+              {ui.current} {f.currentSource.split('/').pop()}
             </div>
           )}
         </td>
@@ -287,7 +286,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
               className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
               {busy === f.url ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Eye className="h-3.5 w-3.5" />}
-              Réviser
+              {ui.review}
             </button>
           )}
         </td>
@@ -301,13 +300,10 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
         <div>
           <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
             <Globe className="h-5 w-5 text-sky-600" />
-            Fichiers publiés sur le site RSEQ
+            {ui.rseqFiles}
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Recherche le calendrier maître, les horaires des tournois à venir, toutes les feuilles de résultats
-            et tous les classements de la saison dans la médiathèque du site RSEQ, y compris ceux qui ne sont
-            plus affichés sur la page volleyball. Une nouvelle version du calendrier maître (sections et écoles
-            hôtes confirmées) est détectée même si son adresse change.
+            {ui.scanHint}
           </p>
         </div>
         <button
@@ -316,15 +312,15 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 dark:hover:bg-sky-500 disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${busy === 'scan' ? 'animate-spin' : ''}`} />
-          {busy === 'scan' ? 'Vérification…' : 'Vérifier les nouveaux fichiers'}
+          {busy === 'scan' ? ui.checking : ui.checkNew}
         </button>
       </div>
 
       {scan && (
         <div className="mt-5 space-y-5">
           <div className="text-xs text-slate-400">
-            Vérifié le {new Date(scan.checkedAt).toLocaleString('fr-CA', { dateStyle: 'short', timeStyle: 'short' })}
-            {scan.method === 'url-probe' ? ' · adresses déduites du calendrier et de la page volleyball' : ''}
+            {ui.checked} {new Date(scan.checkedAt).toLocaleString(ui.locale, { dateStyle: 'short', timeStyle: 'short' })}
+            {scan.method === 'url-probe' ? ui.inferredUrls : ''}
           </div>
 
           {scan.warnings.length > 0 && (
@@ -343,8 +339,8 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <h4 className="mr-1 text-sm font-extrabold text-slate-800">{section.title}</h4>
                   {STATUS_ORDER.filter((s) => section.counts[s] > 0).map((s) => (
-                    <span key={s} className={`rounded-full px-2.5 py-1 font-bold ${STATUS_META[s].className}`}>
-                      {section.counts[s]} {COUNT_LABELS[s][section.counts[s] > 1 ? 1 : 0]}
+                    <span key={s} className={`rounded-full px-2.5 py-1 font-bold ${STATUS_CLASSES[s]}`}>
+                      {ui.count(section.counts[s], ...statusLabels[s]).toLocaleLowerCase(ui.locale)}
                     </span>
                   ))}
                 </div>
@@ -369,13 +365,13 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                               type="checkbox"
                               checked={allSelected}
                               onChange={() => toggleAll(section.actionable, !allSelected)}
-                              aria-label={`Tout sélectionner (${section.title})`}
+                              aria-label={`${tr('Tout sélectionner', 'Select all', 'Seleccionar todo')} (${section.title})`}
                               className="h-4 w-4 rounded border-slate-300"
                             />
                           </th>
                           <th className="px-3 py-2">{section.column}</th>
-                          <th className="px-3 py-2">Fichier</th>
-                          <th className="px-3 py-2">Statut</th>
+                          <th className="px-3 py-2">{ui.file}</th>
+                          <th className="px-3 py-2">{ui.status}</th>
                           <th className="px-3 py-2" />
                         </tr>
                       </thead>
@@ -387,7 +383,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                 {section.others.length > 0 && (
                   <details className="rounded-2xl border border-slate-200">
                     <summary className="cursor-pointer px-3 py-2 text-sm font-bold text-slate-700">
-                      Autres fichiers ({section.others.length})
+                      {ui.otherFiles} ({section.others.length})
                     </summary>
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
@@ -405,7 +401,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                     <ul className="space-y-0.5 px-4 pb-3 text-xs text-slate-600">
                       {section.missing.map((m) => (
                         <li key={`${m.divisionId}-${m.date}`}>
-                          {m.divisionName} — {missingDetail(section.kind, m)}
+                          {ui.division(m.divisionName)} — {fileDetail(ui, section.kind, m)}
                         </li>
                       ))}
                     </ul>
@@ -423,14 +419,14 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
               >
                 {busy === 'import' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-                {busy === 'import' ? 'Import en cours…' : `Importer la sélection (${selectedCount})`}
+                {busy === 'import' ? ui.importing : `${tr('Importer la sélection', 'Import selected', 'Importar selección')} (${selectedCount})`}
               </button>
             </div>
           )}
 
           {outcomes && outcomes.some((o) => !o.ok || o.warnings.length > 0 || summaryUrls.has(o.url)) && (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs">
-              <div className="font-bold text-slate-700">Détails de l'import</div>
+              <div className="font-bold text-slate-700">{ui.importDetails}</div>
               <ul className="mt-1 space-y-1">
                 {outcomes
                   .filter((o) => !o.ok || o.warnings.length > 0 || summaryUrls.has(o.url))

@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Calendar,
@@ -19,9 +20,6 @@ import type {
 import {
   buildGoogleMapsUrl,
   findTeamByIdOrName,
-  formatRatio,
-  formatSchoolAddress,
-  formatSectionList,
   hexToRgba,
   teamSheetLabel,
   textColorOn,
@@ -31,27 +29,9 @@ import {
 import { TeamBadge } from './TeamBadge.js';
 import { SourcePdfLink } from './SourcePdfLink.js';
 
-const TIE_BREAK_RULES = [
-  {
-    id: '6.2.1',
-    text: "L'équipe ayant le meilleur quotient de sets gagnés et sets joués lors des sets joués entre les équipes à égalité se verra attribuer le meilleur classement.",
-  },
-  {
-    id: '6.2.2',
-    text: "Si l'égalité persiste, l'équipe ayant le meilleur quotient des points pour et contre dans les sets joués entre les équipes à égalité, se verra attribuer le meilleur classement.",
-  },
-  {
-    id: '6.2.3',
-    text: "Si l'égalité persiste, l'équipe ayant le meilleur quotient des points pour et contre de toutes les parties de la ronde préliminaire, se verra attribuer le meilleur classement.",
-  },
-  {
-    id: '6.2.4',
-    text: "Si l’égalité persiste toujours, un tirage au sort sera fait par le commissaire.",
-  },
-];
-
 /** One team's line of a scoreboard: its points in each set, then its number of sets won. */
 function ScoreLine({ sets, side }: { sets: SetScore[]; side: 'a' | 'b' }) {
+  const ui = useI18n();
   if (sets.length === 0) return null;
   const own = (s: SetScore) => (side === 'a' ? s.a : s.b);
   const opp = (s: SetScore) => (side === 'a' ? s.b : s.a);
@@ -63,12 +43,12 @@ function ScoreLine({ sets, side }: { sets: SetScore[]; side: 'a' | 'b' }) {
         {sets.map((s, idx) => (
           <span
             key={idx}
-            title={`Set ${idx + 1} : ${own(s)}-${opp(s)}`}
+            title={`Set ${idx + 1}${ui.colon} ${own(s)}-${opp(s)}`}
             className={`w-[1.375rem] text-center text-sm tabular-nums lg:w-7 ${
               own(s) > opp(s) ? 'font-bold text-slate-900' : 'text-slate-500'
             }`}
           >
-            <span className="sr-only">Set {idx + 1} : </span>
+            <span className="sr-only">Set {idx + 1}{ui.colon} </span>
             {own(s)}
           </span>
         ))}
@@ -79,7 +59,7 @@ function ScoreLine({ sets, side }: { sets: SetScore[]; side: 'a' | 'b' }) {
           won > lost ? 'text-slate-900' : won === lost ? 'text-slate-600' : 'text-slate-400'
         }`}
       >
-        <span className="sr-only">Sets gagnés : </span>
+        <span className="sr-only">{ui.setsWon}{ui.colon} </span>
         {won}
       </span>
     </div>
@@ -105,6 +85,7 @@ export function ResultsView({
   schools,
   followedTeam,
 }: ResultsViewProps) {
+  const ui = useI18n();
   const [selectedSectionName, setSelectedSectionName] = useState<string>('');
   const [viewMode, setViewMode] = useState<'cards' | 'matrix'>('cards');
   const [onlyMyTeam, setOnlyMyTeam] = useState(false);
@@ -165,7 +146,7 @@ export function ResultsView({
           <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
               <Calendar className="h-4 w-4 text-sky-600" />
-              {tournament.dateLabel}
+              {ui.date(tournament)}
             </span>
             {venues.map((v, i) => (
               <a
@@ -173,14 +154,14 @@ export function ResultsView({
                 href={buildGoogleMapsUrl(v.school, v.name)}
                 target="_blank"
                 rel="noreferrer"
-                title={v.school ? `${v.school.name} (${formatSchoolAddress(v.school)})` : v.name}
+                title={v.school ? `${v.school.name} (${ui.address(v.school)})` : v.name}
                 className="inline-flex items-start gap-1.5 text-sky-700 hover:underline"
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   {venueNames[i]}
                   {venues.length > 1 && (
-                    <span className="text-slate-500"> · {formatSectionList(v.sections)}</span>
+                    <span className="text-slate-500"> · {ui.sections(v.sections)}</span>
                   )}
                   <ExternalLink className="ml-1.5 inline h-3 w-3 align-baseline opacity-70" />
                 </span>
@@ -189,7 +170,7 @@ export function ResultsView({
           </div>
           <SourcePdfLink
             url={tournament.sourceUrl}
-            title={`Ouvrir la feuille de résultats officielle du RSEQ : ${tournament.dateLabel}`}
+            title={`${ui.openResults} ${ui.date(tournament)}`}
           />
         </div>
 
@@ -208,12 +189,12 @@ export function ResultsView({
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                <span>Section {sec.sectionName}</span>
+                <span>{ui.section} {sec.sectionName}</span>
                 {hasMyTeam && (
                   <span
                     className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
                     style={{ backgroundColor: followedTeam?.primaryColor || '#38bdf8' }}
-                    title="Votre équipe joue dans cette section"
+                    title={ui.yourSection}
                   />
                 )}
               </button>
@@ -239,14 +220,14 @@ export function ResultsView({
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
                       <Trophy className="h-3.5 w-3.5" />
-                      {f.label}
+                      {ui.finalLabel(f.label)}
                     </span>
 
                     <div className="mt-4 space-y-2.5">
                       {[
                         {
                           side: 'a' as const,
-                          label: f.teamASeedLabel,
+                          label: f.teamASeedLabel && ui.seed(f.teamASeedLabel),
                           name: teamA?.displayName || f.teamAName,
                           sub: teamA?.secondaryName,
                           obj: teamA,
@@ -254,7 +235,7 @@ export function ResultsView({
                         },
                         {
                           side: 'b' as const,
-                          label: f.teamBSeedLabel,
+                          label: f.teamBSeedLabel && ui.seed(f.teamBSeedLabel),
                           name: teamB?.displayName || f.teamBName,
                           sub: teamB?.secondaryName,
                           obj: teamB,
@@ -316,21 +297,21 @@ export function ResultsView({
           <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
             <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
               <h3 className="text-base font-bold text-slate-900">
-                Classement préliminaire
+                {ui.prelimStandings}
               </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <th className="py-3 pl-6 pr-2 text-center w-14">Rang</th>
-                    <th className="py-3 px-3">Équipe</th>
-                    <th className="py-3 px-2 text-center">SG</th>
-                    <th className="py-3 px-2 text-center">SP</th>
-                    <th className="py-3 px-2 text-center">PP</th>
-                    <th className="py-3 px-2 text-center">PC</th>
-                    <th className="py-3 px-2 text-center">PP/PC</th>
-                    <th className="py-3 pl-2 pr-6 text-center">Éthique</th>
+                    <th className="py-3 pl-6 pr-2 text-center w-14">{ui.rank}</th>
+                    <th className="py-3 px-3">{ui.team}</th>
+                    <th className="py-3 px-2 text-center">{ui.wonAbbr}</th>
+                    <th className="py-3 px-2 text-center">{ui.lostAbbr}</th>
+                    <th className="py-3 px-2 text-center">{ui.forAbbr}</th>
+                    <th className="py-3 px-2 text-center">{ui.againstAbbr}</th>
+                    <th className="py-3 px-2 text-center">{ui.pointsRatioAbbr}</th>
+                    <th className="py-3 pl-2 pr-6 text-center">{ui.ethics}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -354,7 +335,7 @@ export function ResultsView({
                           }
                         >
                           <td className="py-3 pl-6 pr-2 text-center font-extrabold text-slate-900">
-                            {st.rank}e
+                            {ui.ordinal(st.rank)}
                           </td>
                           <td className="py-3 px-3">
                             <div className="flex items-center gap-2.5">
@@ -377,7 +358,7 @@ export function ResultsView({
                                         color: textColorOn(followedTeam?.primaryColor || '#0284c7'),
                                       }}
                                     >
-                                      Mon équipe
+                                      {ui.myTeam}
                                     </span>
                                   )}
                                 </div>
@@ -400,7 +381,7 @@ export function ResultsView({
                             {st.pointsAgainst}
                           </td>
                           <td className="py-3 px-2 text-center tabular-nums text-xs text-slate-600">
-                            {formatRatio(st.pointsRatio)}
+                            {ui.ratio(st.pointsRatio)}
                           </td>
                           <td className="py-3 pl-2 pr-6 text-center tabular-nums text-slate-700">
                             {st.ethics}
@@ -417,7 +398,7 @@ export function ResultsView({
           <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-base font-bold text-slate-900">
-                Matchs de la ronde préliminaire
+                {ui.prelimRound}
               </h3>
               <div className="flex flex-wrap items-center gap-2">
                 {followedTeam && viewMode === 'cards' && (
@@ -428,7 +409,7 @@ export function ResultsView({
                       onChange={(e) => setOnlyMyTeam(e.target.checked)}
                       className="h-4 w-4 rounded border-slate-300"
                     />
-                    Mon équipe seulement
+                    {ui.onlyMine}
                   </label>
                 )}
                 <div className="inline-flex rounded-xl bg-slate-100 p-1">
@@ -439,7 +420,7 @@ export function ResultsView({
                     }`}
                   >
                     <List className="h-3.5 w-3.5" />
-                    Matchs
+                    {ui.matches}
                   </button>
                   <button
                     onClick={() => setViewMode('matrix')}
@@ -448,7 +429,7 @@ export function ResultsView({
                     }`}
                   >
                     <Grid3X3 className="h-3.5 w-3.5" />
-                    Grille RSEQ
+                    {ui.grid}
                   </button>
                 </div>
               </div>
@@ -521,7 +502,7 @@ export function ResultsView({
                 })}
                 {displayedMatches.length === 0 && (
                   <p className="col-span-full py-6 text-center text-sm text-slate-500">
-                    Aucun match trouvé pour ce filtre dans la section {section.sectionName}.
+                    {ui.noFilteredMatches} {section.sectionName}.
                   </p>
                 )}
               </div>
@@ -530,7 +511,7 @@ export function ResultsView({
                 <table className="w-full min-w-[620px] border-collapse text-center text-xs">
                   <thead>
                     <tr className="bg-slate-100 text-slate-700">
-                      <th className="border border-slate-200 px-3 py-2 text-left">Équipes</th>
+                      <th className="border border-slate-200 px-3 py-2 text-left">{ui.teams}</th>
                       {section.teams.map((t) => (
                         <th key={t.slot} className="border border-slate-200 px-3 py-2 font-bold">
                           {t.slot}
@@ -608,21 +589,21 @@ export function ResultsView({
           <span>
             <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
               <Scale className="h-4 w-4 text-sky-600" />
-              Bris d’égalité lors des tournois
+              {ui.tieBreak}
             </span>
             <span className="mt-0.5 block text-xs font-medium text-slate-500">
-              Règlement RSEQ, article 6.2
+              {ui.regulation}
             </span>
           </span>
           <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
         </summary>
         <ol className="space-y-3 px-6 pb-6 pt-1">
-          {TIE_BREAK_RULES.map((rule) => (
-            <li key={rule.id} className="flex gap-3 text-sm leading-relaxed text-slate-700">
+          {ui.tieBreakRules.map((rule, index) => (
+            <li key={index} className="flex gap-3 text-sm leading-relaxed text-slate-700">
               <span className="mt-0.5 h-fit shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-slate-600">
-                {rule.id}
+                6.2.{index + 1}
               </span>
-              <span>{rule.text}</span>
+              <span>{rule}</span>
             </li>
           ))}
         </ol>

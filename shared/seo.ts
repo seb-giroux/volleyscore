@@ -5,6 +5,7 @@
  * previews that don't run JavaScript.
  */
 import { ABOUT_SLUG, divisionTabPath } from './routes.js';
+import { DEFAULT_LANGUAGE, divisionName, seasonName, translator, type Language } from './language.js';
 import type { AppDataBundle, Division, ResolvedTeam, School } from './types.js';
 
 export const SITE_NAME = 'VolleyScore';
@@ -40,15 +41,6 @@ export type SeoData = Pick<AppDataBundle, 'config' | 'divisions' | 'teams' | 'sc
 
 /** Areas covered by the RSEQ Cantons-de-l'Est, as people name them in searches. */
 const REGION_KEYWORDS = ["Cantons-de-l'Est", 'Estrie', 'Centre-du-Québec'];
-const TOPIC_KEYWORDS = [
-  'volleyball scolaire',
-  'volleyball secondaire',
-  'RSEQ',
-  'tournoi de volleyball',
-  'résultats',
-  'classement',
-  'horaire',
-];
 const MAX_CITY_KEYWORDS = 8;
 /** Longer descriptions get cut off in search results (Bing flags them as too long). */
 const MAX_DESCRIPTION_LENGTH = 160;
@@ -69,11 +61,6 @@ function uniqueIgnoringCase(items: (string | undefined)[]) {
   });
 }
 
-/** "a, b et c" */
-function frenchList(items: string[]) {
-  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items.at(-1)}`;
-}
-
 /** Cities with the most teams first, without the borough ("Sherbrooke (Lennoxville)" → "Sherbrooke"). */
 function mainCities({ teams, schools }: SeoData) {
   const cityOf = new Map(schools.map((s) => [s.id, s.city.replace(/\s*\(.*\)\s*$/, '').trim()]));
@@ -91,17 +78,25 @@ function mainCities({ teams, schools }: SeoData) {
 const withSiteName = (...parts: (string | undefined)[]) =>
   `${parts.filter(Boolean).join(' · ')} — ${SITE_NAME}`;
 
-export function pageMeta(page: SeoPage, data: SeoData): PageMeta {
+export function pageMeta(page: SeoPage, data: SeoData, language: Language = DEFAULT_LANGUAGE): PageMeta {
+  const tr = translator(language);
   const region = data.config.regionName;
-  const season = data.config.seasonName ? lowerFirst(data.config.seasonName) : '';
-  const regionScope = `volleyball scolaire du ${region}`;
+  const season = data.config.seasonName ? lowerFirst(seasonName(data.config.seasonName, language)) : '';
+  const regionScope = tr(`volleyball scolaire du ${region}`, `${region} school volleyball`, `voleibol escolar del ${region}`);
   const scope = `${regionScope}${season ? `, ${season}` : ''}`;
+  const division = 'division' in page ? divisionName(page.division.name, language) : '';
   const levels = uniqueIgnoringCase(data.divisions.map((d) => d.level?.toLocaleLowerCase('fr')));
-  const genders = uniqueIgnoringCase(data.divisions.map((d) => d.gender?.toLocaleLowerCase('fr')));
+  const genders = uniqueIgnoringCase(data.divisions.map((d) => d.gender && divisionName(d.gender, language).toLocaleLowerCase(language)));
   const keywords = (...specific: (string | undefined)[]) =>
     uniqueIgnoringCase([
       ...specific,
-      ...TOPIC_KEYWORDS,
+      tr('volleyball scolaire', 'school volleyball', 'voleibol escolar'),
+      tr('volleyball secondaire', 'high school volleyball', 'voleibol de secundaria'),
+      'RSEQ',
+      tr('tournoi de volleyball', 'volleyball tournament', 'torneo de voleibol'),
+      tr('résultats', 'results', 'resultados'),
+      tr('classement', 'standings', 'clasificación'),
+      tr('horaire', 'schedule', 'horario'),
       region,
       ...REGION_KEYWORDS,
       ...levels,
@@ -109,77 +104,95 @@ export function pageMeta(page: SeoPage, data: SeoData): PageMeta {
       ...mainCities(data),
       SITE_NAME,
     ]);
-  const homeDescription = `Résultats, classements et horaires des tournois de ${scope}${
-    levels.length ? ` : ${frenchList(levels)}` : ''
-  }.`;
+  const homeDescription = tr(
+    `Résultats, classements et horaires des tournois de ${scope}`,
+    `Tournament results, standings and schedules for ${scope}`,
+    `Resultados, clasificaciones y horarios de los torneos de ${scope}`
+  ) + (levels.length ? `${tr(' : ', ': ', ': ')}${new Intl.ListFormat(language).format(levels)}.` : '.');
 
   switch (page.kind) {
     case 'home':
       return {
-        title: `${SITE_NAME} — Volleyball scolaire du ${region}`,
+        title: `${SITE_NAME} — ${tr(`Volleyball scolaire du ${region}`, `${region} school volleyball`, `Voleibol escolar del ${region}`)}`,
         description: homeDescription,
         keywords: keywords(),
         path: '',
       };
     case 'about':
       return {
-        title: withSiteName('À propos'),
-        description: `${SITE_NAME} suit le volleyball scolaire du ${region} : classements, résultats et horaires des tournois, d'après les documents officiels du RSEQ.`,
+        title: withSiteName(tr('À propos', 'About', 'Acerca de')),
+        description: tr(
+          `${SITE_NAME} suit le volleyball scolaire du ${region} : classements, résultats et horaires des tournois, d'après les documents officiels du RSEQ.`,
+          `${SITE_NAME} tracks ${regionScope}: standings, tournament results and schedules from official RSEQ documents.`,
+          `${SITE_NAME} sigue el ${regionScope}: clasificaciones, resultados y horarios de los torneos según los documentos oficiales del RSEQ.`
+        ),
         keywords: keywords(),
         path: ABOUT_SLUG,
       };
     case 'notFound':
-      return { title: withSiteName('Page introuvable'), description: homeDescription, keywords: keywords() };
+      return { title: withSiteName(tr('Page introuvable', 'Page not found', 'Página no encontrada')), description: homeDescription, keywords: keywords() };
     case 'teams': {
-      const { division } = page;
-      const count = data.teams.filter((t) => t.divisionId === division.id).length;
-      const teams = `${count > 1 ? `Les ${count} équipes` : 'Les équipes'} ${division.name}`;
+      const count = data.teams.filter((t) => t.divisionId === page.division.id).length;
+      const teams = `${count > 1 ? `Les ${count} équipes` : 'Les équipes'} ${division}`;
+      const describe = (s: string) => tr(
+        `${teams} en ${s} : résultats, classement et horaire de chacune.`,
+        `Results, standings and schedules for ${division} teams in ${s}.`,
+        `Resultados, clasificación y horarios de los equipos de ${division} en ${s}.`
+      );
       return {
-        title: withSiteName('Équipes', division.name),
-        description: fitDescription(
-          `${teams} en ${scope} : résultats, classement et horaire de chacune.`,
-          `${teams} en ${regionScope} : résultats, classement et horaire de chacune.`
-        ),
-        keywords: keywords(division.name),
-        path: divisionTabPath(division.id, 'dashboard'),
+        title: withSiteName(tr('Équipes', 'Teams', 'Equipos'), division),
+        description: fitDescription(describe(scope), describe(regionScope)),
+        keywords: keywords(division),
+        path: divisionTabPath(page.division.id, 'dashboard'),
       };
     }
     case 'team': {
-      const { division, team, school } = page;
+      const { team, school } = page;
       const city = school?.city;
       const otherNames = uniqueIgnoringCase([team.displayName, team.nickname, team.name, city]).slice(1);
       const names = otherNames.length ? `${team.displayName} (${otherNames.join(', ')})` : team.displayName;
+      const describe = (name: string, s: string) => tr(
+        `${name}, ${division} : résultats, classement et horaire en ${s}.`,
+        `${name}, ${division}: results, standings and schedule for ${s}.`,
+        `${name}, ${division}: resultados, clasificación y horario de ${s}.`
+      );
       return {
-        title: withSiteName(team.displayName, division.name),
+        title: withSiteName(team.displayName, division),
         description: fitDescription(
-          `${names}, ${division.name} : résultats des tournois, classement et horaire en ${scope}.`,
-          `${names}, ${division.name} : résultats, classement et horaire en ${scope}.`,
-          `${names}, ${division.name} : résultats, classement et horaire en ${regionScope}.`,
-          `${team.displayName}, ${division.name} : résultats, classement et horaire en ${regionScope}.`
+          tr(`${names}, ${division} : résultats des tournois, classement et horaire en ${scope}.`,
+            `${names}, ${division}: tournament results, standings and schedule for ${scope}.`,
+            `${names}, ${division}: resultados de torneos, clasificación y horario de ${scope}.`),
+          describe(names, scope), describe(names, regionScope), describe(team.displayName, regionScope)
         ),
-        keywords: keywords(team.displayName, team.nickname, team.name, division.name, city),
-        path: divisionTabPath(division.id, 'dashboard', team.id),
+        keywords: keywords(team.displayName, team.nickname, team.name, division, city),
+        path: divisionTabPath(page.division.id, 'dashboard', team.id),
       };
     }
-    case 'standings':
+    case 'standings': {
+      const describe = (s: string) => tr(
+        `Classement ${division} en ${s} : rang, sets, points et éthique de chaque équipe.`,
+        `${division} standings for ${s}: each team’s rank, sets, points and sportsmanship.`,
+        `Clasificación de ${division} en ${s}: posición, sets, puntos y juego limpio de cada equipo.`
+      );
       return {
-        title: withSiteName('Classement', page.division.name),
-        description: fitDescription(
-          `Classement ${page.division.name} en ${scope} : rang, sets, points et éthique de chaque équipe.`,
-          `Classement ${page.division.name} en ${regionScope} : rang, sets, points et éthique de chaque équipe.`
-        ),
-        keywords: keywords(page.division.name),
+        title: withSiteName(tr('Classement', 'Standings', 'Clasificación'), division),
+        description: fitDescription(describe(scope), describe(regionScope)),
+        keywords: keywords(division),
         path: divisionTabPath(page.division.id, 'standings'),
       };
-    case 'tournaments':
+    }
+    case 'tournaments': {
+      const describe = (s: string) => tr(
+        `Résultats et horaires des tournois ${division} en ${s} : matchs, sets et lieux.`,
+        `${division} tournament results and schedules for ${s}: matches, sets and venues.`,
+        `Resultados y horarios de los torneos de ${division} en ${s}: partidos, sets y sedes.`
+      );
       return {
-        title: withSiteName('Tournois', page.division.name),
-        description: fitDescription(
-          `Résultats et horaires des tournois ${page.division.name} en ${scope} : matchs, sets et lieux.`,
-          `Résultats et horaires des tournois ${page.division.name} en ${regionScope} : matchs, sets et lieux.`
-        ),
-        keywords: keywords(page.division.name),
+        title: withSiteName(tr('Tournois', 'Tournaments', 'Torneos'), division),
+        description: fitDescription(describe(scope), describe(regionScope)),
+        keywords: keywords(division),
         path: divisionTabPath(page.division.id, 'tournaments'),
       };
+    }
   }
 }

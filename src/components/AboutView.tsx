@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import type { ReactNode } from 'react';
 import { Database, ExternalLink, Github, MessageSquarePlus, Sparkles, Users } from 'lucide-react';
 
@@ -6,9 +7,9 @@ const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
 const RSEQ_VOLLEYBALL_URL = 'https://ce.rseq.ca/secondaire/volleyball/';
 
 const PEOPLE = [
-  { name: 'Sébastien Giroux', initials: 'SG', role: 'Créateur' },
-  { name: 'Léane Giroux-Genesse', initials: 'LG', role: 'Contributrice' },
-];
+  { name: 'Sébastien Giroux', initials: 'SG', role: 'creator' },
+  { name: 'Léane Giroux-Genesse', initials: 'LG', role: 'contributor' },
+] as const;
 
 function Card({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -23,17 +24,17 @@ function Card({ icon, title, children }: { icon: ReactNode; title: string; child
 }
 
 export function AboutView({ regionName }: { regionName: string }) {
+  const ui = useI18n();
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">À propos de VolleyScore</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{ui.aboutTitle}</h2>
         <p className="mt-1 text-sm text-slate-600">
-          VolleyScore permet de suivre une équipe de volleyball scolaire du {regionName} tout au long
-          de la saison : classements, résultats des tournois et horaire.
+          {ui.aboutText(regionName)}
         </p>
       </div>
 
-      <Card icon={<Users className="h-5 w-5" />} title="Équipe">
+      <Card icon={<Users className="h-5 w-5" />} title={ui.team}>
         <ul className="grid gap-3 sm:grid-cols-2">
           {PEOPLE.map((person) => (
             <li
@@ -49,7 +50,7 @@ export function AboutView({ regionName }: { regionName: string }) {
               <span>
                 <span className="block font-bold text-slate-900">{person.name}</span>
                 <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  {person.role}
+                  {ui[person.role]}
                 </span>
               </span>
             </li>
@@ -57,11 +58,9 @@ export function AboutView({ regionName }: { regionName: string }) {
         </ul>
       </Card>
 
-      <Card icon={<Database className="h-5 w-5" />} title="Source des données">
+      <Card icon={<Database className="h-5 w-5" />} title={ui.source}>
         <p>
-          Toutes les informations (calendrier, résultats des tournois et classements) proviennent du{' '}
-          {regionName}. Chaque classement et chaque feuille de résultats offre un lien vers le PDF
-          officiel publié par le RSEQ. En cas de différence, les documents du RSEQ font foi.
+          {ui.sourceText(regionName)}
         </p>
         <a
           href={RSEQ_VOLLEYBALL_URL}
@@ -69,23 +68,20 @@ export function AboutView({ regionName }: { regionName: string }) {
           rel="noreferrer"
           className="touch-target inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline"
         >
-          Volleyball sur le site du RSEQ
+          {ui.rseqSite}
           <ExternalLink className="h-3.5 w-3.5 opacity-70" />
         </a>
       </Card>
 
-      <Card icon={<Sparkles className="h-5 w-5" />} title="Développement">
+      <Card icon={<Sparkles className="h-5 w-5" />} title={ui.development}>
         <p>
-          Le portail est développé avec l'aide de l'intelligence artificielle. Son code source est
-          public sur GitHub.
+          {ui.developmentText}
         </p>
       </Card>
 
-      <Card icon={<MessageSquarePlus className="h-5 w-5" />} title="Une demande ou un commentaire?">
+      <Card icon={<MessageSquarePlus className="h-5 w-5" />} title={ui.feedback}>
         <p>
-          Une erreur dans les données, un bogue ou une idée d'amélioration? Toute demande ou
-          rétroaction peut être faite facilement à partir du dépôt GitHub, en y ouvrant une
-          « issue » (un compte GitHub gratuit est requis).
+          {ui.feedbackText}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <a
@@ -95,7 +91,7 @@ export function AboutView({ regionName }: { regionName: string }) {
             className="touch-target inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
           >
             <MessageSquarePlus className="h-4 w-4" />
-            Faire une demande
+            {ui.request}
           </a>
           <a
             href={REPO_URL}
@@ -104,7 +100,7 @@ export function AboutView({ regionName }: { regionName: string }) {
             className="touch-target inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
           >
             <Github className="h-4 w-4" />
-            Voir le dépôt GitHub
+            {ui.github}
           </a>
         </div>
       </Card>

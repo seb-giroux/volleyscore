@@ -1,3 +1,4 @@
+import { useAdminI18n } from '../adminMessages.js';
 import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -38,7 +39,6 @@ import {
 } from '../api.js';
 import { TeamBadge } from './TeamBadge.js';
 import {
-  ADMIN_TAB_LABELS,
   buildAdminHref,
   handleLinkClick,
   navigate,
@@ -59,10 +59,11 @@ interface AdminViewProps {
 const setTab = (next: AdminTab) => navigate(buildAdminHref(next));
 
 export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps) {
+  const ui = useAdminI18n();
   const [authed, setAuthed] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [pinInput, setPinInput] = useState('');
-  const [loginError, setLoginError] = useState('');
+  const [loginError, setLoginError] = useState<Error | null>(null);
 
   const [toast, setToast] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
@@ -110,13 +111,13 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoginError('');
+    setLoginError(null);
     try {
       await adminLogin(pinInput);
       setAuthed(true);
       setPinInput('');
     } catch (err) {
-      setLoginError(err instanceof Error ? err.message : 'NIP invalide.');
+      setLoginError(err instanceof Error ? err : new Error(String(err)));
     }
   };
 
@@ -132,9 +133,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
     try {
       const parsed = await parsePdfFile(file, pdfTypeHint);
       setDraft(parsed);
-      notify('success', `PDF analysé (${parsed.type}). Vérifiez les données avant de sauvegarder.`);
+      notify('success', `${ui.tr('PDF analysé', 'PDF processed', 'PDF analizado')} (${ui.pdfTypes[parsed.type]}). ${ui.reviewFirst}`);
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : "Erreur d'analyse PDF.");
+      notify('error', ui.errorText(err, ui.parseError));
     } finally {
       setParsing(false);
     }
@@ -149,7 +150,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
       setDraft(null);
       notify('success', res.summary);
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Erreur de sauvegarde.');
+      notify('error', ui.errorText(err, ui.saveError));
     } finally {
       setSavingImport(false);
     }
@@ -174,9 +175,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
       const sc = data.schools.find((s) => s.id === team.schoolId);
       const { displayName } = resolveTeam(team, sc);
       setEditingTeam(null);
-      notify('success', `Équipe « ${displayName} » enregistrée.`);
+      notify('success', ui.tr(`Équipe « ${displayName} » enregistrée.`, `Team “${displayName}” saved.`, `Equipo «${displayName}» guardado.`));
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Erreur de sauvegarde.');
+      notify('error', ui.errorText(err, ui.saveError));
     }
   };
 
@@ -189,9 +190,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
       setMergeTargetId('');
       const targetSchool = res.data.schools.find((s) => s.id === res.team.schoolId);
       const resolvedTarget = resolveTeam(res.team, targetSchool);
-      notify('success', `Équipes fusionnées dans « ${resolvedTarget.name} ».`);
+      const name = resolvedTarget.name;
+      notify('success', ui.tr(`Équipes fusionnées dans « ${name} ».`, `Teams merged into “${name}”.`, `Equipos fusionados en «${name}».`));
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Erreur de fusion.');
+      notify('error', ui.errorText(err, ui.mergeError));
     }
   };
 
@@ -202,9 +204,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
       await saveSchoolApi(editingSchool);
       await onRefresh();
       setEditingSchool(null);
-      notify('success', `École « ${editingSchool.name} » enregistrée.`);
+      const name = editingSchool.name;
+      notify('success', ui.tr(`École « ${name} » enregistrée.`, `School “${name}” saved.`, `Escuela «${name}» guardada.`));
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Erreur de sauvegarde.');
+      notify('error', ui.errorText(err, ui.saveError));
     }
   };
 
@@ -217,16 +220,16 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
       });
       await onRefresh();
       setNewPin('');
-      notify('success', 'Paramètres sauvegardés localement.');
+      notify('success', ui.settingsSaved);
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Erreur de sauvegarde.');
+      notify('error', ui.errorText(err, ui.saveError));
     }
   };
 
   if (checkingAuth) {
     return (
       <div className="rounded-3xl border border-slate-200 bg-surface p-12 text-center text-sm text-slate-500">
-        Vérification de la session administrateur...
+        {ui.checkingSession}
       </div>
     );
   }
@@ -238,16 +241,16 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           <Lock className="h-6 w-6" />
         </div>
         <h2 className="mt-4 text-center text-xl font-extrabold text-slate-900">
-          Espace Administration
+          {ui.adminArea}
         </h2>
         <p className="mt-1 text-center text-sm text-slate-500">
-          Entrez le NIP pour importer des PDF, gérer les équipes, les couleurs et les écoles.
+          {ui.pinHint}
         </p>
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wide text-slate-600">
-              NIP administrateur
+              {ui.pin}
             </label>
             <input
               autoComplete="current-password"
@@ -261,17 +264,17 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           </div>
           {loginError && (
             <p className="rounded-xl bg-rose-50 px-3 py-2 text-center text-xs font-semibold text-rose-700">
-              {loginError}
+              {ui.errorText(loginError, ui.invalidPin)}
             </p>
           )}
           <button
             type="submit"
             className="w-full rounded-xl bg-ink py-2.5 text-sm font-bold text-white transition hover:bg-ink-hover"
           >
-            Déverrouiller
+            {ui.unlock}
           </button>
           <p className="text-center text-xs text-slate-400">
-            NIP par défaut : <code className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">1234</code> (modifiable dans Paramètres)
+            {ui.defaultPin} <code className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">1234</code> {ui.pinSettings}
           </p>
         </form>
       </div>
@@ -285,7 +288,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
   );
   const divTeams = resolvedTeams
     .filter((t) => t.divisionId === teamDivFilter)
-    .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    .sort((a, b) => a.name.localeCompare(b.name, ui.locale));
   const divisionMap = new Map(data.divisions.map((d) => [d.id, d]));
   const uniqueLevels = Array.from(new Set(data.divisions.map((d) => d.level)));
 
@@ -353,7 +356,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 }`}
               >
                 <Icon className="h-4 w-4" />
-                {ADMIN_TAB_LABELS[item.id]}
+                {ui.adminTabs[item.id]}
                 {item.count !== undefined && ` (${item.count})`}
               </a>
             );
@@ -365,7 +368,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 sm:self-center"
         >
           <LogOut className="h-3.5 w-3.5" />
-          Verrouiller
+          {ui.lock}
         </button>
       </div>
 
@@ -396,12 +399,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
         <div className="space-y-6">
           <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
             <h3 className="text-lg font-extrabold text-slate-900">
-              Analyser et importer un PDF RSEQ
+              {ui.importPdf}
             </h3>
             <p className="mt-1 text-sm text-slate-600">
-              Téléversez un calendrier maître, un horaire de tournoi, un fichier de classement ou une feuille
-              de résultats de tournoi. L'analyse se fait localement, puis vous pourrez réviser et corriger les
-              valeurs avant la sauvegarde en JSON.
+              {ui.importHint}
             </p>
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -410,16 +411,16 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 onChange={(e) => setPdfTypeHint(e.target.value as any)}
                 className="rounded-xl border border-slate-300 bg-surface px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-sky-500 focus:outline-none"
               >
-                <option value="">Détection automatique du type</option>
-                <option value="calendar">Calendrier maître (horaire)</option>
-                <option value="standings">Classement général</option>
-                <option value="results">Résultats de tournoi</option>
-                <option value="schedule">Horaire de tournoi</option>
+                <option value="">{ui.detectType}</option>
+                <option value="calendar">{ui.masterSchedule}</option>
+                <option value="standings">{ui.overall}</option>
+                <option value="results">{ui.pdfTypes.results}</option>
+                <option value="schedule">{ui.pdfTypes.schedule}</option>
               </select>
 
               <label className="flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 px-6 py-4 text-sm font-bold text-sky-800 transition hover:bg-sky-50">
                 <Upload className="h-5 w-5" />
-                <span>{parsing ? 'Analyse du PDF en cours...' : 'Choisir un fichier PDF'}</span>
+                <span>{parsing ? ui.parsing : ui.selectPdf}</span>
                 <input
                   type="file"
                   accept=".pdf,application/pdf"
@@ -440,7 +441,8 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             notify={notify}
             onReview={(payload) => {
               setDraft(payload);
-              notify('success', `Fichier « ${payload.fileName} » analysé. Vérifiez les données avant de sauvegarder.`);
+              const name = payload.fileName;
+              notify('success', `${ui.tr(`Fichier « ${name} » analysé.`, `File “${name}” processed.`, `Archivo «${name}» analizado.`)} ${ui.reviewFirst}`);
               window.setTimeout(
                 () => document.getElementById('import-draft')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
                 50
@@ -448,24 +450,19 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             }}
           />
 
-          {/* Interactive Review & Edit Screen */}          {draft && (
+          {/* Interactive Review & Edit Screen */}
+          {draft && (
             <div id="import-draft" className="rounded-3xl border-2 border-sky-300 bg-surface p-6 shadow-md space-y-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-extrabold uppercase text-sky-800">
-                      {draft.type === 'calendar'
-                        ? 'Calendrier maître'
-                        : draft.type === 'standings'
-                          ? 'Classement'
-                          : draft.type === 'schedule'
-                            ? 'Horaire de tournoi'
-                            : 'Résultats de tournoi'}
+                      {ui.pdfTypes[draft.type]}
                     </span>
                     <span className="text-xs font-medium text-slate-500">{draft.fileName}</span>
                   </div>
                   <h4 className="mt-1 text-lg font-extrabold text-slate-900">
-                    Révision avant sauvegarde locale
+                    {ui.reviewLocal}
                   </h4>
                 </div>
                 <div className="flex items-center gap-2">
@@ -473,7 +470,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     onClick={() => setDraft(null)}
                     className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
                   >
-                    Annuler
+                    {ui.cancel}
                   </button>
                   <button
                     onClick={handleCommitDraft}
@@ -481,14 +478,14 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
                   >
                     <Save className="h-4 w-4" />
-                    {savingImport ? 'Sauvegarde...' : 'Confirmer et sauvegarder (JSON)'}
+                    {savingImport ? ui.saving : ui.confirmSave}
                   </button>
                 </div>
               </div>
 
               {draft.warnings.length > 0 && (
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
-                  <div className="font-bold">Avertissements détectés :</div>
+                  <div className="font-bold">{ui.warnings}</div>
                   <ul className="mt-1 list-disc pl-4">
                     {draft.warnings.map((w, i) => (
                       <li key={i}>{w}</li>
@@ -502,7 +499,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 <div className="space-y-4">
                   <div className="grid gap-3 sm:grid-cols-3">
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Catégorie</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.category}</label>
                       <input
                         value={draft.standings.divisionName}
                         onChange={(e) =>
@@ -515,7 +512,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Libellé</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.label}</label>
                       <input
                         value={draft.standings.label}
                         onChange={(e) =>
@@ -528,7 +525,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Tournoi #</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.tournamentNumber}</label>
                       <input
                         inputMode="numeric"
                         type="number"
@@ -551,15 +548,15 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     <table className="w-full min-w-[700px] text-xs">
                       <thead className="bg-slate-50 font-bold text-slate-600">
                         <tr>
-                          <th className="p-2 text-center">Rang</th>
-                          <th className="p-2 text-left">Équipe</th>
-                          <th className="p-2 text-center">PJ</th>
-                          <th className="p-2 text-center">SG</th>
-                          <th className="p-2 text-center">SP</th>
-                          <th className="p-2 text-center">PP</th>
-                          <th className="p-2 text-center">PC</th>
-                          <th className="p-2 text-center">Éth.</th>
-                          <th className="p-2 text-center">Pts</th>
+                          <th className="p-2 text-center">{ui.rank}</th>
+                          <th className="p-2 text-left">{ui.team}</th>
+                          <th className="p-2 text-center">{ui.gamesAbbr}</th>
+                          <th className="p-2 text-center">{ui.wonAbbr}</th>
+                          <th className="p-2 text-center">{ui.lostAbbr}</th>
+                          <th className="p-2 text-center">{ui.forAbbr}</th>
+                          <th className="p-2 text-center">{ui.againstAbbr}</th>
+                          <th className="p-2 text-center">{ui.ethicsAbbr}</th>
+                          <th className="p-2 text-center">{ui.pts}</th>
                           <th className="p-2 text-center">Total</th>
                         </tr>
                       </thead>
@@ -629,7 +626,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 <div className="space-y-4">
                   <div className="grid gap-3 sm:grid-cols-4">
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Catégorie</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.category}</label>
                       <input
                         value={draft.tournament.divisionName}
                         onChange={(e) =>
@@ -642,7 +639,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Date (texte)</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.dateText}</label>
                       <input
                         value={draft.tournament.dateLabel}
                         onChange={(e) =>
@@ -655,7 +652,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Date ISO</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.isoDate}</label>
                       <input
                         type="date"
                         value={draft.tournament.date}
@@ -669,7 +666,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Lieu (école hôte)</label>
+                      <label className="text-xs font-bold text-slate-600">{ui.venue}</label>
                       <input
                         value={draft.tournament.venueName}
                         onChange={(e) =>
@@ -695,10 +692,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-3"
                     >
                       <div className="font-extrabold text-slate-900">
-                        Section {sec.sectionName} ({sec.teams.length} équipes, {sec.matches.length}{' '}
-                        matchs, {sec.finals.length} finales)
+                        {ui.section} {sec.sectionName} ({ui.teamCount(sec.teams.length)}, {ui.matchCount(sec.matches.length)}, {ui.finalCount(sec.finals.length)})
                         {sec.venueName && sec.venueName !== draft.tournament.venueName && (
-                          <span className="font-semibold text-amber-700"> — à {sec.venueName}</span>
+                          <span className="font-semibold text-amber-700"> — {sec.venueName}</span>
                         )}
                       </div>
                       <div className="grid gap-2 sm:grid-cols-2">
@@ -740,7 +736,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                               className="flex-1 rounded border border-slate-200 px-2 py-1 font-semibold"
                             />
                             <span className="tabular-nums text-slate-500">
-                              {st.setsWon}-{st.setsLost} (R{st.rank})
+                              {st.setsWon}-{st.setsLost} ({ui.ordinal(st.rank)})
                             </span>
                           </div>
                         ))}
@@ -752,7 +748,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                               key={f.id}
                               className="rounded-xl bg-surface px-3 py-2 border border-amber-200 text-xs"
                             >
-                              <div className="font-bold text-amber-800">{f.label}</div>
+                              <div className="font-bold text-amber-800">{ui.finalLabel(f.label)}</div>
                               <div className="mt-0.5 text-slate-700">
                                 {f.teamAName} vs {f.teamBName} :{' '}
                                 <span className="font-mono font-bold">
@@ -777,10 +773,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm"
                     >
                       <div>
-                        <span className="font-bold text-slate-900">{item.division.name}</span>
+                        <span className="font-bold text-slate-900">{ui.division(item.division.name)}</span>
                         <span className="ml-2 text-xs text-slate-500">
-                          {item.teamNames.length} équipes · {item.division.schedule.length} tournois
-                          · {Object.keys(item.division.initialSections).length} sections initiales
+                          {ui.teamCount(item.teamNames.length)} · {ui.tournamentCount(item.division.schedule.length)}
+                          {' · '}{ui.poolCount(Object.keys(item.division.initialSections).length)}
                         </span>
                       </div>
                       <button
@@ -792,7 +788,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         }}
                         className="text-xs font-semibold text-rose-600 hover:underline"
                       >
-                        Exclure
+                        {ui.exclude}
                       </button>
                     </div>
                   ))}
@@ -811,7 +807,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             <div className="flex items-center gap-2">
               <History className="h-4 w-4 text-slate-500" />
               <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
-                Historique des imports ({data.imports.length})
+                {ui.importHistory} ({data.imports.length})
               </h3>
             </div>
             <div className="mt-4 divide-y divide-slate-100">
@@ -828,12 +824,12 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     </div>
                   </div>
                   <span className="text-xs tabular-nums text-slate-400">
-                    {new Date(imp.importedAt).toLocaleString('fr-CA')}
+                    {new Date(imp.importedAt).toLocaleString(ui.locale)}
                   </span>
                 </div>
               ))}
               {data.imports.length === 0 && (
-                <p className="py-4 text-sm text-slate-500">Aucun PDF importé pour le moment.</p>
+                <p className="py-4 text-sm text-slate-500">{ui.noImports}</p>
               )}
             </div>
           </div>
@@ -845,10 +841,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
         <div className="space-y-6">
           <div className="flex flex-col gap-3 rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-extrabold text-slate-900">Équipes par catégorie</h3>
+              <h3 className="font-extrabold text-slate-900">{ui.teamsByCategory}</h3>
               <p className="text-xs text-slate-500">
-                Chaque équipe hérite du nom et des couleurs de son école. Ajoutez un suffixe pour
-                distinguer plusieurs équipes d'une même école.
+                {ui.suffixHint}
               </p>
             </div>
             <select
@@ -858,7 +853,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             >
               {data.divisions.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.name}
+                  {ui.division(d.name)}
                 </option>
               ))}
             </select>
@@ -868,11 +863,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           <div className="rounded-3xl border border-amber-200 bg-amber-50/50 p-5">
             <div className="flex items-center gap-2 text-sm font-extrabold text-amber-900">
               <GitMerge className="h-4 w-4" />
-              Fusionner deux équipes (réconcilier une variante de nom RSEQ)
+              {ui.mergeTeams}
             </div>
             <p className="mt-1 text-xs text-amber-800/80">
-              Exemple : fusionner « S. de Sherbrooke Mélodie » dans « S. de Sherbrooke Maely » pour
-              regrouper les résultats et ajouter l'ancien nom en alias.
+              {ui.mergeHint}
             </p>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
               <select
@@ -880,20 +874,20 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 onChange={(e) => setMergeSourceId(e.target.value)}
                 className="flex-1 rounded-xl border border-amber-300 bg-surface px-3 py-2 text-xs font-semibold"
               >
-                <option value="">Équipe source (à fusionner et supprimer)...</option>
+                <option value="">{ui.mergeSource}</option>
                 {divTeams.map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.name}
                   </option>
                 ))}
               </select>
-              <span className="text-center text-xs font-bold text-amber-700">→ dans →</span>
+              <span className="text-center text-xs font-bold text-amber-700">{ui.mergeInto}</span>
               <select
                 value={mergeTargetId}
                 onChange={(e) => setMergeTargetId(e.target.value)}
                 className="flex-1 rounded-xl border border-amber-300 bg-surface px-3 py-2 text-xs font-semibold"
               >
-                <option value="">Équipe cible (à conserver)...</option>
+                <option value="">{ui.mergeTarget}</option>
                 {divTeams.map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.name}
@@ -905,7 +899,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 disabled={!mergeSourceId || !mergeTargetId || mergeSourceId === mergeTargetId}
                 className="rounded-xl bg-amber-700 dark:bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-800 dark:hover:bg-amber-500 disabled:opacity-40"
               >
-                Fusionner
+                {ui.merge}
               </button>
             </div>
           </div>
@@ -931,25 +925,25 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         {t.suffix || t.hasColorOverride ? (
                           <span className="rounded-md bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 border border-sky-200">
                             {t.suffix && t.hasColorOverride
-                              ? 'Suffixe et couleurs personnalisées'
+                              ? ui.suffixColours
                               : t.suffix
-                                ? 'Suffixe'
-                                : 'Couleurs personnalisées'}
+                                ? ui.suffix
+                                : ui.customColours}
                           </span>
                         ) : (
                           sc && (
                             <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
-                              Hérite de l'école
+                              {ui.inherited}
                             </span>
                           )
                         )}
                       </div>
                       <div className="truncate text-xs text-slate-500">
-                        {sc?.name || 'Aucune école'}
+                        {sc?.name || ui.noLinkedSchool}
                       </div>
                       {t.aliases.length > 0 && (
                         <div className="mt-0.5 truncate text-[11px] text-slate-400">
-                          Alias : {t.aliases.join(', ')}
+                          {ui.aliases} {t.aliases.join(', ')}
                         </div>
                       )}
                     </div>
@@ -958,7 +952,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     onClick={() => openEditTeam(t.id)}
                     className="shrink-0 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
                   >
-                    Modifier
+                    {ui.edit}
                   </button>
                 </div>
               );
@@ -977,7 +971,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 secondaryColor: previewSecondary,
                 hasColorOverride: hasCustomColors,
               } = resolveTeam(editingTeam, linkedSchool);
-              const previewName = linkedSchool || editingTeam.name?.trim() ? displayName : 'Équipe';
+              const previewName = linkedSchool || editingTeam.name?.trim() ? displayName : ui.team;
 
               return (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -995,10 +989,10 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         />
                         <div>
                           <h4 className="text-lg font-extrabold text-slate-900">
-                            Modifier l'équipe
+                            {ui.editTeam}
                           </h4>
                           <p className="break-words text-xs text-slate-500" aria-live="polite">
-                            Aperçu : {previewName}
+                            {ui.preview} {previewName}
                           </p>
                         </div>
                       </div>
@@ -1009,7 +1003,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
                     <div>
                       <label htmlFor="team-school" className="text-xs font-bold text-slate-600">
-                        École associée
+                        {ui.linkedSchool}
                       </label>
                       <select
                         id="team-school"
@@ -1024,7 +1018,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         }}
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                       >
-                        <option value="">Aucune école</option>
+                        <option value="">{ui.noLinkedSchool}</option>
                         {data.schools.map((s) => (
                           <option key={s.id} value={s.id}>
                             {s.name} ({s.city})
@@ -1036,7 +1030,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <label htmlFor="team-name" className="text-xs font-bold text-slate-600">
-                          {linkedSchool ? "Suffixe de l'équipe (optionnel)" : "Nom de l'équipe"}
+                          {linkedSchool ? ui.optionalSuffix : ui.teamName}
                         </label>
                         {linkedSchool && editingTeam.suffix && (
                           <button
@@ -1044,7 +1038,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                             onClick={() => setEditingTeam({ ...editingTeam, suffix: undefined })}
                             className="text-[11px] font-bold text-sky-700 hover:underline"
                           >
-                            Retirer le suffixe
+                            {ui.clearSuffix}
                           </button>
                         )}
                       </div>
@@ -1057,27 +1051,27 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                             [linkedSchool ? 'suffix' : 'name']: e.target.value || undefined,
                           })
                         }
-                        placeholder={linkedSchool ? 'Ex. : 1, 3A, Maely' : "Nom de l'équipe"}
+                        placeholder={linkedSchool ? ui.suffixExample : ui.teamName}
                         required={!linkedSchool}
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400"
                       />
                       <p className="mt-1 text-[11px] text-slate-500">
                         {linkedSchool
-                          ? "Les parenthèses sont ajoutées automatiquement. Laissez ce champ vide pour utiliser le nom par défaut."
-                          : "Associez une école ou saisissez un nom d'équipe."}
+                          ? ui.autoBrackets
+                          : ui.linkOrName}
                       </p>
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <div className="text-xs font-bold text-slate-700">Couleurs</div>
+                          <div className="text-xs font-bold text-slate-700">{ui.colours}</div>
                           <div className="text-[11px] text-slate-500">
                             {hasCustomColors
-                              ? 'Couleurs personnalisées pour cette équipe (override)'
+                              ? ui.teamColours
                               : linkedSchool
-                                ? `Héritées de ${linkedSchool.name}`
-                                : 'Couleurs par défaut'}
+                                ? `${ui.inheritFrom} ${linkedSchool.name}`
+                                : ui.defaultColours}
                           </div>
                         </div>
                         <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-700">
@@ -1101,7 +1095,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                             }}
                             className="rounded border-slate-300"
                           />
-                          Personnaliser
+                          {ui.customize}
                         </label>
                       </div>
 
@@ -1109,7 +1103,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         <div className="grid grid-cols-2 gap-4">
                           <div>
                             <label className="text-xs font-bold text-slate-600">
-                              Couleur principale
+                              {ui.primary}
                             </label>
                             <div className="mt-1 flex items-center gap-2">
                               <input
@@ -1140,7 +1134,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                           </div>
                           <div>
                             <label className="text-xs font-bold text-slate-600">
-                              Couleur secondaire
+                              {ui.secondary}
                             </label>
                             <div className="mt-1 flex items-center gap-2">
                               <input
@@ -1189,7 +1183,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
                     <div>
                       <label className="text-xs font-bold text-slate-600">
-                        Alias PDF (séparés par des virgules)
+                        {ui.pdfAliases}
                       </label>
                       <input
                         value={editingTeam.aliases.join(', ')}
@@ -1212,13 +1206,13 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         onClick={() => setEditingTeam(null)}
                         className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700"
                       >
-                        Annuler
+                        {ui.cancel}
                       </button>
                       <button
                         type="submit"
                         className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white hover:bg-ink-hover"
                       >
-                        Sauvegarder
+                        {ui.save}
                       </button>
                     </div>
                   </form>
@@ -1235,11 +1229,11 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center flex-1">
               <input
                 enterKeyHint="search"
-                aria-label="Filtrer les écoles ou équipes"
+                aria-label={ui.filter}
                 type="search"
                 value={schoolSearch}
                 onChange={(e) => setSchoolSearch(e.target.value)}
-                placeholder="Filtrer les écoles ou équipes..."
+                placeholder={`${ui.filter}...`}
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm sm:w-64 focus:border-sky-500 focus:outline-none"
               />
               <select
@@ -1247,25 +1241,25 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 onChange={(e) => setSchoolLevelFilter(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-sm font-semibold text-slate-800 sm:w-64 focus:border-sky-500 focus:outline-none"
               >
-                <option value="">Tous les niveaux</option>
-                <optgroup label="Par niveau">
+                <option value="">{ui.allLevels}</option>
+                <optgroup label={ui.byLevel}>
                   {uniqueLevels.map((lvl) => (
                     <option key={lvl} value={`level:${lvl}`}>
-                      {lvl} (toutes divisions)
+                      {lvl} {ui.allDivisions}
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="Par division">
+                <optgroup label={ui.byDivision}>
                   {data.divisions.map((d) => (
                     <option key={d.id} value={`div:${d.id}`}>
-                      {d.name}
+                      {ui.division(d.name)}
                     </option>
                   ))}
                 </optgroup>
               </select>
               {(schoolSearch || schoolLevelFilter) && (
                 <span className="text-xs font-semibold text-slate-500">
-                  {filteredSchools.length} école{filteredSchools.length > 1 ? 's' : ''}
+                  {ui.schoolCount(filteredSchools.length)}
                 </span>
               )}
             </div>
@@ -1286,7 +1280,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink-hover"
             >
               <Plus className="h-4 w-4" />
-              Ajouter une école
+              {ui.addSchool}
             </button>
           </div>
 
@@ -1294,7 +1288,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             {filteredSchools.map((s) => {
               const associatedTeams = resolvedTeams
                 .filter((t) => t.schoolId === s.id && teamMatchesSchoolFilter(t))
-                .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+                .sort((a, b) => a.name.localeCompare(b.name, ui.locale));
               return (
                 <div
                   key={s.id}
@@ -1324,7 +1318,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                       onClick={() => setEditingSchool({ ...s })}
                       className="shrink-0 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
                     >
-                      Modifier
+                      {ui.edit}
                     </button>
                   </div>
 
@@ -1341,7 +1335,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                               setTab('teams');
                               openEditTeam(t.id);
                             }}
-                            title={`Modifier l'équipe ${t.name} (${div?.name || t.divisionId})`}
+                            title={`${ui.editTeam} ${t.name} (${div ? ui.division(div.name) : t.divisionId})`}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-900"
                           >
                             <span
@@ -1351,7 +1345,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                             <span>{t.displayName}</span>
                             {div && (
                               <span className="rounded bg-surface px-1 py-0.2 text-[10px] font-bold text-slate-400 border border-slate-200/70">
-                                {div.name}
+                                {ui.division(div.name)}
                               </span>
                             )}
                           </button>
@@ -1360,7 +1354,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     </div>
                   ) : (
                     <div className="border-t border-slate-100 pt-2 text-[11px] italic text-slate-400">
-                      Aucune équipe associée
+                      {ui.noTeams}
                     </div>
                   )}
                 </div>
@@ -1376,7 +1370,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               >
                 <div className="flex items-center justify-between">
                   <h4 className="text-lg font-extrabold text-slate-900">
-                    {editingSchool.id ? "Modifier l'école" : 'Nouvelle école'}
+                    {editingSchool.id ? ui.editSchool : ui.newSchool}
                   </h4>
                   <button type="button" onClick={() => setEditingSchool(null)}>
                     <X className="h-5 w-5 text-slate-400" />
@@ -1384,7 +1378,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-600">Nom complet de l'école</label>
+                  <label className="text-xs font-bold text-slate-600">{ui.fullName}</label>
                   <input
                     value={editingSchool.name || ''}
                     onChange={(e) => setEditingSchool({ ...editingSchool, name: e.target.value })}
@@ -1394,40 +1388,39 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-600">Surnom (optionnel)</label>
+                  <label className="text-xs font-bold text-slate-600">{ui.shortName}</label>
                   <input
                     value={editingSchool.shortName || ''}
                     onChange={(e) => setEditingSchool({ ...editingSchool, shortName: e.target.value })}
-                    placeholder="ex: Le Triolet, Mont Notre-Dame"
+                    placeholder={ui.shortExample}
                     className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                   />
                   <p className="mt-1 text-[11px] text-slate-500">
-                    Le nom couramment utilisé pour parler de l'école. Il sert aussi à reconnaître
-                    l'école dans les PDF.
+                    {ui.shortHint}
                   </p>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-600">
-                    Nom d'équipe par défaut (ex. Les Harfangs)                  </label>
+                    {ui.sportsName}
+                  </label>
                   <input
                     value={editingSchool.nickname || ''}
                     onChange={(e) =>
                       setEditingSchool({ ...editingSchool, nickname: e.target.value })
                     }
-                    placeholder="ex: Les Harfangs"
+                    placeholder={ui.sportsExample}
                     className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
 
                 <p className="rounded-xl bg-sky-50 px-3 py-2 text-[11px] text-sky-900">
-                  Les équipes avec un suffixe utilisent le surnom de l'école ou, à défaut, son nom complet.
-                  Les couleurs sont héritées sauf si elles sont personnalisées. Utilisez les{' '}
-                  <strong>Alias PDF</strong> ci-dessous pour les abréviations RSEQ.
+                  {ui.coloursHint}{' '}
+                  <strong>{ui.aliasesLabel}</strong> {ui.rseqAliases}
                 </p>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-600">Adresse civique</label>
+                  <label className="text-xs font-bold text-slate-600">{ui.street}</label>
                   <input
                     autoComplete="off"
                     value={editingSchool.address || ''}
@@ -1440,7 +1433,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Ville</label>
+                    <label className="text-xs font-bold text-slate-600">{ui.city}</label>
                     <input
                       autoComplete="off"
                       value={editingSchool.city || ''}
@@ -1449,7 +1442,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Code postal</label>
+                    <label className="text-xs font-bold text-slate-600">{ui.postalCode}</label>
                     <input
                       autoComplete="off"
                       autoCapitalize="characters"
@@ -1464,7 +1457,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Couleur principale</label>
+                    <label className="text-xs font-bold text-slate-600">{ui.primary}</label>
                     <input
                       type="color"
                       value={editingSchool.primaryColor || '#1d4ed8'}
@@ -1475,7 +1468,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Couleur secondaire</label>
+                    <label className="text-xs font-bold text-slate-600">{ui.secondary}</label>
                     <input
                       type="color"
                       value={editingSchool.secondaryColor || '#facc15'}
@@ -1489,7 +1482,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
 
                 <div>
                   <label className="text-xs font-bold text-slate-600">
-                    Alias PDF (séparés par des virgules)
+                    {ui.pdfAliases}
                   </label>
                   <input
                     value={(editingSchool.aliases || []).join(', ')}
@@ -1512,13 +1505,13 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     onClick={() => setEditingSchool(null)}
                     className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700"
                   >
-                    Annuler
+                    {ui.cancel}
                   </button>
                   <button
                     type="submit"
                     className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-white hover:bg-ink-hover"
                   >
-                    Sauvegarder
+                    {ui.save}
                   </button>
                 </div>
               </form>
@@ -1540,23 +1533,22 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
         >
           <div className="flex items-center gap-2">
             <KeyRound className="h-5 w-5 text-slate-700" />
-            <h3 className="text-lg font-extrabold text-slate-900">Paramètres généraux</h3>
+            <h3 className="text-lg font-extrabold text-slate-900">{ui.generalSettings}</h3>
           </div>
 
           <p className="text-xs text-slate-500">
-            Saison active : <strong className="text-slate-700">{data.config.seasonName}</strong>. Pour la
-            renommer ou commencer une nouvelle saison, utilisez l'onglet{' '}
+            {ui.activeSeason} <strong className="text-slate-700">{ui.season(data.config.seasonName)}</strong>{ui.renameHint}{' '}
             <button
               type="button"
               onClick={() => setTab('data')}
               className="font-bold text-sky-700 hover:underline"
             >
-              Saisons &amp; versions
+              {ui.adminTabs.data}
             </button>
             .
           </p>
           <div>
-            <label className="text-xs font-bold text-slate-600">Ligue / Région</label>
+            <label className="text-xs font-bold text-slate-600">{ui.league}</label>
             <input
               value={regionName}
               onChange={(e) => setRegionName(e.target.value)}
@@ -1565,14 +1557,14 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
           </div>
           <div>
             <label className="text-xs font-bold text-slate-600">
-              Nouveau NIP administrateur (laisser vide pour conserver l'actuel)
+              {ui.newPin}
             </label>
             <input
               autoComplete="new-password"
               type="password"
               value={newPin}
               onChange={(e) => setNewPin(e.target.value)}
-              placeholder="Minimum 4 caractères"
+              placeholder={ui.minPin}
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
             />
           </div>
@@ -1582,7 +1574,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
             className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-white hover:bg-ink-hover"
           >
             <Save className="h-4 w-4" />
-            Enregistrer les paramètres
+            {ui.saveSettings}
           </button>
         </form>
       )}

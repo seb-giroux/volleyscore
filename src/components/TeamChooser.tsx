@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import { useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import {
   ArrowRight,
@@ -22,7 +23,6 @@ const MAX_RESULTS = 50;
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const schoolLabel = (s: School) => s.shortName || s.name;
-const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 function supplementarySchoolName(team: ResolvedTeam, school?: School) {
   if (!school || team.suffix) return undefined;
@@ -65,6 +65,7 @@ export function TeamChooser({
   browseHref,
   onSelect,
 }: TeamChooserProps) {
+  const ui = useI18n();
   const initialDivision = groups.some((g) => g.division.id === initialDivisionId)
     ? initialDivisionId
     : undefined;
@@ -95,6 +96,7 @@ export function TeamChooser({
               ...(school?.aliases ?? []),
               ...team.aliases,
               division.name,
+              ui.division(division.name),
             ]
               .filter(Boolean)
               .join(' ')
@@ -102,7 +104,7 @@ export function TeamChooser({
           return { team, division, divisionIndex, school, haystack };
         })
       ),
-    [groups, schoolMap]
+    [groups, schoolMap, ui]
   );
 
   const schoolsWithTeams = useMemo(() => {
@@ -111,8 +113,8 @@ export function TeamChooser({
     return schools
       .filter((s) => counts.has(s.id))
       .map((s) => ({ school: s, count: counts.get(s.id)! }))
-      .sort((a, b) => schoolLabel(a.school).localeCompare(schoolLabel(b.school), 'fr'));
-  }, [entries, schools]);
+      .sort((a, b) => schoolLabel(a.school).localeCompare(schoolLabel(b.school), ui.locale));
+  }, [entries, schools, ui.locale]);
 
   const levels = useMemo(() => {
     const byLevel = new Map<string, TeamGroup[]>();
@@ -128,8 +130,8 @@ export function TeamChooser({
     const sortName = (e: Entry) => (e.school ? schoolLabel(e.school) : e.team.displayName);
     return entries
       .filter((e) => tokens.every((t) => e.haystack.includes(t)))
-      .sort((a, b) => sortName(a).localeCompare(sortName(b), 'fr') || a.divisionIndex - b.divisionIndex);
-  }, [entries, searchKey]);
+      .sort((a, b) => sortName(a).localeCompare(sortName(b), ui.locale) || a.divisionIndex - b.divisionIndex);
+  }, [entries, searchKey, ui.locale]);
 
   const openDetail = (apply: () => void) => {
     apply();
@@ -149,7 +151,7 @@ export function TeamChooser({
     body =
       results.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-500">
-          Aucune équipe ne correspond à « {query.trim()} ». Essayez le nom de l'école ou de la ville.
+          {ui.noMatches(query.trim())}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -158,7 +160,7 @@ export function TeamChooser({
               key={team.id}
               team={team}
               primary={team.displayName}
-              secondary={[supplementarySchoolName(team, school) ?? team.secondaryName, division.name]
+              secondary={[supplementarySchoolName(team, school) ?? team.secondaryName, ui.division(division.name)]
                 .filter(Boolean)
                 .join(' · ')}
               onSelect={onSelect}
@@ -171,16 +173,16 @@ export function TeamChooser({
     body = (
       <Detail
         backRef={backRef}
-        backLabel="Toutes les écoles"
+        backLabel={ui.allSchools}
         onBack={() => setSchoolId(undefined)}
         title={selectedSchool.name}
-        subtitle={`${selectedSchool.city} · ${plural(schoolEntries.length, 'équipe')}`}
+        subtitle={`${selectedSchool.city} · ${ui.teamCount(schoolEntries.length)}`}
       >
         {schoolEntries.map(({ team, division }) => (
           <TeamRow
             key={team.id}
             team={team}
-            primary={division.name}
+            primary={ui.division(division.name)}
             secondary={team.displayName}
             onSelect={onSelect}
           />
@@ -206,7 +208,7 @@ export function TeamChooser({
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="line-clamp-2 text-sm font-bold text-slate-900">{schoolLabel(school)}</span>
                 <span className="block truncate text-xs text-slate-500">
-                  {school.city} · {plural(count, 'équipe')}
+                  {school.city} · {ui.teamCount(count)}
                 </span>
               </span>
               <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
@@ -219,10 +221,10 @@ export function TeamChooser({
     body = (
       <Detail
         backRef={backRef}
-        backLabel="Toutes les catégories"
+        backLabel={ui.allCategories}
         onBack={() => setDivisionId(undefined)}
-        title={selectedGroup.division.name}
-        subtitle={plural(selectedGroup.teams.length, 'équipe')}
+        title={ui.division(selectedGroup.division.name)}
+        subtitle={ui.teamCount(selectedGroup.teams.length)}
       >
         {selectedGroup.teams.map((team) => {
           const school = team.schoolId ? schoolMap.get(team.schoolId) : undefined;
@@ -253,8 +255,8 @@ export function TeamChooser({
                     className="flex w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-surface px-3 py-2.5 text-left transition hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                   >
                     <span className="min-w-0 flex-1 leading-tight">
-                      <span className="block truncate text-sm font-bold text-slate-900">{division.name}</span>
-                      <span className="block truncate text-xs text-slate-500">{plural(teams.length, 'équipe')}</span>
+                      <span className="block truncate text-sm font-bold text-slate-900">{ui.division(division.name)}</span>
+                      <span className="block truncate text-xs text-slate-500">{ui.teamCount(teams.length)}</span>
                     </span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
                   </button>
@@ -277,9 +279,8 @@ export function TeamChooser({
             secondaryColor={savedTeam.secondaryColor}
           />
           <p className="min-w-0 flex-1 text-sm text-slate-600">
-            Vous suivez <strong className="text-slate-900">{savedTeam.displayName}</strong>
-            {savedTeamDivisionName && <> en {savedTeamDivisionName}</>}. Choisissez ci-dessous une
-            autre équipe à suivre, ou revenez à la vôtre.
+            {ui.following} <strong className="text-slate-900">{savedTeam.displayName}</strong>
+            {savedTeamDivisionName && <> {ui.inDivision} {ui.division(savedTeamDivisionName)}</>}{ui.chooseAnother}
           </p>
           {savedTeamHref && (
             <a
@@ -287,7 +288,7 @@ export function TeamChooser({
               onClick={(e) => handleLinkClick(e, savedTeamHref)}
               className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
             >
-              Retour à mon équipe
+              {ui.backToTeam}
               <ArrowRight className="h-4 w-4" />
             </a>
           )}
@@ -298,11 +299,9 @@ export function TeamChooser({
             <Volleyball className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Bienvenue sur VolleyScore</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{ui.welcome}</h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              Suivez une équipe de volleyball scolaire du {regionName} : son classement, ses
-              résultats de tournoi et son prochain tournoi, au même endroit. Pour commencer,
-              choisissez l'équipe que vous voulez suivre.
+              {ui.introduction(regionName)}
             </p>
           </div>
         </div>
@@ -315,10 +314,10 @@ export function TeamChooser({
       >
         <h3 id="team-chooser-title" className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
           <Star className="h-5 w-5 text-sky-600" />
-          Quelle équipe voulez-vous suivre?
+          {ui.whichTeam}
         </h3>
         <p className="mt-1 text-sm text-slate-500">
-          Cherchez une école, une ville ou un nom d'équipe, ou parcourez la liste.
+          {ui.searchHint}
         </p>
 
         <div className="relative mt-4">
@@ -327,8 +326,8 @@ export function TeamChooser({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ex. Le Mont, Sherbrooke, Spartiates…"
-            aria-label="Rechercher une école, une ville ou une équipe"
+            placeholder={ui.searchExample}
+            aria-label={ui.search}
             autoComplete="off"
             enterKeyHint="search"
             className="w-full rounded-2xl border border-slate-300 bg-surface py-3 pl-10 pr-11 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
@@ -337,7 +336,7 @@ export function TeamChooser({
             <button
               type="button"
               onClick={() => setQuery('')}
-              aria-label="Effacer la recherche"
+              aria-label={ui.clearSearch}
               className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700"
             >
               <X className="h-4 w-4" />
@@ -346,11 +345,11 @@ export function TeamChooser({
         </div>
 
         {!searching && (
-          <div role="group" aria-label="Parcourir" className="mt-4 inline-flex rounded-2xl bg-slate-100 p-1">
+          <div role="group" aria-label={ui.browse} className="mt-4 inline-flex max-w-full rounded-2xl bg-slate-100 p-1">
             {(
               [
-                ['schools', 'Par école', Building2],
-                ['divisions', 'Par catégorie', Layers],
+                ['schools', ui.bySchool, Building2],
+                ['divisions', ui.byCategory, Layers],
               ] as const
             ).map(([id, label, Icon]) => (
               <button
@@ -370,8 +369,7 @@ export function TeamChooser({
         )}
 
         <p aria-live="polite" className="sr-only">
-          {searching &&
-            (results.length > 1 ? `${results.length} équipes trouvées` : `${results.length} équipe trouvée`)}
+          {searching && ui.found(results.length)}
         </p>
 
         <div className="mt-4">{body}</div>
@@ -379,18 +377,17 @@ export function TeamChooser({
 
       <div className="space-y-1 text-center text-sm text-slate-500">
         <p>
-          Votre choix est mémorisé sur cet appareil. Vous pourrez changer d'équipe en tout temps avec le
-          sélecteur en haut de la page.
+          {ui.savedChoice}
         </p>
         {!savedTeam && (
           <p>
-            Pas d'équipe en particulier?{' '}
+            {ui.noPreference}{' '}
             <a
               href={browseHref}
               onClick={(e) => handleLinkClick(e, browseHref)}
               className="font-semibold text-sky-700 hover:underline"
             >
-              Parcourir les classements
+              {ui.browseStandings}
             </a>
           </p>
         )}
@@ -445,6 +442,7 @@ function TeamRow({
   secondary?: string;
   onSelect: (teamId: string) => void;
 }) {
+  const ui = useI18n();
   return (
     <li>
       <button
@@ -463,7 +461,7 @@ function TeamRow({
           {secondary && <span className="block truncate text-xs text-slate-500">{secondary}</span>}
         </span>
         <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600">
-          Suivre
+          {ui.follow}
         </span>
       </button>
     </li>
@@ -472,6 +470,7 @@ function TeamRow({
 
 /** Shown once right after choosing a team on the welcome screen. */
 export function FollowConfirmation({ team, onClose }: { team: ResolvedTeam; onClose: () => void }) {
+  const ui = useI18n();
   return (
     <div
       role="status"
@@ -479,13 +478,12 @@ export function FollowConfirmation({ team, onClose }: { team: ResolvedTeam; onCl
     >
       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
       <p className="min-w-0 flex-1">
-        <strong>Vous suivez maintenant {team.displayName}.</strong> Votre choix est mémorisé sur cet
-        appareil. Pour changer d'équipe, utilisez le sélecteur en haut de la page.
+        <strong>{ui.nowFollowing} {team.displayName}.</strong> {ui.savedChoice}
       </p>
       <button
         type="button"
         onClick={onClose}
-        aria-label="Fermer"
+        aria-label={ui.close}
         className="-m-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-emerald-700 hover:bg-emerald-100"
       >
         <X className="h-4 w-4" />
@@ -506,6 +504,7 @@ export function FollowPrompt({
   chooseHref: string;
   onClose: () => void;
 }) {
+  const ui = useI18n();
   const href = savedTeam && savedTeamHref ? savedTeamHref : chooseHref;
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
@@ -513,12 +512,11 @@ export function FollowPrompt({
       <p className="min-w-0 flex-1 basis-48">
         {savedTeam ? (
           <>
-            Votre équipe, <strong>{savedTeam.displayName}</strong>, ne joue pas dans cette catégorie.
+            {ui.yourTeam} <strong>{savedTeam.displayName}</strong>{ui.differentCategory}
           </>
         ) : (
           <>
-            <strong>Suivez votre équipe</strong> pour la retrouver en évidence au classement et dans
-            les tournois.
+            <strong>{ui.followYourTeam}</strong> {ui.highlightTeam}
           </>
         )}
       </p>
@@ -528,13 +526,13 @@ export function FollowPrompt({
           onClick={(e) => handleLinkClick(e, href)}
           className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 font-bold text-white transition hover:opacity-90"
         >
-          {savedTeam ? 'Retour à mon équipe' : 'Choisir mon équipe'}
+          {savedTeam ? ui.backToTeam : ui.chooseMyTeam}
           <ArrowRight className="h-4 w-4" />
         </a>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Masquer"
+          aria-label={ui.hide}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sky-700 hover:bg-sky-100"
         >
           <X className="h-4 w-4" />

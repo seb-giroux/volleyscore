@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import { useState, type CSSProperties } from 'react';
 import { ExternalLink, MapPin } from 'lucide-react';
 import type {
@@ -12,20 +13,12 @@ import type {
 import {
   buildGoogleMapsUrl,
   findTeamByIdOrName,
-  formatSchoolAddress,
-  formatSectionList,
   hexToRgba,
   schoolForSharedNickname,
   textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
-
-/** "09:55" → "9 h 55". */
-export function formatGameTime(time: string): string {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(time);
-  return m ? `${Number(m[1])} h ${m[2]}` : time;
-}
 
 const isEntryOf = (team: ResolvedTeam, entry: ScheduleTeam) => {
   if (entry.teamId) return entry.teamId === team.id;
@@ -80,15 +73,10 @@ const isSpotGame = (spot: ScheduleSpot, g: ScheduledGame) =>
   (!!g.placement && g.section === spot.section.name);
 
 /** Ranks of a placement game, in order: "2e B" and "1er B" → [1, 2]. */
-const placementRanks = (g: ScheduledGame) =>
-  [g.sideA, g.sideB].map((side) => parseInt(side, 10) || 0).sort((a, b) => a - b);
-
-const ordinal = (rank: number) => (rank === 1 ? '1re' : `${rank}e`);
-
-/** "Finale 1re–2e place", like the finals of the results sheets. */
-const placementLabel = (g: ScheduledGame) => {
-  const [low, high] = placementRanks(g);
-  return `Finale ${ordinal(low)}–${ordinal(high)} place`;
+const placementRanks = (g: ScheduledGame): [number, number] => {
+  const a = parseInt(g.sideA, 10) || 0;
+  const b = parseInt(g.sideB, 10) || 0;
+  return a < b ? [a, b] : [b, a];
 };
 
 interface ResolvedSide {
@@ -124,28 +112,31 @@ const highlightStyle = (color?: string): CSSProperties | undefined =>
   color ? { borderColor: hexToRgba(color, 0.45), backgroundColor: hexToRgba(color, 0.06) } : undefined;
 
 function BestOfThree() {
+  const ui = useI18n();
   return (
     <span
-      title="Match en 2 de 3 sets (les autres se jouent en 2 sets)"
+      title={ui.bestOfThreeHint}
       className="shrink-0 whitespace-nowrap rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800"
     >
-      2 de 3
+      {ui.bestOfThree}
     </span>
   );
 }
 
 function MyTeamPill({ color }: { color: string }) {
+  const ui = useI18n();
   return (
     <span
       className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
       style={{ backgroundColor: color, color: textColorOn(color) }}
     >
-      Mon équipe
+      {ui.myTeam}
     </span>
   );
 }
 
 export function MapsLink({ school, name }: { school?: School; name: string }) {
+  const ui = useI18n();
   return (
     <a
       href={buildGoogleMapsUrl(school, name)}
@@ -154,7 +145,7 @@ export function MapsLink({ school, name }: { school?: School; name: string }) {
       className="touch-target inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 transition hover:bg-sky-100"
     >
       <MapPin className="h-3.5 w-3.5" />
-      Itinéraire
+      {ui.directions}
       <ExternalLink className="h-3 w-3 opacity-70" />
     </a>
   );
@@ -174,6 +165,7 @@ interface MyScheduleProps extends MyScheduleGamesProps {
 
 /** The followed team's day: its host school, its section and its games with their opponents. */
 export function MySchedule({ spot, team, divisionId, teams, schools }: MyScheduleProps) {
+  const ui = useI18n();
   const school = schools.find((s) => s.id === spot.venue.venueSchoolId);
 
   return (
@@ -185,11 +177,11 @@ export function MySchedule({ spot, team, divisionId, teams, schools }: MySchedul
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="whitespace-nowrap rounded-md bg-ink px-2 py-0.5 text-xs font-bold text-white">
-              Section {spot.section.name} · {spot.entry.seed}
+              {ui.section} {spot.section.name} · {spot.entry.seed}
             </span>
             <span className="font-bold text-slate-900">{school?.name ?? spot.venue.venueName}</span>
           </div>
-          {school && <p className="mt-1 text-xs text-slate-600">{formatSchoolAddress(school)}</p>}
+          {school && <p className="mt-1 text-xs text-slate-600">{ui.address(school)}</p>}
         </div>
         <MapsLink school={school} name={spot.venue.venueName} />
       </div>
@@ -200,9 +192,10 @@ export function MySchedule({ spot, team, divisionId, teams, schools }: MySchedul
 }
 
 export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProps) {
+  const ui = useI18n();
   const games = spot.venue.games.filter((g) => isSpotGame(spot, g)).sort(byTime);
   if (!games.length) {
-    return <p className="text-sm text-slate-500">Aucun match de l’équipe dans l’horaire.</p>;
+    return <p className="text-sm text-slate-500">{ui.noGames}</p>;
   }
 
   return (
@@ -214,16 +207,16 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
         const [low, high] = placementRanks(g);
         return (
           <li key={`${g.time}-${g.number ?? idx}`} className="flex items-center gap-3 px-3.5 py-2.5">
-            <div className="w-[4.25rem] shrink-0">
+            <div className="w-[4.75rem] shrink-0">
               <div className="text-sm font-extrabold tabular-nums text-slate-900">
-                {formatGameTime(g.time)}
+                {ui.gameTime(g.time)}
               </div>
-              {g.court && <div className="truncate text-[11px] text-slate-500">{g.court}</div>}
+              {g.court && <div className="truncate text-[11px] text-slate-500">{ui.court(g.court)}</div>}
             </div>
             <div className="min-w-0 flex-1">
               {opponent ? (
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="shrink-0 text-xs text-slate-500">contre</span>
+                  <span className="shrink-0 text-xs text-slate-500">{ui.against}</span>
                   <TeamBadge
                     name={opponent.name}
                     primaryColor={opponent.team?.primaryColor}
@@ -239,9 +232,9 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
                 </div>
               ) : (
                 <>
-                  <div className="text-sm font-bold text-slate-800">{placementLabel(g)}</div>
+                  <div className="text-sm font-bold text-slate-800">{ui.placement(low, high)}</div>
                   <div className="text-[11px] text-slate-500">
-                    Si l’équipe termine {ordinal(low)} ou {ordinal(high)} de la section {g.section}
+                    {ui.ifPlaced(ui.ordinal(low, true), ui.ordinal(high, true), g.section)}
                   </div>
                 </>
               )}
@@ -259,6 +252,7 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
  * team's color marks the followed team, so its name stays readable in narrow cells.
  */
 function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; color?: string }) {
+  const ui = useI18n();
   return (
     <div className="flex min-w-0 items-center gap-2">
       {side.seed ? (
@@ -280,13 +274,13 @@ function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; co
             )}
           </span>
           {mine && color && (
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} title="Mon équipe">
-              <span className="sr-only">Mon équipe</span>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} title={ui.myTeam}>
+              <span className="sr-only">{ui.myTeam}</span>
             </span>
           )}
         </>
       ) : (
-        <span className="text-sm font-semibold italic text-slate-500">{side.name}</span>
+        <span className="text-sm font-semibold italic text-slate-500">{ui.seed(side.name)}</span>
       )}
     </div>
   );
@@ -310,6 +304,7 @@ export function TournamentScheduleView({
   schools,
   followedTeam,
 }: TournamentScheduleViewProps) {
+  const ui = useI18n();
   const spot = followedTeam ? findScheduleSpot(schedule, followedTeam) : undefined;
   const [venueIdx, setVenueIdx] = useState(() => (spot ? schedule.venues.indexOf(spot.venue) : 0));
   const venue = schedule.venues[venueIdx] ?? schedule.venues[0];
@@ -333,10 +328,10 @@ export function TournamentScheduleView({
 
   return (
     <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
-      <h3 className="text-base font-bold text-slate-900">Horaire des matchs</h3>
+      <h3 className="text-base font-bold text-slate-900">{ui.gameSchedule}</h3>
 
       {schedule.venues.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Écoles hôtes">
+        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={ui.hosts}>
           {schedule.venues.map((v, idx) => {
             const active = v === venue;
             const host = schools.find((s) => s.id === v.venueSchoolId);
@@ -354,14 +349,14 @@ export function TournamentScheduleView({
                   {host?.name ?? v.venueName}
                   <span className={`font-semibold ${active ? 'text-white/70' : 'text-slate-500'}`}>
                     {' · '}
-                    {formatSectionList(v.sections.map((s) => s.name))}
+                    {ui.sections(v.sections.map((s) => s.name))}
                   </span>
                 </span>
                 {spot?.venue === v && color && (
                   <span
                     className="h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-white"
                     style={{ backgroundColor: color }}
-                    title="Votre équipe joue à cette école"
+                    title={ui.yourSchool}
                   />
                 )}
               </button>
@@ -378,12 +373,12 @@ export function TournamentScheduleView({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-              {formatSectionList(venue.sections.map((s) => s.name))}
+              {ui.sections(venue.sections.map((s) => s.name))}
             </span>
             {mySpot && color && <MyTeamPill color={color} />}
             <span className="font-bold text-slate-900">{school?.name ?? venue.venueName}</span>
           </div>
-          {school && <p className="mt-1 text-xs text-slate-600">{formatSchoolAddress(school)}</p>}
+          {school && <p className="mt-1 text-xs text-slate-600">{ui.address(school)}</p>}
         </div>
         <MapsLink school={school} name={venue.venueName} />
       </div>
@@ -392,7 +387,7 @@ export function TournamentScheduleView({
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {venue.sections.map((section) => (
           <div key={section.name} className="rounded-2xl border border-slate-200/60 bg-slate-50 p-3">
-            <div className="text-xs font-extrabold uppercase text-sky-800">Section {section.name}</div>
+            <div className="text-xs font-extrabold uppercase text-sky-800">{ui.section} {section.name}</div>
             <ol className="mt-2 space-y-1.5">
               {section.teams.map((entry) => {
                 const side = resolveSide(venue, entry.seed, schedule.divisionId, teams);
@@ -421,9 +416,9 @@ export function TournamentScheduleView({
             ? courts.map((court) => slot.games.find((g) => (g.court ?? '') === court))
             : slot.games;
           return (
-            <li key={slot.time} className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-3 py-3">
+            <li key={slot.time} className="grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 py-3">
               <div className="pt-2 text-sm font-extrabold tabular-nums text-slate-900">
-                {formatGameTime(slot.time)}
+                {ui.gameTime(slot.time)}
               </div>
               <div
                 className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]"
@@ -442,14 +437,14 @@ export function TournamentScheduleView({
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
                         <span className="truncate">
-                          {[g.court, `Section ${g.section}`, g.number !== undefined ? `#${g.number}` : '']
+                          {[g.court && ui.court(g.court), `${ui.section} ${g.section}`, g.number !== undefined ? `#${g.number}` : '']
                             .filter(Boolean)
                             .join(' · ')}
                         </span>
                         {g.bestOfThree && <BestOfThree />}
                       </div>
                       {g.placement && (
-                        <div className="mt-1 text-xs font-bold text-amber-700">{placementLabel(g)}</div>
+                        <div className="mt-1 text-xs font-bold text-amber-700">{ui.placement(...placementRanks(g))}</div>
                       )}
                       <div className="mt-1.5 space-y-1">
                         <SideLine side={a} mine={mySpot?.entry.seed === g.sideA} color={color} />
@@ -465,7 +460,7 @@ export function TournamentScheduleView({
       </ol>
       {hasBestOfThree && (
         <p className="mt-2 text-xs text-slate-500">
-          Les matchs se jouent en 2 sets, sauf ceux marqués <span className="font-semibold">2 de 3</span>.
+          {ui.twoSets} <span className="font-semibold">{ui.bestOfThree}</span>.
         </p>
       )}
     </section>

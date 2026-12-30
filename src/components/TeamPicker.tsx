@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.js';
 import {
   useEffect,
   useId,
@@ -34,6 +35,7 @@ function centerInColumn(column: HTMLElement, item: HTMLElement) {
 }
 
 export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: TeamPickerProps) {
+  const ui = useI18n();
   const [open, setOpen] = useState(false);
   const [browsedId, setBrowsedId] = useState<string>();
   // Mobile only: one column at a time (drill-down). Both columns are visible from `sm` up.
@@ -164,8 +166,8 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
         aria-controls={open ? panelId : undefined}
         title={
           selectedTeam
-            ? [followedDivision?.name, teamOptionLabel(selectedTeam)].filter(Boolean).join(' · ')
-            : 'Choisir une équipe à suivre'
+            ? [followedDivision && ui.division(followedDivision.name), teamOptionLabel(selectedTeam)].filter(Boolean).join(' · ')
+            : ui.chooseToFollow
         }
         onClick={() => (open ? close() : openPanel())}
         className={`flex min-h-11 w-full min-w-0 items-center gap-3 rounded-2xl border py-1.5 pl-2 pr-3 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
@@ -190,13 +192,13 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-bold leading-4 text-slate-900">
-            {selectedTeam?.displayName ?? 'Choisir une équipe'}
+            {selectedTeam?.displayName ?? ui.chooseTeam}
             {selectedTeam?.secondaryName && (
               <span className="font-medium text-slate-600"> ({selectedTeam.secondaryName})</span>
             )}
           </span>
           <span className="block truncate text-[11px] font-medium leading-3.5 text-slate-500">
-            {selectedTeam ? followedDivision?.name : 'Mon équipe'}
+            {selectedTeam && followedDivision ? ui.division(followedDivision.name) : ui.myTeam}
           </span>
         </span>
         <ChevronDown
@@ -209,7 +211,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
           ref={panelRef}
           id={panelId}
           role="dialog"
-          aria-label="Choisir le niveau et l'équipe"
+          aria-label={ui.chooseLevel}
           tabIndex={-1}
           onKeyDown={handleKeyDown}
           className="absolute left-0 top-full z-50 mt-2 flex w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-xl focus:outline-none lg:left-auto lg:right-0"
@@ -223,7 +225,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             }`}
           >
             <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
-              Niveau
+              {ui.level}
             </div>
             {groups.map(({ division, teams }) => {
               const isBrowsed = division.id === browsed.division.id;
@@ -246,10 +248,10 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
                     isBrowsed ? 'bg-sky-50 text-sky-800' : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="min-w-0 flex-1 truncate">{division.name}</span>
+                  <span className="min-w-0 flex-1 truncate">{ui.division(division.name)}</span>
                   <span
                     className={`h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500 ${isCurrent ? '' : 'invisible'}`}
-                    title={isCurrent ? "Niveau de l'équipe suivie" : undefined}
+                    title={isCurrent ? ui.followedLevel : undefined}
                   />
                   <span className="shrink-0 text-[10px] font-semibold text-slate-400">
                     {teams.length}
@@ -278,10 +280,10 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
                 className="touch-target inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-xs font-bold text-sky-700 hover:bg-sky-50 sm:hidden"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
-                Niveaux
+                {ui.levels}
               </button>
               <span className="truncate px-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
-                {browsed.division.name}
+                {ui.division(browsed.division.name)}
               </span>
             </div>
             {browsed.teams.map((team) => {

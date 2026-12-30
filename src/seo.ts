@@ -23,13 +23,14 @@ function setHeadTag(
 }
 
 /** Updates <head> for the page being shown, as the public site export writes it (server/exportPublic.ts). */
-export function applyPageMeta(meta: PageMeta) {
+export function applyPageMeta(meta: PageMeta, locale: string) {
   const url = meta.path === undefined ? undefined : new URL(meta.path, SITE_URL).href;
   document.title = meta.title;
   setHeadTag('meta', ['name', 'description'], 'content', meta.description);
   setHeadTag('meta', ['name', 'keywords'], 'content', meta.keywords.join(', '));
   setHeadTag('link', ['rel', 'canonical'], 'href', url);
   setHeadTag('meta', ['property', 'og:title'], 'content', meta.title);
+  setHeadTag('meta', ['property', 'og:locale'], 'content', locale.replace('-', '_'));
   setHeadTag('meta', ['property', 'og:description'], 'content', meta.description);
   setHeadTag('meta', ['property', 'og:url'], 'content', url);
 }

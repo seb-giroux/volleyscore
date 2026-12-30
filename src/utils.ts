@@ -18,12 +18,6 @@ export function buildGoogleMapsUrl(school?: School, fallbackName?: string): stri
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function formatSchoolAddress(school?: School): string {
-  if (!school) return 'Adresse non renseignée';
-  const parts = [school.address, school.city, school.postalCode].filter(Boolean);
-  return parts.length > 0 ? parts.join(', ') : 'Adresse non renseignée';
-}
-
 export interface TournamentVenue {
   name: string;
   school?: School;
@@ -62,12 +56,6 @@ export function venueLabels(venues: TournamentVenue[]): string[] {
   );
 }
 
-/** "Section B", "Sections A et C", "Sections A, B et D". */
-export function formatSectionList(names: string[]): string {
-  if (names.length <= 1) return `Section ${names[0] ?? ''}`.trim();
-  return `Sections ${names.slice(0, -1).join(', ')} et ${names[names.length - 1]}`;
-}
-
 export function getInitials(name: string): string {
   const base = name
     .replace(/[()]/g, ' ')
@@ -85,13 +73,6 @@ export function getQualificationCutoff(regionalFinalsRule?: string): number {
   if (!regionalFinalsRule) return 8;
   const m = regionalFinalsRule.match(/(\d+)/);
   return m ? Number(m[1]) : 8;
-}
-
-/** "29 décembre 2026 à 18 h 56" in the visitor's time zone. */
-export function formatDateTime(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
 }
 
 export function getTodayIso(): string {
@@ -159,10 +140,6 @@ export function schoolForSharedNickname(team: ResolvedTeam, teams: ResolvedTeam[
       other.displayName === team.displayName
   );
   return shared ? team.secondaryName : undefined;
-}
-
-export function formatRatio(val: number): string {
-  return val.toFixed(4).replace('.', ',');
 }
 
 export function hexToRgba(hex: string, alpha: number): string {
