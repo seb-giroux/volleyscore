@@ -1,5 +1,13 @@
 [
   {
+    "id": "imp-1798590040570-r2rc",
+    "type": "calendar",
+    "fileName": "Master-Calendrier-Saison-26-27.pdf",
+    "summary": "17 catégories importées depuis le calendrier maître (horaire inchangé).",
+    "importedAt": "2026-12-30T00:20:40.570Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/10/Master-Calendrier-Saison-26-27.pdf"
+  },
+  {
     "id": "imp-1798570565106-vekp",
     "type": "results",
     "fileName": "Resultats-CFD4-N1-29-nov.pdf",
