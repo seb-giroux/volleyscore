@@ -2,6 +2,7 @@
   {
     "id": "es-alexander-galt",
     "name": "Alexander Galt Regional High School",
+    "shortName": "Alexander Galt",
     "nickname": "Pipers",
     "address": "1700, rue Collège",
     "city": "Sherbrooke (Lennoxville)",
@@ -17,6 +18,7 @@
   {
     "id": "c-claretain",
     "name": "Collège Clarétain",
+    "shortName": "Clarétain",
     "nickname": "Le Graal",
     "address": "663, rue Gamache",
     "city": "Victoriaville",
@@ -31,6 +33,7 @@
   {
     "id": "c-francois-delaplace",
     "name": "Collège François-Delaplace",
+    "shortName": "François-Delaplace",
     "nickname": "Les Panthères",
     "address": "365, rue Compton Est",
     "city": "Waterville",
@@ -63,6 +66,7 @@
   {
     "id": "c-mont-sacre-coeur",
     "name": "Collège Mont-Sacré-Cœur",
+    "shortName": "Sacré-Cœur",
     "nickname": "Les Élites",
     "address": "210, rue Denison Est",
     "city": "Granby",
