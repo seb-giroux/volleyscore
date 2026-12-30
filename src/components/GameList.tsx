@@ -1,0 +1,74 @@
+import type { ReactNode } from 'react';
+import type { ResolvedTeam } from '../../shared/types.js';
+import { useI18n } from '../i18n.js';
+import { TeamBadge } from './TeamBadge.js';
+import { TeamLink } from './TeamLink.js';
+
+/** A team's games in a tournament, played or to come, one row each. */
+export function GameList({ children }: { children: ReactNode }) {
+  return <ol className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80">{children}</ol>;
+}
+
+interface GameRowProps {
+  /** Key fact of the game, in a fixed-width column: its time, or its result. */
+  lead: ReactNode;
+  leadDetail?: ReactNode;
+  /** Color of the lead column, the result's for a played game. */
+  tone?: string;
+  children: ReactNode;
+  trailing?: ReactNode;
+  /** On narrow screens, puts the trailing details under the game rather than beside it. */
+  wrapTrailing?: boolean;
+}
+
+export function GameRow({ lead, leadDetail, tone, children, trailing, wrapTrailing }: GameRowProps) {
+  return (
+    <li
+      className={`items-center gap-x-3 px-3.5 py-2.5 ${
+        wrapTrailing
+          ? 'grid grid-cols-[4.75rem_minmax(0,1fr)] gap-y-1 sm:grid-cols-[4.75rem_minmax(0,1fr)_auto]'
+          : 'flex'
+      }`}
+    >
+      <div className={`w-[4.75rem] shrink-0 ${wrapTrailing ? 'row-span-2 sm:row-span-1' : ''}`}>
+        <div className={`text-sm font-extrabold tabular-nums ${tone ?? 'text-slate-900'}`}>{lead}</div>
+        {leadDetail && (
+          <div className={`truncate text-[11px] ${tone ? `font-semibold ${tone}` : 'text-slate-500'}`}>{leadDetail}</div>
+        )}
+      </div>
+      <div className="min-w-0 flex-1">{children}</div>
+      {trailing && wrapTrailing ? (
+        <div className="col-start-2 sm:col-start-3 sm:row-start-1">{trailing}</div>
+      ) : (
+        trailing
+      )}
+    </li>
+  );
+}
+
+/** The opponent of a game: its badge and its name, leading to its page. */
+export function Opponent({ name, team }: { name: string; team?: ResolvedTeam }) {
+  const ui = useI18n();
+  return (
+    <div className="flex min-w-0 items-center gap-2">
+      <span className="shrink-0 text-xs text-slate-500 max-[399px]:sr-only">{ui.against}</span>
+      <TeamBadge name={name} primaryColor={team?.primaryColor} secondaryColor={team?.secondaryColor} size="sm" />
+      <div className="min-w-0">
+        <div className="line-clamp-2 text-sm font-bold text-slate-900">
+          <TeamLink team={team}>{name}</TeamLink>
+        </div>
+        {team?.secondaryName && <div className="truncate text-[11px] text-slate-500">{team.secondaryName}</div>}
+      </div>
+    </div>
+  );
+}
+
+/** A game named by its stake rather than its opponent: a final. */
+export function GameTitle({ title, detail }: { title: ReactNode; detail?: ReactNode }) {
+  return (
+    <>
+      <div className="text-sm font-bold text-slate-800">{title}</div>
+      {detail && <div className="text-[11px] text-slate-500">{detail}</div>}
+    </>
+  );
+}

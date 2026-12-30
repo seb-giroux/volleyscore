@@ -18,6 +18,7 @@ import {
   textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
+import { GameList, GameRow, GameTitle, Opponent } from './GameList.js';
 import { TeamBadge } from './TeamBadge.js';
 import { TeamLink } from './TeamLink.js';
 
@@ -200,53 +201,31 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
   }
 
   return (
-    <ol className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80">
+    <GameList>
       {games.map((g, idx) => {
         const opponent = g.placement
           ? undefined
           : resolveSide(spot.venue, g.sideA === spot.entry.seed ? g.sideB : g.sideA, divisionId, teams);
         const [low, high] = placementRanks(g);
         return (
-          <li key={`${g.time}-${g.number ?? idx}`} className="flex items-center gap-3 px-3.5 py-2.5">
-            <div className="w-[4.75rem] shrink-0">
-              <div className="text-sm font-extrabold tabular-nums text-slate-900">
-                {ui.gameTime(g.time)}
-              </div>
-              {g.court && <div className="truncate text-[11px] text-slate-500">{ui.court(g.court)}</div>}
-            </div>
-            <div className="min-w-0 flex-1">
-              {opponent ? (
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="shrink-0 text-xs text-slate-500">{ui.against}</span>
-                  <TeamBadge
-                    name={opponent.name}
-                    primaryColor={opponent.team?.primaryColor}
-                    secondaryColor={opponent.team?.secondaryColor}
-                    size="sm"
-                  />
-                  <div className="min-w-0">
-                    <div className="line-clamp-2 text-sm font-bold text-slate-900">
-                      <TeamLink team={opponent.team}>{opponent.name}</TeamLink>
-                    </div>
-                    {opponent.team?.secondaryName && (
-                      <div className="truncate text-[11px] text-slate-500">{opponent.team.secondaryName}</div>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <div className="text-sm font-bold text-slate-800">{ui.placement(low, high)}</div>
-                  <div className="text-[11px] text-slate-500">
-                    {ui.ifPlaced(ui.ordinal(low, true), ui.ordinal(high, true), g.section)}
-                  </div>
-                </>
-              )}
-            </div>
-            {g.bestOfThree && <BestOfThree />}
-          </li>
+          <GameRow
+            key={`${g.time}-${g.number ?? idx}`}
+            lead={ui.gameTime(g.time)}
+            leadDetail={g.court && ui.court(g.court)}
+            trailing={g.bestOfThree && <BestOfThree />}
+          >
+            {opponent ? (
+              <Opponent name={opponent.name} team={opponent.team} />
+            ) : (
+              <GameTitle
+                title={ui.placement(low, high)}
+                detail={ui.ifPlaced(ui.ordinal(low, true), ui.ordinal(high, true), g.section)}
+              />
+            )}
+          </GameRow>
         );
       })}
-    </ol>
+    </GameList>
   );
 }
 
