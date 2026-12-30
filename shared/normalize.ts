@@ -238,12 +238,12 @@ export function linkTeamToSchool(team: Team, school: School): Team {
  * - "S. de Sherbrooke JC" vs "S. de Sherbrooke Jean Christophe"
  * - "Poly. La Samare" vs "Poly La Samare"
  */
-export function matchTeamInDivision(
+export function matchTeamInDivision<T extends Team>(
   rawName: string,
   divisionId: string,
-  teams: Team[],
+  teams: T[],
   schools: School[]
-): Team | undefined {
+): T | undefined {
   const divTeams = teams.filter((t) => t.divisionId === divisionId);
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
   const target = normalizeKey(rawName);

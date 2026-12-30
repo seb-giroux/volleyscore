@@ -20,6 +20,7 @@ import type {
   TournamentResult,
   TournamentSchedule,
 } from '../../shared/types.js';
+import { matchTeamInDivision } from '../../shared/normalize.js';
 import { handleLinkClick } from '../router.js';
 import { horizontalScroller, revealInScroller } from '../scrollers.js';
 import {
@@ -34,6 +35,7 @@ import {
 } from '../utils.js';
 import { ResultsView } from './ResultsView.js';
 import { SourcePdfLink } from './SourcePdfLink.js';
+import { TeamLink } from './TeamLink.js';
 import {
   confirmSection,
   findScheduleSpot,
@@ -235,7 +237,7 @@ export function TournamentsView({
         />
       )}
 
-      <SeasonFormat division={division} teams={divisionTeams} />
+      <SeasonFormat division={division} teams={divisionTeams} schools={schools} />
     </div>
   );
 }
@@ -329,7 +331,9 @@ function UpcomingTournament({
           {sectionInfo?.projectedSection && followedTeam && (
             <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-slate-700">
               <span>
-                {ui.sectionFor(followedTeam.displayName, Boolean(spot))}
+                {ui.sectionFor(Boolean(spot))}{' '}
+                <TeamLink team={followedTeam}>{followedTeam.displayName}</TeamLink>
+                {ui.colon}
               </span>
               <span
                 className={`font-extrabold ${
@@ -351,7 +355,7 @@ function UpcomingTournament({
           )}
           {schedule && followedTeam && !spot && (
             <p className="text-sm text-slate-600">
-              {followedTeam.displayName} {ui.notScheduled}
+              <TeamLink team={followedTeam}>{followedTeam.displayName}</TeamLink> {ui.notScheduled}
             </p>
           )}
         </div>
@@ -361,7 +365,9 @@ function UpcomingTournament({
         <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
           <h3 className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
             <CalendarClock className="h-4 w-4 text-sky-600" />
-            {ui.scheduleFor} {followedTeam.displayName}
+            <span>
+              {ui.scheduleFor} <TeamLink team={followedTeam}>{followedTeam.displayName}</TeamLink>
+            </span>
           </h3>
           <div className="mt-4">
             <MySchedule
@@ -461,7 +467,15 @@ function UpcomingTournament({
 }
 
 /** Season format and initial sections, folded: reference information rarely needed. */
-function SeasonFormat({ division, teams }: { division: Division; teams: ResolvedTeam[] }) {
+function SeasonFormat({
+  division,
+  teams,
+  schools,
+}: {
+  division: Division;
+  teams: ResolvedTeam[];
+  schools: School[];
+}) {
   const ui = useI18n();
   const fields = [
     [ui.numberOfTeams, division.format.teamCountLabel || `${division.teamCount}`],
@@ -513,7 +527,12 @@ function SeasonFormat({ division, teams }: { division: Division; teams: Resolved
                     {division.initialSections[letter].map((teamName, i) => (
                       <li key={i} className="flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
-                        <span>{teamSheetLabel(teams, division.id, teamName)}</span>
+                        <span>
+                          {/* Calendar labels vary ("C. Mont Notre-Dame", "Le Salésien"): match like the imports */}
+                          <TeamLink team={matchTeamInDivision(teamName, division.id, teams, schools)}>
+                            {teamSheetLabel(teams, division.id, teamName)}
+                          </TeamLink>
+                        </span>
                       </li>
                     ))}
                   </ul>

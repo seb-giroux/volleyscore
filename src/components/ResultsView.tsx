@@ -27,6 +27,7 @@ import {
   venueLabels,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { TeamLink } from './TeamLink.js';
 import { SourcePdfLink } from './SourcePdfLink.js';
 
 /** One team's line of a scoreboard: its points in each set, then its number of sets won. */
@@ -266,7 +267,7 @@ export function ResultsView({
                                   side.won ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-600'
                                 }`}
                               >
-                                {side.name}
+                                <TeamLink team={side.obj}>{side.name}</TeamLink>
                               </div>
                               {(side.sub || side.label) && (
                                 <div
@@ -348,7 +349,7 @@ export function ResultsView({
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="font-bold text-slate-900">
-                                    {teamObj?.displayName || st.teamName}
+                                    <TeamLink team={teamObj}>{teamObj?.displayName || st.teamName}</TeamLink>
                                   </span>
                                   {isMine && (
                                     <span
@@ -467,7 +468,7 @@ export function ResultsView({
                             />
                             <div className="min-w-0">
                               <div className="line-clamp-2 text-sm font-bold text-slate-900">
-                                {teamA?.displayName || m.teamAName}
+                                <TeamLink team={teamA}>{teamA?.displayName || m.teamAName}</TeamLink>
                               </div>
                               {teamA?.secondaryName && (
                                 <div className="truncate text-[11px] text-slate-500">{teamA.secondaryName}</div>
@@ -487,7 +488,7 @@ export function ResultsView({
                             />
                             <div className="min-w-0">
                               <div className="line-clamp-2 text-sm font-bold text-slate-900">
-                                {teamB?.displayName || m.teamBName}
+                                <TeamLink team={teamB}>{teamB?.displayName || m.teamBName}</TeamLink>
                               </div>
                               {teamB?.secondaryName && (
                                 <div className="truncate text-[11px] text-slate-500">{teamB.secondaryName}</div>
@@ -524,7 +525,9 @@ export function ResultsView({
                       <tr key={rowTeam.slot}>
                         <td className="border border-slate-200 px-3 py-2.5 text-left font-bold text-slate-900">
                           <span className="mr-2 text-slate-400">{rowTeam.slot}.</span>
-                          {teamSheetLabel(teams, division.id, rowTeam.teamName, rowTeam.teamId)}
+                          <TeamLink team={findTeamByIdOrName(teams, division.id, rowTeam.teamId, rowTeam.teamName)}>
+                            {teamSheetLabel(teams, division.id, rowTeam.teamName, rowTeam.teamId)}
+                          </TeamLink>
                         </td>
                         {section.teams.map((colTeam) => {
                           if (rowTeam.slot === colTeam.slot) {

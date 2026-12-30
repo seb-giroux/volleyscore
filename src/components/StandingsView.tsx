@@ -18,6 +18,7 @@ import {
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { TeamLink } from './TeamLink.js';
 import { SourcePdfLink } from './SourcePdfLink.js';
 
 interface StandingsViewProps {
@@ -372,7 +373,7 @@ export function StandingsView({
                         <div className="min-w-0 max-sm:w-32">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-bold text-slate-900 sm:truncate">
-                              {teamObj?.displayName || row.teamName}
+                              <TeamLink team={teamObj}>{teamObj?.displayName || row.teamName}</TeamLink>
                             </span>
                             {isFollowed && (
                               <span

@@ -19,6 +19,7 @@ import {
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { TeamLink } from './TeamLink.js';
 
 const isEntryOf = (team: ResolvedTeam, entry: ScheduleTeam) => {
   if (entry.teamId) return entry.teamId === team.id;
@@ -224,7 +225,9 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
                     size="sm"
                   />
                   <div className="min-w-0">
-                    <div className="line-clamp-2 text-sm font-bold text-slate-900">{opponent.name}</div>
+                    <div className="line-clamp-2 text-sm font-bold text-slate-900">
+                      <TeamLink team={opponent.team}>{opponent.name}</TeamLink>
+                    </div>
                     {opponent.team?.secondaryName && (
                       <div className="truncate text-[11px] text-slate-500">{opponent.team.secondaryName}</div>
                     )}
@@ -268,7 +271,7 @@ function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; co
             className={`min-w-0 text-sm ${side.schoolName ? 'break-words' : 'truncate'} ${mine ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-800'}`}
             title={side.team?.secondaryName ? `${side.name} (${side.team.secondaryName})` : side.name}
           >
-            {side.name}
+            <TeamLink team={side.team}>{side.name}</TeamLink>
             {side.schoolName && (
               <span className="block text-[11px] font-normal text-slate-500">{side.schoolName}</span>
             )}

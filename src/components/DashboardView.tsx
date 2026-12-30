@@ -29,6 +29,7 @@ import {
   venueSectionLetters,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { TeamLink } from './TeamLink.js';
 import { confirmSection, findScheduleSpot, MapsLink, MyScheduleGames } from './TournamentScheduleView.js';
 
 interface DashboardViewProps {
@@ -98,12 +99,18 @@ export function DashboardView({
       (v) => !latestSection || v.sections.includes(latestSection.sectionName)
     );
   const heroName = team.suffix ? team.displayName : team.nickname || team.name;
-  // Names from the PDF, displayed according to the name order preference when the team is known.
+  // Names from the PDF, displayed according to the name order preference when the team is known,
+  // leading to the other teams' pages.
   const teamLabel = (id: string | undefined, rawName: string) => {
     const matchTeam = findTeamByIdOrName(teams, division.id, id, rawName);
     if (!matchTeam) return rawName;
     const schoolName = schoolForSharedNickname(matchTeam, teams);
-    return schoolName ? `${matchTeam.displayName} (${schoolName})` : matchTeam.displayName;
+    return (
+      <>
+        <TeamLink team={matchTeam.id === team.id ? undefined : matchTeam}>{matchTeam.displayName}</TeamLink>
+        {schoolName && ` (${schoolName})`}
+      </>
+    );
   };
 
   return (

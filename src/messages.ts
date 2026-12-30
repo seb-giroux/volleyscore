@@ -204,10 +204,10 @@ export function messages(tr: Translate) {
     upcoming: tr('À venir', 'Upcoming', 'Próximamente'),
     openSchedule: tr('Ouvrir l’horaire officiel du RSEQ :', 'Open the official RSEQ schedule:', 'Abrir el horario oficial del RSEQ:'),
     resultsPending: tr('Les résultats de ce tournoi ne sont pas encore disponibles.', 'Results for this tournament are not available yet.', 'Los resultados de este torneo aún no están disponibles.'),
-    sectionFor: (name: string, confirmed: boolean) => tr(
-      `Section ${confirmed ? '' : 'projetée '}de ${name} :`,
-      `${confirmed ? 'Pool' : 'Projected pool'} for ${name}:`,
-      `Grupo ${confirmed ? '' : 'previsto '}de ${name}:`
+    sectionFor: (confirmed: boolean) => tr(
+      `Section ${confirmed ? '' : 'projetée '}de`,
+      `${confirmed ? 'Pool' : 'Projected pool'} for`,
+      `Grupo ${confirmed ? '' : 'previsto '}de`
     ),
     notScheduled: tr('n’a pas été repérée dans l’horaire publié : consultez l’horaire complet ci-dessous.', 'was not found in the published schedule. Check the full schedule below.', 'no figura en el horario publicado. Consulta el horario completo a continuación.'),
     scheduleFor: tr('Horaire de', 'Schedule for', 'Horario de'),
