@@ -1,5 +1,86 @@
 [
   {
+    "id": "imp-1798592812838-g5s8",
+    "type": "schedule",
+    "fileName": "Horaire-CFD4-N1-16-janvier-1.pdf",
+    "divisionId": "cadet-feminin-d4-niveau-1",
+    "summary": "Horaire Cadet Féminin D4 Niveau 1 du 16 janvier 2027 (50 matchs, 3 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.838Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-CFD4-N1-16-janvier-1.pdf"
+  },
+  {
+    "id": "imp-1798592812818-zhmd",
+    "type": "schedule",
+    "fileName": "Horaire-BFD3-9-janv.pdf",
+    "divisionId": "benjamin-feminin-d3",
+    "summary": "Horaire Benjamin Féminin D3 du 9 janvier 2027 (24 matchs, 2 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.818Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-BFD3-9-janv.pdf"
+  },
+  {
+    "id": "imp-1798592812800-7fho",
+    "type": "schedule",
+    "fileName": "Horaire-AFD4-9-janv.pdf",
+    "divisionId": "atome-feminin-d4",
+    "summary": "Horaire Atome Féminin D4 du 9 janvier 2027 (18 matchs, 2 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.800Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-AFD4-9-janv.pdf"
+  },
+  {
+    "id": "imp-1798592812778-cij8",
+    "type": "schedule",
+    "fileName": "Horaire-AFD3-9-janv.pdf",
+    "divisionId": "atome-feminin-d3",
+    "summary": "Horaire Atome Féminin D3 du 9 janvier 2027 (18 matchs, 1 école) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.778Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-AFD3-9-janv.pdf"
+  },
+  {
+    "id": "imp-1798592812759-tizt",
+    "type": "schedule",
+    "fileName": "Horaire_BMD4_10-janv.pdf",
+    "divisionId": "benjamin-masculin-d4",
+    "summary": "Horaire Benjamin Masculin D4 du 10 janvier 2027 (10 matchs, 1 école) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.759Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire_BMD4_10-janv.pdf"
+  },
+  {
+    "id": "imp-1798592812739-gbk5",
+    "type": "schedule",
+    "fileName": "Horaire_BMD3_10-janv.pdf",
+    "divisionId": "benjamin-masculin-d3",
+    "summary": "Horaire Benjamin Masculin D3 du 10 janvier 2027 (8 matchs, 1 école) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.739Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire_BMD3_10-janv.pdf"
+  },
+  {
+    "id": "imp-1798592812721-x35p",
+    "type": "schedule",
+    "fileName": "Horaire-BFD4N1-16-janvier.pdf",
+    "divisionId": "benjamin-feminin-d4-niveau-1",
+    "summary": "Horaire Benjamin Féminin D4 Niveau 1 du 16 janvier 2027 (46 matchs, 3 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.721Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-BFD4N1-16-janvier.pdf"
+  },
+  {
+    "id": "imp-1798592812699-cg9t",
+    "type": "schedule",
+    "fileName": "Horaire-BFD4-17-janvier.pdf",
+    "divisionId": "benjamin-feminin-d4",
+    "summary": "Horaire Benjamin Féminin D4 du 17 janvier 2027 (56 matchs, 4 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.699Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-BFD4-17-janvier.pdf"
+  },
+  {
+    "id": "imp-1798592812662-44ez",
+    "type": "schedule",
+    "fileName": "Horaire-JFD4-17-janvier.pdf",
+    "divisionId": "juvenile-feminin-d4",
+    "summary": "Horaire Juvénile Féminin D4 du 17 janvier 2027 (56 matchs, 4 écoles) sauvegardé.",
+    "importedAt": "2026-12-30T01:06:52.662Z",
+    "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-JFD4-17-janvier.pdf"
+  },
+  {
     "id": "imp-1798590040570-r2rc",
     "type": "calendar",
     "fileName": "Master-Calendrier-Saison-26-27.pdf",

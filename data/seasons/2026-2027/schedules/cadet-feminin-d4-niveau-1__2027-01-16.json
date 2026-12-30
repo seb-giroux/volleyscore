@@ -1,0 +1,628 @@
+{
+  "id": "cadet-feminin-d4-niveau-1__2027-01-16",
+  "divisionId": "cadet-feminin-d4-niveau-1",
+  "divisionName": "Cadet Féminin D4 Niveau 1",
+  "date": "2027-01-16",
+  "dateLabel": "16 janvier 2027",
+  "tournamentNumber": 4,
+  "venues": [
+    {
+      "venueName": "P. Montignac",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "É.S. Bromptonville",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-bromptonville"
+            },
+            {
+              "seed": "A2",
+              "teamName": "É.S. Jean-Raimbault Léa-Maude",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-lea-maude"
+            },
+            {
+              "seed": "A3",
+              "teamName": "É.S. Ste-Anne",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-ste-anne"
+            },
+            {
+              "seed": "A4",
+              "teamName": "C. Mont Notre-Dame",
+              "teamId": "cadet-feminin-d4-niveau-1__c-mont-notre-dame"
+            },
+            {
+              "seed": "A5",
+              "teamName": "P. Montignac",
+              "teamId": "cadet-feminin-d4-niveau-1__p-montignac"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "Le Ber Lau-Ro",
+              "teamId": "cadet-feminin-d4-niveau-1__le-ber-lau-ro"
+            },
+            {
+              "seed": "B2",
+              "teamName": "Le Ber Lili",
+              "teamId": "cadet-feminin-d4-niveau-1__le-ber-lili"
+            },
+            {
+              "seed": "B3",
+              "teamName": "É.S. Odyssée",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-odyssee"
+            },
+            {
+              "seed": "B4",
+              "teamName": "É.S. Montcalm Stella",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-montcalm-stella"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 142,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A5"
+        },
+        {
+          "number": 151,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 143,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A3"
+        },
+        {
+          "number": 152,
+          "time": "09:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B2"
+        },
+        {
+          "number": 144,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A5",
+          "sideB": "A4"
+        },
+        {
+          "number": 153,
+          "time": "10:50",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B3",
+          "sideB": "B1"
+        },
+        {
+          "number": 145,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A1"
+        },
+        {
+          "number": 154,
+          "time": "11:45",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B3"
+        },
+        {
+          "number": 146,
+          "time": "13:10",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 155,
+          "time": "13:10",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B1"
+        },
+        {
+          "number": 147,
+          "time": "14:05",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A5"
+        },
+        {
+          "number": 156,
+          "time": "14:05",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B1"
+        },
+        {
+          "number": 148,
+          "time": "15:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A2"
+        },
+        {
+          "number": 157,
+          "time": "15:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B3"
+        },
+        {
+          "number": 149,
+          "time": "15:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A1"
+        },
+        {
+          "number": 158,
+          "time": "15:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "2e B",
+          "sideB": "1er B",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 150,
+          "time": "16:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A5"
+        },
+        {
+          "number": 159,
+          "time": "17:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "3e B",
+          "sideB": "4e B",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #142 à 157",
+        "Les parties #158 et 159 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "p-montignac"
+    },
+    {
+      "venueName": "É.S. du Bosquet",
+      "sections": [
+        {
+          "name": "C",
+          "teams": [
+            {
+              "seed": "C1",
+              "teamName": "É.S. La Ruche",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-la-ruche"
+            },
+            {
+              "seed": "C2",
+              "teamName": "É. Sec. Du Bosquet",
+              "teamId": "cadet-feminin-d4-niveau-1__e-sec-du-bosquet"
+            },
+            {
+              "seed": "C3",
+              "teamName": "Le Boisé",
+              "teamId": "cadet-feminin-d4-niveau-1__le-boise"
+            },
+            {
+              "seed": "C4",
+              "teamName": "É.S. Montcalm Rémy",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-montcalm-remy"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "seed": "D1",
+              "teamName": "É.S. Alexander Galt",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-alexander-galt"
+            },
+            {
+              "seed": "D2",
+              "teamName": "É.S. Tandem Marco",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-marco"
+            },
+            {
+              "seed": "D3",
+              "teamName": "É.S. St-Marie",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-st-marie"
+            },
+            {
+              "seed": "D4",
+              "teamName": "É.S. Jean-Raimbault Daven",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-jean-raimbault-daven"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 160,
+          "time": "09:00",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C3"
+        },
+        {
+          "number": 166,
+          "time": "09:00",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D4",
+          "sideB": "D3"
+        },
+        {
+          "number": 161,
+          "time": "10:00",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C4"
+        },
+        {
+          "number": 167,
+          "time": "10:00",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D1"
+        },
+        {
+          "number": 162,
+          "time": "11:00",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C3",
+          "sideB": "C4"
+        },
+        {
+          "number": 168,
+          "time": "11:00",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D3",
+          "sideB": "D1"
+        },
+        {
+          "number": 163,
+          "time": "12:00",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C2"
+        },
+        {
+          "number": 169,
+          "time": "12:00",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D4"
+        },
+        {
+          "number": 164,
+          "time": "13:30",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C3"
+        },
+        {
+          "number": 170,
+          "time": "13:30",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D3"
+        },
+        {
+          "number": 165,
+          "time": "14:30",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C4"
+        },
+        {
+          "number": 171,
+          "time": "14:30",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "D4",
+          "sideB": "D1"
+        },
+        {
+          "number": 172,
+          "time": "15:30",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "1er C",
+          "sideB": "2e C",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 174,
+          "time": "15:30",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "1er D",
+          "sideB": "2e D",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 173,
+          "time": "16:45",
+          "court": "Terrain 3",
+          "section": "C",
+          "sideA": "3e C",
+          "sideB": "4e C",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 175,
+          "time": "16:45",
+          "court": "Terrain 4",
+          "section": "D",
+          "sideA": "3e D",
+          "sideB": "4e D",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #160 à 171",
+        "Les parties #172 à 175 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-du-bosquet"
+    },
+    {
+      "venueName": "É.S. Jeanne-Mance",
+      "sections": [
+        {
+          "name": "E",
+          "teams": [
+            {
+              "seed": "E1",
+              "teamName": "É.S. Tandem Élody",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-tandem-elody"
+            },
+            {
+              "seed": "E2",
+              "teamName": "É.S. Jeanne-Mance",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-jeanne-mance"
+            },
+            {
+              "seed": "E3",
+              "teamName": "P. Louis-Saint-Laurent",
+              "teamId": "cadet-feminin-d4-niveau-1__p-louis-saint-laurent"
+            },
+            {
+              "seed": "E4",
+              "teamName": "Le Ber Alex-AL",
+              "teamId": "cadet-feminin-d4-niveau-1__le-ber-alex-al"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "seed": "F1",
+              "teamName": "É.I. Du Phare Maika",
+              "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-maika"
+            },
+            {
+              "seed": "F2",
+              "teamName": "É.S. Escale",
+              "teamId": "cadet-feminin-d4-niveau-1__e-s-escale"
+            },
+            {
+              "seed": "F3",
+              "teamName": "É.I. Du Phare Anais",
+              "teamId": "cadet-feminin-d4-niveau-1__e-i-du-phare-anais"
+            },
+            {
+              "seed": "F4",
+              "teamName": "Stanstead College",
+              "teamId": "cadet-feminin-d4-niveau-1__stanstead-college"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 176,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E2",
+          "sideB": "E3"
+        },
+        {
+          "number": 183,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F2",
+          "sideB": "F3"
+        },
+        {
+          "number": 178,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E4"
+        },
+        {
+          "number": 184,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F4"
+        },
+        {
+          "number": 179,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E3",
+          "sideB": "E4"
+        },
+        {
+          "number": 185,
+          "time": "11:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F3",
+          "sideB": "F4"
+        },
+        {
+          "number": 180,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E2"
+        },
+        {
+          "number": 186,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F2"
+        },
+        {
+          "number": 181,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E3"
+        },
+        {
+          "number": 187,
+          "time": "13:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F3"
+        },
+        {
+          "number": 182,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E2",
+          "sideB": "E4"
+        },
+        {
+          "number": 188,
+          "time": "14:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F2",
+          "sideB": "F4"
+        },
+        {
+          "number": 189,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "1er E",
+          "sideB": "2e E",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 191,
+          "time": "15:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "1er F",
+          "sideB": "2e F",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 190,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "3e E",
+          "sideB": "4e E",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 192,
+          "time": "16:45",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "3e F",
+          "sideB": "4e F",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #176 à 188",
+        "Les parties #189 à 192 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-jeanne-mance"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.830Z",
+  "sourceFile": "Horaire-CFD4-N1-16-janvier-1.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-CFD4-N1-16-janvier-1.pdf",
+  "sourceUploadedAt": "2026-12-18T17:59:00.000Z"
+}

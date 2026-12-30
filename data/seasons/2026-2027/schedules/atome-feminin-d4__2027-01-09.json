@@ -1,0 +1,242 @@
+{
+  "id": "atome-feminin-d4__2027-01-09",
+  "divisionId": "atome-feminin-d4",
+  "divisionName": "Atome Féminin D4",
+  "date": "2027-01-09",
+  "dateLabel": "9 janvier 2027",
+  "tournamentNumber": 4,
+  "venues": [
+    {
+      "venueName": "Poly. La Samare",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "St-François Maélie",
+              "teamId": "atome-feminin-d4__st-francois-maelie"
+            },
+            {
+              "seed": "A2",
+              "teamName": "St-François Thierno",
+              "teamId": "atome-feminin-d4__st-francois-thierno"
+            },
+            {
+              "seed": "A3",
+              "teamName": "É.S. La Frontalière 2",
+              "teamId": "atome-feminin-d4__e-s-la-frontaliere-2"
+            },
+            {
+              "seed": "A4",
+              "teamName": "Le Boisé",
+              "teamId": "atome-feminin-d4__le-boise"
+            },
+            {
+              "seed": "A5",
+              "teamName": "Poly. La Samare",
+              "teamId": "atome-feminin-d4__poly-la-samare"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 55,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A5"
+        },
+        {
+          "number": 64,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 56,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A2"
+        },
+        {
+          "number": 57,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A5",
+          "sideB": "A4"
+        },
+        {
+          "number": 58,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A1"
+        },
+        {
+          "number": 59,
+          "time": "13:10",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A2"
+        },
+        {
+          "number": 60,
+          "time": "14:05",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A5"
+        },
+        {
+          "number": 61,
+          "time": "15:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 62,
+          "time": "15:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A1"
+        },
+        {
+          "number": 63,
+          "time": "16:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A5"
+        }
+      ],
+      "notes": [
+        "BFD3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "poly-la-samare"
+    },
+    {
+      "venueName": "É.S. Bromptonville",
+      "sections": [
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "É.S. La Frontalière 1",
+              "teamId": "atome-feminin-d4__e-s-la-frontaliere-1"
+            },
+            {
+              "seed": "B2",
+              "teamName": "C. Mont Notre-Dame",
+              "teamId": "atome-feminin-d4__c-mont-notre-dame"
+            },
+            {
+              "seed": "B3",
+              "teamName": "É.S. La Ruche",
+              "teamId": "atome-feminin-d4__e-s-la-ruche"
+            },
+            {
+              "seed": "B4",
+              "teamName": "É.S. Bromptonville",
+              "teamId": "atome-feminin-d4__e-s-bromptonville"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 65,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B4"
+        },
+        {
+          "number": 66,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B3"
+        },
+        {
+          "number": 67,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B3"
+        },
+        {
+          "number": 68,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B2"
+        },
+        {
+          "number": 69,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B4"
+        },
+        {
+          "number": 70,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B3"
+        },
+        {
+          "number": 71,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "1er B",
+          "sideB": "2e B",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 72,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "3e B",
+          "sideB": "4e B",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #65 à 70",
+        "Les parties #71 et 72 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-bromptonville"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.793Z",
+  "sourceFile": "Horaire-AFD4-9-janv.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-AFD4-9-janv.pdf",
+  "sourceUploadedAt": "2026-12-18T17:27:20.000Z"
+}

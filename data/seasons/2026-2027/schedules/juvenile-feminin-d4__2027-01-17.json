@@ -1,0 +1,717 @@
+{
+  "id": "juvenile-feminin-d4__2027-01-17",
+  "divisionId": "juvenile-feminin-d4",
+  "divisionName": "Juvénile Féminin D4",
+  "date": "2027-01-17",
+  "dateLabel": "17 janvier 2027",
+  "tournamentNumber": 4,
+  "venues": [
+    {
+      "venueName": "Séminaire de Sherbrooke",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "É.S. Wilfrid-Léger",
+              "teamId": "juvenile-feminin-d4__e-s-wilfrid-leger"
+            },
+            {
+              "seed": "A2",
+              "teamName": "É.S. Escale",
+              "teamId": "juvenile-feminin-d4__e-s-escale"
+            },
+            {
+              "seed": "A3",
+              "teamName": "S. de Sherbrooke",
+              "teamId": "juvenile-feminin-d4__s-de-sherbrooke"
+            },
+            {
+              "seed": "A4",
+              "teamName": "É.S. Jean-Raimbault",
+              "teamId": "juvenile-feminin-d4__e-s-jean-raimbault"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "P. Louis-Saint-Laurent",
+              "teamId": "juvenile-feminin-d4__p-louis-saint-laurent"
+            },
+            {
+              "seed": "B2",
+              "teamName": "P. Montignac",
+              "teamId": "juvenile-feminin-d4__p-montignac"
+            },
+            {
+              "seed": "B3",
+              "teamName": "É.S. Bromptonville",
+              "teamId": "juvenile-feminin-d4__e-s-bromptonville"
+            },
+            {
+              "seed": "B4",
+              "teamName": "É.S. Tandem",
+              "teamId": "juvenile-feminin-d4__e-s-tandem"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 169,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A3"
+        },
+        {
+          "number": 175,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B3"
+        },
+        {
+          "number": 170,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A4"
+        },
+        {
+          "number": 176,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B4"
+        },
+        {
+          "number": 171,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A4"
+        },
+        {
+          "number": 177,
+          "time": "11:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B3",
+          "sideB": "B4"
+        },
+        {
+          "number": 172,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A1"
+        },
+        {
+          "number": 178,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B1"
+        },
+        {
+          "number": 173,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A3"
+        },
+        {
+          "number": 179,
+          "time": "13:30",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B3"
+        },
+        {
+          "number": 174,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 180,
+          "time": "14:30",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B4"
+        },
+        {
+          "number": 181,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "1er A",
+          "sideB": "2e A",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 183,
+          "time": "15:30",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "1er B",
+          "sideB": "2e B",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 182,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "3e A",
+          "sideB": "4e A",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 184,
+          "time": "16:45",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "3e B",
+          "sideB": "4e B",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #169 à 180",
+        "Les parties #181 à 184 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
+    },
+    {
+      "venueName": "É.S. La Frontalière",
+      "sections": [
+        {
+          "name": "C",
+          "teams": [
+            {
+              "seed": "C1",
+              "teamName": "É.S. Jeanne-Mance",
+              "teamId": "juvenile-feminin-d4__e-s-jeanne-mance"
+            },
+            {
+              "seed": "C2",
+              "teamName": "É.S. La Ruche",
+              "teamId": "juvenile-feminin-d4__e-s-la-ruche"
+            },
+            {
+              "seed": "C3",
+              "teamName": "É.S. Odyssée",
+              "teamId": "juvenile-feminin-d4__e-s-odyssee"
+            },
+            {
+              "seed": "C4",
+              "teamName": "Stanstead College",
+              "teamId": "juvenile-feminin-d4__stanstead-college"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "seed": "D1",
+              "teamName": "C. Mont Notre-Dame",
+              "teamId": "juvenile-feminin-d4__c-mont-notre-dame"
+            },
+            {
+              "seed": "D2",
+              "teamName": "É. sec. La Poudrière 1",
+              "teamId": "juvenile-feminin-d4__e-sec-la-poudriere-1"
+            },
+            {
+              "seed": "D3",
+              "teamName": "É.S. La Frontalière",
+              "teamId": "juvenile-feminin-d4__e-s-la-frontaliere"
+            },
+            {
+              "seed": "D4",
+              "teamName": "É. sec. du Bosquet",
+              "teamId": "juvenile-feminin-d4__e-sec-du-bosquet"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 185,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C4"
+        },
+        {
+          "number": 191,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D1",
+          "sideB": "D3"
+        },
+        {
+          "number": 186,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C3"
+        },
+        {
+          "number": 192,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D4"
+        },
+        {
+          "number": 187,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C4",
+          "sideB": "C3"
+        },
+        {
+          "number": 193,
+          "time": "11:00",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D3",
+          "sideB": "D4"
+        },
+        {
+          "number": 188,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C2"
+        },
+        {
+          "number": 194,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D1"
+        },
+        {
+          "number": 189,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C4"
+        },
+        {
+          "number": 195,
+          "time": "13:30",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D2",
+          "sideB": "D3"
+        },
+        {
+          "number": 190,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C3"
+        },
+        {
+          "number": 196,
+          "time": "14:30",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "D1",
+          "sideB": "D4"
+        },
+        {
+          "number": 197,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "1er C",
+          "sideB": "2e C",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 199,
+          "time": "15:30",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "1er D",
+          "sideB": "2e D",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 198,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "3e C",
+          "sideB": "4e C",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 200,
+          "time": "16:45",
+          "court": "Terrain 2",
+          "section": "D",
+          "sideA": "3e D",
+          "sideB": "4e D",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #185 à 196",
+        "Les parties #197 à 200 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-la-frontaliere"
+    },
+    {
+      "venueName": "É.S. du Triolet",
+      "sections": [
+        {
+          "name": "E",
+          "teams": [
+            {
+              "seed": "E1",
+              "teamName": "Salésien",
+              "teamId": "juvenile-feminin-d4__salesien"
+            },
+            {
+              "seed": "E2",
+              "teamName": "É.S. du Triolet",
+              "teamId": "juvenile-feminin-d4__e-s-du-triolet"
+            },
+            {
+              "seed": "E3",
+              "teamName": "C. St-Bernard",
+              "teamId": "juvenile-feminin-d4__c-st-bernard"
+            },
+            {
+              "seed": "E4",
+              "teamName": "É.S. St-Marie",
+              "teamId": "juvenile-feminin-d4__e-s-st-marie"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "seed": "F1",
+              "teamName": "É.S. Alexander Galt",
+              "teamId": "juvenile-feminin-d4__e-s-alexander-galt"
+            },
+            {
+              "seed": "F2",
+              "teamName": "Le Ber",
+              "teamId": "juvenile-feminin-d4__le-ber"
+            },
+            {
+              "seed": "F3",
+              "teamName": "É.S. Marie-Rivier",
+              "teamId": "juvenile-feminin-d4__e-s-marie-rivier"
+            },
+            {
+              "seed": "F4",
+              "teamName": "É.S. Montcalm Arianne",
+              "teamId": "juvenile-feminin-d4__e-s-montcalm-arianne"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 201,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E2"
+        },
+        {
+          "number": 207,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F2",
+          "sideB": "F4"
+        },
+        {
+          "number": 202,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E3",
+          "sideB": "E4"
+        },
+        {
+          "number": 208,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F3"
+        },
+        {
+          "number": 203,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E2",
+          "sideB": "E4"
+        },
+        {
+          "number": 209,
+          "time": "11:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F4",
+          "sideB": "F3"
+        },
+        {
+          "number": 204,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E3",
+          "sideB": "E1"
+        },
+        {
+          "number": 210,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F2"
+        },
+        {
+          "number": 205,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E3",
+          "sideB": "E2"
+        },
+        {
+          "number": 211,
+          "time": "13:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F1",
+          "sideB": "F4"
+        },
+        {
+          "number": 206,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E4"
+        },
+        {
+          "number": 212,
+          "time": "14:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "F2",
+          "sideB": "F3"
+        },
+        {
+          "number": 213,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "1er E",
+          "sideB": "2e E",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 215,
+          "time": "15:30",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "1er F",
+          "sideB": "2e F",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 214,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "E",
+          "sideA": "3e E",
+          "sideB": "4e E",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 216,
+          "time": "16:45",
+          "court": "Terrain 2",
+          "section": "F",
+          "sideA": "3e F",
+          "sideB": "4e F",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #201 à 212",
+        "Les parties #213 à 216 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-du-triolet"
+    },
+    {
+      "venueName": "É.S. Monique-Proulx",
+      "sections": [
+        {
+          "name": "G",
+          "teams": [
+            {
+              "seed": "G1",
+              "teamName": "É.S. Monique Proulx",
+              "teamId": "juvenile-feminin-d4__e-s-monique-proulx"
+            },
+            {
+              "seed": "G2",
+              "teamName": "Le Boisé",
+              "teamId": "juvenile-feminin-d4__le-boise"
+            },
+            {
+              "seed": "G3",
+              "teamName": "É. sec. La Poudrière 2",
+              "teamId": "juvenile-feminin-d4__e-sec-la-poudriere-2"
+            },
+            {
+              "seed": "G4",
+              "teamName": "É.S. Montcalm John",
+              "teamId": "juvenile-feminin-d4__e-s-montcalm-john"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 217,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G2",
+          "sideB": "G1"
+        },
+        {
+          "number": 218,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G3",
+          "sideB": "G4"
+        },
+        {
+          "number": 219,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G1",
+          "sideB": "G4"
+        },
+        {
+          "number": 220,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G3",
+          "sideB": "G2"
+        },
+        {
+          "number": 221,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G3",
+          "sideB": "G1"
+        },
+        {
+          "number": 222,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "G2",
+          "sideB": "G4"
+        },
+        {
+          "number": 223,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "1er G",
+          "sideB": "2e G",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 224,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "G",
+          "sideA": "3e G",
+          "sideB": "4e G",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #217 à 222",
+        "Les parties #223 et 224 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-monique-proulx"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.652Z",
+  "sourceFile": "Horaire-JFD4-17-janvier.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-JFD4-17-janvier.pdf",
+  "sourceUploadedAt": "2026-12-18T17:23:56.000Z"
+}

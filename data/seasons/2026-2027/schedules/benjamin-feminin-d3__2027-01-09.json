@@ -1,0 +1,319 @@
+{
+  "id": "benjamin-feminin-d3__2027-01-09",
+  "divisionId": "benjamin-feminin-d3",
+  "divisionName": "Benjamin Féminin D3",
+  "date": "2027-01-09",
+  "dateLabel": "9 janvier 2027",
+  "tournamentNumber": 3,
+  "venues": [
+    {
+      "venueName": "Séminaire de Sherbrooke",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "P. Montignac Guillaume",
+              "teamId": "benjamin-feminin-d3__p-montignac-guillaume"
+            },
+            {
+              "seed": "A2",
+              "teamName": "C. St-Bernard",
+              "teamId": "benjamin-feminin-d3__c-st-bernard"
+            },
+            {
+              "seed": "A3",
+              "teamName": "Le Salésien",
+              "teamId": "benjamin-feminin-d3__salesien"
+            },
+            {
+              "seed": "A4",
+              "teamName": "É.S. La Ruche",
+              "teamId": "benjamin-feminin-d3__e-s-la-ruche"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "seed": "C1",
+              "teamName": "P. Montignac Aurèle",
+              "teamId": "benjamin-feminin-d3__p-montignac-aurele"
+            },
+            {
+              "seed": "C2",
+              "teamName": "É.S. Tandem",
+              "teamId": "benjamin-feminin-d3__e-s-tandem-delphine"
+            },
+            {
+              "seed": "C3",
+              "teamName": "P. Louis-Saint-Laurent",
+              "teamId": "benjamin-feminin-d3__p-louis-saint-laurent"
+            },
+            {
+              "seed": "C4",
+              "teamName": "É.S. du Triolet",
+              "teamId": "benjamin-feminin-d3__e-s-du-triolet"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 49,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 55,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C4",
+          "sideB": "C3"
+        },
+        {
+          "number": 50,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A2"
+        },
+        {
+          "number": 56,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C1"
+        },
+        {
+          "number": 51,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A2"
+        },
+        {
+          "number": 57,
+          "time": "11:00",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C3",
+          "sideB": "C1"
+        },
+        {
+          "number": 52,
+          "time": "12:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 58,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C4"
+        },
+        {
+          "number": 53,
+          "time": "13:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A3"
+        },
+        {
+          "number": 59,
+          "time": "13:30",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C3"
+        },
+        {
+          "number": 54,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A2"
+        },
+        {
+          "number": 60,
+          "time": "14:30",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C4",
+          "sideB": "C1"
+        },
+        {
+          "number": 61,
+          "time": "15:30",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "1er A",
+          "sideB": "2e A",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 63,
+          "time": "15:30",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "1er C",
+          "sideB": "2e C",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 62,
+          "time": "16:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "3e A",
+          "sideB": "4e A",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 64,
+          "time": "16:45",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "3e C",
+          "sideB": "4e C",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #49 à 60",
+        "Les parties #61 à 64 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "s-de-sherbrooke"
+    },
+    {
+      "venueName": "Poly. La Samare",
+      "sections": [
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "C. Mont Notre-Dame",
+              "teamId": "benjamin-feminin-d3__c-mont-notre-dame"
+            },
+            {
+              "seed": "B2",
+              "teamName": "Poly La Samare",
+              "teamId": "benjamin-feminin-d3__poly-la-samare"
+            },
+            {
+              "seed": "B3",
+              "teamName": "S. de Sherbrooke JC",
+              "teamId": "benjamin-feminin-d3__s-de-sherbrooke-jean-christophe"
+            },
+            {
+              "seed": "B4",
+              "teamName": "S. de Sherbrooke Maely",
+              "teamId": "benjamin-feminin-d3__s-de-sherbrooke-maely"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 65,
+          "time": "09:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B2"
+        },
+        {
+          "number": 66,
+          "time": "10:50",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B3",
+          "sideB": "B1"
+        },
+        {
+          "number": 67,
+          "time": "11:45",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B3"
+        },
+        {
+          "number": 68,
+          "time": "13:10",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B1"
+        },
+        {
+          "number": 69,
+          "time": "14:05",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B1"
+        },
+        {
+          "number": 70,
+          "time": "15:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B3"
+        },
+        {
+          "number": 71,
+          "time": "15:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "2e B",
+          "sideB": "1er B",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 72,
+          "time": "17:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "3e B",
+          "sideB": "4e B",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #65 à 70",
+        "Les parties #71 et 72 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "poly-la-samare"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.810Z",
+  "sourceFile": "Horaire-BFD3-9-janv.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-BFD3-9-janv.pdf",
+  "sourceUploadedAt": "2026-12-18T17:27:29.000Z"
+}

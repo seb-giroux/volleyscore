@@ -1,0 +1,567 @@
+{
+  "id": "benjamin-feminin-d4-niveau-1__2027-01-16",
+  "divisionId": "benjamin-feminin-d4-niveau-1",
+  "divisionName": "Benjamin Féminin D4 Niveau 1",
+  "date": "2027-01-16",
+  "dateLabel": "16 janvier 2027",
+  "tournamentNumber": 4,
+  "venues": [
+    {
+      "venueName": "É.S. Tandem",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "É.S. Jeanne-Mance Carl",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-carl"
+            },
+            {
+              "seed": "A2",
+              "teamName": "É.S. Tournesol Marie-Pierre",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marie-pierre"
+            },
+            {
+              "seed": "A3",
+              "teamName": "É.S. Tournesol Emma",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-emma"
+            },
+            {
+              "seed": "A4",
+              "teamName": "É.S. Wilfrid-Léger 2",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-2"
+            },
+            {
+              "seed": "A5",
+              "teamName": "É.S. Jeanne-Mance Mégane",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-jeanne-mance-megane"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "seed": "D1",
+              "teamName": "C. St-Bernard M",
+              "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-m"
+            },
+            {
+              "seed": "D2",
+              "teamName": "É.S. Mitchell Liliane",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-liliane"
+            },
+            {
+              "seed": "D3",
+              "teamName": "É.S. St-Marie",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-st-marie"
+            },
+            {
+              "seed": "D4",
+              "teamName": "É.S. Tandem",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-tandem"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 139,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A4"
+        },
+        {
+          "number": 144,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A5"
+        },
+        {
+          "number": 149,
+          "time": "09:00",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D4",
+          "sideB": "D3"
+        },
+        {
+          "number": 140,
+          "time": "10:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A3"
+        },
+        {
+          "number": 145,
+          "time": "10:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A5"
+        },
+        {
+          "number": 150,
+          "time": "10:00",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D1",
+          "sideB": "D2"
+        },
+        {
+          "number": 141,
+          "time": "11:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 151,
+          "time": "11:00",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D3",
+          "sideB": "D2"
+        },
+        {
+          "number": 146,
+          "time": "12:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A3"
+        },
+        {
+          "number": 152,
+          "time": "12:00",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D1",
+          "sideB": "D4"
+        },
+        {
+          "number": 142,
+          "time": "13:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A5"
+        },
+        {
+          "number": 147,
+          "time": "13:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 153,
+          "time": "13:30",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D1",
+          "sideB": "D3"
+        },
+        {
+          "number": 143,
+          "time": "14:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A2"
+        },
+        {
+          "number": 148,
+          "time": "14:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A5"
+        },
+        {
+          "number": 154,
+          "time": "14:30",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "D4",
+          "sideB": "D2"
+        },
+        {
+          "number": 155,
+          "time": "15:30",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "1er D",
+          "sideB": "2e D",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 156,
+          "time": "16:45",
+          "court": "Terrain 3",
+          "section": "D",
+          "sideA": "3e D",
+          "sideB": "4e D",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour chacune des parties",
+        "Vous devez jouer 2 sets seulement pour les parties #149 à 154",
+        "Les parties #155 et 156 sont des parties 2 de 3"
+      ],
+      "venueSchoolId": "es-tandem"
+    },
+    {
+      "venueName": "É.S. du Bosquet",
+      "sections": [
+        {
+          "name": "C",
+          "teams": [
+            {
+              "seed": "C1",
+              "teamName": "St-François",
+              "teamId": "benjamin-feminin-d4-niveau-1__st-francois"
+            },
+            {
+              "seed": "C2",
+              "teamName": "É.S. Wilfrid-Léger 1",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-wilfrid-leger-1"
+            },
+            {
+              "seed": "C3",
+              "teamName": "É. sec. du Bosquet",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-sec-du-bosquet"
+            },
+            {
+              "seed": "C4",
+              "teamName": "É.S. Mitchell Jeanne",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-jeanne"
+            },
+            {
+              "seed": "C5",
+              "teamName": "É.S. Jean-Raimbault Livia",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-jean-raimbault-livia"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "seed": "E1",
+              "teamName": "É.S. Tournesol Marley",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-tournesol-marley"
+            },
+            {
+              "seed": "E2",
+              "teamName": "É.S. La Frontalière",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-la-frontaliere"
+            },
+            {
+              "seed": "E3",
+              "teamName": "É.I. Du Phare",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-i-du-phare"
+            },
+            {
+              "seed": "E4",
+              "teamName": "C. St-Bernard J",
+              "teamId": "benjamin-feminin-d4-niveau-1__c-st-bernard-j"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 157,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C3"
+        },
+        {
+          "number": 166,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "C",
+          "sideA": "C5",
+          "sideB": "C4"
+        },
+        {
+          "number": 158,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C1"
+        },
+        {
+          "number": 167,
+          "time": "09:55",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E4",
+          "sideB": "E1"
+        },
+        {
+          "number": 159,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C3",
+          "sideB": "C4"
+        },
+        {
+          "number": 168,
+          "time": "10:50",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E3",
+          "sideB": "E2"
+        },
+        {
+          "number": 160,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C5"
+        },
+        {
+          "number": 169,
+          "time": "11:45",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E4",
+          "sideB": "E3"
+        },
+        {
+          "number": 161,
+          "time": "13:10",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C4",
+          "sideB": "C1"
+        },
+        {
+          "number": 170,
+          "time": "13:10",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E2"
+        },
+        {
+          "number": 162,
+          "time": "14:05",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C5",
+          "sideB": "C3"
+        },
+        {
+          "number": 171,
+          "time": "14:05",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E4",
+          "sideB": "E2"
+        },
+        {
+          "number": 163,
+          "time": "15:00",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C4",
+          "sideB": "C2"
+        },
+        {
+          "number": 172,
+          "time": "15:00",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "E1",
+          "sideB": "E3"
+        },
+        {
+          "number": 164,
+          "time": "15:55",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C1",
+          "sideB": "C5"
+        },
+        {
+          "number": 173,
+          "time": "15:55",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "2e E",
+          "sideB": "1er E",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 165,
+          "time": "16:50",
+          "court": "Terrain 1",
+          "section": "C",
+          "sideA": "C2",
+          "sideB": "C3"
+        },
+        {
+          "number": 174,
+          "time": "17:00",
+          "court": "Terrain 2",
+          "section": "E",
+          "sideA": "3e E",
+          "sideB": "4e E",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #157 à 172",
+        "Les parties #173 et 174 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-du-bosquet"
+    },
+    {
+      "venueName": "É.S. Bromptonville",
+      "sections": [
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "S. de Sherbrooke",
+              "teamId": "benjamin-feminin-d4-niveau-1__s-de-sherbrooke"
+            },
+            {
+              "seed": "B2",
+              "teamName": "É.S. Bromptonville",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-bromptonville"
+            },
+            {
+              "seed": "B3",
+              "teamName": "P. Louis St-Laurent",
+              "teamId": "benjamin-feminin-d4-niveau-1__p-louis-st-laurent"
+            },
+            {
+              "seed": "B4",
+              "teamName": "É.S. Escale",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-escale"
+            },
+            {
+              "seed": "B5",
+              "teamName": "É.S. Mitchell Josiane",
+              "teamId": "benjamin-feminin-d4-niveau-1__e-s-mitchell-josiane"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 175,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B4"
+        },
+        {
+          "number": 176,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B5"
+        },
+        {
+          "number": 177,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B3",
+          "sideB": "B2"
+        },
+        {
+          "number": 178,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B5"
+        },
+        {
+          "number": 179,
+          "time": "12:40",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B3"
+        },
+        {
+          "number": 180,
+          "time": "13:35",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B2",
+          "sideB": "B1"
+        },
+        {
+          "number": 181,
+          "time": "14:30",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B5",
+          "sideB": "B3"
+        },
+        {
+          "number": 182,
+          "time": "15:25",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B4"
+        },
+        {
+          "number": 183,
+          "time": "16:20",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B5",
+          "sideB": "B2"
+        },
+        {
+          "number": 184,
+          "time": "17:15",
+          "court": "Terrain 1",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B3"
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "es-bromptonville"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.712Z",
+  "sourceFile": "Horaire-BFD4N1-16-janvier.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-BFD4N1-16-janvier.pdf",
+  "sourceUploadedAt": "2026-12-18T17:24:09.000Z"
+}

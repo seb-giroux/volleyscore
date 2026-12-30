@@ -63,7 +63,7 @@ export function TeamChooser({
     ? initialDivisionId
     : undefined;
   const [query, setQuery] = useState('');
-  const [mode, setMode] = useState<Mode>(initialDivision ? 'divisions' : 'schools');
+  const [mode, setMode] = useState<Mode>('divisions');
   const [schoolId, setSchoolId] = useState<string>();
   const [divisionId, setDivisionId] = useState<string | undefined>(initialDivision);
   const cardRef = useRef<HTMLElement>(null);

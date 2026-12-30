@@ -1,0 +1,230 @@
+{
+  "id": "atome-feminin-d3__2027-01-09",
+  "divisionId": "atome-feminin-d3",
+  "divisionName": "Atome Féminin D3",
+  "date": "2027-01-09",
+  "dateLabel": "9 janvier 2027",
+  "tournamentNumber": 4,
+  "venues": [
+    {
+      "venueName": "C. Mont Notre-Dame",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "C. St-Bernard",
+              "teamId": "atome-feminin-d3__c-st-bernard"
+            },
+            {
+              "seed": "A2",
+              "teamName": "É.S. du Triolet 1",
+              "teamId": "atome-feminin-d3__e-s-du-triolet-1"
+            },
+            {
+              "seed": "A3",
+              "teamName": "École Sacré-Cœur",
+              "teamId": "atome-feminin-d3__ecole-sacre-c-ur"
+            },
+            {
+              "seed": "A4",
+              "teamName": "É.S. Tandem",
+              "teamId": "atome-feminin-d3__e-s-tandem"
+            },
+            {
+              "seed": "A5",
+              "teamName": "Salésien",
+              "teamId": "atome-feminin-d3__salesien"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "seed": "B1",
+              "teamName": "C. Mont Notre-Dame",
+              "teamId": "atome-feminin-d3__c-mont-notre-dame"
+            },
+            {
+              "seed": "B2",
+              "teamName": "C. Clarétain",
+              "teamId": "atome-feminin-d3__c-claretain"
+            },
+            {
+              "seed": "B3",
+              "teamName": "É.S. du Triolet 2",
+              "teamId": "atome-feminin-d3__e-s-du-triolet-2"
+            },
+            {
+              "seed": "B4",
+              "teamName": "É.S. La Ruche",
+              "teamId": "atome-feminin-d3__e-s-la-ruche"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 55,
+          "time": "09:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A5"
+        },
+        {
+          "number": 64,
+          "time": "09:00",
+          "court": "Terrain 2",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 56,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A2"
+        },
+        {
+          "number": 65,
+          "time": "09:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B1"
+        },
+        {
+          "number": 57,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A5",
+          "sideB": "A4"
+        },
+        {
+          "number": 66,
+          "time": "10:50",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B3",
+          "sideB": "B2"
+        },
+        {
+          "number": 58,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A1"
+        },
+        {
+          "number": 67,
+          "time": "11:45",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B3"
+        },
+        {
+          "number": 59,
+          "time": "13:10",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A2"
+        },
+        {
+          "number": 68,
+          "time": "13:10",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B2"
+        },
+        {
+          "number": 60,
+          "time": "14:05",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A5"
+        },
+        {
+          "number": 69,
+          "time": "14:05",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B4",
+          "sideB": "B2"
+        },
+        {
+          "number": 61,
+          "time": "15:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 70,
+          "time": "15:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "B1",
+          "sideB": "B3"
+        },
+        {
+          "number": 62,
+          "time": "15:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A1"
+        },
+        {
+          "number": 71,
+          "time": "15:55",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "2e B",
+          "sideB": "1er B",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 63,
+          "time": "16:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A3",
+          "sideB": "A5"
+        },
+        {
+          "number": 72,
+          "time": "17:00",
+          "court": "Terrain 2",
+          "section": "B",
+          "sideA": "3e B",
+          "sideB": "4e B",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "Vous devez jouer 2 sets seulement pour les parties #55 à 70",
+        "Les parties #71 et 72 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "c-mont-notre-dame"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.771Z",
+  "sourceFile": "Horaire-AFD3-9-janv.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire-AFD3-9-janv.pdf",
+  "sourceUploadedAt": "2026-12-18T17:27:15.000Z"
+}

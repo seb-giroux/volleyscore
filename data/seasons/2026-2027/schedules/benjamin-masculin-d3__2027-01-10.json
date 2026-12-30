@@ -1,0 +1,121 @@
+{
+  "id": "benjamin-masculin-d3__2027-01-10",
+  "divisionId": "benjamin-masculin-d3",
+  "divisionName": "Benjamin Masculin D3",
+  "date": "2027-01-10",
+  "dateLabel": "10 janvier 2027",
+  "tournamentNumber": 3,
+  "venues": [
+    {
+      "venueName": "Poly. La Samare",
+      "sections": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "seed": "A1",
+              "teamName": "C. St-Bernard",
+              "teamId": "benjamin-masculin-d3__c-st-bernard"
+            },
+            {
+              "seed": "A2",
+              "teamName": "É.S. du Triolet",
+              "teamId": "benjamin-masculin-d3__e-s-du-triolet"
+            },
+            {
+              "seed": "A3",
+              "teamName": "É.S. Tournesol",
+              "teamId": "benjamin-masculin-d3__e-s-tournesol"
+            },
+            {
+              "seed": "A4",
+              "teamName": "S. de Sherbrooke",
+              "teamId": "benjamin-masculin-d3__s-de-sherbrooke"
+            }
+          ]
+        }
+      ],
+      "games": [
+        {
+          "number": 17,
+          "time": "09:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A4"
+        },
+        {
+          "number": 18,
+          "time": "10:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A3"
+        },
+        {
+          "number": 19,
+          "time": "11:45",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A4",
+          "sideB": "A3"
+        },
+        {
+          "number": 20,
+          "time": "13:10",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A2"
+        },
+        {
+          "number": 21,
+          "time": "14:05",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A1",
+          "sideB": "A4"
+        },
+        {
+          "number": 22,
+          "time": "15:00",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "A2",
+          "sideB": "A3"
+        },
+        {
+          "number": 23,
+          "time": "15:55",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "1er A",
+          "sideB": "2e A",
+          "placement": true,
+          "bestOfThree": true
+        },
+        {
+          "number": 24,
+          "time": "16:50",
+          "court": "Terrain 1",
+          "section": "A",
+          "sideA": "3e A",
+          "sideB": "4e A",
+          "placement": true,
+          "bestOfThree": true
+        }
+      ],
+      "notes": [
+        "BMD4",
+        "Vous devez jouer 2 sets seulement pour les parties # 17 à 22",
+        "Les parties #23 et 24 sont des parties 2 de 3",
+        "Vous devez jouer 2 sets seulement pour chacune des parties"
+      ],
+      "venueSchoolId": "poly-la-samare"
+    }
+  ],
+  "importedAt": "2026-12-30T01:06:52.733Z",
+  "sourceFile": "Horaire_BMD3_10-janv.pdf",
+  "sourceUrl": "https://ce.rseq.ca/wp-content/uploads/2026/12/Horaire_BMD3_10-janv.pdf",
+  "sourceUploadedAt": "2026-12-18T17:27:07.000Z"
+}
