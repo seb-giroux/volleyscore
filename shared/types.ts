@@ -49,6 +49,10 @@ export interface Division {
   format: DivisionFormat;
   initialSections: Record<string, string[]>;
   schedule: ScheduledTournament[];
+  /** Master calendar the division comes from (file name; RSEQ URL and publication date for website imports). */
+  sourceFile?: string;
+  sourceUrl?: string;
+  sourceUploadedAt?: string;
 }
 
 export interface Team {
@@ -155,6 +159,61 @@ export interface TournamentResult {
   sourceUploadedAt?: string;
 }
 
+/** A team of a tournament schedule, with its seed in its section ("A1", "A2"…). */
+export interface ScheduleTeam {
+  seed: string;
+  teamName: string;
+  teamId?: string;
+}
+
+export interface ScheduleSection {
+  name: string; // "A", "B"…
+  teams: ScheduleTeam[];
+}
+
+export interface ScheduledGame {
+  /** Game number ("# match"). */
+  number?: number;
+  /** Start time, "HH:MM" (24 h). */
+  time: string;
+  /** Court as printed ("Terrain 1"). */
+  court?: string;
+  section: string;
+  /** Seed of each team ("A2"), or a rank in the section ("1er B") for a placement game. */
+  sideA: string;
+  sideB: string;
+  /** Game between the section ranks after the round robin (1er vs 2e, 3e vs 4e). */
+  placement?: boolean;
+  /** Best of three sets (the other games are played in 2 sets). */
+  bestOfThree?: boolean;
+}
+
+/** One host school of a tournament schedule, with its sections and games. */
+export interface ScheduleVenue {
+  venueName: string;
+  venueSchoolId?: string;
+  sections: ScheduleSection[];
+  games: ScheduledGame[];
+  notes: string[];
+}
+
+/** Game schedule of a tournament, published by RSEQ before it is played ("Horaire" PDF). */
+export interface TournamentSchedule {
+  /** Same id as the results of the tournament: "{divisionId}__{date}". */
+  id: string;
+  divisionId: string;
+  divisionName: string;
+  date: string; // YYYY-MM-DD
+  dateLabel: string;
+  tournamentNumber?: number;
+  venues: ScheduleVenue[];
+  importedAt: string;
+  sourceFile?: string;
+  /** Where the PDF was downloaded from (RSEQ website import) and when RSEQ published it. */
+  sourceUrl?: string;
+  sourceUploadedAt?: string;
+}
+
 export interface StandingRow {
   rank: number;
   teamId?: string;
@@ -194,7 +253,7 @@ export interface DivisionStandings {
 
 export interface ImportRecord {
   id: string;
-  type: 'calendar' | 'standings' | 'results';
+  type: 'calendar' | 'standings' | 'results' | 'schedule';
   fileName: string;
   divisionId?: string;
   summary: string;
@@ -204,29 +263,43 @@ export interface ImportRecord {
 
 /**
  * State of a PDF published on the RSEQ website, compared with the stored data.
- * - new: nothing stored yet for this tournament (results) or this division and tournament (standings)
- * - update: stored from another (older or manually uploaded) file
+ * - new: nothing stored yet for this tournament (results), this division and tournament (standings)
+ *   or this season (calendar)
+ * - update: stored from another (older or manually uploaded) file, or the file was replaced since
  * - imported: this file is the one already imported
  * - superseded: a newer file exists for the same tournament (correction)
- * - unmatched: the file name could not be tied to a division or a scheduled tournament
+ * - played: schedule of a tournament that is over (its results replace it), not worth importing
+ * - unmatched: the file name could not be tied to a division or a scheduled tournament, or the
+ *   calendar is for another season
  */
-export type RemoteFileStatus = 'new' | 'update' | 'imported' | 'superseded' | 'unmatched';
+export type RemoteFileStatus = 'new' | 'update' | 'imported' | 'superseded' | 'played' | 'unmatched';
 
-/** results: Resultats-{CODE}-{jour}-{mois}.pdf; standings: {CODE}-Classement-apres-{N}e-tournoi.pdf */
-export type RemoteFileKind = 'results' | 'standings';
+/**
+ * results: Resultats-{CODE}-{jour}-{mois}.pdf; standings: {CODE}-Classement-apres-{N}e-tournoi.pdf;
+ * calendar: Master-Calendrier-Saison-{AA}-{AA}.pdf (schedule, host schools and sections of every division);
+ * schedule: Horaire-{CODE}-{jour}-{mois}.pdf (games of an upcoming tournament)
+ */
+export type RemoteFileKind = 'results' | 'standings' | 'calendar' | 'schedule';
 
 export interface RemoteFile {
   kind: RemoteFileKind;
   url: string;
   fileName: string;
+  /** RSEQ publication date; for a calendar replaced without changing its address, when it was replaced. */
   uploadedAt: string;
-  divisionCode: string;
+  /** Division code in the file name (results, standings and schedules). */
+  divisionCode?: string;
   divisionId?: string;
   divisionName?: string;
+  /** Season written in a calendar's file name ("2026-2027"). */
+  season?: string;
   /** Date of the tournament (for standings: the tournament after which the standings were computed). */
   date?: string;
   tournamentNumber?: number;
-  /** Stored item the file maps to: tournament id (results) or "{divisionId}#{N}" (standings). */
+  /**
+   * Stored item the file maps to: tournament id (results and schedules), "{divisionId}#{N}"
+   * (standings) or "calendar".
+   */
   targetId?: string;
   status: RemoteFileStatus;
   /** Source of the data currently stored for the same target. */
@@ -242,15 +315,20 @@ export interface RemoteMissingTournament {
 
 export interface RemoteScan {
   checkedAt: string;
-  /** media-api: full list from the WordPress media library; url-probe: URLs guessed from the calendar. */
+  /**
+   * media-api: full list from the WordPress media library; url-probe: URLs guessed from the calendar
+   * and the links of the volleyball page.
+   */
   method: 'media-api' | 'url-probe';
   warnings: string[];
-  /** Results and standings files, newest upload first. */
+  /** Master calendar, results, standings and schedule files, newest upload first. */
   files: RemoteFile[];
   /** Past tournaments of the calendar for which no results file was found. */
   missing: RemoteMissingTournament[];
   /** Divisions whose standings after their last played tournament are not published yet. */
   missingStandings: RemoteMissingTournament[];
+  /** Tournaments of the next days whose schedule is not published yet. */
+  missingSchedules: RemoteMissingTournament[];
 }
 
 export interface RemoteImportOutcome {
@@ -339,6 +417,12 @@ export type ParsedPdfPayload =
       fileName: string;
       warnings: string[];
       tournament: TournamentResult;
+    }
+  | {
+      type: 'schedule';
+      fileName: string;
+      warnings: string[];
+      schedule: TournamentSchedule;
     };
 
 export interface PublicConfig {
@@ -355,6 +439,8 @@ export interface AppDataBundle {
   teams: Team[];
   standings: DivisionStandings[];
   tournaments: TournamentResult[];
+  /** Game schedules of the tournaments that have no results yet. */
+  schedules: TournamentSchedule[];
   imports: ImportRecord[];
   /** Most recent results/standings import of the active season (ISO date). */
   dataUpdatedAt?: string;

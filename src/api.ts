@@ -80,7 +80,7 @@ export async function adminLogout(): Promise<void> {
 
 export async function parsePdfFile(
   file: File,
-  type?: 'calendar' | 'standings' | 'results' | ''
+  type?: 'calendar' | 'standings' | 'results' | 'schedule' | ''
 ): Promise<ParsedPdfPayload> {
   const form = new FormData();
   form.append('file', file);

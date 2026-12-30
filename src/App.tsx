@@ -245,6 +245,15 @@ export function App() {
     [data, currentDivision]
   );
 
+  // Absent from a data.json published before the schedules were imported
+  const divisionSchedules = useMemo(
+    () =>
+      data && currentDivision
+        ? (data.schedules ?? []).filter((s) => s.divisionId === currentDivision.id)
+        : [],
+    [data, currentDivision]
+  );
+
   const hrefFor = (tab: TabId) => {
     // "Mon équipe" always leads back to the followed team, even from another division
     if (tab === 'dashboard' && !followedTeam) {
@@ -459,6 +468,7 @@ export function App() {
               schools={data.schools}
               standings={divisionStandings}
               tournaments={divisionTournaments}
+              schedules={divisionSchedules}
               onNavigate={goTo}
             />
           </>
@@ -505,6 +515,7 @@ export function App() {
                 key={currentDivision.id}
                 division={currentDivision}
                 tournaments={divisionTournaments}
+                schedules={divisionSchedules}
                 selectedDate={route.tournamentDate}
                 tournamentHref={tournamentHref}
                 teams={resolvedTeams}

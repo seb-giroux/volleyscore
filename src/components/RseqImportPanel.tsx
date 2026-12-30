@@ -23,6 +23,7 @@ const STATUS_META: Record<RemoteFileStatus, { label: string; className: string }
   new: { label: 'Nouveau', className: 'bg-emerald-100 text-emerald-800' },
   update: { label: 'Mise à jour', className: 'bg-amber-100 text-amber-800' },
   imported: { label: 'Déjà importé', className: 'bg-slate-100 text-slate-600' },
+  played: { label: 'Tournoi passé', className: 'bg-slate-100 text-slate-500' },
   superseded: { label: 'Remplacé', className: 'bg-slate-100 text-slate-500' },
   unmatched: { label: 'Non reconnu', className: 'bg-rose-100 text-rose-700' },
 };
@@ -31,19 +32,35 @@ const COUNT_LABELS: Record<RemoteFileStatus, [string, string]> = {
   new: ['nouveau', 'nouveaux'],
   update: ['mise à jour', 'mises à jour'],
   imported: ['déjà importé', 'déjà importés'],
+  played: ['tournoi passé', 'tournois passés'],
   superseded: ['remplacé', 'remplacés'],
   unmatched: ['non reconnu', 'non reconnus'],
 };
 
-const STATUS_ORDER: RemoteFileStatus[] = ['new', 'update', 'imported', 'superseded', 'unmatched'];
+const STATUS_ORDER: RemoteFileStatus[] = ['new', 'update', 'imported', 'played', 'superseded', 'unmatched'];
 
 const SECTIONS: Array<{
   kind: RemoteFileKind;
   title: string;
   column: string;
   allImported: string;
-  missingTitle: string;
+  noneFound?: string;
+  missingTitle?: string;
 }> = [
+  {
+    kind: 'calendar',
+    title: 'Calendrier maître',
+    column: 'Calendrier',
+    allImported: 'Le calendrier maître publié est déjà importé.',
+    noneFound: 'Aucun calendrier maître de la saison trouvé sur le site RSEQ.',
+  },
+  {
+    kind: 'schedule',
+    title: 'Horaires de tournoi',
+    column: 'Tournoi',
+    allImported: 'Aucun nouvel horaire de tournoi à venir.',
+    missingTitle: 'Horaires pas encore publiés',
+  },
   {
     kind: 'results',
     title: 'Résultats de tournoi',
@@ -71,7 +88,16 @@ function formatDay(iso?: string): string {
   });
 }
 
+function fileTitle(f: RemoteFile): string {
+  if (f.kind === 'calendar') return 'Calendrier maître';
+  return f.divisionName ?? f.divisionCode ?? f.fileName;
+}
+
 function fileDetail(f: RemoteFile): string {
+  if (f.kind === 'calendar') {
+    const season = f.season ? `Saison ${f.season}` : 'Saison non indiquée';
+    return `${season} · ${f.status === 'unmatched' ? 'autre saison' : 'horaire, écoles hôtes et sections'}`;
+  }
   if (f.kind === 'standings') {
     return `Après le tournoi ${f.tournamentNumber ?? '?'}${f.date ? ` (${formatDay(f.date)})` : ''}`;
   }
@@ -85,7 +111,15 @@ function missingDetail(kind: RemoteFileKind, m: RemoteMissingTournament): string
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
 
-/** Results and standings PDFs published on the RSEQ website: one scan, one import for both kinds. */
+/** The data a scan compares with: when it changes, the statuses are stale. */
+const savedData = (d: AppDataBundle) => ({
+  divisions: d.divisions,
+  tournaments: d.tournaments,
+  standings: d.standings,
+  schedules: d.schedules,
+});
+
+/** Master calendar, results, standings and schedule PDFs published on the RSEQ website: one scan, one import for all. */
 export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqImportPanelProps) {
   const [scan, setScan] = useState<RemoteScan | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -106,13 +140,14 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
   }, [notify]);
 
   // Data saved elsewhere (manual upload, review panel): refresh the statuses
-  const lastSaved = useRef({ tournaments: data.tournaments, standings: data.standings });
+  const lastSaved = useRef(savedData(data));
   useEffect(() => {
     const last = lastSaved.current;
-    if (last.tournaments === data.tournaments && last.standings === data.standings) return;
-    lastSaved.current = { tournaments: data.tournaments, standings: data.standings };
+    const next = savedData(data);
+    if ((Object.keys(next) as Array<keyof typeof next>).every((key) => last[key] === next[key])) return;
+    lastSaved.current = next;
     if (scan && busy === null) void runScan();
-  }, [data.tournaments, data.standings, scan, busy, runScan]);
+  }, [data, scan, busy, runScan]);
 
   const sections = useMemo(
     () =>
@@ -120,18 +155,36 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
         const files = scan?.files.filter((f) => f.kind === section.kind) ?? [];
         const counts = Object.fromEntries(STATUS_ORDER.map((s) => [s, 0])) as Record<RemoteFileStatus, number>;
         for (const f of files) counts[f.status]++;
+        const missing =
+          section.kind === 'results'
+            ? scan?.missing
+            : section.kind === 'standings'
+              ? scan?.missingStandings
+              : section.kind === 'schedule'
+                ? scan?.missingSchedules
+                : [];
         return {
           ...section,
+          files,
           actionable: files.filter(isActionable),
           others: files.filter((f) => !isActionable(f)),
           counts,
-          missing: (section.kind === 'results' ? scan?.missing : scan?.missingStandings) ?? [],
+          missing: missing ?? [],
         };
       }),
     [scan]
   );
   const allActionable = useMemo(() => sections.flatMap((s) => s.actionable), [sections]);
   const selectedCount = allActionable.filter((f) => selected.has(f.url)).length;
+  const calendarUrls = useMemo(
+    () => new Set(scan?.files.filter((f) => f.kind === 'calendar').map((f) => f.url)),
+    [scan]
+  );
+  /** Imports whose summary is worth showing (what changed in the calendar, teams of a schedule). */
+  const summaryUrls = useMemo(
+    () => new Set(scan?.files.filter((f) => f.kind === 'calendar' || f.kind === 'schedule').map((f) => f.url)),
+    [scan]
+  );
 
   const toggle = (url: string) =>
     setSelected((prev) => {
@@ -159,13 +212,14 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
     try {
       const res = await importRseqFilesApi(urls);
       setOutcomes(res.outcomes);
-      lastSaved.current = { tournaments: res.data.tournaments, standings: res.data.standings };
+      lastSaved.current = savedData(res.data);
       onDataChange(res.data);
       const ok = res.outcomes.filter((o) => o.ok).length;
       const failed = res.outcomes.length - ok;
+      const calendar = res.outcomes.find((o) => o.ok && o.summary && calendarUrls.has(o.url));
       notify(
         failed ? 'error' : 'success',
-        `${ok} fichier(s) importé(s)${failed ? `, ${failed} en erreur` : ''}.`
+        `${ok} fichier(s) importé(s)${failed ? `, ${failed} en erreur` : ''}.${calendar ? ` ${calendar.summary}` : ''}`
       );
       setBusy(null);
       await runScan();
@@ -202,7 +256,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
           </td>
         )}
         <td className="px-3 py-2">
-          <div className="font-semibold text-slate-900">{f.divisionName ?? f.divisionCode}</div>
+          <div className="font-semibold text-slate-900">{fileTitle(f)}</div>
           <div className="text-xs text-slate-500">{fileDetail(f)}</div>
         </td>
         <td className="px-3 py-2">
@@ -247,11 +301,13 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
         <div>
           <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
             <Globe className="h-5 w-5 text-sky-600" />
-            Résultats et classements publiés sur le site RSEQ
+            Fichiers publiés sur le site RSEQ
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Recherche toutes les feuilles de résultats et tous les classements de la saison dans la
-            médiathèque du site RSEQ, y compris ceux qui ne sont plus affichés sur la page volleyball.
+            Recherche le calendrier maître, les horaires des tournois à venir, toutes les feuilles de résultats
+            et tous les classements de la saison dans la médiathèque du site RSEQ, y compris ceux qui ne sont
+            plus affichés sur la page volleyball. Une nouvelle version du calendrier maître (sections et écoles
+            hôtes confirmées) est détectée même si son adresse change.
           </p>
         </div>
         <button
@@ -268,7 +324,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
         <div className="mt-5 space-y-5">
           <div className="text-xs text-slate-400">
             Vérifié le {new Date(scan.checkedAt).toLocaleString('fr-CA', { dateStyle: 'short', timeStyle: 'short' })}
-            {scan.method === 'url-probe' ? ' · adresses déduites du calendrier' : ''}
+            {scan.method === 'url-probe' ? ' · adresses déduites du calendrier et de la page volleyball' : ''}
           </div>
 
           {scan.warnings.length > 0 && (
@@ -294,9 +350,15 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                 </div>
 
                 {section.actionable.length === 0 ? (
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-semibold text-emerald-800">
-                    {section.allImported}
-                  </div>
+                  section.files.length === 0 && section.noneFound ? (
+                    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-semibold text-amber-900">
+                      {section.noneFound}
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-semibold text-emerald-800">
+                      {section.allImported}
+                    </div>
+                  )
                 ) : (
                   <div className="overflow-x-auto rounded-2xl border border-slate-200">
                     <table className="w-full text-left text-sm">
@@ -366,15 +428,21 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
             </div>
           )}
 
-          {outcomes && outcomes.some((o) => !o.ok || o.warnings.length > 0) && (
+          {outcomes && outcomes.some((o) => !o.ok || o.warnings.length > 0 || summaryUrls.has(o.url)) && (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs">
               <div className="font-bold text-slate-700">Détails de l'import</div>
               <ul className="mt-1 space-y-1">
                 {outcomes
-                  .filter((o) => !o.ok || o.warnings.length > 0)
+                  .filter((o) => !o.ok || o.warnings.length > 0 || summaryUrls.has(o.url))
                   .map((o) => (
-                    <li key={o.url} className={o.ok ? 'text-amber-800' : 'text-rose-700'}>
-                      <span className="font-semibold">{o.fileName}</span> : {o.ok ? o.warnings.join(' ') : o.error}
+                    <li
+                      key={o.url}
+                      className={!o.ok ? 'text-rose-700' : o.warnings.length > 0 ? 'text-amber-800' : 'text-slate-700'}
+                    >
+                      <span className="font-semibold">{o.fileName}</span> :{' '}
+                      {o.ok
+                        ? [summaryUrls.has(o.url) ? o.summary : undefined, ...o.warnings].filter(Boolean).join(' ')
+                        : o.error}
                     </li>
                   ))}
               </ul>

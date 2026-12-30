@@ -46,6 +46,7 @@ import {
 } from '../router.js';
 import { DataManagementPanel } from './DataManagementPanel.js';
 import { RseqImportPanel } from './RseqImportPanel.js';
+import { ScheduleReview } from './ScheduleReview.js';
 
 interface AdminViewProps {
   data: AppDataBundle;
@@ -66,7 +67,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
   const [toast, setToast] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
   // PDF Import state
-  const [pdfTypeHint, setPdfTypeHint] = useState<'' | 'calendar' | 'standings' | 'results'>('');
+  const [pdfTypeHint, setPdfTypeHint] = useState<'' | 'calendar' | 'standings' | 'results' | 'schedule'>('');
   const [parsing, setParsing] = useState(false);
   const [savingImport, setSavingImport] = useState(false);
   const [draft, setDraft] = useState<ParsedPdfPayload | null>(null);
@@ -397,9 +398,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
               Analyser et importer un PDF RSEQ
             </h3>
             <p className="mt-1 text-sm text-slate-600">
-              Téléversez un calendrier maître, un fichier de classement ou une feuille de résultats de
-              tournoi. L'analyse se fait localement, puis vous pourrez réviser et corriger les valeurs
-              avant la sauvegarde en JSON.
+              Téléversez un calendrier maître, un horaire de tournoi, un fichier de classement ou une feuille
+              de résultats de tournoi. L'analyse se fait localement, puis vous pourrez réviser et corriger les
+              valeurs avant la sauvegarde en JSON.
             </p>
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -412,6 +413,7 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                 <option value="calendar">Calendrier maître (horaire)</option>
                 <option value="standings">Classement général</option>
                 <option value="results">Résultats de tournoi</option>
+                <option value="schedule">Horaire de tournoi</option>
               </select>
 
               <label className="flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/50 px-6 py-4 text-sm font-bold text-sky-800 transition hover:bg-sky-50">
@@ -455,7 +457,9 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                         ? 'Calendrier maître'
                         : draft.type === 'standings'
                           ? 'Classement'
-                          : 'Résultats de tournoi'}
+                          : draft.type === 'schedule'
+                            ? 'Horaire de tournoi'
+                            : 'Résultats de tournoi'}
                     </span>
                     <span className="text-xs font-medium text-slate-500">{draft.fileName}</span>
                   </div>
@@ -792,6 +796,11 @@ export function AdminView({ data, tab, onDataChange, onRefresh }: AdminViewProps
                     </div>
                   ))}
                 </div>
+              )}
+
+              {/* REVIEW: SCHEDULE (read-only: teams are linked to existing ones when saved) */}
+              {draft.type === 'schedule' && (
+                <ScheduleReview schedule={draft.schedule} data={data} />
               )}
             </div>
           )}

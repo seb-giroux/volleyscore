@@ -152,7 +152,10 @@ app.post(
       }
       const forcedTypeRaw = String(req.body?.type || '').trim();
       const forcedType =
-        forcedTypeRaw === 'calendar' || forcedTypeRaw === 'standings' || forcedTypeRaw === 'results'
+        forcedTypeRaw === 'calendar' ||
+        forcedTypeRaw === 'standings' ||
+        forcedTypeRaw === 'results' ||
+        forcedTypeRaw === 'schedule'
           ? forcedTypeRaw
           : undefined;
 

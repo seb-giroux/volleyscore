@@ -13,6 +13,7 @@ import type {
   ResolvedTeam,
   School,
   TournamentResult,
+  TournamentSchedule,
 } from '../../shared/types.js';
 import {
   buildGoogleMapsUrl,
@@ -27,8 +28,10 @@ import {
   textColorOn,
   tournamentVenues,
   venueCity,
+  venueSectionLetters,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
+import { confirmSection, findScheduleSpot, MySchedule } from './TournamentScheduleView.js';
 
 interface DashboardViewProps {
   division: Division;
@@ -38,6 +41,8 @@ interface DashboardViewProps {
   schools: School[];
   standings?: DivisionStandings;
   tournaments: TournamentResult[];
+  /** Published game schedules of the division's tournaments that have no results yet. */
+  schedules: TournamentSchedule[];
   onNavigate: (tab: 'standings' | 'tournaments', tournamentDate?: string) => void;
 }
 
@@ -49,6 +54,7 @@ export function DashboardView({
   schools,
   standings,
   tournaments,
+  schedules,
   onNavigate,
 }: DashboardViewProps) {
   const standingRow = standings?.rows.find(
@@ -62,7 +68,11 @@ export function DashboardView({
   const isQualified = standingRow ? standingRow.rank <= cutoff : false;
   const nextTournament = findNextTournament(division.schedule);
   const daysToNext = nextTournament ? daysUntil(nextTournament.date) : null;
-  const sectionInfo = computeTeamSections(division, teams, tournaments).get(team.id);
+  const nextSchedule = nextTournament && schedules.find((s) => s.date === nextTournament.date);
+  const nextSpot = nextSchedule ? findScheduleSpot(nextSchedule, team) : undefined;
+  // The published schedule of the next tournament confirms (or corrects) the projected section
+  const projectedInfo = computeTeamSections(division, teams, tournaments).get(team.id);
+  const sectionInfo = nextSpot ? confirmSection(projectedInfo, nextSpot.section.name) : projectedInfo;
 
   // Find latest tournament where this team played
   const latestTournament = tournaments[0];
@@ -242,7 +252,7 @@ export function DashboardView({
       {/* Two-Column Detail Grid: Latest Results + Next Tournament */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Latest Tournament Recap */}
-        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+        <section className="flex min-w-0 flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -393,7 +403,7 @@ export function DashboardView({
         </section>
 
         {/* Next Tournament */}
-        <section className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+        <section className="flex min-w-0 flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -436,7 +446,7 @@ export function DashboardView({
                   )}
                   {sectionInfo?.projectedSection && !nextTournament.isCRS && (
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">
-                      <span>Section projetée :</span>
+                      <span>{nextSpot ? 'Section confirmée :' : 'Section projetée :'}</span>
                       <span
                         className={`font-extrabold ${
                           sectionInfo.movement === 'up'
@@ -457,22 +467,60 @@ export function DashboardView({
                   )}
                 </div>
 
+                {nextSpot ? (
+                  <div className="space-y-2.5">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Mon horaire
+                    </div>
+                    <MySchedule
+                      spot={nextSpot}
+                      team={team}
+                      divisionId={division.id}
+                      teams={teams}
+                      schools={schools}
+                    />
+                  </div>
+                ) : (
                 <div className="space-y-2.5">
                   <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Écoles hôtes prévues
                   </div>
                   {nextTournament.venues.map((v, idx) => {
                     const hostSchool = v.hostSchoolId ? schoolMap.get(v.hostSchoolId) : undefined;
+                    const isTeamVenue =
+                      !nextTournament.isCRS &&
+                      !!sectionInfo?.projectedSection &&
+                      venueSectionLetters(v.sectionsLabel).includes(sectionInfo.projectedSection);
                     return (
                       <div
                         key={idx}
                         className="flex flex-col gap-2 rounded-2xl border border-slate-200/80 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                        style={
+                          isTeamVenue
+                            ? {
+                                borderColor: hexToRgba(team.primaryColor, 0.45),
+                                backgroundColor: hexToRgba(team.primaryColor, 0.04),
+                              }
+                            : undefined
+                        }
                       >
                         <div>
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                             <span className="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
                               {v.sectionsLabel}
                             </span>
+                            {isTeamVenue && (
+                              <span
+                                className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                                style={{
+                                  backgroundColor: team.primaryColor,
+                                  color: textColorOn(team.primaryColor),
+                                }}
+                                title={`Selon la section projetée de l'équipe (Section ${sectionInfo?.projectedSection})`}
+                              >
+                                Mon équipe
+                              </span>
+                            )}
                             <span className="font-bold text-slate-900">
                               {hostSchool?.name || v.hostName}
                             </span>
@@ -498,6 +546,7 @@ export function DashboardView({
                     );
                   })}
                 </div>
+                )}
               </div>
             ) : (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
@@ -510,7 +559,7 @@ export function DashboardView({
             onClick={() => onNavigate('tournaments', nextTournament?.date || undefined)}
             className="touch-target mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-sky-700 hover:text-sky-900"
           >
-            Voir tous les tournois de la saison
+            {nextSchedule ? 'Horaire complet du tournoi' : 'Voir tous les tournois de la saison'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </section>

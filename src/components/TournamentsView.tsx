@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   Calendar,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
   CircleDashed,
@@ -16,6 +17,7 @@ import type {
   ScheduledTournament,
   School,
   TournamentResult,
+  TournamentSchedule,
 } from '../../shared/types.js';
 import { handleLinkClick } from '../router.js';
 import { horizontalScroller, revealInScroller } from '../scrollers.js';
@@ -25,10 +27,20 @@ import {
   daysUntil,
   formatSchoolAddress,
   getTodayIso,
+  hexToRgba,
+  textColorOn,
+  venueSectionLetters,
 } from '../utils.js';
 import { ResultsView } from './ResultsView.js';
+import { SourcePdfLink } from './SourcePdfLink.js';
+import {
+  confirmSection,
+  findScheduleSpot,
+  MySchedule,
+  TournamentScheduleView,
+} from './TournamentScheduleView.js';
 
-/** A tournament of the season: from the schedule, with its results once imported. */
+/** A tournament of the season: from the calendar, with its game schedule and then its results once imported. */
 interface SeasonEvent {
   date: string;
   dateLabel: string;
@@ -36,6 +48,7 @@ interface SeasonEvent {
   label: string;
   isCRS: boolean;
   scheduled?: ScheduledTournament;
+  schedule?: TournamentSchedule;
   result?: TournamentResult;
 }
 
@@ -51,12 +64,13 @@ const STATUS_LABELS: Record<EventStatus, string> = {
 const shortDateFormat = new Intl.DateTimeFormat('fr-CA', { day: 'numeric', month: 'short' });
 const formatShortDate = (iso: string) => shortDateFormat.format(new Date(`${iso}T12:00:00`));
 
-/** The scheduled tournaments in date order, plus imported results missing from the schedule. */
+/** The calendar's tournaments in date order, plus imported results and schedules missing from it. */
 function buildSeasonEvents(
-  schedule: ScheduledTournament[],
-  tournaments: TournamentResult[]
+  calendar: ScheduledTournament[],
+  tournaments: TournamentResult[],
+  schedules: TournamentSchedule[]
 ): SeasonEvent[] {
-  const events: Omit<SeasonEvent, 'label'>[] = schedule
+  const events: Omit<SeasonEvent, 'label'>[] = calendar
     .filter((ev) => ev.date)
     .map((ev) => ({
       date: ev.date,
@@ -70,12 +84,21 @@ function buildSeasonEvents(
       events.push({ date: t.date, dateLabel: t.dateLabel, isCRS: false, result: t });
     }
   }
+  for (const s of schedules) {
+    const event = events.find((e) => e.date === s.date);
+    if (event) event.schedule = s;
+    else events.push({ date: s.date, dateLabel: s.dateLabel, isCRS: false, schedule: s });
+  }
   events.sort((a, b) => a.date.localeCompare(b.date));
   let count = 0;
   return events.map((e) => {
     if (e.isCRS) return { ...e, label: 'Finale CRS' };
     count += 1;
-    const n = e.scheduled?.tournamentNumber ?? e.result?.tournamentNumber ?? count;
+    const n =
+      e.scheduled?.tournamentNumber ??
+      e.result?.tournamentNumber ??
+      e.schedule?.tournamentNumber ??
+      count;
     return { ...e, label: `Tournoi ${n}` };
   });
 }
@@ -94,6 +117,8 @@ interface TournamentsViewProps {
   division: Division;
   /** Imported results of the division, latest first. */
   tournaments: TournamentResult[];
+  /** Published game schedules of the division's tournaments that have no results yet. */
+  schedules: TournamentSchedule[];
   /** Date picked in the URL (?tournoi=); a default tournament is shown when absent. */
   selectedDate?: string;
   tournamentHref: (tournamentDate: string) => string;
@@ -106,11 +131,13 @@ interface TournamentsViewProps {
 
 /**
  * The season's tournaments in one page: a timeline to pick one, then its results sheet, or its
- * date and host schools while it hasn't been played. The season format is folded at the bottom.
+ * game schedule (else its date and host schools) while it hasn't been played. The season format
+ * is folded at the bottom.
  */
 export function TournamentsView({
   division,
   tournaments,
+  schedules,
   selectedDate,
   tournamentHref,
   teams,
@@ -119,7 +146,7 @@ export function TournamentsView({
   followedTeam,
 }: TournamentsViewProps) {
   const today = getTodayIso();
-  const events = buildSeasonEvents(division.schedule, tournaments);
+  const events = buildSeasonEvents(division.schedule, tournaments, schedules);
   const nextDate = events.find((e) => e.date >= today && !e.result)?.date;
   const selected = events.find((e) => e.date === selectedDate) ?? defaultEvent(events, today);
 
@@ -131,7 +158,7 @@ export function TournamentsView({
       <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
         Tournois — {division.name}
       </h2>
-      <p className="text-sm text-slate-600">Résultats, dates et écoles hôtes de la saison</p>
+      <p className="text-sm text-slate-600">Résultats, horaires et écoles hôtes de la saison</p>
       {events.length > 0 && (
         <nav
           ref={horizontalScroller}
@@ -224,7 +251,10 @@ export function TournamentsView({
   );
 }
 
-/** A tournament without results yet: its date, status, the followed team's section and host schools. */
+/**
+ * A tournament without results yet: its date and status, then the followed team's games and the
+ * full game schedule once published, else the host schools of the calendar and the projected section.
+ */
 function UpcomingTournament({
   event,
   status,
@@ -247,11 +277,15 @@ function UpcomingTournament({
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
   const days = daysUntil(event.date);
   const venues = event.scheduled?.venues ?? [];
-  // The projection only holds for the next tournament, from the latest results
-  const sectionInfo =
+  const schedule = event.schedule;
+  const spot = schedule && followedTeam ? findScheduleSpot(schedule, followedTeam) : undefined;
+  // The projection only holds for the next tournament, from the latest results; the published
+  // schedule then confirms it
+  const projected =
     status === 'next' && !event.isCRS && followedTeam
       ? computeTeamSections(division, divisionTeams, tournaments).get(followedTeam.id)
       : undefined;
+  const sectionInfo = spot ? confirmSection(projected, spot.section.name) : schedule ? undefined : projected;
 
   const badge =
     days === 0
@@ -270,23 +304,29 @@ function UpcomingTournament({
       <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
         {header}
         <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-              <Calendar className="h-4 w-4 text-sky-600" />
-              {event.dateLabel}
-            </span>
-            {event.isCRS && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">
-                <Trophy className="h-3.5 w-3.5" />
-                Finale régionale
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                <Calendar className="h-4 w-4 text-sky-600" />
+                {event.dateLabel}
               </span>
-            )}
-            <span
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${badge.className}`}
-            >
-              {status === 'next' && <Clock className="h-3.5 w-3.5" />}
-              {badge.text}
-            </span>
+              {event.isCRS && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">
+                  <Trophy className="h-3.5 w-3.5" />
+                  Finale régionale
+                </span>
+              )}
+              <span
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${badge.className}`}
+              >
+                {status === 'next' && <Clock className="h-3.5 w-3.5" />}
+                {badge.text}
+              </span>
+            </div>
+            <SourcePdfLink
+              url={schedule?.sourceUrl}
+              title={`Ouvrir l’horaire officiel du RSEQ : ${event.dateLabel}`}
+            />
           </div>
           {event.scheduled?.notes && (
             <p className="text-sm text-slate-600">{event.scheduled.notes}</p>
@@ -298,7 +338,9 @@ function UpcomingTournament({
           )}
           {sectionInfo?.projectedSection && followedTeam && (
             <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-slate-700">
-              <span>Section projetée de {followedTeam.displayName} :</span>
+              <span>
+                Section {spot ? '' : 'projetée '}de {followedTeam.displayName} :
+              </span>
               <span
                 className={`font-extrabold ${
                   sectionInfo.movement === 'up'
@@ -317,10 +359,43 @@ function UpcomingTournament({
               </span>
             </p>
           )}
+          {schedule && followedTeam && !spot && (
+            <p className="text-sm text-slate-600">
+              {followedTeam.displayName} n’a pas été repérée dans l’horaire publié : consultez
+              l’horaire complet ci-dessous.
+            </p>
+          )}
         </div>
       </div>
 
-      {venues.length > 0 && (
+      {spot && followedTeam && (
+        <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+          <h3 className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
+            <CalendarClock className="h-4 w-4 text-sky-600" />
+            Horaire de {followedTeam.displayName}
+          </h3>
+          <div className="mt-4">
+            <MySchedule
+              spot={spot}
+              team={followedTeam}
+              divisionId={division.id}
+              teams={divisionTeams}
+              schools={schools}
+            />
+          </div>
+        </section>
+      )}
+
+      {schedule ? (
+        <TournamentScheduleView
+          key={`${schedule.id}-${followedTeam?.id ?? ''}`}
+          schedule={schedule}
+          teams={divisionTeams}
+          schools={schools}
+          followedTeam={followedTeam}
+        />
+      ) : (
+        venues.length > 0 && (
         <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
           <h3 className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
             <MapPin className="h-4 w-4 text-sky-600" />
@@ -330,15 +405,40 @@ function UpcomingTournament({
             {venues.map((v, idx) => {
               const hostSchool = v.hostSchoolId ? schoolMap.get(v.hostSchoolId) : undefined;
               const isTbd = /confirmer/i.test(v.hostName);
+              const teamColor =
+                followedTeam &&
+                sectionInfo?.projectedSection &&
+                venueSectionLetters(v.sectionsLabel).includes(sectionInfo.projectedSection)
+                  ? followedTeam.primaryColor
+                  : undefined;
               return (
                 <div
                   key={idx}
                   className="flex min-w-0 flex-col justify-between gap-2 rounded-2xl border border-slate-200/80 bg-surface/90 p-3.5"
+                  style={
+                    teamColor
+                      ? {
+                          borderColor: hexToRgba(teamColor, 0.45),
+                          backgroundColor: hexToRgba(teamColor, 0.04),
+                        }
+                      : undefined
+                  }
                 >
                   <div>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                      {v.sectionsLabel}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                        {v.sectionsLabel}
+                      </span>
+                      {teamColor && (
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                          style={{ backgroundColor: teamColor, color: textColorOn(teamColor) }}
+                          title={`Selon la section projetée de ${followedTeam?.displayName} (Section ${sectionInfo?.projectedSection})`}
+                        >
+                          Mon équipe
+                        </span>
+                      )}
+                    </div>
                     <div className="mt-1.5 font-bold text-slate-900">
                       {hostSchool?.name || v.hostName}
                     </div>
@@ -365,6 +465,7 @@ function UpcomingTournament({
             })}
           </div>
         </section>
+        )
       )}
     </>
   );

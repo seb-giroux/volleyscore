@@ -6,12 +6,17 @@ import type {
   MatchResult,
   ParsedCalendarDivision,
   ParsedPdfPayload,
+  ScheduledGame,
   ScheduledTournament,
   ScheduledVenue,
+  ScheduleSection,
+  ScheduleTeam,
+  ScheduleVenue,
   SectionTeamStanding,
   SetScore,
   StandingRow,
   TournamentResult,
+  TournamentSchedule,
   TournamentSectionResult,
 } from '../shared/types.js';
 import {
@@ -34,7 +39,43 @@ const FRENCH_DATE_REGEX =
 const FRENCH_DATE_INLINE_REGEX =
   /(\d{1,2}\s*(?:er)?\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\s+\d{4})/i;
 
-export function detectPdfType(pages: PdfPageData[]): 'calendar' | 'standings' | 'results' {
+/** Left column of the "Dates et lieux des tournois" table. */
+const DATE_COLUMN_MAX_X = 210;
+
+/** Column titles that some versions of the calendar print above the table of tournaments. */
+const SCHEDULE_HEADER_RE = /^(?:dates?|sections?|lieux?)$/i;
+
+/**
+ * Splits the dates of the left column from the other items. A date can be written in several
+ * pieces ("1", a superscript "er", "février 2026"): the pieces of a row that form a date together
+ * are merged into a single item.
+ */
+function splitDateItems(items: PdfTextItem[]): { dateItems: PdfTextItem[]; nonDateItems: PdfTextItem[] } {
+  const inDateColumn = (it: PdfTextItem) => it.x < DATE_COLUMN_MAX_X;
+  const dateItems = items.filter((it) => inDateColumn(it) && FRENCH_DATE_REGEX.test(it.str));
+  const consumed = new Set(dateItems);
+  for (const row of groupItemsIntoRows(items.filter((it) => inDateColumn(it) && !consumed.has(it)), 6)) {
+    if (row.items.length < 2) continue;
+    const text = row.items
+      .map((it) => it.str.trim())
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^(\d{1,2}) er\b/, '$1er');
+    if (!FRENCH_DATE_REGEX.test(text)) continue;
+    // The month sits on the line of the date (the superscript is a bit higher)
+    const main = row.items.find((it) => /[a-zà-ÿ]{3}/i.test(it.str)) ?? row.items[0];
+    const left = Math.min(...row.items.map((it) => it.x));
+    const right = Math.max(...row.items.map((it) => it.x + it.width));
+    dateItems.push({ ...main, str: text, x: left, width: right - left });
+    for (const it of row.items) consumed.add(it);
+  }
+  return {
+    dateItems: dateItems.sort((a, b) => a.y - b.y),
+    nonDateItems: items.filter((it) => !consumed.has(it)),
+  };
+}
+
+export function detectPdfType(pages: PdfPageData[]): 'calendar' | 'standings' | 'results' | 'schedule' {
   const firstPageText = pages[0]?.items.map((i) => i.str).join(' ') ?? '';
   const allText = pages
     .slice(0, 3)
@@ -53,6 +94,9 @@ export function detectPdfType(pages: PdfPageData[]): 'calendar' | 'standings' | 
   }
   if (/Dates et lieux des tournois|Liste des [ée]quipes|Format de saison/i.test(allText)) {
     return 'calendar';
+  }
+  if (/#\s*match/i.test(allText) && /\btournoi\b/i.test(allText) && /\d{1,2}\s*h\s*\d{2}/.test(allText)) {
+    return 'schedule';
   }
   if (/Classement/i.test(firstPageText)) {
     return 'standings';
@@ -374,15 +418,8 @@ function parseCalendarPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayl
 
       const regularItems = below.filter((it) => it.y < crsY);
 
-      // Dates are on the left (x < 210) matching French dates
-      const dateItems = regularItems
-        .filter((it) => it.x < 210 && FRENCH_DATE_REGEX.test(it.str))
-        .sort((a, b) => a.y - b.y);
-
-      // Venue & section rows: group all non-date items by y
-      const nonDateItems = regularItems.filter(
-        (it) => !(it.x < 210 && FRENCH_DATE_REGEX.test(it.str))
-      );
+      // Dates are on the left, venue and section rows on the right
+      const { dateItems, nonDateItems } = splitDateItems(regularItems);
       const hasSectionColumn = nonDateItems.some(
         (it) => it.x >= 180 && it.x <= 360 && /^Section\b/i.test(it.str)
       );
@@ -391,6 +428,7 @@ function parseCalendarPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayl
       const venueRows: Array<{ y: number; sectionsLabel: string; hostName: string }> = [];
 
       for (const gr of groupedRight) {
+        if (gr.items.every((it) => SCHEDULE_HEADER_RE.test(it.str.trim()))) continue;
         if (hasSectionColumn) {
           const secItems = gr.items.filter((it) => it.x < 365);
           const hostItems = gr.items.filter((it) => it.x >= 365);
@@ -401,7 +439,7 @@ function parseCalendarPdf(pages: PdfPageData[], fileName: string): ParsedPdfPayl
           }
         } else {
           const hostName = gr.items
-            .filter((it) => it.x >= 210)
+            .filter((it) => it.x >= DATE_COLUMN_MAX_X)
             .map((i) => i.str)
             .join(' ')
             .trim();
@@ -1081,15 +1119,317 @@ function parseResultsPdf(pages: PdfPageData[], fileName: string): ParsedPdfPaylo
   };
 }
 
+const SEED_RE = /^([A-H])(\d{1,2})$/;
+/** "1er B", "2e B": a rank in a section, for the placement games after the round robin. */
+const RANK_SIDE_RE = /^(\d)\s*(?:er|re|e|[eè]me|i[eè]me)\s*([A-H])$/i;
+/** A court shared with another division is labeled with its code ("BFD3", "BMD4"). */
+const DIVISION_CODE_RE = /^(?:AT?|B|C|J)[FM]\s*D\d(?:\s*-?\s*N\d)?$/i;
+const GAME_TIME_RE = /^(\d{1,2})\s*h\s*(\d{2})$/i;
+const COURT_RE = /^(?:terrain|plateau|gymnase)\s*\d+$/i;
+const TOURNAMENT_LINE_RE = /^(\d{1,2})\s*(?:er|re|e|[eè]me|i[eè]me)?\s+tournoi\b\s*[-–—:]?\s*(.*)$/i;
+const DIVISION_TITLE_RE = /\b(?:atome|benjamin|cadet|juv[ée]nile)\b/i;
+
+/** Joins the pieces of a time ("9 h", "00") or of a section rank ("1er", "B") split in several items. */
+function mergeSplitTokens(items: PdfTextItem[]): PdfTextItem[] {
+  const out: PdfTextItem[] = [];
+  for (const it of items) {
+    const prev = out[out.length - 1];
+    const joined = prev ? `${prev.str} ${it.str}` : '';
+    if (
+      prev &&
+      ((/^\d{1,2}\s*h$/i.test(prev.str) && /^\d{2}$/.test(it.str)) ||
+        (/^\d\s*(?:er|re|e|[eè]me|i[eè]me)$/i.test(prev.str) && /^[A-H]$/.test(it.str)))
+    ) {
+      out[out.length - 1] = { ...prev, str: joined, width: it.x + it.width - prev.x };
+      continue;
+    }
+    out.push(it);
+  }
+  return out;
+}
+
+/** "A2" → "A2"; "2e B" → "2e B" (normalized); anything else → undefined. */
+function gameSide(raw: string): { label: string; section: string; placement: boolean } | undefined {
+  const str = raw.replace(/\s+/g, ' ').trim();
+  const seed = str.match(SEED_RE);
+  if (seed) return { label: `${seed[1]}${Number(seed[2])}`, section: seed[1], placement: false };
+  const rank = str.match(RANK_SIDE_RE);
+  if (rank) {
+    const n = Number(rank[1]);
+    return { label: `${n}${n === 1 ? 'er' : 'e'} ${rank[2]}`, section: rank[2], placement: true };
+  }
+  return undefined;
+}
+
+/** Game numbers listed in a note: "Les parties #103 à 105, 107 et 110 à 115 sont…". */
+function noteGameNumbers(note: string): number[] {
+  const listed = note.match(/\bparties?\b(.*)$/i)?.[1].split(/\s(?:sont|est)\s/i)[0] ?? '';
+  const numbers: number[] = [];
+  for (const m of listed.matchAll(/(\d{1,3})(?:\s*(?:à|a|au|-)\s*#?\s*(\d{1,3}))?/gi)) {
+    const from = Number(m[1]);
+    const to = m[2] ? Number(m[2]) : from;
+    for (let n = from; n <= to && n - from < 60; n++) numbers.push(n);
+  }
+  return numbers;
+}
+
+interface ParsedSchedulePage {
+  title?: string;
+  date?: string;
+  dateLabel?: string;
+  tournamentNumber?: number;
+  venueName?: string;
+  sections: ScheduleSection[];
+  games: ScheduledGame[];
+  notes: string[];
+}
+
+/**
+ * One page of an RSEQ tournament schedule: the division, the date and "4e tournoi - <host school>"
+ * at the top, the teams of each section with their seed ("A1 C. St-Bernard"), then a grid of games
+ * ("55 | 9 h 00 | A2 vs A5") under a "# match | Terrain 1" header, then notes.
+ */
+function parseSchedulePage(page: PdfPageData): ParsedSchedulePage | undefined {
+  const rows = groupItemsIntoRows(page.items, 4);
+  const result: ParsedSchedulePage = { sections: [], games: [], notes: [] };
+  const headerIndex = rows.findIndex((r) => r.items.some((it) => /^#\s*match/i.test(it.str) || COURT_RE.test(it.str)));
+  if (headerIndex < 0) return undefined;
+
+  let teamsStart = 0;
+  for (let i = 0; i < headerIndex; i++) {
+    const text = rows[i].text.replace(/\s+/g, ' ').trim();
+    if (!result.title && DIVISION_TITLE_RE.test(text) && !SEED_RE.test(rows[i].items[0]?.str ?? '')) {
+      result.title = text;
+      teamsStart = i + 1;
+      continue;
+    }
+    if (!result.date && FRENCH_DATE_INLINE_REGEX.test(text)) {
+      const label = text.match(FRENCH_DATE_INLINE_REGEX)?.[1] ?? text;
+      result.date = parseFrenchDate(label);
+      result.dateLabel = label.replace(/^(\d{1,2})\s*er\b/i, '$1er');
+      teamsStart = i + 1;
+      continue;
+    }
+    const tournament = text.match(TOURNAMENT_LINE_RE);
+    if (tournament && result.tournamentNumber === undefined) {
+      result.tournamentNumber = Number(tournament[1]);
+      result.venueName = tournament[2].trim() || undefined;
+      teamsStart = i + 1;
+    }
+  }
+
+  // Teams: "A1 | C. St-Bernard | B1 | C. Mont Notre-Dame" (one or two sections side by side). The
+  // name can sit a few points lower than its seed, so names are paired with the seed on their left.
+  const teamItems = rows
+    .slice(teamsStart, headerIndex)
+    .flatMap((r) => r.items)
+    .map((it) => ({ ...it, str: it.str.replace(/\s+/g, ' ').trim() }))
+    .filter((it) => it.str && !DIVISION_CODE_RE.test(it.str) && !/^section\s+[A-H]$/i.test(it.str));
+  const seeds: { seed: string; x: number; y: number; parts: PdfTextItem[] }[] = [];
+  const names: PdfTextItem[] = [];
+  for (const it of teamItems) {
+    const seed = it.str.match(SEED_RE) ?? it.str.match(/^([A-H])(\d{1,2})\s+(.+)$/);
+    if (!seed) {
+      names.push(it);
+      continue;
+    }
+    seeds.push({
+      seed: `${seed[1]}${Number(seed[2])}`,
+      x: it.x,
+      y: it.y,
+      parts: seed[3] ? [{ ...it, str: seed[3] }] : [],
+    });
+  }
+  for (const it of names) {
+    let owner: (typeof seeds)[number] | undefined;
+    for (const s of seeds) {
+      if (s.x >= it.x || Math.abs(s.y - it.y) > 9) continue;
+      if (!owner || s.x > owner.x + 5 || (Math.abs(s.x - owner.x) <= 5 && Math.abs(s.y - it.y) < Math.abs(owner.y - it.y))) {
+        owner = s;
+      }
+    }
+    owner?.parts.push(it);
+  }
+  const sections = new Map<string, ScheduleTeam[]>();
+  for (const s of seeds) {
+    const teamName = s.parts
+      .sort((a, b) => a.y - b.y || a.x - b.x)
+      .map((p) => p.str)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!teamName) continue;
+    const list = sections.get(s.seed[0]) ?? [];
+    if (!list.some((t) => t.seed === s.seed)) list.push({ seed: s.seed, teamName });
+    sections.set(s.seed[0], list);
+  }
+  result.sections = [...sections.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, teams]) => ({
+      name,
+      teams: teams.sort((a, b) => Number(a.seed.slice(1)) - Number(b.seed.slice(1))),
+    }));
+
+  // Courts: the "Terrain N" titles of the game columns
+  const courts = rows[headerIndex].items
+    .filter((it) => COURT_RE.test(it.str.trim()))
+    .map((it) => ({ label: it.str.replace(/\s+/g, ' ').trim(), center: it.x + it.width / 2 }));
+
+  // Notes: "2 sets seulement pour les parties #55 à 70", "Les parties #71 et 72 sont des parties 2 de 3"
+  const twoSets = new Set<number>();
+  const listedBestOfThree = new Set<number>();
+  let mentionsBestOfThree = false;
+  for (const row of rows.slice(headerIndex + 1)) {
+    const items = mergeSplitTokens(
+      row.items.filter((it) => !DIVISION_CODE_RE.test(it.str.trim())).sort((a, b) => a.x - b.x)
+    );
+    let found = false;
+    for (let i = 0; i < items.length; i++) {
+      const time = items[i].str.trim().match(GAME_TIME_RE);
+      if (!time) continue;
+      const a = items[i + 1] && gameSide(items[i + 1].str);
+      const vs = items[i + 2] && /^vs\.?$/i.test(items[i + 2].str.trim());
+      const b = items[i + 3] && gameSide(items[i + 3].str);
+      if (!a || !vs || !b || a.section !== b.section) continue;
+      const numberItem = i > 0 && /^\d{1,3}$/.test(items[i - 1].str.trim()) ? items[i - 1] : undefined;
+      const first = numberItem ?? items[i];
+      const last = items[i + 3];
+      const center = (first.x + last.x + last.width) / 2;
+      const court = courts.length
+        ? courts.reduce((best, c) => (Math.abs(c.center - center) < Math.abs(best.center - center) ? c : best))
+        : undefined;
+      result.games.push({
+        number: numberItem ? Number(numberItem.str) : undefined,
+        time: `${time[1].padStart(2, '0')}:${time[2]}`,
+        court: court?.label,
+        section: a.section,
+        sideA: a.label,
+        sideB: b.label,
+        placement: a.placement || b.placement || undefined,
+      });
+      found = true;
+      i += 3;
+    }
+    if (found) continue;
+    const text = row.text.replace(/\s+/g, ' ').trim();
+    if (/[a-zà-ÿ]{3}/i.test(text) && !/^(?:vs\.?\s*)+$/i.test(text)) {
+      if (!result.notes.includes(text)) result.notes.push(text);
+      if (/\b2\s*(?:de|sur)\s*3\b/i.test(text)) {
+        mentionsBestOfThree = true;
+        for (const n of noteGameNumbers(text)) listedBestOfThree.add(n);
+      } else if (/\b2\s+sets?\b/i.test(text)) {
+        for (const n of noteGameNumbers(text)) twoSets.add(n);
+      }
+    }
+  }
+  // The notes sometimes have typos in the game numbers, but the placement games are the ones
+  // played 2 of 3 whenever the page mentions it.
+  for (const g of result.games) {
+    const listed = g.number !== undefined && listedBestOfThree.has(g.number) && !twoSets.has(g.number);
+    if (listed || (g.placement && mentionsBestOfThree)) g.bestOfThree = true;
+  }
+  return result;
+}
+
+/**
+ * Tournament schedule ("Horaire" PDF): one page per host school, with the teams of its sections
+ * and its games. Pages without text (maps, images) are skipped.
+ */
+function parseSchedulePdf(pages: PdfPageData[], fileName: string): ParsedPdfPayload {
+  const warnings: string[] = [];
+  const parsed = pages
+    .map((p) => ({ page: p.pageNumber, data: parseSchedulePage(p) }))
+    .filter((p): p is { page: number; data: ParsedSchedulePage } => !!p.data && p.data.games.length + p.data.sections.length > 0);
+
+  const head = parsed.find((p) => p.data.title)?.data;
+  const norm = normalizeDivisionTitle(head?.title || fileName.replace(/\.pdf$/i, ''));
+  if (!head?.title) warnings.push('Catégorie non trouvée dans le texte, déduite du nom de fichier.');
+  const dated = parsed.find((p) => p.data.date)?.data;
+  const date = dated?.date ?? '';
+  if (!date) warnings.push('Date du tournoi introuvable dans le PDF.');
+  const numbered = parsed.find((p) => p.data.tournamentNumber !== undefined)?.data;
+
+  for (const p of parsed) {
+    if (p.data.title && normalizeDivisionTitle(p.data.title).id !== norm.id) {
+      warnings.push(`Page ${p.page} : catégorie « ${p.data.title} » différente de ${norm.name}.`);
+    }
+    if (p.data.date && date && p.data.date !== date) {
+      warnings.push(`Page ${p.page} : date ${p.data.dateLabel} différente du ${dated?.dateLabel}.`);
+    }
+  }
+
+  const venues: ScheduleVenue[] = [];
+  for (const { page, data } of parsed) {
+    const venueName = data.venueName || 'Lieu à préciser';
+    let venue = venues.find((v) => normalizeKey(v.venueName) === normalizeKey(venueName));
+    if (!venue) {
+      venue = { venueName, sections: [], games: [], notes: [] };
+      venues.push(venue);
+    }
+    for (const section of data.sections) {
+      const existing = venue.sections.find((s) => s.name === section.name);
+      if (existing) {
+        for (const t of section.teams) if (!existing.teams.some((e) => e.seed === t.seed)) existing.teams.push(t);
+      } else {
+        venue.sections.push(section);
+      }
+    }
+    venue.games.push(...data.games);
+    for (const note of data.notes) if (!venue.notes.includes(note)) venue.notes.push(note);
+
+    const seeds = new Set(data.sections.flatMap((s) => s.teams.map((t) => t.seed)));
+    const unknown = [
+      ...new Set(
+        data.games.flatMap((g) => [g.sideA, g.sideB]).filter((side) => SEED_RE.test(side) && !seeds.has(side))
+      ),
+    ];
+    if (unknown.length > 0) {
+      warnings.push(`Page ${page} : équipes ${unknown.join(', ')} absentes de la liste des sections.`);
+    }
+  }
+  for (const venue of venues) {
+    venue.sections.sort((a, b) => a.name.localeCompare(b.name));
+    venue.games.sort((a, b) => a.time.localeCompare(b.time) || (a.number ?? 0) - (b.number ?? 0));
+    const slots = new Map<string, number>();
+    for (const g of venue.games) if (g.court) slots.set(`${g.court}|${g.time}`, (slots.get(`${g.court}|${g.time}`) ?? 0) + 1);
+    const busy = [...new Set([...slots].filter(([, count]) => count > 1).map(([key]) => key.split('|')[0]))];
+    if (busy.length > 0) {
+      warnings.push(
+        `${venue.venueName} : plusieurs matchs en même temps sur ${busy.join(', ')} (terrain probablement mal indiqué dans le PDF).`
+      );
+    }
+  }
+  const numbers = venues.flatMap((v) => v.games.map((g) => g.number)).filter((n): n is number => n !== undefined);
+  const dupes = [...new Set(numbers.filter((n, i) => numbers.indexOf(n) !== i))];
+  if (dupes.length > 0) {
+    warnings.push(`Numéros de match en double : ${dupes.map((n) => `#${n}`).join(', ')}.`);
+  }
+  if (venues.every((v) => v.games.length === 0)) warnings.push('Aucun match trouvé dans le PDF.');
+
+  const schedule: TournamentSchedule = {
+    id: date ? `${norm.id}__${date}` : norm.id,
+    divisionId: norm.id,
+    divisionName: norm.name,
+    date,
+    dateLabel: dated?.dateLabel ?? '',
+    tournamentNumber: numbered?.tournamentNumber,
+    venues,
+    importedAt: new Date().toISOString(),
+    sourceFile: fileName,
+  };
+  return { type: 'schedule', fileName, warnings, schedule };
+}
+
 export async function parsePdfBuffer(
   buffer: Uint8Array,
   fileName: string,
-  forcedType?: 'calendar' | 'standings' | 'results'
+  forcedType?: 'calendar' | 'standings' | 'results' | 'schedule'
 ): Promise<ParsedPdfPayload> {
   const pages = await extractPdfPages(buffer);
   const type = forcedType || detectPdfType(pages);
 
   if (type === 'calendar') return parseCalendarPdf(pages, fileName);
   if (type === 'standings') return parseStandingsPdf(pages, fileName);
+  if (type === 'schedule') return parseSchedulePdf(pages, fileName);
   return parseResultsPdf(pages, fileName);
 }

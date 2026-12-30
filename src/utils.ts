@@ -354,3 +354,12 @@ export function computeTeamSections(
 
   return result;
 }
+
+/**
+ * The sections a host school receives, from its calendar label ("Section A, B et C" → A, B, C).
+ * None for the "Section x" placeholders, before the RSEQ assigns the sections.
+ */
+export function venueSectionLetters(sectionsLabel: string): string[] {
+  const list = /^sections?\s+(.*)$/i.exec(sectionsLabel.trim())?.[1] ?? '';
+  return list.match(/\b[A-Z]\b/g) ?? [];
+}
