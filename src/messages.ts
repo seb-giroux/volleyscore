@@ -279,6 +279,22 @@ export function messages(tr: Translate) {
       `El calendario, los resultados de los torneos y las clasificaciones proceden del ${region}. Cada clasificación y hoja de resultados incluye un enlace al PDF oficial del RSEQ. En caso de discrepancia, prevalecen los documentos del RSEQ.`
     ),
     rseqSite: tr('Volleyball sur le site du RSEQ', 'Volleyball on the RSEQ website', 'Voleibol en el sitio del RSEQ'),
+    independentTitle: tr('Site indépendant', 'Independent site', 'Sitio independiente'),
+    independenceText: (region: string) => tr(
+      `${SITE_NAME} est un projet indépendant. Il n’est ni affilié au Réseau du sport étudiant du Québec (RSEQ) ni au ${region}, et n’est ni approuvé ni commandité par eux. Le RSEQ n’est pas responsable de son contenu.`,
+      `${SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by the Réseau du sport étudiant du Québec (RSEQ) or ${region}. The RSEQ is not responsible for its content.`,
+      `${SITE_NAME} es un proyecto independiente. No está afiliado al Réseau du sport étudiant du Québec (RSEQ) ni al ${region}, ni cuenta con su aprobación o patrocinio. El RSEQ no es responsable de su contenido.`
+    ),
+    disclaimerText: tr(
+      'Les informations sont offertes gratuitement, à titre indicatif et sans garantie. Elles peuvent contenir des erreurs ou tarder à refléter les changements publiés par le RSEQ. Pour une question sur un résultat, l’horaire ou les règlements, adressez-vous à l’entraîneur de l’équipe, à l’école ou au RSEQ.',
+      'The information is provided free of charge, for reference only and without warranty. It may contain errors or lag behind changes published by the RSEQ. For questions about a result, the schedule or the rules, contact the team’s coach, the school or the RSEQ.',
+      'La información se ofrece de forma gratuita, a título informativo y sin garantía. Puede contener errores o no reflejar aún los cambios publicados por el RSEQ. Si tienes preguntas sobre un resultado, el horario o el reglamento, dirígete al entrenador del equipo, a la escuela o al RSEQ.'
+    ),
+    namesText: tr(
+      'Les noms du RSEQ, des écoles et de leurs équipes appartiennent à leurs propriétaires respectifs. Ils servent uniquement à identifier les équipes et les compétitions.',
+      'The names of the RSEQ, the schools and their teams belong to their respective owners. They are used only to identify teams and competitions.',
+      'Los nombres del RSEQ, de las escuelas y de sus equipos pertenecen a sus respectivos propietarios. Solo se usan para identificar a los equipos y las competiciones.'
+    ),
     aiTitle: tr('IA', 'AI', 'IA'),
     developmentText: tr(
       "Le portail est développé avec l'aide de l'intelligence artificielle (IA). Son code source est public sur GitHub.",

@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n.js';
 import type { ReactNode } from 'react';
-import { Database, ExternalLink, Github, MessageSquarePlus, Sparkles, Users } from 'lucide-react';
+import { Database, ExternalLink, Github, Info, MessageSquarePlus, Sparkles, Users } from 'lucide-react';
 
 const REPO_URL = 'https://github.com/seb-giroux/volleyscore';
 const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
@@ -71,6 +71,12 @@ export function AboutView({ regionName }: { regionName: string }) {
           {ui.rseqSite}
           <ExternalLink className="h-3.5 w-3.5 opacity-70" />
         </a>
+      </Card>
+
+      <Card icon={<Info className="h-5 w-5" />} title={ui.independentTitle}>
+        <p>{ui.independenceText(regionName)}</p>
+        <p>{ui.disclaimerText}</p>
+        <p>{ui.namesText}</p>
       </Card>
 
       <Card icon={<Sparkles className="h-5 w-5" />} title={ui.aiTitle}>
