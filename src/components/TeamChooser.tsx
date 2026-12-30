@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Eye,
   Layers,
   Search,
   Star,
@@ -492,25 +493,42 @@ export function FollowConfirmation({ team, onClose }: { team: ResolvedTeam; onCl
   );
 }
 
-/** Standings/tournaments pages viewed without a followed team in the division. */
+/**
+ * Division pages without the followed team: invites to choose a team or to go back to it. On the
+ * page of another team (opened from a link), says the followed team hasn't changed.
+ */
 export function FollowPrompt({
+  viewedTeam,
   savedTeam,
   savedTeamHref,
   chooseHref,
   onClose,
 }: {
+  viewedTeam?: ResolvedTeam;
   savedTeam?: ResolvedTeam;
   savedTeamHref?: string;
   chooseHref: string;
   onClose: () => void;
 }) {
   const ui = useI18n();
-  const href = savedTeam && savedTeamHref ? savedTeamHref : chooseHref;
+  const href = savedTeam && savedTeamHref ? savedTeamHref : viewedTeam ? undefined : chooseHref;
+  const Icon = viewedTeam ? Eye : Star;
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
-      <Star className="h-5 w-5 shrink-0 text-sky-600" />
+      <Icon className="h-5 w-5 shrink-0 text-sky-600" />
       <p className="min-w-0 flex-1 basis-48">
-        {savedTeam ? (
+        {viewedTeam ? (
+          <>
+            {ui.viewing} <strong>{viewedTeam.displayName}</strong>.{' '}
+            {savedTeam ? (
+              <>
+                {ui.stillFollowing} <strong>{savedTeam.displayName}</strong>.
+              </>
+            ) : (
+              ui.followFromMenu
+            )}
+          </>
+        ) : savedTeam ? (
           <>
             {ui.yourTeam} <strong>{savedTeam.displayName}</strong>{ui.differentCategory}
           </>
@@ -521,14 +539,16 @@ export function FollowPrompt({
         )}
       </p>
       <div className="flex items-center gap-2">
-        <a
-          href={href}
-          onClick={(e) => handleLinkClick(e, href)}
-          className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 font-bold text-white transition hover:opacity-90"
-        >
-          {savedTeam ? ui.backToTeam : ui.chooseMyTeam}
-          <ArrowRight className="h-4 w-4" />
-        </a>
+        {href && (
+          <a
+            href={href}
+            onClick={(e) => handleLinkClick(e, href)}
+            className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 font-bold text-white transition hover:opacity-90"
+          >
+            {savedTeam ? ui.backToTeam : ui.chooseMyTeam}
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        )}
         <button
           type="button"
           onClick={onClose}
