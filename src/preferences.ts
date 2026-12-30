@@ -11,14 +11,15 @@ export interface UserPreferences {
 // Keep in sync with the inline script in index.html (applies the theme before first paint).
 const STORAGE_KEY = 'volleyscore_preferences';
 
-const DEFAULT_PREFERENCES: UserPreferences = { theme: 'system', nameOrder: 'team' };
+const DEFAULT_PREFERENCES: UserPreferences = { theme: 'system', nameOrder: 'school' };
 
 function loadPreferences(): UserPreferences {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') as Partial<UserPreferences>;
     return {
       theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'system',
-      nameOrder: raw.nameOrder === 'school' ? 'school' : 'team',
+      nameOrder:
+        raw.nameOrder === 'school' || raw.nameOrder === 'team' ? raw.nameOrder : DEFAULT_PREFERENCES.nameOrder,
     };
   } catch {
     return DEFAULT_PREFERENCES;
