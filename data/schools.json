@@ -6,8 +6,8 @@
     "address": "1700, rue Collège",
     "city": "Sherbrooke (Lennoxville)",
     "postalCode": "J1M 0C8",
-    "primaryColor": "#15803d",
-    "secondaryColor": "#facc15",
+    "primaryColor": "#3752a7",
+    "secondaryColor": "#f0ea00",
     "aliases": [
       "É.S. Alexander Galt",
       "Alexander Galt",
@@ -21,8 +21,8 @@
     "address": "663, rue Gamache",
     "city": "Victoriaville",
     "postalCode": "G6R 0W3",
-    "primaryColor": "#6d28d9",
-    "secondaryColor": "#f59e0b",
+    "primaryColor": "#212222",
+    "secondaryColor": "#ca9f54",
     "aliases": [
       "C. Clarétain",
       "Collège Clarétain"
@@ -31,12 +31,12 @@
   {
     "id": "c-francois-delaplace",
     "name": "Collège François-Delaplace",
-    "nickname": "Les Albatros",
+    "nickname": "Les Panthères",
     "address": "365, rue Compton Est",
     "city": "Waterville",
     "postalCode": "J0B 3H0",
-    "primaryColor": "#0284c7",
-    "secondaryColor": "#f8fafc",
+    "primaryColor": "#17191f",
+    "secondaryColor": "#2954b0",
     "aliases": [
       "C. François Delaplace",
       "C. François-Delaplace",
@@ -98,12 +98,12 @@
   {
     "id": "ei-du-phare",
     "name": "École internationale du Phare",
-    "nickname": "Les Phénix",
+    "nickname": "Les Patriotes",
     "address": "405, rue Sara",
     "city": "Sherbrooke",
     "postalCode": "J1H 5S6",
-    "primaryColor": "#ea580c",
-    "secondaryColor": "#1e3a8a",
+    "primaryColor": "#e87b14",
+    "secondaryColor": "#19171a",
     "aliases": [
       "É.I. Du Phare",
       "É.I. du Phare",
@@ -114,12 +114,12 @@
     "id": "es-bromptonville",
     "name": "École secondaire de Bromptonville",
     "shortName": "Brompton",
-    "nickname": "Les Broncos",
+    "nickname": "Les Chevaliers",
     "address": "125, rue du Frère-Théode",
     "city": "Sherbrooke",
     "postalCode": "J1C 0S3",
-    "primaryColor": "#c2410c",
-    "secondaryColor": "#1e293b",
+    "primaryColor": "#d11f2d",
+    "secondaryColor": "#163667",
     "aliases": [
       "É.S. Bromptonville",
       "Bromptonville"
@@ -128,7 +128,7 @@
   {
     "id": "es-escale",
     "name": "École secondaire de l'Escale",
-    "nickname": "Les Condors",
+    "nickname": "Le Phénix",
     "address": "430, 5e Avenue",
     "city": "Val-des-Sources",
     "postalCode": "J1T 1X2",
@@ -143,12 +143,12 @@
   {
     "id": "es-odyssee",
     "name": "École secondaire de l'Odyssée",
-    "nickname": "Les Éclairs",
+    "nickname": "Le Spyder",
     "address": "900, rue Montcalm",
     "city": "Valcourt",
     "postalCode": "J0E 2L0",
-    "primaryColor": "#2563eb",
-    "secondaryColor": "#f97316",
+    "primaryColor": "#151515",
+    "secondaryColor": "#f3d124",
     "aliases": [
       "É.S. Odyssée",
       "É.S. de l'Odyssée",
@@ -159,12 +159,12 @@
     "id": "es-de-la-montee-le-ber",
     "name": "École secondaire de la Montée — Pavillon Le Ber",
     "shortName": "Le Ber",
-    "nickname": "Les Monarques",
+    "nickname": "Les Rebel",
     "address": "940, rue de la Sainte-Famille",
     "city": "Sherbrooke",
     "postalCode": "J1E 1V1",
-    "primaryColor": "#4f46e5",
-    "secondaryColor": "#facc15",
+    "primaryColor": "#041e43",
+    "secondaryColor": "#ffffff",
     "aliases": [
       "É.S. de la Montée - Le Ber",
       "É.S. de la Montée - Le ber",
@@ -174,12 +174,12 @@
   {
     "id": "es-de-la-montee-st-francois",
     "name": "École secondaire de la Montée — Pavillon Saint-François",
-    "nickname": "Les Monarques",
+    "nickname": "Les Rebel",
     "address": "825, rue Bowen Sud",
     "city": "Sherbrooke",
     "postalCode": "J1G 2G2",
-    "primaryColor": "#4338ca",
-    "secondaryColor": "#fbbf24",
+    "primaryColor": "#041e43",
+    "secondaryColor": "#ffffff",
     "aliases": [
       "É.S. de la Montée - St-François",
       "St-François",
@@ -227,8 +227,8 @@
     "address": "250, rue Saint-Georges",
     "city": "Windsor",
     "postalCode": "J1S 1K4",
-    "primaryColor": "#eab308",
-    "secondaryColor": "#1e3a8a",
+    "primaryColor": "#0c6b3f",
+    "secondaryColor": "#eed52b",
     "aliases": [
       "É.S. Tournesol",
       "É.S. du Tournesol",
@@ -269,12 +269,12 @@
   {
     "id": "es-jeanne-mance",
     "name": "École secondaire Jeanne-Mance",
-    "nickname": "Les Jaguars",
+    "nickname": "Les Panthères",
     "address": "45, avenue des Frères-de-la-Charité",
     "city": "Drummondville",
     "postalCode": "J2B 6A2",
-    "primaryColor": "#059669",
-    "secondaryColor": "#111827",
+    "primaryColor": "#265599",
+    "secondaryColor": "#ffffff",
     "aliases": [
       "É.S. Jeanne-Mance",
       "Jeanne-Mance"
@@ -283,12 +283,12 @@
   {
     "id": "es-la-frontaliere",
     "name": "École secondaire La Frontalière",
-    "nickname": "Les Faucons",
+    "nickname": "Le Summum",
     "address": "311, rue Saint-Paul Est",
     "city": "Coaticook",
     "postalCode": "J1A 1G1",
-    "primaryColor": "#166534",
-    "secondaryColor": "#f8fafc",
+    "primaryColor": "#192549",
+    "secondaryColor": "#f2b931",
     "aliases": [
       "É.S. La Frontalière",
       "La Frontalière"
@@ -297,7 +297,7 @@
   {
     "id": "es-la-poudriere",
     "name": "École secondaire La Poudrière",
-    "nickname": "Les Voltigeurs",
+    "nickname": "Les Patriotes",
     "address": "1125, boulevard Jean-de-Brébeuf",
     "city": "Drummondville",
     "postalCode": "J2B 4T5",
@@ -375,12 +375,12 @@
   {
     "id": "es-mitchell",
     "name": "École secondaire Mitchell-Montcalm — Pavillon Mitchell",
-    "nickname": "Les Coyotes",
+    "nickname": "Les Cavaliers",
     "address": "955, rue de Cambridge",
     "city": "Sherbrooke",
     "postalCode": "J1H 1E2",
-    "primaryColor": "#b45309",
-    "secondaryColor": "#1e293b",
+    "primaryColor": "#1b6031",
+    "secondaryColor": "#96999a",
     "aliases": [
       "É.S. Mitchell",
       "Mitchell"
@@ -389,12 +389,12 @@
   {
     "id": "es-montcalm",
     "name": "École secondaire Mitchell-Montcalm — Pavillon Montcalm",
-    "nickname": "Les Coyotes",
+    "nickname": "Les Cavaliers",
     "address": "2050, boulevard de Portland",
     "city": "Sherbrooke",
     "postalCode": "J1J 1T9",
-    "primaryColor": "#a16207",
-    "secondaryColor": "#1e293b",
+    "primaryColor": "#1b6031",
+    "secondaryColor": "#96999a",
     "aliases": [
       "É.S. Montcalm",
       "Montcalm"
@@ -403,12 +403,12 @@
   {
     "id": "es-monique-proulx",
     "name": "École secondaire Monique-Proulx",
-    "nickname": "Les Gladiateurs",
+    "nickname": "Le Duc",
     "address": "11, rue Sainte-Jeanne-d'Arc",
     "city": "Warwick",
     "postalCode": "J0A 1M0",
-    "primaryColor": "#be185d",
-    "secondaryColor": "#1e293b",
+    "primaryColor": "#762338",
+    "secondaryColor": "#c59c60",
     "aliases": [
       "É.S. Monique Proulx",
       "É.S. Monique-Proulx",
@@ -433,11 +433,12 @@
   {
     "id": "es-ste-anne",
     "name": "École secondaire Sainte-Anne",
+    "nickname": "Les Sharks",
     "address": "111, 7e Avenue",
     "city": "Daveluyville",
     "postalCode": "G0Z 1C0",
-    "primaryColor": "#047857",
-    "secondaryColor": "#fef08a",
+    "primaryColor": "#285fb5",
+    "secondaryColor": "#ffffff",
     "aliases": [
       "É.S. Ste-Anne",
       "Sainte-Anne"
@@ -500,8 +501,8 @@
     "address": "188, rue Kennedy",
     "city": "East Angus",
     "postalCode": "J0B 1R0",
-    "primaryColor": "#7c2d12",
-    "secondaryColor": "#fb923c",
+    "primaryColor": "#101f2d",
+    "secondaryColor": "#eba904",
     "aliases": [
       "Les Monarques",
       "P. Louis-Saint-Laurent",
@@ -553,8 +554,8 @@
     "address": "195, rue Marquette",
     "city": "Sherbrooke",
     "postalCode": "J1H 1L6",
-    "primaryColor": "#1d4ed8",
-    "secondaryColor": "#eab308",
+    "primaryColor": "#ff0d00",
+    "secondaryColor": "#000000",
     "aliases": [
       "Les Barons",
       "S. de Sherbrooke",

@@ -184,7 +184,7 @@ export function resolveTeam(team: Team, school?: School, order: NameOrder = 'tea
     name: baseName,
     nickname,
     displayName,
-    secondaryName,
+    secondaryName: secondaryName === displayName ? undefined : secondaryName,
     primaryColor: overridePrimaryColor || school?.primaryColor || '#1d4ed8',
     secondaryColor: overrideSecondaryColor || school?.secondaryColor || '#facc15',
     hasNameOverride: Boolean(overrideName),

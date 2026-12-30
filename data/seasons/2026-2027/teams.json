@@ -888,15 +888,19 @@
     "id": "cadet-feminin-d4__e-s-wilfrid-leger-1",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-wilfrid-leger",
-    "aliases": [],
-    "name": "É.S. Wilfrid Léger 1"
+    "aliases": [
+      "É.S. Wilfrid Léger 1"
+    ],
+    "name": "É.S. Wilfrid-Léger 1"
   },
   {
     "id": "cadet-feminin-d4__e-s-wilfrid-leger-2",
     "divisionId": "cadet-feminin-d4",
     "schoolId": "es-wilfrid-leger",
-    "aliases": [],
-    "name": "É.S. Wilfrid Léger 2"
+    "aliases": [
+      "É.S. Wilfrid Léger 2"
+    ],
+    "name": "É.S. Wilfrid-Léger 2"
   },
   {
     "id": "cadet-feminin-d4__le-ber",

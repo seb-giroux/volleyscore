@@ -1,5 +1,7 @@
 import { getInitials, textColorOn } from '../utils.js';
 
+const STRIPE_HEIGHT = `${(6 / 28) * 100}%`;
+
 interface TeamBadgeProps {
   name: string;
   primaryColor?: string;
@@ -22,19 +24,15 @@ export function TeamBadge({
 
   return (
     <div
-      className={`${sizeClass} relative shrink-0 flex items-center justify-center font-display font-extrabold tracking-tight shadow-sm overflow-hidden select-none`}
+      className={`${sizeClass} shrink-0 flex items-center justify-center font-display font-extrabold tracking-tight ring-2 ring-slate-300 overflow-hidden select-none`}
       style={{
         backgroundColor: primaryColor,
+        backgroundImage: `linear-gradient(to top, ${secondaryColor} ${STRIPE_HEIGHT}, transparent ${STRIPE_HEIGHT})`,
         color: textColorOn(primaryColor),
-        boxShadow: `inset 0 0 0 2px rgba(255,255,255,0.2)`,
       }}
       title={name}
     >
-      <span
-        className="absolute bottom-0 left-0 right-0 h-1.5"
-        style={{ backgroundColor: secondaryColor }}
-      />
-      <span className="relative z-10 drop-shadow-xs">{getInitials(name)}</span>
+      <span className="drop-shadow-xs">{getInitials(name)}</span>
     </div>
   );
 }

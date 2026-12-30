@@ -70,6 +70,7 @@ export function formatSectionList(names: string[]): string {
 
 export function getInitials(name: string): string {
   const base = name
+    .replace(/[()]/g, ' ')
     .trim()
     .replace(/^(É\.S\.|É\.I\.|É\. sec\.|C\.|P\.|Poly\.?|S\.|École|Collège|Polyvalente|Séminaire)\s+/i, '')
     .replace(/^(de la|du|de)\s+/i, '');
@@ -135,6 +136,18 @@ export function findTeamByIdOrName(
     );
   }
   return undefined;
+}
+
+/** In compact match labels, only repeat the school when a nickname is ambiguous. */
+export function schoolForSharedNickname(team: ResolvedTeam, teams: ResolvedTeam[]): string | undefined {
+  if (team.displayName !== team.nickname || !team.secondaryName) return undefined;
+  const shared = teams.some(
+    (other) =>
+      other.divisionId === team.divisionId &&
+      other.id !== team.id &&
+      other.displayName === team.displayName
+  );
+  return shared ? team.secondaryName : undefined;
 }
 
 export function formatRatio(val: number): string {

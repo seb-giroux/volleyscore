@@ -14,7 +14,7 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - Tournoi à venir : date, délai, section projetée de l'équipe suivie (prochain tournoi), écoles hôtes avec adresses vérifiées et liens directs **Google Maps**. Dès que le calendrier maître précise les sections de chaque école hôte (« Section A et B » plutôt que « Section x et x »), l'école de la section projetée est encadrée aux couleurs de l'équipe et marquée « Mon équipe ».
   - **Horaire publié** : dès que l'horaire du tournoi est importé, il remplace les écoles hôtes. La section de l'équipe suivie devient confirmée (ex. *Section B · B2*), « Horaire de {équipe} » donne son école (itinéraire), ses matchs (heure, terrain, adversaire) et ses finales de section possibles (1re–2e ou 3e–4e place), puis **Horaire des matchs** présente tout le tournoi : un onglet par école hôte (celle de l'équipe suivie présélectionnée), les sections et leurs équipes, et les matchs par heure, une colonne par terrain, avec les matchs 2 de 3 indiqués. Le bouton « PDF du RSEQ » ouvre l'horaire officiel. L'horaire laisse sa place aux résultats dès qu'ils sont importés.
   - **Format de la saison** (bloc repliable en bas de page) : formule de classement, finale régionale, semage et sections initiales.
-- **Préférences** (bouton en haut à droite, mémorisées dans le navigateur) : thème Clair, Sombre ou Système (par défaut), et ordre d'affichage des équipes — nom d'école en premier par défaut (surnom s'il existe, ex. *Le Salé*, puis *Les Spartiates*) ou nom d'équipe en premier (ex. *Les Spartiates*, puis *Le Salésien*). Les équipes dont le nom a été personnalisé gardent ce nom dans les deux modes.
+- **Préférences** (bouton en haut à droite, mémorisées dans le navigateur) : thème Clair, Sombre ou Système (par défaut), et ordre d'affichage des équipes — nom d'école en premier par défaut (nom court s'il existe, ex. *Le Salésien*, puis *Les Spartiates*) ou nom d'équipe en premier (ex. *Les Spartiates*, puis *École secondaire Le Salésien*). Les équipes dont le nom a été personnalisé gardent ce nom dans les deux modes. Un surnom identique au nom affiché n'est pas répété. Si deux équipes d'une même division affichent le même surnom, l'horaire et le récapitulatif des matchs précisent leur école.
 - **À propos** (onglet après « Tournois ») : auteurs, source des données (RSEQ) et lien vers ce dépôt pour toute demande ou rétroaction (issues GitHub).
 - **Date de mise à jour** (pied de page, sur toutes les pages) : moment du dernier import de la saison active — résultats, classement, horaire ou calendrier (`dataUpdatedAt`, calculé par le serveur). Le site publié se rabat sur sa date de publication si aucun import n'a d'horodatage.
 - **Administration protégée par NIP** (onglet « Admin » après « À propos », ou directement via `/admin`; absente du site publié) :
@@ -76,6 +76,8 @@ samples/                 # PDF d'exemple pour npm run seed
 ```
 
 ## Données, saisons et historique
+
+**[Audit des noms et couleurs des équipes 2026-2027](docs/audit-volleyball-2026-2027.html)** — Ouvrez ce rapport HTML dans un navigateur pour consulter les 38 fiches, les sources et les propositions. Les valeurs « Actuel » précèdent les corrections du 29 décembre 2026 (groupes A, B et C).
 
 Toutes les données sont des fichiers JSON dans `data/` :
 

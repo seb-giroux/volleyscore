@@ -15,6 +15,7 @@ import {
   formatSchoolAddress,
   formatSectionList,
   hexToRgba,
+  schoolForSharedNickname,
   textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
@@ -93,6 +94,7 @@ const placementLabel = (g: ScheduledGame) => {
 interface ResolvedSide {
   name: string;
   team?: ResolvedTeam;
+  schoolName?: string;
   /** Seed in the section ("A2"); none for a rank of a placement game ("1er B"). */
   seed?: string;
 }
@@ -107,7 +109,12 @@ function resolveSide(
     const entry = section.teams.find((t) => t.seed === side);
     if (entry) {
       const team = findTeamByIdOrName(teams, divisionId, entry.teamId, entry.teamName);
-      return { name: team?.displayName ?? entry.teamName, team, seed: side };
+      return {
+        name: team?.displayName ?? entry.teamName,
+        team,
+        schoolName: team && schoolForSharedNickname(team, teams),
+        seed: side,
+      };
     }
   }
   return { name: side };
@@ -255,10 +262,13 @@ function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; co
             size="sm"
           />
           <span
-            className={`min-w-0 truncate text-sm ${mine ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-800'}`}
+            className={`min-w-0 text-sm ${side.schoolName ? 'break-words' : 'truncate'} ${mine ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-800'}`}
             title={side.team?.secondaryName ? `${side.name} (${side.team.secondaryName})` : side.name}
           >
             {side.name}
+            {side.schoolName && (
+              <span className="block text-[11px] font-normal text-slate-500">{side.schoolName}</span>
+            )}
           </span>
           {mine && color && (
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} title="Mon équipe">

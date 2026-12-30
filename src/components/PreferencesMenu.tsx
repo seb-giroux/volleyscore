@@ -56,7 +56,7 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
         aria-label="Préférences"
         title="Préférences"
         onClick={() => setOpen((v) => !v)}
-        className={`touch-target flex h-10 w-10 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+        className={`touch-target flex h-11 w-11 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
           open
             ? 'border-sky-300 bg-surface text-slate-800'
             : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:bg-surface hover:text-slate-800'

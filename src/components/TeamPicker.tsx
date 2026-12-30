@@ -168,7 +168,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             : 'Choisir une équipe à suivre'
         }
         onClick={() => (open ? close() : openPanel())}
-        className={`flex w-full min-w-0 items-center gap-2 rounded-2xl border py-1 pl-1 pr-2.5 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
+        className={`flex min-h-11 w-full min-w-0 items-center gap-3 rounded-2xl border py-1.5 pl-2 pr-3 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
           open
             ? 'border-sky-300 bg-surface'
             : selectedTeam
@@ -188,16 +188,19 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             <Star className="h-3.5 w-3.5" />
           </span>
         )}
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-[10px] font-bold uppercase tracking-wide text-slate-400">
-            {selectedTeam ? followedDivision?.name : 'Mon équipe'}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-bold leading-4 text-slate-900">
+            {selectedTeam?.displayName ?? 'Choisir une équipe'}
+            {selectedTeam?.secondaryName && (
+              <span className="font-medium text-slate-600"> ({selectedTeam.secondaryName})</span>
+            )}
           </span>
-          <span className="block truncate text-xs font-bold text-slate-800">
-            {selectedTeam ? teamOptionLabel(selectedTeam) : 'Choisir une équipe'}
+          <span className="block truncate text-[11px] font-medium leading-3.5 text-slate-500">
+            {selectedTeam ? followedDivision?.name : 'Mon équipe'}
           </span>
         </span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </button>
 

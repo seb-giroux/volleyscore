@@ -25,6 +25,7 @@ import {
   formatSchoolAddress,
   getQualificationCutoff,
   hexToRgba,
+  schoolForSharedNickname,
   textColorOn,
   tournamentVenues,
   venueCity,
@@ -111,8 +112,12 @@ export function DashboardView({
   // The hero card ignores the name order preference: always team name, then school (surnom).
   const heroName = team.overrideName || team.nickname || team.name;
   // Names from the PDF, displayed according to the name order preference when the team is known.
-  const teamLabel = (id: string | undefined, rawName: string) =>
-    findTeamByIdOrName(teams, division.id, id, rawName)?.displayName || rawName;
+  const teamLabel = (id: string | undefined, rawName: string) => {
+    const matchTeam = findTeamByIdOrName(teams, division.id, id, rawName);
+    if (!matchTeam) return rawName;
+    const schoolName = schoolForSharedNickname(matchTeam, teams);
+    return schoolName ? `${matchTeam.displayName} (${schoolName})` : matchTeam.displayName;
+  };
 
   return (
     <div className="space-y-6">
@@ -176,9 +181,8 @@ export function DashboardView({
                   {heroName}
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-slate-700">
-                  {school
-                    ? `${school.name}${school.shortName ? ` (${school.shortName})` : ''}`
-                    : 'École non associée'}
+                  {school?.name ?? 'École non associée'}
+                  {school?.shortName && school.shortName !== heroName && ` (${school.shortName})`}
                 </p>
               </div>
             </div>
