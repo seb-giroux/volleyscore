@@ -175,9 +175,7 @@ export function App() {
     [ui, viewingOtherTeam]
   );
   const [justFollowedId, setJustFollowedId] = useState<string>();
-  // Banners closed by the visitor: '' for the follow prompt, else the id of the team viewed
-  const [dismissedPrompts, setDismissedPrompts] = useState<ReadonlySet<string>>(() => new Set());
-  const promptKey = viewingOtherTeam ? (viewedTeam?.id ?? '') : '';
+  const [followPromptDismissed, setFollowPromptDismissed] = useState(false);
 
   useEffect(() => {
     if (activeTab !== 'dashboard') setJustFollowedId(undefined);
@@ -359,16 +357,15 @@ export function App() {
 
   const dataUpdatedAt = data.dataUpdatedAt ?? data.publishedAt;
 
-  // No team of the visitor on this division page, or the page of a team they don't follow
+  // No team of the visitor on this division page
   const followPrompt = currentDivision &&
-    (!viewedTeam || viewingOtherTeam) &&
-    !dismissedPrompts.has(promptKey) && (
+    !viewedTeam &&
+    !followPromptDismissed && (
       <FollowPrompt
-        viewedTeam={viewedTeam}
         savedTeam={savedTeam}
         savedTeamHref={savedTeamHref}
         chooseHref={buildHref('dashboard', currentDivision.id)}
-        onClose={() => setDismissedPrompts((keys) => new Set(keys).add(promptKey))}
+        onClose={() => setFollowPromptDismissed(true)}
       />
     );
 

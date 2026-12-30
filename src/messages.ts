@@ -88,13 +88,6 @@ export function messages(tr: Translate) {
     highlightTeam: tr('pour la retrouver en évidence au classement et dans les tournois.', 'to highlight it in the standings and tournaments.', 'para destacarlo en la clasificación y en los torneos.'),
     chooseMyTeam: tr('Choisir mon équipe', 'Choose my team', 'Elegir mi equipo'),
     hide: tr('Masquer', 'Dismiss', 'Ocultar'),
-    viewing: tr('Vous consultez l’équipe', 'You’re viewing', 'Estás viendo el equipo'),
-    stillFollowing: tr('L’équipe que vous suivez reste', 'The team you follow is still', 'Tu equipo sigue siendo'),
-    followFromMenu: tr(
-      'Pour la suivre, choisissez-la dans le menu en haut de la page.',
-      'To follow it, choose it from the menu at the top of the page.',
-      'Para seguirlo, elígelo en el menú de la parte superior de la página.'
-    ),
     // Replace these first-person labels on the page of a team the visitor doesn't follow
     viewedTeamWording: {
       myTeam: tr('Cette équipe', 'This team', 'Este equipo'),
