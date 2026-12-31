@@ -33,7 +33,7 @@ export function messages(tr: Translate) {
     teamFirst: tr("Nom d'équipe en premier", 'Team name first', 'Primero el equipo'),
     schoolFirst: tr("Nom d'école en premier", 'School name first', 'Primero la escuela'),
     adminTabs: {
-      import: tr('Importer un PDF', 'Import a PDF', 'Importar un PDF'),
+      import: tr('Importations RSEQ', 'RSEQ imports', 'Importaciones RSEQ'),
       teams,
       schools: tr('Écoles', 'Schools', 'Escuelas'),
       data: tr('Saisons & versions', 'Seasons & versions', 'Temporadas y versiones'),

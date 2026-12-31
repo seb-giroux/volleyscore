@@ -253,9 +253,9 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
   const hasUnrecordedChanges = unrecordedChanges.length > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {loadError && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">
           <span>{ui.errorText(loadError, ui.loadError)}</span>
           <button
             onClick={load}
@@ -268,7 +268,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
       )}
 
       {/* Seasons */}
-      <section className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+      <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <CalendarRange className="h-5 w-5 text-slate-700" />
           <h3 className="text-lg font-extrabold text-slate-900">{ui.seasons}</h3>
@@ -277,9 +277,9 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
           {ui.seasonsHint}
         </p>
 
-        <div className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+        <div className="mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200">
           {!seasons && !loadError && (
-            <p className="flex items-center gap-2 px-4 py-4 text-sm text-slate-500">
+            <p role="status" className="flex items-center gap-2 p-4 text-sm text-slate-600">
               <LoaderCircle className="h-4 w-4 animate-spin" />
               {ui.loadingSeasons}
             </p>
@@ -289,7 +289,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
             return (
               <div
                 key={season.id}
-                className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
                   {renaming ? (
@@ -306,28 +306,30 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
                         maxLength={60}
                         autoFocus
                         aria-label={ui.seasonInput}
-                        className="w-56 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold"
+                        className="w-56 min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold"
                       />
                       <button
                         type="submit"
                         disabled={busy !== null}
                         className="rounded-lg bg-ink p-1.5 text-white disabled:opacity-50"
                         title={ui.saveName}
+                        aria-label={ui.saveName}
                       >
-                        <Check className="h-4 w-4" />
+                        {busy === `rename:${season.id}` ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
                       </button>
                       <button
                         type="button"
                         onClick={() => setRenamingId(null)}
                         className="rounded-lg bg-slate-100 p-1.5 text-slate-600"
                         title={ui.cancel}
+                        aria-label={ui.cancel}
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </form>
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold text-slate-900">{ui.season(season.name)}</span>
+                      <span className="min-w-0 break-words font-extrabold text-slate-900">{ui.season(season.name)}</span>
                       {season.active && (
                         <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
                           {ui.active}
@@ -348,8 +350,9 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
                       <button
                         onClick={() => handleActivate(season)}
                         disabled={busy !== null}
-                        className="rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-ink-hover disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white hover:bg-ink-hover disabled:opacity-50"
                       >
+                        {busy === `activate:${season.id}` && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
                         {ui.activate}
                       </button>
                     )}
@@ -370,7 +373,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
                         disabled={busy !== null}
                         className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        {busy === `delete:${season.id}` ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
                         {ui.remove}
                       </button>
                     )}
@@ -383,7 +386,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
 
         <form
           onSubmit={handleCreateSeason}
-          className="mt-5 flex flex-col gap-2 rounded-2xl bg-slate-50 p-4 sm:flex-row sm:items-end"
+          className="mt-3 flex flex-col gap-2 rounded-2xl bg-slate-50 p-3 sm:flex-row sm:items-end"
         >
           <div className="flex-1">
             <label htmlFor="new-season-name" className="text-xs font-bold text-slate-600">
@@ -403,14 +406,14 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
             disabled={busy !== null || !newSeasonName.trim()}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink-hover disabled:opacity-50"
           >
-            <Plus className="h-4 w-4" />
+            {busy === 'create-season' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
             {ui.createActivate}
           </button>
         </form>
       </section>
 
       {/* Version history */}
-      <section className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+      <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <History className="h-5 w-5 text-slate-700" />
           <h3 className="text-lg font-extrabold text-slate-900">{ui.history}</h3>
@@ -418,17 +421,20 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
         <p className="mt-1 text-sm text-slate-600">
           {ui.historyHint}
         </p>
-        <p className="mt-2 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
-          <Terminal className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          <span>
+        <details className="mt-2 rounded-xl bg-slate-50 px-3 text-xs text-slate-600">
+          <summary className="cursor-pointer py-2 font-bold text-slate-700">
+            <Terminal className="mx-1 inline h-3.5 w-3.5" />
+            {ui.recoveryTitle}
+          </summary>
+          <p className="pb-3 leading-relaxed">
             {ui.recovery}{' '}
             <code className="rounded bg-surface px-1 py-0.5 text-slate-800">npm run data -- list</code> {ui.and}{' '}
             <code className="rounded bg-surface px-1 py-0.5 text-slate-800">npm run data -- restore &lt;n&gt;</code>{ui.storedIn} <code className="rounded bg-surface px-1 py-0.5 text-slate-800">data/history/</code>{' '}
             {ui.backup} <code className="rounded bg-surface px-1 py-0.5 text-slate-800">data/</code> {ui.elsewhere}
-          </span>
-        </p>
+          </p>
+        </details>
 
-        <form onSubmit={handleCheckpoint} className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-end">
+        <form onSubmit={handleCheckpoint} className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="flex-1">
             <label htmlFor="checkpoint-label" className="text-xs font-bold text-slate-600">
               {ui.checkpoint}
@@ -445,14 +451,14 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
           <button
             type="submit"
             disabled={busy !== null}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-ink-hover disabled:opacity-50"
           >
-            <BookmarkPlus className="h-4 w-4" />
+            {busy === 'checkpoint' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <BookmarkPlus className="h-4 w-4" />}
             {ui.newCheckpoint}
           </button>
         </form>
 
-        <div className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200">
           {latest && hasUnrecordedChanges && (
             <div className="flex items-start gap-2 bg-amber-50 px-4 py-3 text-xs text-amber-900">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -463,7 +469,7 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
             </div>
           )}
           {!snapshots && !loadError && (
-            <p className="flex items-center gap-2 px-4 py-4 text-sm text-slate-500">
+            <p role="status" className="flex items-center gap-2 p-4 text-sm text-slate-600">
               <LoaderCircle className="h-4 w-4 animate-spin" />
               {ui.loadingHistory}
             </p>
@@ -480,39 +486,40 @@ export function DataManagementPanel({ data, onDataChange, notify }: DataManageme
               return (
                 <div
                   key={snapshot.id}
-                  className={`flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-start sm:justify-between ${
-                    isCurrent ? 'bg-emerald-50/40' : ''
+                  className={`flex flex-col gap-2 px-4 py-2.5 first:rounded-t-2xl last:rounded-b-2xl sm:flex-row sm:items-start sm:justify-between ${
+                    isCurrent ? 'bg-emerald-50' : ''
                   }`}
                 >
-                  <div className="min-w-0 space-y-1">
+                  <div className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-slate-400">#{snapshot.seq}</span>
+                      <span className="font-mono text-xs font-bold text-slate-600">#{snapshot.seq}</span>
                       <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${kind.className}`}>
                         {kind.label}
                       </span>
-                      <span className="font-bold text-slate-900">{snapshot.label}</span>
+                      <span className="text-sm font-bold text-slate-900">{snapshot.label}</span>
                       {isCurrent && (
-                        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
                           {ui.currentVersion}
                         </span>
                       )}
                     </div>
-                    {snapshot.detail && <p className="text-xs text-slate-600">{snapshot.detail}</p>}
-                    <p className="text-xs text-slate-500">
-                      {formatDate(snapshot.createdAt)}
-                      {stats &&
-                        ` · ${stats.seasonName ? ui.season(stats.seasonName) : ui.legacy}${ui.colon} ${ui.teamCount(stats.teams)}, ${ui.tournamentCount(stats.tournaments)}, ${ui.standingsCount(stats.standings)}`}
-                    </p>
-                    {files.length > 0 && (
-                      <p className="text-[11px] text-slate-400">
-                        {ui.changedFiles} {files.slice(0, 6).join(', ')}
-                        {files.length > 6 && ` ${ui.and} ${ui.count(files.length - 6, tr('autre', 'more', 'más'), tr('autres', 'more', 'más'))}`}
-                      </p>
-                    )}
+                    <div className="flex flex-wrap items-baseline gap-x-3 text-xs text-slate-600">
+                      <time dateTime={snapshot.createdAt} className="tabular-nums">{formatDate(snapshot.createdAt)}</time>
+                      {stats && <span>{stats.seasonName ? ui.season(stats.seasonName) : ui.legacy}</span>}
+                      {(snapshot.detail || stats || files.length > 0) && (
+                        <details className="open:w-full">
+                          <summary className="cursor-pointer py-1 font-semibold text-sky-800">{ui.versionDetails}</summary>
+                          {snapshot.detail && <p>{snapshot.detail}</p>}
+                          {stats && <p>{ui.teamCount(stats.teams)} · {ui.tournamentCount(stats.tournaments)} · {ui.standingsCount(stats.standings)}</p>}
+                          {files.length > 0 && <p>{ui.changedFiles} {files.join(', ')}</p>}
+                        </details>
+                      )}
+                    </div>
                   </div>
                   {!isCurrent && (
                     <button
                       onClick={() => handleRestore(snapshot)}
+                      title={`${ui.restore} #${snapshot.seq} — ${snapshot.label}`}
                       disabled={busy !== null}
                       className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                     >

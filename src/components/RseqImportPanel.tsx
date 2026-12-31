@@ -24,8 +24,8 @@ const STATUS_CLASSES: Record<RemoteFileStatus, string> = {
   new: 'bg-emerald-100 text-emerald-800',
   update: 'bg-amber-100 text-amber-800',
   imported: 'bg-slate-100 text-slate-600',
-  played: 'bg-slate-100 text-slate-500',
-  superseded: 'bg-slate-100 text-slate-500',
+  played: 'bg-slate-100 text-slate-600',
+  superseded: 'bg-slate-100 text-slate-600',
   unmatched: 'bg-rose-100 text-rose-700',
 };
 
@@ -268,12 +268,12 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
             {f.fileName}
             <ExternalLink className="h-3 w-3 shrink-0" />
           </a>
-          <div className="text-[11px] text-slate-400">{ui.published} {formatDay(ui, f.uploadedAt)}</div>
+          <div className="text-xs text-slate-600">{ui.published} {formatDay(ui, f.uploadedAt)}</div>
         </td>
         <td className="px-3 py-2">
           <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${STATUS_CLASSES[f.status]}`}>{statusLabels[f.status][0]}</span>
           {f.status === 'update' && f.currentSource && (
-            <div className="mt-1 break-all text-[11px] text-slate-400">
+            <div className="mt-1 break-all text-xs text-slate-600">
               {ui.current} {f.currentSource.split('/').pop()}
             </div>
           )}
@@ -295,7 +295,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
+    <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
@@ -309,7 +309,11 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
         <button
           onClick={runScan}
           disabled={busy !== null}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 dark:hover:bg-sky-500 disabled:opacity-50"
+          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold disabled:opacity-50 ${
+            scan
+              ? 'border border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
+              : 'bg-ink text-white shadow-sm hover:bg-ink-hover'
+          }`}
         >
           <RefreshCw className={`h-4 w-4 ${busy === 'scan' ? 'animate-spin' : ''}`} />
           {busy === 'scan' ? ui.checking : ui.checkNew}
@@ -318,7 +322,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
 
       {scan && (
         <div className="mt-5 space-y-5">
-          <div className="text-xs text-slate-400">
+          <div className="text-xs text-slate-600">
             {ui.checked} {new Date(scan.checkedAt).toLocaleString(ui.locale, { dateStyle: 'short', timeStyle: 'short' })}
             {scan.method === 'url-probe' ? ui.inferredUrls : ''}
           </div>
@@ -332,8 +336,8 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
           )}
 
           {sections.map((section) => {
-            const allSelected =
-              section.actionable.length > 0 && section.actionable.every((f) => selected.has(f.url));
+            const checkedCount = section.actionable.filter((f) => selected.has(f.url)).length;
+            const allSelected = checkedCount === section.actionable.length;
             return (
               <section key={section.kind} className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -343,6 +347,11 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                       {ui.count(section.counts[s], ...statusLabels[s]).toLocaleLowerCase(ui.locale)}
                     </span>
                   ))}
+                  {section.actionable.length > 0 && (
+                    <span role="status" className="ml-auto font-semibold tabular-nums text-slate-700">
+                      {tr('Sélection', 'Selected', 'Selección')}{ui.colon} {checkedCount} / {section.actionable.length}
+                    </span>
+                  )}
                 </div>
 
                 {section.actionable.length === 0 ? (
@@ -356,13 +365,16 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                     </div>
                   )
                 ) : (
-                  <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                    <table className="w-full text-left text-sm">
-                      <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
+                  <div className="scrollbar-table overflow-x-auto rounded-2xl border border-slate-200">
+                    <table aria-label={section.title} className="w-full text-left text-sm">
+                      <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
                         <tr>
                           <th className="py-2 pl-3 pr-1">
                             <input
                               type="checkbox"
+                              ref={(input) => {
+                                if (input) input.indeterminate = checkedCount > 0 && !allSelected;
+                              }}
                               checked={allSelected}
                               onChange={() => toggleAll(section.actionable, !allSelected)}
                               aria-label={`${tr('Tout sélectionner', 'Select all', 'Seleccionar todo')} (${section.title})`}
@@ -385,7 +397,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
                     <summary className="cursor-pointer px-3 py-2 text-sm font-bold text-slate-700">
                       {ui.otherFiles} ({section.others.length})
                     </summary>
-                    <div className="overflow-x-auto">
+                    <div className="scrollbar-table overflow-x-auto">
                       <table className="w-full text-left text-sm">
                         <tbody>{section.others.map((f) => fileRow(f, false))}</tbody>
                       </table>
@@ -416,7 +428,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
               <button
                 onClick={handleImport}
                 disabled={busy !== null || selectedCount === 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 dark:hover:bg-emerald-500 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-ink-hover disabled:opacity-50"
               >
                 {busy === 'import' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                 {busy === 'import' ? ui.importing : `${tr('Importer la sélection', 'Import selected', 'Importar selección')} (${selectedCount})`}
@@ -425,7 +437,7 @@ export function RseqImportPanel({ data, onDataChange, onReview, notify }: RseqIm
           )}
 
           {outcomes && outcomes.some((o) => !o.ok || o.warnings.length > 0 || summaryUrls.has(o.url)) && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs [overflow-wrap:anywhere]">
               <div className="font-bold text-slate-700">{ui.importDetails}</div>
               <ul className="mt-1 space-y-1">
                 {outcomes

@@ -210,6 +210,32 @@
   font-variant-numeric: tabular-nums;
 }
 
+.admin-panel :is(input, select):not([type="checkbox"], [type="file"]) {
+  border-color: var(--color-slate-500);
+  @variant dark {
+    border-color: var(--color-slate-400);
+  }
+}
+
+.admin-panel input::placeholder {
+  color: var(--color-slate-500);
+}
+
+.admin-panel :is(a, button, input, select, summary):focus-visible,
+.admin-panel label:has(input[type="file"]:focus-visible) {
+  outline: 2px solid var(--color-sky-700);
+  outline-offset: 2px;
+}
+
+@media (min-height: 30rem) {
+  .admin-panel :is(a, button, input, select, summary):not(dialog *) {
+    scroll-margin-top: 12rem;
+    @media (min-width: 64rem) {
+      scroll-margin-top: 8rem;
+    }
+  }
+}
+
 /*
  * The native select arrow hugs the right border whatever the padding, so draw a chevron with the
  * same inset as the text. Unlayered on purpose: it must win over the px-* utilities.

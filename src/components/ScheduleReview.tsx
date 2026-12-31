@@ -96,8 +96,8 @@ export function ScheduleReview({ schedule, data }: { schedule: TournamentSchedul
                   <ul className="mt-1.5 space-y-1">
                     {section.teams.map((t) => (
                       <li key={t.seed} className="flex items-center gap-1.5">
-                        <span className="w-6 shrink-0 font-bold text-slate-400">{t.seed}</span>
-                        <span className="min-w-0 flex-1 truncate font-semibold text-slate-800">{t.teamName}</span>
+                        <span className="w-6 shrink-0 font-bold text-slate-600">{t.seed}</span>
+                        <span className="min-w-0 flex-1 break-words font-semibold text-slate-800">{t.teamName}</span>
                         {unmatched.includes(t) && (
                           <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
                             {ui.unmatched}
@@ -113,7 +113,7 @@ export function ScheduleReview({ schedule, data }: { schedule: TournamentSchedul
               <summary className="cursor-pointer px-3 py-2 font-semibold text-slate-700">
                 {ui.matches} ({venue.games.length})
               </summary>
-              <div className="overflow-x-auto border-t border-slate-100">
+              <div className="scrollbar-table overflow-x-auto border-t border-slate-100">
                 <table className="w-full min-w-[480px] text-left">
                   <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
                     <tr>

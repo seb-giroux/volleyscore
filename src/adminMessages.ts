@@ -15,7 +15,6 @@ function adminMessages(ui: I18n) {
   error('Aucun fichier PDF reçu.', 'No PDF received.', 'No se recibió ningún PDF.');
   error('Données d’import invalides.', 'Invalid import data.', 'Los datos de importación no son válidos.');
   error('Aucun fichier sélectionné.', 'No file selected.', 'No se seleccionó ningún archivo.');
-  error("Le nom de l'école est requis.", 'The school name is required.', 'El nombre de la escuela es obligatorio.');
   error("La catégorie de l'équipe est requise.", 'The team category is required.', 'La categoría del equipo es obligatoria.');
   error("Veuillez associer une école ou fournir un nom d'équipe.", 'Link a school or enter a team name.', 'Vincula una escuela o escribe el nombre del equipo.');
   error("Associez une école à l'équipe pour utiliser un suffixe.", 'Link a school to the team to use a suffix.', 'Vincula una escuela al equipo para usar un sufijo.');
@@ -31,6 +30,7 @@ function adminMessages(ui: I18n) {
   error('Seules les saisons vides peuvent être supprimées : celle-ci contient des données.', 'Only empty seasons can be deleted. This season contains data.', 'Solo se pueden eliminar temporadas vacías. Esta temporada contiene datos.');
   return {
     ...ui,
+    schoolNameRequired: error("Le nom de l'école est requis.", 'The school name is required.', 'El nombre de la escuela es obligatorio.'),
     errorText(err: unknown, fallback: string) {
       if (!(err instanceof Error)) return fallback;
       return errors.get(err.message) ?? err.message;
@@ -48,13 +48,14 @@ function adminMessages(ui: I18n) {
     defaultPin: tr('NIP par défaut :', 'Default PIN:', 'PIN predeterminado:'),
     pinSettings: tr('(modifiable dans Paramètres)', '(change it in Settings)', '(se puede cambiar en Configuración)'),
     lock: tr('Verrouiller', 'Lock', 'Bloquear'),
-    importPdf: tr('Analyser et importer un PDF RSEQ', 'Parse and import an RSEQ PDF', 'Analizar e importar un PDF del RSEQ'),
+    importPdf: tr('Importer un PDF manuellement', 'Import a PDF manually', 'Importar un PDF manualmente'),
     importHint: tr(
-      "Téléversez un calendrier maître, un horaire de tournoi, un fichier de classement ou une feuille de résultats de tournoi. L'analyse se fait localement, puis vous pourrez réviser et corriger les valeurs avant la sauvegarde en JSON.",
-      'Upload a master calendar, tournament schedule, standings or tournament results sheet. The PDF is processed locally. You can review and correct the values before saving them as JSON.',
-      'Sube un calendario general, un horario de torneo, una clasificación o una hoja de resultados. El PDF se analiza localmente y podrás revisar y corregir los datos antes de guardarlos en formato JSON.'
+      "Pour un calendrier, un horaire, un classement ou des résultats absents du site RSEQ. L'analyse se fait localement et vous pourrez corriger les valeurs avant de sauvegarder.",
+      'For a calendar, schedule, standings or results file that is not on the RSEQ website. The PDF is processed locally, and you can correct the values before saving.',
+      'Para un calendario, horario, clasificación o resultados que no estén en el sitio del RSEQ. El PDF se analiza localmente y podrás corregir los datos antes de guardarlos.'
     ),
     detectType: tr('Détection automatique du type', 'Detect file type automatically', 'Detectar el tipo de archivo automáticamente'),
+    pdfType: tr('Type de PDF', 'PDF type', 'Tipo de PDF'),
     masterSchedule: tr('Calendrier maître (horaire)', 'Master calendar (schedule)', 'Calendario general (horario)'),
     pdfTypes: {
       calendar: tr('Calendrier maître', 'Master calendar', 'Calendario general'),
@@ -90,12 +91,12 @@ function adminMessages(ui: I18n) {
     noImports: tr('Aucun PDF importé pour le moment.', 'No PDFs imported yet.', 'Aún no se ha importado ningún PDF.'),
 
     // School and team management
-    teamsByCategory: tr('Équipes par catégorie', 'Teams by category', 'Equipos por categoría'),
-    suffixHint: tr(
-      "Chaque équipe hérite du nom et des couleurs de son école. Ajoutez un suffixe pour distinguer plusieurs équipes d'une même école.",
-      'Teams inherit their school’s name and colours. Add a suffix to distinguish teams from the same school.',
-      'Cada equipo hereda el nombre y los colores de su escuela. Añade un sufijo para distinguir a los equipos de una misma escuela.'
-    ),
+    filterTeams: tr('Filtrer les équipes ou alias', 'Filter teams or aliases', 'Filtrar equipos o alias'),
+    resetFilters: tr('Réinitialiser les filtres', 'Reset filters', 'Restablecer filtros'),
+    noTeamMatches: tr('Aucune équipe ne correspond à ces filtres.', 'No teams match these filters.', 'Ningún equipo coincide con estos filtros.'),
+    noSchoolMatches: tr('Aucune école ne correspond à ces filtres.', 'No schools match these filters.', 'Ninguna escuela coincide con estos filtros.'),
+    noSchoolsYet: tr('Ajoutez une première école pour y associer des équipes.', 'Add a school to start linking teams.', 'Añade una escuela para empezar a vincular equipos.'),
+    noDivisionTeams: tr('Aucune équipe dans cette catégorie. Vérifiez la catégorie ou importez le calendrier maître.', 'No teams in this category. Check the category or import the master calendar.', 'No hay equipos en esta categoría. Revisa la categoría o importa el calendario general.'),
     mergeTeams: tr('Fusionner deux équipes (réconcilier une variante de nom RSEQ)', 'Merge two teams (resolve an RSEQ name variation)', 'Fusionar dos equipos (unificar variantes del nombre en el RSEQ)'),
     mergeHint: tr(
       "Exemple : fusionner « S. de Sherbrooke Mélodie » dans « S. de Sherbrooke Maely » pour regrouper les résultats et ajouter l'ancien nom en alias.",
@@ -211,6 +212,8 @@ function adminMessages(ui: I18n) {
       'Cada importación o cambio guarda automáticamente una versión completa de los datos. Al restaurar una versión, todos los datos vuelven a ese estado. El estado actual permanece en el historial, así que puedes deshacer la restauración.'
     ),
     recovery: tr("Si l'application ne démarre plus, arrêtez le serveur puis utilisez", 'If the app won’t start, stop the server and run', 'Si la aplicación no arranca, detén el servidor y ejecuta'),
+    recoveryTitle: tr('Récupération en ligne de commande', 'Command-line recovery', 'Recuperación desde la línea de comandos'),
+    versionDetails: tr('Détails de la version', 'Version details', 'Detalles de la versión'),
     and: tr('et', 'and', 'y'),
     storedIn: tr(". L'historique est stocké dans", '. History is stored in', '. El historial se guarda en'),
     backup: tr(': copiez aussi le dossier', '— also back up the', '— copia también la carpeta'),
