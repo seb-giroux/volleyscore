@@ -1,16 +1,19 @@
 /**
- * Data recovery from the command line — works even when the server cannot start
+ * Data recovery and RSEQ check from the command line — works even when the server cannot start
  * (e.g. a corrupt data file):
  *
  *   npm run data -- list [count]      Saved versions, newest first
  *   npm run data -- restore <n|id>    Put back version #n (the current state stays in the history)
  *   npm run data -- snapshot [label]  Save the current state as a named version
+ *   npm run data -- check [--issue]   List the RSEQ PDFs to import (read only); --issue also keeps
+ *                                     a GitHub issue up to date (see rseqCheck.ts)
  *
  * Stop the server before restoring so it does not write at the same time.
  */
 import { DATA_DIR } from './fsStore.js';
 import { createCheckpoint, getSnapshot, getUnrecordedChanges, listSnapshots } from './history.js';
-import { restoreVersion } from './store.js';
+import { formatCheckReport, githubContextFromEnv, syncGithubIssue } from './rseqCheck.js';
+import { restoreVersion, scanRseqFiles } from './store.js';
 import type { SnapshotInfo } from '../shared/types.js';
 
 function formatLine(s: SnapshotInfo): string {
@@ -51,8 +54,13 @@ async function main() {
   } else if (command === 'snapshot') {
     const snapshot = await createCheckpoint(args.join(' ').trim() || 'Point de sauvegarde manuel');
     console.log(`Version enregistrée :\n  ${formatLine(snapshot)}`);
+  } else if (command === 'check') {
+    const github = args.includes('--issue') ? githubContextFromEnv() : undefined;
+    const scan = await scanRseqFiles();
+    console.log(formatCheckReport(scan));
+    if (github) console.log(await syncGithubIssue(scan, github));
   } else {
-    throw new Error(`Commande inconnue : ${command} (list | restore | snapshot)`);
+    throw new Error(`Commande inconnue : ${command} (list | restore | snapshot | check)`);
   }
 }
 
