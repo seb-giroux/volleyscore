@@ -26,7 +26,7 @@ test('a suffix follows the school name, or the team nickname when the team comes
   }
   const schoolFirst = resolveTeam(named, school, 'school');
   assert.equal(schoolFirst.displayName, 'Jeanne-Mance (1)');
-  assert.equal(schoolFirst.secondaryName, undefined);
+  assert.equal(schoolFirst.secondaryName, school.nickname);
   assert.equal(resolveTeam(named, { ...school, shortName: 'JM' }, 'school').displayName, 'JM (1)');
   assert.equal(resolveTeam(named, { ...school, shortName: '' }, 'school').displayName, `${school.name} (1)`);
   const teamFirst = resolveTeam(named, school, 'team');
@@ -35,6 +35,13 @@ test('a suffix follows the school name, or the team nickname when the team comes
   const cleared = { ...team, suffix: ' ' };
   assert.equal(resolveTeam(cleared, school, 'school').displayName, 'Jeanne-Mance');
   assert.equal(resolveTeam(cleared, school, 'team').displayName, 'Les Panthères');
+});
+
+test('a suffixed school name does not repeat the same name on the second line', () => {
+  const tandem = { ...school, name: 'École secondaire Le Tandem', shortName: 'Tandem', nickname: 'Tandem' };
+  const resolved = resolveTeam({ ...team, suffix: 'Delphine' }, tandem, 'school');
+  assert.equal(resolved.displayName, 'Tandem (Delphine)');
+  assert.equal(resolved.secondaryName, undefined);
 });
 
 test('linking a legacy name keeps the full PDF alias and only the suffix after the longest prefix', () => {

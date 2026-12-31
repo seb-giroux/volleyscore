@@ -4,6 +4,21 @@ import { useI18n } from '../i18n.js';
 import { TeamBadge } from './TeamBadge.js';
 import { TeamLink } from './TeamLink.js';
 
+export function MyTeamFilter({ checked, onChange }: { checked: boolean; onChange: (checked: boolean) => void }) {
+  const ui = useI18n();
+  return (
+    <label className="touch-target inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-4 w-4 rounded border-slate-300"
+      />
+      {ui.onlyMine}
+    </label>
+  );
+}
+
 /** A team's games in a tournament, played or to come, one row each. */
 export function GameList({ children }: { children: ReactNode }) {
   return <ol className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80">{children}</ol>;

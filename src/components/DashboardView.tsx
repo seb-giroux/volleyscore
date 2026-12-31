@@ -368,7 +368,7 @@ export function DashboardView({
           title={ui.nextTournament}
           footer={
             <CardLink onClick={() => onNavigate('tournaments', nextTournament?.date || undefined)}>
-              {nextSchedule ? ui.fullSchedule : ui.allTournaments}
+              {nextSchedule ? ui.tournamentSchedule : ui.allTournaments}
             </CardLink>
           }
         >

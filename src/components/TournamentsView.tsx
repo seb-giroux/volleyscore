@@ -2,7 +2,6 @@ import { useI18n } from '../i18n.js';
 import type { ReactNode } from 'react';
 import {
   Calendar,
-  CalendarClock,
   CheckCircle2,
   ChevronDown,
   CircleDashed,
@@ -39,7 +38,6 @@ import { TeamLink } from './TeamLink.js';
 import {
   confirmSection,
   findScheduleSpot,
-  MySchedule,
   TournamentScheduleView,
 } from './TournamentScheduleView.js';
 
@@ -243,8 +241,8 @@ export function TournamentsView({
 }
 
 /**
- * A tournament without results yet: its date and status, then the followed team's games and the
- * full game schedule once published, else the host schools of the calendar and the projected section.
+ * A tournament without results yet: its date and status, then the published game schedule
+ * or the host schools of the calendar and the projected section.
  */
 function UpcomingTournament({
   event,
@@ -361,33 +359,14 @@ function UpcomingTournament({
         </div>
       </div>
 
-      {spot && followedTeam && (
-        <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
-          <h3 className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
-            <CalendarClock className="h-4 w-4 text-sky-600" />
-            <span>
-              {ui.scheduleFor} <TeamLink team={followedTeam}>{followedTeam.displayName}</TeamLink>
-            </span>
-          </h3>
-          <div className="mt-4">
-            <MySchedule
-              spot={spot}
-              team={followedTeam}
-              divisionId={division.id}
-              teams={divisionTeams}
-              schools={schools}
-            />
-          </div>
-        </section>
-      )}
-
       {schedule ? (
         <TournamentScheduleView
           key={`${schedule.id}-${followedTeam?.id ?? ''}`}
           schedule={schedule}
           teams={divisionTeams}
           schools={schools}
-          followedTeam={followedTeam}
+          spot={spot}
+          color={followedTeam?.primaryColor}
         />
       ) : (
         venues.length > 0 && (

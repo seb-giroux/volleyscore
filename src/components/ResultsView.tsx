@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n.js';
+import { MyTeamFilter } from './GameList.js';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Calendar,
@@ -217,14 +218,14 @@ export function ResultsView({
                 return (
                   <div
                     key={f.id}
-                    className="min-w-0 rounded-3xl border border-slate-200/80 bg-surface p-4 shadow-sm sm:p-5"
+                    className="flex min-w-0 flex-col rounded-3xl border border-slate-200/80 bg-surface p-4 shadow-sm sm:p-5"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
                       <Trophy className="h-3.5 w-3.5" />
                       {ui.finalLabel(f.label)}
                     </span>
 
-                    <div className="mt-4 space-y-2.5">
+                    <div className="mt-4 grid flex-1 grid-rows-2 gap-2.5">
                       {[
                         {
                           side: 'a' as const,
@@ -403,15 +404,7 @@ export function ResultsView({
               </h3>
               <div className="flex flex-wrap items-center gap-2">
                 {followedTeam && viewMode === 'cards' && (
-                  <label className="touch-target inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
-                    <input
-                      type="checkbox"
-                      checked={onlyMyTeam}
-                      onChange={(e) => setOnlyMyTeam(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300"
-                    />
-                    {ui.onlyMine}
-                  </label>
+                  <MyTeamFilter checked={onlyMyTeam} onChange={setOnlyMyTeam} />
                 )}
                 <div className="inline-flex rounded-xl bg-slate-100 p-1">
                   <button

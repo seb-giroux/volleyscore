@@ -182,6 +182,7 @@ export function resolveTeam(team: Team, school?: School, order: NameOrder = 'tea
     secondaryName = school.name;
   } else if (individualName) {
     displayName = individualName;
+    if (school && suffix && nickname !== (shortName || school.name)) secondaryName = nickname;
   } else if (order === 'school') {
     displayName = shortName || baseName;
     secondaryName = nickname || (shortName ? baseName : undefined);

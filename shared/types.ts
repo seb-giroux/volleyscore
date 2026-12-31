@@ -75,7 +75,7 @@ export interface ResolvedTeam extends Team {
   name: string;
   /** School team name / mascot (e.g. "Les Harfangs", "Les Patriotes"). */
   nickname?: string;
-  /** A suffix always uses the school's short name, regardless of the preferred name order. */
+  /** The preferred school or team name, including the team's suffix when present. */
   displayName: string;
   /** Secondary line shown under displayName (school name or team nickname, depending on order). */
   secondaryName?: string;

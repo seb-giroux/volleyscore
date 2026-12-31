@@ -15,10 +15,9 @@ import {
   findTeamByIdOrName,
   hexToRgba,
   schoolForSharedNickname,
-  textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
-import { GameList, GameRow, GameTitle, Opponent } from './GameList.js';
+import { GameList, GameRow, GameTitle, MyTeamFilter, Opponent } from './GameList.js';
 import { TeamBadge } from './TeamBadge.js';
 import { TeamLink } from './TeamLink.js';
 
@@ -125,18 +124,6 @@ function BestOfThree() {
   );
 }
 
-function MyTeamPill({ color }: { color: string }) {
-  const ui = useI18n();
-  return (
-    <span
-      className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-      style={{ backgroundColor: color, color: textColorOn(color) }}
-    >
-      {ui.myTeam}
-    </span>
-  );
-}
-
 export function MapsLink({ school, name }: { school?: School; name: string }) {
   const ui = useI18n();
   return (
@@ -158,39 +145,6 @@ interface MyScheduleGamesProps {
   divisionId: string;
   /** Teams of the division, to name the opponents. */
   teams: ResolvedTeam[];
-}
-
-interface MyScheduleProps extends MyScheduleGamesProps {
-  team: ResolvedTeam;
-  schools: School[];
-}
-
-/** The followed team's day: its host school, its section and its games with their opponents. */
-export function MySchedule({ spot, team, divisionId, teams, schools }: MyScheduleProps) {
-  const ui = useI18n();
-  const school = schools.find((s) => s.id === spot.venue.venueSchoolId);
-
-  return (
-    <div className="space-y-3">
-      <div
-        className="flex flex-col gap-2 rounded-2xl border p-3.5 sm:flex-row sm:items-center sm:justify-between"
-        style={highlightStyle(team.primaryColor)}
-      >
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="whitespace-nowrap rounded-md bg-ink px-2 py-0.5 text-xs font-bold text-white">
-              {ui.section} {spot.section.name} · {spot.entry.seed}
-            </span>
-            <span className="font-bold text-slate-900">{school?.name ?? spot.venue.venueName}</span>
-          </div>
-          {school && <p className="mt-1 text-xs text-slate-600">{ui.address(school)}</p>}
-        </div>
-        <MapsLink school={school} name={spot.venue.venueName} />
-      </div>
-
-      <MyScheduleGames spot={spot} divisionId={divisionId} teams={teams} />
-    </div>
-  );
 }
 
 export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProps) {
@@ -273,46 +227,38 @@ interface TournamentScheduleViewProps {
   /** Teams of the division. */
   teams: ResolvedTeam[];
   schools: School[];
-  followedTeam?: ResolvedTeam;
+  spot?: ScheduleSpot;
+  color?: string;
 }
 
 /**
- * The published game schedule of a tournament: a tab per host school (the followed team's one
- * first selected), with its sections, then its games by time slot, one column per court.
+ * Show the followed team's games by default when available, or the full schedule by host school.
  */
 export function TournamentScheduleView({
   schedule,
   teams,
   schools,
-  followedTeam,
+  spot,
+  color,
 }: TournamentScheduleViewProps) {
   const ui = useI18n();
-  const spot = followedTeam ? findScheduleSpot(schedule, followedTeam) : undefined;
+  const [onlyMyTeam, setOnlyMyTeam] = useState(true);
   const [venueIdx, setVenueIdx] = useState(() => (spot ? schedule.venues.indexOf(spot.venue) : 0));
-  const venue = schedule.venues[venueIdx] ?? schedule.venues[0];
+  const filteredSpot = onlyMyTeam ? spot : undefined;
+  const venue = filteredSpot?.venue ?? schedule.venues[venueIdx] ?? schedule.venues[0];
   if (!venue) return null;
 
   const school = schools.find((s) => s.id === venue.venueSchoolId);
-  const color = followedTeam?.primaryColor;
   const mySpot = spot?.venue === venue ? spot : undefined;
-  const courts = [...new Set(venue.games.map((g) => g.court ?? ''))].sort((a, b) =>
-    a.localeCompare(b, 'fr', { numeric: true })
-  );
-  const slots: { time: string; games: ScheduledGame[] }[] = [];
-  for (const g of [...venue.games].sort(byTime)) {
-    const slot = slots.at(-1);
-    if (slot?.time === g.time) slot.games.push(g);
-    else slots.push({ time: g.time, games: [g] });
-  }
-  // At least two columns so a single-court venue doesn't stretch its games across the page
-  const columns = Math.min(Math.max(courts.length, ...slots.map((s) => s.games.length), 2), 4);
-  const hasBestOfThree = venue.games.some((g) => g.bestOfThree);
 
   return (
     <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
-      <h3 className="text-base font-bold text-slate-900">{ui.gameSchedule}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-base font-bold text-slate-900">{ui.gameSchedule}</h3>
+        {spot && <MyTeamFilter checked={onlyMyTeam} onChange={setOnlyMyTeam} />}
+      </div>
 
-      {schedule.venues.length > 1 && (
+      {!filteredSpot && schedule.venues.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={ui.hosts}>
           {schedule.venues.map((v, idx) => {
             const active = v === venue;
@@ -328,10 +274,10 @@ export function TournamentScheduleView({
                 }`}
               >
                 <span>
-                  {host?.name ?? v.venueName}
+                  {ui.sections(v.sections.map((s) => s.name))}
                   <span className={`font-semibold ${active ? 'text-white/70' : 'text-slate-500'}`}>
                     {' · '}
-                    {ui.sections(v.sections.map((s) => s.name))}
+                    {host?.name ?? v.venueName}
                   </span>
                 </span>
                 {spot?.venue === v && color && (
@@ -347,24 +293,66 @@ export function TournamentScheduleView({
         </div>
       )}
 
-      {/* Host school */}
-      <div
-        className="mt-4 flex flex-col gap-2 rounded-2xl border border-slate-200/80 p-3.5 sm:flex-row sm:items-center sm:justify-between"
-        style={mySpot ? highlightStyle(color) : undefined}
-      >
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-              {ui.sections(venue.sections.map((s) => s.name))}
-            </span>
-            {mySpot && color && <MyTeamPill color={color} />}
-            <span className="font-bold text-slate-900">{school?.name ?? venue.venueName}</span>
+      {(!spot || filteredSpot) && (
+        <div
+          className="mt-4 flex flex-col gap-2 rounded-2xl border border-slate-200/80 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+          style={mySpot ? highlightStyle(color) : undefined}
+        >
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                {filteredSpot
+                  ? `${ui.section} ${filteredSpot.section.name} · ${filteredSpot.entry.seed}`
+                  : ui.sections(venue.sections.map((s) => s.name))}
+              </span>
+              <span className="font-bold text-slate-900">{school?.name ?? venue.venueName}</span>
+            </div>
+            {school && <p className="mt-1 text-xs text-slate-600">{ui.address(school)}</p>}
           </div>
-          {school && <p className="mt-1 text-xs text-slate-600">{ui.address(school)}</p>}
+          <MapsLink school={school} name={venue.venueName} />
         </div>
-        <MapsLink school={school} name={venue.venueName} />
-      </div>
+      )}
 
+      {filteredSpot ? (
+        <div className="mt-3">
+          <MyScheduleGames spot={filteredSpot} divisionId={schedule.divisionId} teams={teams} />
+        </div>
+      ) : (
+        <VenueSchedule venue={venue} divisionId={schedule.divisionId} teams={teams} mySpot={mySpot} color={color} />
+      )}
+    </section>
+  );
+}
+
+function VenueSchedule({
+  venue,
+  divisionId,
+  teams,
+  mySpot,
+  color,
+}: {
+  venue: ScheduleVenue;
+  divisionId: string;
+  teams: ResolvedTeam[];
+  mySpot?: ScheduleSpot;
+  color?: string;
+}) {
+  const ui = useI18n();
+  const courts = [...new Set(venue.games.map((g) => g.court ?? ''))].sort((a, b) =>
+    a.localeCompare(b, 'fr', { numeric: true })
+  );
+  const slots: { time: string; games: ScheduledGame[] }[] = [];
+  for (const g of [...venue.games].sort(byTime)) {
+    const slot = slots.at(-1);
+    if (slot?.time === g.time) slot.games.push(g);
+    else slots.push({ time: g.time, games: [g] });
+  }
+  // At least two columns so a single-court venue doesn't stretch its games across the page
+  const columns = Math.min(Math.max(courts.length, ...slots.map((s) => s.games.length), 2), 4);
+  const hasBestOfThree = venue.games.some((g) => g.bestOfThree);
+
+  return (
+    <>
       {/* Sections and their seeds */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {venue.sections.map((section) => (
@@ -372,7 +360,7 @@ export function TournamentScheduleView({
             <div className="text-xs font-extrabold uppercase text-sky-800">{ui.section} {section.name}</div>
             <ol className="mt-2 space-y-1.5">
               {section.teams.map((entry) => {
-                const side = resolveSide(venue, entry.seed, schedule.divisionId, teams);
+                const side = resolveSide(venue, entry.seed, divisionId, teams);
                 const mine = mySpot?.entry === entry;
                 return (
                   <li
@@ -408,8 +396,8 @@ export function TournamentScheduleView({
               >
                 {cells.map((g, idx) => {
                   if (!g) return <div key={`empty-${idx}`} aria-hidden="true" className="max-lg:hidden" />;
-                  const a = resolveSide(venue, g.sideA, schedule.divisionId, teams);
-                  const b = resolveSide(venue, g.sideB, schedule.divisionId, teams);
+                  const a = resolveSide(venue, g.sideA, divisionId, teams);
+                  const b = resolveSide(venue, g.sideB, divisionId, teams);
                   const mine = mySpot ? isSpotGame(mySpot, g) : false;
                   return (
                     <div
@@ -445,6 +433,6 @@ export function TournamentScheduleView({
           {ui.twoSets} <span className="font-semibold">{ui.bestOfThree}</span>.
         </p>
       )}
-    </section>
+    </>
   );
 }

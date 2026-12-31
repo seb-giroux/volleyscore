@@ -152,7 +152,7 @@ export function messages(tr: Translate) {
     ),
     mySchedule: tr('Mon horaire', 'My schedule', 'Mi horario'),
     noNext: tr('Aucun tournoi à venir dans le calendrier pour cette catégorie.', 'No upcoming tournaments for this category.', 'No hay próximos torneos para esta categoría.'),
-    fullSchedule: tr('Horaire complet du tournoi', 'Full tournament schedule', 'Horario completo del torneo'),
+    tournamentSchedule: tr('Horaire du tournoi', 'Tournament schedule', 'Horario del torneo'),
     allTournaments: tr('Voir tous les tournois de la saison', 'View all tournaments this season', 'Ver todos los torneos de la temporada'),
 
     // Standings and statistics
@@ -223,7 +223,6 @@ export function messages(tr: Translate) {
       `Grupo ${confirmed ? '' : 'previsto '}de`
     ),
     notScheduled: tr('n’a pas été repérée dans l’horaire publié : consultez l’horaire complet ci-dessous.', 'was not found in the published schedule. Check the full schedule below.', 'no figura en el horario publicado. Consulta el horario completo a continuación.'),
-    scheduleFor: tr('Horaire de', 'Schedule for', 'Horario de'),
     hosts: tr('Écoles hôtes', 'Host schools', 'Escuelas anfitrionas'),
     openMap: tr('Ouvrir dans Google Maps', 'Open in Google Maps', 'Abrir en Google Maps'),
     numberOfTeams: tr('Nombre d’équipes', 'Number of teams', 'Número de equipos'),
