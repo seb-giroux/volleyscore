@@ -1,15 +1,22 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import type { ResolvedTeam } from '../../shared/types.js';
-import { buildHref, handleLinkClick } from '../router.js';
+import { buildHref, isPlainLinkClick } from '../router.js';
 
-/** A team's main name, leading to its page: it looks like the surrounding text until hovered. */
+export const TeamPreviewContext = createContext<((teamId: string) => void) | null>(null);
+
+/** Preview on a regular click, keeping a shareable link to the team's page. */
 export function TeamLink({ team, children }: { team?: ResolvedTeam; children: ReactNode }) {
+  const preview = useContext(TeamPreviewContext);
   if (!team) return <>{children}</>;
-  const href = buildHref('dashboard', team.divisionId, team.id);
   return (
     <a
-      href={href}
-      onClick={(e) => handleLinkClick(e, href)}
+      href={buildHref('dashboard', team.divisionId, team.id)}
+      aria-haspopup={preview ? 'dialog' : undefined}
+      onClick={(e) => {
+        if (!preview || !isPlainLinkClick(e)) return;
+        e.preventDefault();
+        preview(team.id);
+      }}
       className="underline-offset-2 hover:underline focus-visible:underline"
     >
       {children}

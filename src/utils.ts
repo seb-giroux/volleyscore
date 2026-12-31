@@ -280,6 +280,19 @@ export function sectionPlace(
   return final.winnerSide === side ? places[0] : places[1];
 }
 
+/** Find the first result for this team in the supplied order (newest first for a preview). */
+export function findTeamResult(
+  tournaments: TournamentResult[],
+  isTeam: (id: string | undefined, name: string) => boolean
+) {
+  for (const tournament of tournaments) {
+    for (const section of tournament.sections) {
+      const row = section.teams.find((t) => isTeam(t.teamId, t.teamName));
+      if (row) return { tournament, section, row, place: sectionPlace(section, row.rank, isTeam) };
+    }
+  }
+}
+
 /**
  * Computes each team's current section (from latest tournament or initial seeding)
  * and projected next-tournament section (applying RSEQ progression-régression rules

@@ -61,7 +61,7 @@ export function GameRow({ lead, leadDetail, tone, children, trailing, wrapTraili
   );
 }
 
-/** The opponent of a game: a swatch of its colors and its name, leading to its page. */
+/** The opponent of a game: a swatch of its colors and its linked name. */
 export function Opponent({ name, team }: { name: string; team?: ResolvedTeam }) {
   const ui = useI18n();
   return (

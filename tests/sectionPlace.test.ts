@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { FinalMatchResult } from '../shared/types.js';
-import { sectionPlace } from '../src/utils.js';
+import type { FinalMatchResult, TournamentResult } from '../shared/types.js';
+import { findTeamResult, sectionPlace } from '../src/utils.js';
 
 const final = (label: string, teamAName: string, teamBName: string, winnerSide?: 'A' | 'B'): FinalMatchResult => ({
   id: label,
@@ -34,4 +34,29 @@ test('without a final, the preliminary rank is the place, unless a final decides
 test('a final without a winner, or a sheet without ranks, leaves the place unknown', () => {
   assert.equal(sectionPlace({ finals: [final('Finale 1re–2e place', 'Alpha', 'Bravo')] }, 1, is('Alpha')), undefined);
   assert.equal(sectionPlace({ finals: [] }, 0, is('Echo')), undefined);
+});
+
+test('a team preview uses the most recent tournament actually played and its section final', () => {
+  const tournament = (date: string, teamName: string): TournamentResult => ({
+    id: date, date, dateLabel: date, divisionId: 'd3', divisionName: 'D3', venueName: 'Gym', importedAt: date,
+    sections: [{
+      sectionName: 'B',
+      teams: [{
+        teamName, rank: 2, slot: 1, setsWon: 3, setsLost: 1,
+        pointsFor: 90, pointsAgainst: 75, pointsRatio: 1.2, ethics: 4,
+      }],
+      matches: [],
+      finals: [final('Finale 1re–2e place', 'Alpha', teamName, 'B')],
+    }],
+  });
+  const results = [
+    tournament('2026-12-12', 'Charlie'),
+    tournament('2026-11-21', 'Bravo'),
+    tournament('2026-11-01', 'Bravo'),
+  ];
+  const latest = findTeamResult(results, is('Bravo'));
+  assert.equal(latest?.tournament.date, '2026-11-21');
+  assert.equal(latest?.row.rank, 2);
+  assert.equal(latest?.place, 1);
+  assert.equal(findTeamResult(results, is('Delta')), undefined);
 });

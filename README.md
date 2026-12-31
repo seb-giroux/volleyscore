@@ -32,7 +32,8 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - `/{division}/tournois?tournoi=AAAA-MM-JJ` — un tournoi précis de la saison (joué ou à venir)
   - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importer un PDF »)
   - `/a-propos` — page « À propos »
-  - `/` mène à l'équipe suivie, ou à l'accueil de choix d'équipe lors d'une première visite; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Un lien avec `?equipe=` affiche la page de cette équipe sans changer l'équipe suivie : « Mon équipe » mène toujours à l'équipe suivie et les mentions « Mon équipe » de la page deviennent « Cette équipe ». Partout où une équipe est nommée (classement, résultats, horaires, sections, page d'équipe), son nom principal mène à sa page; le lien ne se souligne qu'au survol. Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
+  - `/` mène à l'équipe suivie, ou à l'accueil de choix d'équipe lors d'une première visite; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Un lien avec `?equipe=` affiche la page de cette équipe sans changer l'équipe suivie : « Mon équipe » mène toujours à l'équipe suivie et les mentions « Mon équipe » de la page deviennent « Cette équipe ». Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
+  - Un clic sur le nom d'une équipe (classement, résultats, horaires, sections, page d'équipe) ouvre un aperçu de son école, de son classement général actuel et de son dernier tournoi disputé, sans quitter la page ni modifier l'équipe suivie. « Voir la fiche complète » mène à la page de l'équipe. Le lien reste partageable et peut s'ouvrir dans un nouvel onglet.
 
 ## Démarrage rapide
 

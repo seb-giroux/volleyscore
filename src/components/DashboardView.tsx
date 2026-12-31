@@ -25,10 +25,10 @@ import {
   daysUntil,
   findNextTournament,
   findTeamByIdOrName,
+  findTeamResult,
   getQualificationCutoff,
   hexToRgba,
   lastRankedTournament,
-  sectionPlace,
   textColorOn,
   tournamentVenues,
   venueSectionLetters,
@@ -88,12 +88,11 @@ export function DashboardView({
   const projectedInfo = computeTeamSections(division, teams, tournaments).get(team.id);
   const sectionInfo = nextSpot ? confirmSection(projectedInfo, nextSpot.section.name) : projectedInfo;
 
-  // Find latest tournament where this team played
   const latestTournament = tournaments[0];
-  const latestSection = latestTournament?.sections.find((sec) =>
-    sec.teams.some((t) => isMyTeam(t.teamId, t.teamName))
-  );
-  const latestTeamRow = latestSection?.teams.find((t) => isMyTeam(t.teamId, t.teamName));
+  const latestResult = latestTournament && findTeamResult([latestTournament], isMyTeam);
+  const latestSection = latestResult?.section;
+  const latestTeamRow = latestResult?.row;
+  const latestPlace = latestResult?.place;
   const latestMatches =
     latestSection?.matches.filter(
       (m) => m.teamAId === team.id || m.teamBId === team.id || m.teamASlot === latestTeamRow?.slot || m.teamBSlot === latestTeamRow?.slot
@@ -101,7 +100,6 @@ export function DashboardView({
   const latestFinal = latestSection?.finals.find(
     (f) => isMyTeam(f.teamAId, f.teamAName) || isMyTeam(f.teamBId, f.teamBName)
   );
-  const latestPlace = latestSection && latestTeamRow && sectionPlace(latestSection, latestTeamRow.rank, isMyTeam);
 
   const schoolMap = new Map(schools.map((s) => [s.id, s]));
   const latestVenue =

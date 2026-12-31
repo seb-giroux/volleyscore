@@ -19,7 +19,9 @@ import { AdminView } from './components/AdminView.js';
 import { AboutView } from './components/AboutView.js';
 import { DashboardView } from './components/DashboardView.js';
 import { StandingsView } from './components/StandingsView.js';
+import { TeamPreviewContext } from './components/TeamLink.js';
 import { TeamPicker } from './components/TeamPicker.js';
+import { TeamPreviewDialog } from './components/TeamPreviewDialog.js';
 import { FollowConfirmation, FollowPrompt, TeamChooser } from './components/TeamChooser.js';
 import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
@@ -176,6 +178,12 @@ export function App() {
   );
   const [justFollowedId, setJustFollowedId] = useState<string>();
   const [followPromptDismissed, setFollowPromptDismissed] = useState(false);
+  const [previewTeamId, setPreviewTeamId] = useState<string>();
+  const previewTeam = divisionTeams.find((team) => team.id === previewTeamId);
+
+  useEffect(() => {
+    setPreviewTeamId(undefined);
+  }, [locationHref]);
 
   useEffect(() => {
     if (activeTab !== 'dashboard') setJustFollowedId(undefined);
@@ -563,7 +571,22 @@ export function App() {
       )}
     </div>
   );
-  return <LanguageContext value={ui}>{content}</LanguageContext>;
+  return (
+    <LanguageContext value={ui}>
+      <TeamPreviewContext value={setPreviewTeamId}>{content}</TeamPreviewContext>
+      {previewTeam && currentDivision && (
+        <TeamPreviewDialog
+          team={previewTeam}
+          division={currentDivision}
+          teams={divisionTeams}
+          schools={schoolMap}
+          standings={divisionStandings}
+          tournaments={divisionTournaments}
+          onDismiss={() => setPreviewTeamId(undefined)}
+        />
+      )}
+    </LanguageContext>
+  );
 }
 
 export default App;

@@ -154,18 +154,14 @@ export function navigate(href: string, { replace = false }: { replace?: boolean 
   window.dispatchEvent(new Event(NAVIGATE_EVENT));
 }
 
-/** Client-side navigation for <a> links, keeping ctrl/cmd/middle-click "open in new tab". */
+/** Leave modified clicks and middle-clicks to the browser. */
+export function isPlainLinkClick(event: MouseEvent<HTMLAnchorElement>) {
+  return !event.defaultPrevented && event.button === 0 &&
+    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 export function handleLinkClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
-  if (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  ) {
-    return;
-  }
+  if (!isPlainLinkClick(event)) return;
   event.preventDefault();
   navigate(href);
 }
