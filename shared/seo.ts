@@ -8,7 +8,7 @@ import { ABOUT_SLUG, divisionTabPath } from './routes.js';
 import { DEFAULT_LANGUAGE, divisionName, seasonName, translator, type Language } from './language.js';
 import type { AppDataBundle, Division, ResolvedTeam, School } from './types.js';
 
-export const SITE_NAME = 'Volley des Cantons';
+export const SITE_NAME = 'Mon Volley';
 
 /** Address of the public site; the VOLLEYSCORE_SITE_URL environment variable overrides it at build time. */
 export const DEFAULT_SITE_URL = 'https://monvolley.ca/';

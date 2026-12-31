@@ -1,4 +1,4 @@
-# Volley des Cantons
+# Mon Volley
 
 Une école peut inscrire plusieurs équipes dans la même catégorie de volleyball scolaire.
 

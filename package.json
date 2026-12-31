@@ -12,7 +12,7 @@
     "start": "node dist-server/server/index.js",
     "build:public": "vite build --mode static && tsx server/exportPublic.ts",
     "preview:public": "vite preview --mode static",
-    "deploy": "npm run build:public && gh-pages -d dist-public --nojekyll -m \"Publication Volley des Cantons\"",
+    "deploy": "npm run build:public && gh-pages -d dist-public --nojekyll -m \"Publication Mon Volley\"",
     "seed": "tsx server/seed.ts",
     "data": "tsx server/dataCli.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"

@@ -1,11 +1,11 @@
-# Volley des Cantons — Suivi Volleyball Scolaire (RSEQ)
+# Mon Volley — Suivi Volleyball Scolaire (RSEQ)
 
 Application web complète pour suivre son équipe de volleyball scolaire (secondaire, Québec / RSEQ Cantons-de-l'Est) tout au long de la saison et des tournois.
 
 ## Fonctionnalités
 
 - **Suivi de mon équipe** : Sélection de l'équipe suivie dans un menu à deux niveaux (niveau/division, ex. *Benjamin Féminin D3*, puis équipe), mémorisée localement. Seul un choix explicite dans ce menu (ou sur l'accueil lors d'une première visite) change l'équipe suivie. Le tableau de bord aux couleurs de l'équipe affiche son école, son rang et sa position face à la zone de qualification pour la finale régionale : « Dans le Top N » ou « Hors Top N » jusqu'au dernier tournoi de la saison, puis « Qualifiée » ou « Non qualifiée » une fois le classement de ce tournoi importé. Deux cartes de même présentation résument le dernier tournoi et le prochain : la date et le délai, l'école hôte, la section, puis les matchs, une rangée chacun. La carte du dernier tournoi donne la position finale dans la section (selon la finale jouée, sinon le rang des préliminaires). « Mes résultats » donne pour chaque match son résultat (sets gagnés-perdus), l'adversaire et le pointage de chaque set, finale comprise. La carte du prochain tournoi indique la section projetée et les écoles hôtes prévues avec leur adresse et l'itinéraire. Dès que l'équipe figure dans l'horaire publié, elle indique sa section confirmée et son école hôte, et « Mon horaire » liste les heures, les terrains et les adversaires.
-- **Première visite** : aucune équipe n'est choisie d'office. L'accueil (« Bienvenue sur Volley des Cantons ») propose une recherche (école, ville, nom ou surnom d'équipe, catégorie; sans accents ni majuscules) et deux façons de parcourir : *Par catégorie* par défaut (niveau → division → équipes) ou *Par école* (école → ses équipes). Les écoles y portent leur nom complet (ex. *Collège Mont Notre-Dame* plutôt que *Le Mont*) pour être reconnues du premier coup d'œil. Un message confirme l'équipe suivie. Sur le classement et les tournois, un bandeau invite à choisir son équipe, ou à revenir à la sienne si elle ne joue pas dans la catégorie affichée : parcourir une autre catégorie ne remplace plus l'équipe suivie.
+- **Première visite** : aucune équipe n'est choisie d'office. L'accueil (« Bienvenue sur Mon Volley ») propose une recherche (école, ville, nom ou surnom d'équipe, catégorie; sans accents ni majuscules) et deux façons de parcourir : *Par catégorie* par défaut (niveau → division → équipes) ou *Par école* (école → ses équipes). Les écoles y portent leur nom complet (ex. *Collège Mont Notre-Dame* plutôt que *Le Mont*) pour être reconnues du premier coup d'œil. Un message confirme l'équipe suivie. Sur le classement et les tournois, un bandeau invite à choisir son équipe, ou à revenir à la sienne si elle ne joue pas dans la catégorie affichée : parcourir une autre catégorie ne remplace plus l'équipe suivie.
 - **Classement général** : Tableau complet (Rang, Équipe, Section, PJ, SG, SP, SG/SJ, PP, PC, PP/PC, Éthique, Pts classement), triable par colonne, avec démarcation visuelle de la zone de qualification et légende sous le tableau. Le classement de chaque tournoi est conservé : un sélecteur permet de revoir le classement après un tournoi précédent. Le bouton « PDF du RSEQ » ouvre le classement officiel affiché.
   - **Zone Finale régionale (Top N)** : N est le premier nombre de la règle « Finale régionale » du calendrier maître (ex. *8 premières équipes au classement* → Top 8; 8 par défaut).
   - **Section** (catégories à plusieurs sections) : section au dernier tournoi → section projetée au prochain. Le nombre d'équipes qui montent ou descendent vient de la règle « Semage saison » du calendrier (ex. *Progression-régression deux équipes* → 2); l'ordre dans la section est le rang préliminaire, corrigé par les finales de section. Avant le premier tournoi, ce sont les sections initiales du calendrier.
@@ -148,7 +148,7 @@ npm run deploy
 gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=gh-pages" -f "source[path]=/"
 ```
 
-Le site est ensuite accessible à https://monvolley.ca/ (la première mise en ligne peut prendre quelques minutes). Ce domaine personnalisé pointe vers GitHub Pages depuis le DNS du registraire, et `npm run deploy` publie le fichier `CNAME` correspondant.
+Le site est ensuite accessible à https://monvolley.ca/ (la première mise en ligne peut prendre quelques minutes). Ce domaine personnalisé pointe vers GitHub Pages depuis le DNS du registraire, et `npm run deploy` publie le fichier `CNAME` correspondant. Une fois le certificat émis par GitHub, cochez **Enforce HTTPS** dans **Settings → Pages**.
 
 Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. Le pied de page du site indique la date du dernier import. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
 
@@ -169,11 +169,13 @@ Le workflow GitHub Actions `.github/workflows/rseq-check.yml` fait la même rech
 
 ### Référencement (Google, Bing)
 
-Chaque page publiée a un titre, une description, des mots-clés, une adresse canonique et un aperçu pour les réseaux sociaux (Facebook, Messenger, Teams). En navigation, l'application met ces informations à jour (le nom de l'équipe sur la page d'une équipe). Les textes sont dans `shared/seo.ts`. `sitemap.xml` liste l'accueil, « À propos », les pages de chaque catégorie et chaque équipe, avec la date du dernier import ; `robots.txt` l'indique aux moteurs de recherche.
+Chaque page publiée a un titre, une description, des mots-clés, une adresse canonique et un aperçu pour les réseaux sociaux (Facebook, Messenger, Teams). En navigation, l'application met ces informations à jour (le nom de l'équipe sur la page d'une équipe). Les textes et le nom du site (`SITE_NAME`, « Mon Volley ») sont dans `shared/seo.ts`. Le nom est aussi écrit dans l'image d'aperçu `public/og-image.jpg` (1200 × 630) : refaites-la s'il change. Facebook garde les aperçus en cache ; son [Sharing Debugger](https://developers.facebook.com/tools/debug/) les rafraîchit. `sitemap.xml` liste l'accueil, « À propos », les pages de chaque catégorie et chaque équipe, avec la date du dernier import ; `robots.txt` l'indique aux moteurs de recherche.
 
 À faire une seule fois, après la mise en ligne :
 
 1. [Google Search Console](https://search.google.com/search-console) : ajoutez une propriété de type « Domaine » `monvolley.ca` et validez-la avec l'enregistrement DNS TXT proposé (chez le registraire du domaine). Dans « Sitemaps », envoyez `https://monvolley.ca/sitemap.xml`. L'outil « Inspection de l'URL » permet ensuite de demander l'indexation de l'accueil.
 2. [Bing Webmaster Tools](https://www.bing.com/webmasters) : importez le site depuis Search Console. L'index de Bing sert aussi à DuckDuckGo et Yahoo.
+
+Après un changement de domaine (ex. de volleydescantons.com à monvolley.ca), GitHub Pages ne sert plus l'ancien domaine : redirigez-le (301) vers la nouvelle adresse chez son registraire, puis utilisez l'outil « Changement d'adresse » de Search Console depuis la propriété de l'ancien domaine.
 
 L'indexation prend de quelques jours à quelques semaines. Les liens vers le site depuis d'autres sites (écoles, pages Facebook d'équipes ou de parents) aident le plus à le faire apparaître dans les résultats.
