@@ -132,7 +132,6 @@ export function messages(tr: Translate) {
     ),
     noResultsPdf: tr('Aucun fichier PDF de résultats importé pour cette catégorie.', 'No results PDF has been imported for this category.', 'No se ha importado ningún PDF de resultados para esta categoría.'),
     fullResults: tr('Feuille complète du tournoi', 'Full tournament results', 'Resultados completos del torneo'),
-    fullStandings: tr('Classement complet', 'Full standings', 'Clasificación completa'),
     nextTournament: tr("Prochain tournoi à l'horaire", 'Next scheduled tournament', 'Próximo torneo programado'),
     today: tr("Aujourd'hui", 'Today', 'Hoy'),
     todayEmphasis: tr("Aujourd'hui !", 'Today!', '¡Hoy!'),

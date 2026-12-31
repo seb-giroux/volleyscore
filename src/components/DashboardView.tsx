@@ -271,10 +271,7 @@ export function DashboardView({
           iconClassName="bg-emerald-50 text-emerald-700"
           title={ui.lastTournament}
           footer={
-            <>
-              <CardLink onClick={() => onNavigate('tournaments', latestTournament?.date)}>{ui.fullResults}</CardLink>
-              <CardLink onClick={() => onNavigate('standings')}>{ui.fullStandings}</CardLink>
-            </>
+            <CardLink onClick={() => onNavigate('tournaments', latestTournament?.date)}>{ui.fullResults}</CardLink>
           }
         >
           {latestTournament ? (
