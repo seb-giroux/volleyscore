@@ -21,6 +21,24 @@
   }
 }
 
+@utility scrollbar-table {
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-500) transparent;
+  }
+  &::-webkit-scrollbar {
+    height: 0.75rem;
+  }
+  &::-webkit-scrollbar-track {
+    margin-inline: 1rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--color-slate-500) padding-box;
+  }
+}
+
 /* Fades the edges of a horizontal scroller where content is hidden (data-fade-start/end set from JS). */
 @utility scroll-fade-x {
   --fade-start: 0px;

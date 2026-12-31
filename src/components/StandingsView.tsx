@@ -226,7 +226,7 @@ export function StandingsView({
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+          <h2 className="text-xl font-extrabold tracking-tight text-slate-900 max-sm:text-balance sm:text-2xl">
             {ui.overall} — {ui.division(division.name)}
           </h2>
           <p className="text-sm text-slate-600">
@@ -293,7 +293,7 @@ export function StandingsView({
       </div>
 
       <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
-        <div className="overflow-x-auto">
+        <div className="scrollbar-table overflow-x-auto">
           <table className="w-full border-collapse sm:min-w-[740px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold">

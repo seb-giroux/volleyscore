@@ -28,7 +28,7 @@ export function AboutView({ regionName }: { regionName: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{ui.aboutTitle}</h2>
+        <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{ui.aboutTitle}</h2>
         <p className="mt-1 text-sm text-slate-600">
           {ui.aboutText(regionName)}
         </p>

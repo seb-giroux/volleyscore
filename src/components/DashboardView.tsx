@@ -175,7 +175,7 @@ export function DashboardView({
                     </span>
                   )}
                 </div>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-balance break-words text-slate-900 sm:text-3xl">
+                <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-balance break-words text-slate-900 sm:text-3xl">
                   {heroName}
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-slate-700">

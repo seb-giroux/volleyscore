@@ -321,7 +321,7 @@ export function TeamChooser({
             <Volleyball className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{ui.welcome}</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{ui.welcome}</h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
               {ui.introduction(regionName)}
             </p>

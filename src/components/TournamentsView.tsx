@@ -1,7 +1,6 @@
 import { useI18n } from '../i18n.js';
 import type { ReactNode } from 'react';
 import {
-  Calendar,
   CheckCircle2,
   ChevronDown,
   CircleDashed,
@@ -121,7 +120,7 @@ interface TournamentsViewProps {
 
 /**
  * The season's tournaments in one page: a timeline to pick one, then its results sheet, or its
- * game schedule (else its date and host schools) while it hasn't been played. The season format
+ * game schedule (else its host schools) while it hasn't been played. The season format
  * is folded at the bottom.
  */
 export function TournamentsView({
@@ -146,7 +145,7 @@ export function TournamentsView({
 
   const header = (
     <>
-      <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+      <h2 className="text-xl font-extrabold tracking-tight text-slate-900 max-sm:text-balance sm:text-2xl">
         {ui.tournaments} — {ui.division(division.name)}
       </h2>
       <p className="text-sm text-slate-600">{ui.seasonSummary}</p>
@@ -241,7 +240,7 @@ export function TournamentsView({
 }
 
 /**
- * A tournament without results yet: its date and status, then the published game schedule
+ * A tournament without results yet: its status, then the published game schedule
  * or the host schools of the calendar and the projected section.
  */
 function UpcomingTournament({
@@ -296,10 +295,6 @@ function UpcomingTournament({
         <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                <Calendar className="h-4 w-4 text-sky-600" />
-                {ui.date(event)}
-              </span>
               {event.isCRS && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">
                   <Trophy className="h-3.5 w-3.5" />

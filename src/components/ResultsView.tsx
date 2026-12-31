@@ -1,8 +1,8 @@
 import { useI18n } from '../i18n.js';
+import { horizontalScroller, revealInScroller } from '../scrollers.js';
 import { MyTeamFilter } from './GameList.js';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
-  Calendar,
   ChevronDown,
   ExternalLink,
   Grid3X3,
@@ -71,7 +71,7 @@ function ScoreLine({ sets, side }: { sets: SetScore[]; side: 'a' | 'b' }) {
 interface ResultsViewProps {
   division: Division;
   tournament: TournamentResult;
-  /** Top of the header card (title and tournament picker), above the tournament's date and venues. */
+  /** Top of the header card (title and tournament picker). */
   header: ReactNode;
   teams: ResolvedTeam[];
   schools: School[];
@@ -117,7 +117,8 @@ export function ResultsView({
     tournament.sections.find((s) => s.sectionName === selectedSectionName) ??
     tournament.sections[0];
   const venues = tournamentVenues(tournament, schoolMap);
-  const venueNames = venueLabels(venues);
+  const venueIndex = venues.findIndex((v) => section && v.sections.includes(section.sectionName));
+  const venue = venues[venueIndex];
 
   const isFollowedMatch = (teamId?: string, teamName?: string) => {
     if (!followedTeam) return false;
@@ -141,67 +142,63 @@ export function ResultsView({
 
   return (
     <div className="space-y-6">
-      {/* Header: tournament picker, then this tournament's date, venues and sections */}
       <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
         {header}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-slate-100 pt-4">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-              <Calendar className="h-4 w-4 text-sky-600" />
-              {ui.date(tournament)}
-            </span>
-            {venues.map((v, i) => (
-              <a
-                key={v.school?.id ?? v.name}
-                href={buildGoogleMapsUrl(v.school, v.name)}
-                target="_blank"
-                rel="noreferrer"
-                title={v.school ? `${v.school.name} (${ui.address(v.school)})` : v.name}
-                className="inline-flex items-start gap-1.5 text-sky-700 hover:underline"
-              >
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  {venueNames[i]}
-                  {venues.length > 1 && (
-                    <span className="text-slate-500"> · {ui.sections(v.sections)}</span>
+
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-slate-100 pt-4 sm:flex sm:gap-4">
+          <div
+            ref={horizontalScroller}
+            className="scrollbar-none col-span-full -my-2 flex min-w-0 items-center gap-2 overflow-x-auto overscroll-x-contain py-2 sm:scroll-fade-x"
+          >
+            {tournament.sections.map((sec) => {
+              const hasMyTeam = sec.teams.some((st) => isFollowedMatch(st.teamId, st.teamName));
+              const active = sec.sectionName === section?.sectionName;
+              return (
+                <button
+                  key={sec.sectionName}
+                  ref={active ? revealInScroller : undefined}
+                  onClick={() => setSelectedSectionName(sec.sectionName)}
+                  className={`touch-target inline-flex shrink-0 items-center justify-center gap-1 rounded-xl px-1 py-2 text-sm font-bold transition max-[360px]:text-xs max-sm:grow sm:gap-2 sm:px-4 ${
+                    active
+                      ? 'bg-ink text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  <span>
+                    <span className="sm:max-md:sr-only">{ui.section} </span>
+                    {sec.sectionName}
+                  </span>
+                  {hasMyTeam && (
+                    <span
+                      className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                      style={{ backgroundColor: followedTeam?.primaryColor || '#38bdf8' }}
+                      title={ui.yourSection}
+                    />
                   )}
-                  <ExternalLink className="ml-1.5 inline h-3 w-3 align-baseline opacity-70" />
-                </span>
-              </a>
-            ))}
+                </button>
+              );
+            })}
           </div>
+          {venue && (
+            <a
+              href={buildGoogleMapsUrl(venue.school, venue.name)}
+              target="_blank"
+              rel="noreferrer"
+              title={venue.school ? `${venue.school.name} (${ui.address(venue.school)})` : venue.name}
+              className="inline-flex min-w-0 shrink-0 items-start gap-1.5 justify-self-start text-sm text-sky-700 hover:underline sm:max-w-[40%]"
+            >
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+              <span className="truncate">
+                {venueLabels(venues)[venueIndex]}
+                <ExternalLink className="ml-1.5 hidden h-3 w-3 align-baseline opacity-70 sm:inline" />
+              </span>
+            </a>
+          )}
           <SourcePdfLink
             url={tournament.sourceUrl}
             title={`${ui.openResults} ${ui.date(tournament)}`}
+            className="col-start-2 ml-auto rounded-xl px-3 py-2 sm:px-3.5"
           />
-        </div>
-
-        {/* Section Tabs */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {tournament.sections.map((sec) => {
-            const hasMyTeam = sec.teams.some((st) => isFollowedMatch(st.teamId, st.teamName));
-            const active = sec.sectionName === section?.sectionName;
-            return (
-              <button
-                key={sec.sectionName}
-                onClick={() => setSelectedSectionName(sec.sectionName)}
-                className={`touch-target inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-bold transition sm:px-4 sm:py-2 ${
-                  active
-                    ? 'bg-ink text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                <span>{ui.section} {sec.sectionName}</span>
-                {hasMyTeam && (
-                  <span
-                    className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
-                    style={{ backgroundColor: followedTeam?.primaryColor || '#38bdf8' }}
-                    title={ui.yourSection}
-                  />
-                )}
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -302,7 +299,7 @@ export function ResultsView({
                 {ui.prelimStandings}
               </h3>
             </div>
-            <div className="overflow-x-auto">
+            <div className="scrollbar-table overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -501,7 +498,7 @@ export function ResultsView({
                 )}
               </div>
             ) : (
-              <div className="mt-4 overflow-x-auto">
+              <div className="scrollbar-table mt-4 overflow-x-auto">
                 <table className="w-full min-w-[620px] border-collapse text-center text-xs">
                   <thead>
                     <tr className="bg-slate-100 text-slate-700">
