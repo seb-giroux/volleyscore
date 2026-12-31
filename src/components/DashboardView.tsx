@@ -27,6 +27,7 @@ import {
   findTeamByIdOrName,
   getQualificationCutoff,
   hexToRgba,
+  lastRankedTournament,
   sectionPlace,
   textColorOn,
   tournamentVenues,
@@ -68,6 +69,10 @@ export function DashboardView({
 
   const cutoff = getQualificationCutoff(division.format.regionalFinals);
   const isQualified = standingRow ? standingRow.rank <= cutoff : false;
+  // Only the standings after the last tournament of the season decide who goes to the regional final
+  const lastRanked = lastRankedTournament(division.schedule);
+  const qualificationDecided =
+    !!standings && !!lastRanked?.tournamentNumber && standings.tournamentNumber >= lastRanked.tournamentNumber;
   const nextTournament = findNextTournament(division.schedule);
   const daysToNext = nextTournament ? daysUntil(nextTournament.date) : null;
   const nextSchedule = nextTournament && schedules.find((s) => s.date === nextTournament.date);
@@ -197,7 +202,7 @@ export function DashboardView({
                 </span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                {standings?.label ? ui.standingsLabel(standings.label) : ui.noStandings}
+                {standings?.label ? ui.afterTournament(standings.label) : ui.noStandings}
               </p>
             </div>
 
@@ -226,20 +231,33 @@ export function DashboardView({
               <div className="mt-2">
                 {standingRow ? (
                   <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${
-                      isQualified
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-800'
+                    className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold ${
+                      qualificationDecided
+                        ? isQualified
+                          ? 'border-transparent bg-emerald-100 text-emerald-800'
+                          : 'border-transparent bg-amber-100 text-amber-800'
+                        : isQualified
+                          ? 'border-dashed border-emerald-300 bg-emerald-50 text-emerald-700'
+                          : 'border-dashed border-amber-300 bg-amber-50 text-amber-800'
                     }`}
                   >
-                    {isQualified ? ui.qualified(cutoff) : ui.outside(cutoff)}
+                    {qualificationDecided
+                      ? isQualified ? ui.qualified(cutoff) : ui.notQualified
+                      : isQualified ? ui.inTop(cutoff) : ui.outside(cutoff)}
                   </span>
                 ) : (
                   <span className="text-2xl font-bold text-slate-400">—</span>
                 )}
               </div>
               <p className="mt-1.5 text-xs text-slate-500">
-                {division.format.regionalFinals ? ui.calendar(division.format.regionalFinals) : ui.topTeams(cutoff)}
+                {standingRow && !qualificationDecided && lastRanked?.tournamentNumber
+                  ? ui.decidedAfter(
+                      ui.ordinal(lastRanked.tournamentNumber),
+                      lastRanked.date ? ui.shortDate(lastRanked.date) : undefined
+                    )
+                  : division.format.regionalFinals
+                    ? ui.calendar(division.format.regionalFinals)
+                    : ui.topTeams(cutoff)}
               </p>
             </div>
           </div>

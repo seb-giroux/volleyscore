@@ -509,6 +509,7 @@ export function App() {
               regionName={data.config.regionName}
               groups={teamsByDivision}
               schools={data.schools}
+              nameOrder={preferences.nameOrder}
               initialDivisionId={route.divisionId}
               savedTeam={savedTeam}
               savedTeamDivisionName={data.divisions.find((d) => d.id === savedTeam?.divisionId)?.name}

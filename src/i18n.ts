@@ -11,6 +11,8 @@ import type { School } from '../shared/types.js';
 import { messages } from './messages.js';
 import { calendarText } from './rseqLabels.js';
 
+const STANDINGS_LABEL = /^Classement après ((\d+)(?:er|e)) tournoi$/i;
+
 export function createI18n(language: Language) {
   const { locale } = languageOption(language);
   const tr = translator(language);
@@ -82,8 +84,12 @@ export function createI18n(language: Language) {
       return ranks && language !== 'fr' ? placement(Number(ranks[1]), Number(ranks[2])) : label;
     },
     standingsLabel(label: string) {
-      const match = /^Classement après (\d+)(?:er|e) tournoi$/i.exec(label);
-      return match ? tr(label, `Standings after tournament ${match[1]}`, `Clasificación tras el torneo ${match[1]}`) : label;
+      const match = STANDINGS_LABEL.exec(label);
+      return match ? tr(label, `Standings after tournament ${match[2]}`, `Clasificación tras el torneo ${match[2]}`) : label;
+    },
+    afterTournament(label: string) {
+      const match = STANDINGS_LABEL.exec(label);
+      return match ? tr(`Après le ${match[1]} tournoi`, `After tournament ${match[2]}`, `Tras el torneo ${match[2]}`) : label;
     },
   };
 }

@@ -46,13 +46,15 @@ export function GameRow({ lead, leadDetail, tone, children, trailing, wrapTraili
   );
 }
 
-/** The opponent of a game: its badge and its name, leading to its page. */
+/** The opponent of a game: a swatch of its colors and its name, leading to its page. */
 export function Opponent({ name, team }: { name: string; team?: ResolvedTeam }) {
   const ui = useI18n();
   return (
-    <div className="flex min-w-0 items-center gap-2">
-      <span className="shrink-0 text-xs text-slate-500 max-[399px]:sr-only">{ui.against}</span>
-      <TeamBadge name={name} primaryColor={team?.primaryColor} secondaryColor={team?.secondaryColor} size="sm" />
+    <div className="flex min-w-0 items-start gap-2">
+      <span className="shrink-0 text-xs leading-5 text-slate-500 max-[399px]:sr-only">{ui.against}</span>
+      <span className="flex h-5 shrink-0 items-center">
+        <TeamBadge name={name} primaryColor={team?.primaryColor} secondaryColor={team?.secondaryColor} size="xs" />
+      </span>
       <div className="min-w-0">
         <div className="line-clamp-2 text-sm font-bold text-slate-900">
           <TeamLink team={team}>{name}</TeamLink>

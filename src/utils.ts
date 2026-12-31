@@ -76,6 +76,15 @@ export function getQualificationCutoff(regionalFinalsRule?: string): number {
   return m ? Number(m[1]) : 8;
 }
 
+/** The last tournament that counts in the standings (the regional final, CRS, does not). */
+export function lastRankedTournament(schedule: ScheduledTournament[]): ScheduledTournament | undefined {
+  let last: ScheduledTournament | undefined;
+  for (const t of schedule) {
+    if (!t.isCRS && t.tournamentNumber && t.tournamentNumber > (last?.tournamentNumber ?? 0)) last = t;
+  }
+  return last;
+}
+
 export function getTodayIso(): string {
   const d = new Date();
   const yyyy = d.getFullYear();

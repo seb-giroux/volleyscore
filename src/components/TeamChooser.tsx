@@ -12,6 +12,7 @@ import {
   Volleyball,
   X,
 } from 'lucide-react';
+import type { NameOrder } from '../../shared/normalize.js';
 import type { Division, ResolvedTeam, School } from '../../shared/types.js';
 import { handleLinkClick } from '../router.js';
 import { TeamBadge } from './TeamBadge.js';
@@ -22,12 +23,32 @@ type Mode = 'schools' | 'divisions';
 const MAX_RESULTS = 50;
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-const schoolLabel = (s: School) => s.shortName || s.name;
 
-function supplementarySchoolName(team: ResolvedTeam, school?: School) {
-  if (!school || team.suffix) return undefined;
-  const label = schoolLabel(school);
-  return label !== team.displayName ? label : undefined;
+interface ChooserNames {
+  primary: string;
+  secondary?: string;
+  /** Under a school heading, which already gives the school name. */
+  inSchool?: string;
+}
+
+/**
+ * Visitors look for the school they know, so the chooser gives its full name rather than its
+ * short name ("Collège Mont Notre-Dame", not "Le Mont"). A team with its own name keeps it.
+ */
+function chooserNames(team: ResolvedTeam, school: School | undefined, order: NameOrder): ChooserNames {
+  if (!school || (!team.suffix && team.name !== school.name)) {
+    return { primary: team.displayName, secondary: team.secondaryName, inSchool: team.displayName };
+  }
+  const withSuffix = (name: string) => (team.suffix ? `${name} (${team.suffix})` : name);
+  const schoolName = withSuffix(school.name);
+  const teamName = team.nickname ? withSuffix(team.nickname) : undefined;
+  const [primary, secondary] =
+    order === 'team' && teamName ? [teamName, school.name] : [schoolName, team.nickname];
+  return {
+    primary,
+    secondary: secondary !== primary ? secondary : undefined,
+    inSchool: teamName ?? (team.suffix ? schoolName : undefined),
+  };
 }
 
 interface Entry {
@@ -35,6 +56,7 @@ interface Entry {
   division: Division;
   divisionIndex: number;
   school?: School;
+  names: ChooserNames;
   haystack: string;
 }
 
@@ -42,6 +64,7 @@ interface TeamChooserProps {
   regionName: string;
   groups: TeamGroup[];
   schools: School[];
+  nameOrder: NameOrder;
   /** Opens the "Par catégorie" view on this division (division page opened without a team). */
   initialDivisionId?: string;
   /** Team already followed in another division. */
@@ -58,6 +81,7 @@ export function TeamChooser({
   regionName,
   groups,
   schools,
+  nameOrder,
   initialDivisionId,
   savedTeam,
   savedTeamDivisionName,
@@ -101,10 +125,10 @@ export function TeamChooser({
               .filter(Boolean)
               .join(' ')
           );
-          return { team, division, divisionIndex, school, haystack };
+          return { team, division, divisionIndex, school, names: chooserNames(team, school, nameOrder), haystack };
         })
       ),
-    [groups, schoolMap, ui]
+    [groups, schoolMap, nameOrder, ui]
   );
 
   const schoolsWithTeams = useMemo(() => {
@@ -113,7 +137,7 @@ export function TeamChooser({
     return schools
       .filter((s) => counts.has(s.id))
       .map((s) => ({ school: s, count: counts.get(s.id)! }))
-      .sort((a, b) => schoolLabel(a.school).localeCompare(schoolLabel(b.school), ui.locale));
+      .sort((a, b) => a.school.name.localeCompare(b.school.name, ui.locale));
   }, [entries, schools, ui.locale]);
 
   const levels = useMemo(() => {
@@ -127,7 +151,7 @@ export function TeamChooser({
   const results = useMemo(() => {
     const tokens = searchKey.split(/\s+/).filter(Boolean);
     if (tokens.length === 0) return [];
-    const sortName = (e: Entry) => (e.school ? schoolLabel(e.school) : e.team.displayName);
+    const sortName = (e: Entry) => e.school?.name ?? e.team.displayName;
     return entries
       .filter((e) => tokens.every((t) => e.haystack.includes(t)))
       .sort((a, b) => sortName(a).localeCompare(sortName(b), ui.locale) || a.divisionIndex - b.divisionIndex);
@@ -155,14 +179,12 @@ export function TeamChooser({
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {results.slice(0, MAX_RESULTS).map(({ team, division, school }) => (
+          {results.slice(0, MAX_RESULTS).map(({ team, division, names }) => (
             <TeamRow
               key={team.id}
               team={team}
-              primary={team.displayName}
-              secondary={[supplementarySchoolName(team, school) ?? team.secondaryName, ui.division(division.name)]
-                .filter(Boolean)
-                .join(' · ')}
+              primary={names.primary}
+              secondary={[names.secondary, ui.division(division.name)].filter(Boolean).join(' · ')}
               onSelect={onSelect}
             />
           ))}
@@ -178,12 +200,12 @@ export function TeamChooser({
         title={selectedSchool.name}
         subtitle={`${selectedSchool.city} · ${ui.teamCount(schoolEntries.length)}`}
       >
-        {schoolEntries.map(({ team, division }) => (
+        {schoolEntries.map(({ team, division, names }) => (
           <TeamRow
             key={team.id}
             team={team}
             primary={ui.division(division.name)}
-            secondary={team.displayName}
+            secondary={names.inSchool}
             onSelect={onSelect}
           />
         ))}
@@ -200,13 +222,13 @@ export function TeamChooser({
               className="flex h-full w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-surface px-3 py-2.5 text-left transition hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
               <TeamBadge
-                name={schoolLabel(school)}
+                name={school.shortName || school.name}
                 primaryColor={school.primaryColor}
                 secondaryColor={school.secondaryColor}
                 size="sm"
               />
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="line-clamp-2 text-sm font-bold text-slate-900">{schoolLabel(school)}</span>
+                <span className="line-clamp-2 text-sm font-bold text-slate-900">{school.name}</span>
                 <span className="block truncate text-xs text-slate-500">
                   {school.city} · {ui.teamCount(count)}
                 </span>
@@ -226,18 +248,18 @@ export function TeamChooser({
         title={ui.division(selectedGroup.division.name)}
         subtitle={ui.teamCount(selectedGroup.teams.length)}
       >
-        {selectedGroup.teams.map((team) => {
-          const school = team.schoolId ? schoolMap.get(team.schoolId) : undefined;
-          return (
+        {entries
+          .filter((e) => e.division.id === selectedGroup.division.id)
+          .sort((a, b) => a.names.primary.localeCompare(b.names.primary, ui.locale))
+          .map(({ team, names }) => (
             <TeamRow
               key={team.id}
               team={team}
-              primary={team.displayName}
-              secondary={team.secondaryName ?? supplementarySchoolName(team, school)}
+              primary={names.primary}
+              secondary={names.secondary}
               onSelect={onSelect}
             />
-          );
-        })}
+          ))}
       </Detail>
     );
   } else {
@@ -448,7 +470,7 @@ function TeamRow({
       <button
         type="button"
         onClick={() => onSelect(team.id)}
-        className="flex w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-surface px-3 py-2.5 text-left transition hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+        className="flex h-full w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-surface px-3 py-2.5 text-left transition hover:border-sky-300 hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
       >
         <TeamBadge
           name={team.displayName}
@@ -457,7 +479,7 @@ function TeamRow({
           size="sm"
         />
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-sm font-bold text-slate-900">{primary}</span>
+          <span className="block text-sm font-bold text-slate-900">{primary}</span>
           {secondary && <span className="block truncate text-xs text-slate-500">{secondary}</span>}
         </span>
         <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600">

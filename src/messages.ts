@@ -99,12 +99,22 @@ export function messages(tr: Translate) {
 
     // Dashboard
     noSchool: tr('École non associée', 'No school linked', 'Sin escuela vinculada'),
-    noStandings: tr('Classement non importé', 'Standings not imported', 'Clasificación no importada'),
+    noStandings: tr('Pas encore importé', 'Not imported yet', 'Aún no importada'),
     setRecord: tr('Fiche sets', 'Set record', 'Balance de sets'),
     noSets: tr('Aucune manche compilée', 'No sets recorded', 'Sin sets registrados'),
     regionalFinal: tr('Finale régionale', 'Regional final', 'Final regional'),
     qualified: (n: number) => tr(`Qualifiée (Top ${n})`, `Qualified (top ${n})`, `Clasificado (entre los ${n} primeros)`),
+    notQualified: tr('Non qualifiée', 'Not qualified', 'No clasificado'),
+    inTop: (n: number) => tr(`Dans le Top ${n}`, `In the top ${n}`, `Entre los ${n} primeros`),
     outside: (n: number) => tr(`Hors Top ${n}`, `Outside the top ${n}`, `Fuera de los ${n} primeros`),
+    decidedAfter: (rank: string, date?: string) => {
+      const when = date ? ` (${date})` : '';
+      return tr(
+        `Confirmé après le ${rank} tournoi${when}`,
+        `Decided after the ${rank} tournament${when}`,
+        `Se decide tras el ${rank} torneo${when}`
+      );
+    },
     topTeams: (n: number) => tr(`${n} premières équipes`, `Top ${n} teams`, `Los ${n} primeros equipos`),
     lastTournament: tr('Dernier tournoi disputé', 'Last tournament played', 'Último torneo disputado'),
     noResults: tr('Aucun résultat importé', 'No results imported', 'Sin resultados importados'),
