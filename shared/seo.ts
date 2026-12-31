@@ -11,7 +11,7 @@ import type { AppDataBundle, Division, ResolvedTeam, School } from './types.js';
 export const SITE_NAME = 'Volley des Cantons';
 
 /** Address of the public site; the VOLLEYSCORE_SITE_URL environment variable overrides it at build time. */
-export const DEFAULT_SITE_URL = 'https://volleydescantons.com/';
+export const DEFAULT_SITE_URL = 'https://monvolley.ca/';
 
 /** The site address as an absolute URL ending with "/"; its path is the app's base path. */
 export function normalizeSiteUrl(raw?: string) {

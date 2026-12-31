@@ -148,12 +148,12 @@ npm run deploy
 gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=gh-pages" -f "source[path]=/"
 ```
 
-Le site est ensuite accessible à https://volleydescantons.com/ (la première mise en ligne peut prendre quelques minutes). Ce domaine personnalisé pointe vers GitHub Pages depuis le DNS du registraire, et `npm run deploy` publie le fichier `CNAME` correspondant.
+Le site est ensuite accessible à https://monvolley.ca/ (la première mise en ligne peut prendre quelques minutes). Ce domaine personnalisé pointe vers GitHub Pages depuis le DNS du registraire, et `npm run deploy` publie le fichier `CNAME` correspondant.
 
 Mise à jour après un tournoi : importez les PDF dans l'administration locale, puis lancez `npm run deploy`. Le pied de page du site indique la date du dernier import. Si une publication contient des erreurs, restaurez une version antérieure des données (voir plus haut), puis republiez.
 
 - Aperçu local avant de publier : `npm run build:public`, puis `npm run preview:public` (http://localhost:4173/).
-- L'adresse publique vient de `VOLLEYSCORE_SITE_URL` (par défaut `https://volleydescantons.com/`). Elle sert aux liens canoniques, au sitemap, aux aperçus de liens, au fichier `CNAME` et au chemin de base du site. Sans domaine personnalisé (PowerShell) : `$env:VOLLEYSCORE_SITE_URL = "https://<utilisateur>.github.io/volleyscore/"`. Changez le domaine avec cette variable plutôt que seulement dans les paramètres GitHub : `npm run deploy` remplace toute la branche `gh-pages`, y compris le `CNAME`.
+- L'adresse publique vient de `VOLLEYSCORE_SITE_URL` (par défaut `https://monvolley.ca/`). Elle sert aux liens canoniques, au sitemap, aux aperçus de liens, au fichier `CNAME` et au chemin de base du site. Sans domaine personnalisé (PowerShell) : `$env:VOLLEYSCORE_SITE_URL = "https://<utilisateur>.github.io/volleyscore/"`. Changez le domaine avec cette variable plutôt que seulement dans les paramètres GitHub : `npm run deploy` remplace toute la branche `gh-pages`, y compris le `CNAME`.
 - Une page HTML est générée pour chaque catégorie, chaque onglet et la page « À propos », avec son propre titre et sa propre description : les liens partagés répondent normalement et affichent un aperçu. `404.html` sert de repli pour les autres adresses.
 - Le même dossier `dist-public/` peut être publié ailleurs (Cloudflare Pages, Netlify) en définissant `VOLLEYSCORE_SITE_URL` sur la bonne adresse.
 
@@ -173,7 +173,7 @@ Chaque page publiée a un titre, une description, des mots-clés, une adresse ca
 
 À faire une seule fois, après la mise en ligne :
 
-1. [Google Search Console](https://search.google.com/search-console) : ajoutez une propriété de type « Domaine » `volleydescantons.com` et validez-la avec l'enregistrement DNS TXT proposé (chez le registraire du domaine). Dans « Sitemaps », envoyez `https://volleydescantons.com/sitemap.xml`. L'outil « Inspection de l'URL » permet ensuite de demander l'indexation de l'accueil.
+1. [Google Search Console](https://search.google.com/search-console) : ajoutez une propriété de type « Domaine » `monvolley.ca` et validez-la avec l'enregistrement DNS TXT proposé (chez le registraire du domaine). Dans « Sitemaps », envoyez `https://monvolley.ca/sitemap.xml`. L'outil « Inspection de l'URL » permet ensuite de demander l'indexation de l'accueil.
 2. [Bing Webmaster Tools](https://www.bing.com/webmasters) : importez le site depuis Search Console. L'index de Bing sert aussi à DuckDuckGo et Yahoo.
 
 L'indexation prend de quelques jours à quelques semaines. Les liens vers le site depuis d'autres sites (écoles, pages Facebook d'équipes ou de parents) aident le plus à le faire apparaître dans les résultats.
