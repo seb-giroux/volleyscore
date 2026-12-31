@@ -1,9 +1,10 @@
 import { useId } from 'react';
-import { ArrowRight, CalendarDays, GraduationCap, MapPin, Trophy, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, GraduationCap, Trophy, X } from 'lucide-react';
 import type { Division, DivisionStandings, ResolvedTeam, School, TournamentResult } from '../../shared/types.js';
 import { useI18n } from '../i18n.js';
 import { buildHref, handleLinkClick } from '../router.js';
-import { findTeamByIdOrName, findTeamResult, tournamentVenues } from '../utils.js';
+import { findTeamByIdOrName, findTeamResult } from '../utils.js';
+import { PlayedGames } from './GameList.js';
 import { TeamBadge } from './TeamBadge.js';
 
 interface TeamPreviewDialogProps {
@@ -34,9 +35,6 @@ export function TeamPreviewDialog({
   const standing = standings?.rows.find((r) => isTeam(r.teamId, r.teamName));
 
   const latest = findTeamResult(tournaments, isTeam);
-  const venue = latest && tournamentVenues(latest.tournament, schools).find(
-    (v) => v.sections.includes(latest.section.sectionName)
-  );
 
   return (
     <dialog
@@ -123,12 +121,6 @@ export function TeamPreviewDialog({
                   <CalendarDays className="h-4 w-4 shrink-0 text-slate-500" />
                   {ui.date(latest.tournament)}
                 </p>
-                {venue && (
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-slate-500" />
-                    {[venue.school?.name ?? venue.name, venue.school?.city].filter(Boolean).join(' · ')}
-                  </p>
-                )}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <span className="rounded-md bg-ink px-2 py-1 text-xs font-bold text-white">
                     {ui.section} {latest.section.sectionName}
@@ -142,6 +134,9 @@ export function TeamPreviewDialog({
                   {latest.row.rank > 0 && latest.row.rank !== latest.place && (
                     <span className="text-xs text-slate-500">{ui.afterPrelims(ui.ordinal(latest.row.rank))}</span>
                   )}
+                </div>
+                <div className="pt-1">
+                  <PlayedGames team={team} teams={teams} section={latest.section} row={latest.row} />
                 </div>
               </>
             ) : (

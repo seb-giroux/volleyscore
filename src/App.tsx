@@ -573,18 +573,21 @@ export function App() {
   );
   return (
     <LanguageContext value={ui}>
-      <TeamPreviewContext value={setPreviewTeamId}>{content}</TeamPreviewContext>
-      {previewTeam && currentDivision && (
-        <TeamPreviewDialog
-          team={previewTeam}
-          division={currentDivision}
-          teams={divisionTeams}
-          schools={schoolMap}
-          standings={divisionStandings}
-          tournaments={divisionTournaments}
-          onDismiss={() => setPreviewTeamId(undefined)}
-        />
-      )}
+      <TeamPreviewContext value={setPreviewTeamId}>
+        {content}
+        {previewTeam && currentDivision && (
+          <TeamPreviewDialog
+            key={previewTeam.id}
+            team={previewTeam}
+            division={currentDivision}
+            teams={divisionTeams}
+            schools={schoolMap}
+            standings={divisionStandings}
+            tournaments={divisionTournaments}
+            onDismiss={() => setPreviewTeamId(undefined)}
+          />
+        )}
+      </TeamPreviewContext>
     </LanguageContext>
   );
 }

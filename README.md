@@ -35,7 +35,7 @@ Application web complète pour suivre son équipe de volleyball scolaire (second
   - `/admin/importer|equipes|ecoles|saisons|parametres` — onglets de l'administration (`/admin` ouvre « Importations RSEQ »)
   - `/a-propos` — page « À propos »
   - `/` mène à l'équipe suivie, ou à l'accueil de choix d'équipe lors d'une première visite; une adresse incomplète (ex. `/tournois` ou `/benjamin-feminin-d3`) est complétée automatiquement. Un lien avec `?equipe=` affiche la page de cette équipe sans changer l'équipe suivie : « Mon équipe » mène toujours à l'équipe suivie et les mentions « Mon équipe » de la page deviennent « Cette équipe ». Les anciennes adresses `/resultats` et `/horaire` mènent à `/tournois` (en gardant `?tournoi=`).
-  - Un clic sur le nom d'une équipe (classement, résultats, horaires, sections, page d'équipe) ouvre un aperçu de son école, de son classement général actuel et de son dernier tournoi disputé, sans quitter la page ni modifier l'équipe suivie. « Voir la fiche complète » mène à la page de l'équipe. Le lien reste partageable et peut s'ouvrir dans un nouvel onglet.
+  - Un clic sur le nom d'une équipe (classement, résultats, horaires, sections, page d'équipe ou aperçu) ouvre un aperçu de son école, de son classement général actuel et de son dernier tournoi disputé (date, section, position et matchs joués), sans quitter la page ni modifier l'équipe suivie. « Voir la fiche complète » mène à la page de l'équipe. Le lien reste partageable et peut s'ouvrir dans un nouvel onglet.
 
 ## Démarrage rapide
 

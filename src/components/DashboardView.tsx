@@ -33,9 +33,8 @@ import {
   tournamentVenues,
   venueSectionLetters,
 } from '../utils.js';
-import { GameList, GameTitle, GameRow, Opponent } from './GameList.js';
+import { PlayedGames } from './GameList.js';
 import { TeamBadge } from './TeamBadge.js';
-import { TeamLink } from './TeamLink.js';
 import { confirmSection, findScheduleSpot, MapsLink, MyScheduleGames } from './TournamentScheduleView.js';
 
 interface DashboardViewProps {
@@ -93,10 +92,6 @@ export function DashboardView({
   const latestSection = latestResult?.section;
   const latestTeamRow = latestResult?.row;
   const latestPlace = latestResult?.place;
-  const latestMatches =
-    latestSection?.matches.filter(
-      (m) => m.teamAId === team.id || m.teamBId === team.id || m.teamASlot === latestTeamRow?.slot || m.teamBSlot === latestTeamRow?.slot
-    ) ?? [];
   const latestFinal = latestSection?.finals.find(
     (f) => isMyTeam(f.teamAId, f.teamAName) || isMyTeam(f.teamBId, f.teamBName)
   );
@@ -108,12 +103,6 @@ export function DashboardView({
       (v) => !latestSection || v.sections.includes(latestSection.sectionName)
     );
   const heroName = team.suffix ? team.displayName : team.nickname || team.name;
-  // Opponents named in the results sheet, displayed according to the name order preference when
-  // the team is known.
-  const opponentOf = (id: string | undefined, rawName: string) => {
-    const opponent = findTeamByIdOrName(teams, division.id, id, rawName);
-    return { name: opponent?.displayName ?? rawName, team: opponent };
-  };
 
   return (
     <div className="space-y-6">
@@ -315,38 +304,7 @@ export function DashboardView({
               {latestSection && latestTeamRow ? (
                 <div className="space-y-2.5">
                   <ListHeader title={ui.myResults} />
-                  <GameList>
-                    {latestMatches.map((m) => {
-                      const isA = m.teamAId === team.id || m.teamASlot === latestTeamRow.slot;
-                      const opponent = isA ? opponentOf(m.teamBId, m.teamBName) : opponentOf(m.teamAId, m.teamAName);
-                      return (
-                        <PlayedGame key={m.id} sets={m.sets.map((s) => (isA ? [s.a, s.b] : [s.b, s.a]))}>
-                          <Opponent name={opponent.name} team={opponent.team} />
-                        </PlayedGame>
-                      );
-                    })}
-                    {latestFinal && (() => {
-                      const isA = isMyTeam(latestFinal.teamAId, latestFinal.teamAName);
-                      const opponent = isA
-                        ? opponentOf(latestFinal.teamBId, latestFinal.teamBName)
-                        : opponentOf(latestFinal.teamAId, latestFinal.teamAName);
-                      return (
-                        <PlayedGame
-                          sets={latestFinal.sets.map((s) => (isA ? [s.a, s.b] : [s.b, s.a]))}
-                          won={latestFinal.winnerSide && latestFinal.winnerSide === (isA ? 'A' : 'B')}
-                        >
-                          <GameTitle
-                            title={ui.finalLabel(latestFinal.label)}
-                            detail={
-                              <>
-                                {ui.against} <TeamLink team={opponent.team}>{opponent.name}</TeamLink>
-                              </>
-                            }
-                          />
-                        </PlayedGame>
-                      );
-                    })()}
-                  </GameList>
+                  <PlayedGames team={team} teams={teams} section={latestSection} row={latestTeamRow} />
                 </div>
               ) : (
                 <EmptyState>{ui.missingTeam}</EmptyState>
@@ -614,44 +572,4 @@ function SectionChip({ children }: { children: ReactNode }) {
 
 function ListHeader({ title }: { title: string }) {
   return <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h4>;
-}
-
-interface PlayedGameProps {
-  /** Set scores, the team's first. */
-  sets: [number, number][];
-  /** Outcome given by the results sheet, for a final; otherwise counted from the sets. */
-  won?: boolean;
-  children: ReactNode;
-}
-
-/** A played game in the same layout as a scheduled one: its result in place of its time. */
-function PlayedGame({ sets, won, children }: PlayedGameProps) {
-  const ui = useI18n();
-  const setsWon = sets.filter(([own, opp]) => own > opp).length;
-  const setsLost = sets.filter(([own, opp]) => opp > own).length;
-  const played = sets.length > 0 || won !== undefined;
-  const result = won ?? (setsWon === setsLost ? undefined : setsWon > setsLost);
-  return (
-    <GameRow
-      lead={sets.length ? `${setsWon}-${setsLost}` : '—'}
-      leadDetail={played && (result === undefined ? ui.tie : result ? ui.win : ui.loss)}
-      tone={played ? (result === undefined ? 'text-amber-700' : result ? 'text-emerald-700' : 'text-rose-700') : undefined}
-      wrapTrailing
-      trailing={
-        <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
-          {sets.map(([own, opp], idx) => (
-            <span
-              key={idx}
-              title={`Set ${idx + 1}${ui.colon} ${own}-${opp}`}
-              className={own > opp ? 'font-bold text-slate-900' : 'font-medium text-slate-500'}
-            >
-              {own}-{opp}
-            </span>
-          ))}
-        </div>
-      }
-    >
-      {children}
-    </GameRow>
-  );
 }

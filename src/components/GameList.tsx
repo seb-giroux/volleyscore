@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import type { ResolvedTeam } from '../../shared/types.js';
+import type { ResolvedTeam, SectionTeamStanding, TournamentSectionResult } from '../../shared/types.js';
 import { useI18n } from '../i18n.js';
+import { findTeamByIdOrName } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
 import { TeamLink } from './TeamLink.js';
 
@@ -87,5 +88,104 @@ export function GameTitle({ title, detail }: { title: ReactNode; detail?: ReactN
       <div className="text-sm font-bold text-slate-800">{title}</div>
       {detail && <div className="text-[11px] text-slate-500">{detail}</div>}
     </>
+  );
+}
+
+interface PlayedGamesProps {
+  team: ResolvedTeam;
+  /** Teams of the division, to name and link the opponents. */
+  teams: ResolvedTeam[];
+  section: TournamentSectionResult;
+  /** The team's row in the section's results sheet. */
+  row: SectionTeamStanding;
+}
+
+/** A team's games in its section of a played tournament: the preliminary round, then its final. */
+export function PlayedGames({ team, teams, section, row }: PlayedGamesProps) {
+  const ui = useI18n();
+  const findTeam = (id: string | undefined, name: string) => findTeamByIdOrName(teams, team.divisionId, id, name);
+  // Opponents named in the results sheet, displayed according to the name order preference when
+  // the team is known.
+  const opponentOf = (id: string | undefined, rawName: string) => {
+    const opponent = findTeam(id, rawName);
+    return { name: opponent?.displayName ?? rawName, team: opponent };
+  };
+  const matches = section.matches.filter(
+    (m) => m.teamAId === team.id || m.teamBId === team.id || m.teamASlot === row.slot || m.teamBSlot === row.slot
+  );
+  const final = section.finals.find(
+    (f) => findTeam(f.teamAId, f.teamAName)?.id === team.id || findTeam(f.teamBId, f.teamBName)?.id === team.id
+  );
+  return (
+    <GameList>
+      {matches.map((m) => {
+        const isA = m.teamAId === team.id || m.teamASlot === row.slot;
+        const opponent = isA ? opponentOf(m.teamBId, m.teamBName) : opponentOf(m.teamAId, m.teamAName);
+        return (
+          <PlayedGame key={m.id} sets={m.sets.map((s) => (isA ? [s.a, s.b] : [s.b, s.a]))}>
+            <Opponent name={opponent.name} team={opponent.team} />
+          </PlayedGame>
+        );
+      })}
+      {final && (() => {
+        const isA = findTeam(final.teamAId, final.teamAName)?.id === team.id;
+        const opponent = isA ? opponentOf(final.teamBId, final.teamBName) : opponentOf(final.teamAId, final.teamAName);
+        return (
+          <PlayedGame
+            sets={final.sets.map((s) => (isA ? [s.a, s.b] : [s.b, s.a]))}
+            won={final.winnerSide && final.winnerSide === (isA ? 'A' : 'B')}
+          >
+            <GameTitle
+              title={ui.finalLabel(final.label)}
+              detail={
+                <>
+                  {ui.against} <TeamLink team={opponent.team}>{opponent.name}</TeamLink>
+                </>
+              }
+            />
+          </PlayedGame>
+        );
+      })()}
+    </GameList>
+  );
+}
+
+interface PlayedGameProps {
+  /** Set scores, the team's first. */
+  sets: [number, number][];
+  /** Outcome given by the results sheet, for a final; otherwise counted from the sets. */
+  won?: boolean;
+  children: ReactNode;
+}
+
+/** A played game in the same layout as a scheduled one: its result in place of its time. */
+function PlayedGame({ sets, won, children }: PlayedGameProps) {
+  const ui = useI18n();
+  const setsWon = sets.filter(([own, opp]) => own > opp).length;
+  const setsLost = sets.filter(([own, opp]) => opp > own).length;
+  const played = sets.length > 0 || won !== undefined;
+  const result = won ?? (setsWon === setsLost ? undefined : setsWon > setsLost);
+  return (
+    <GameRow
+      lead={sets.length ? `${setsWon}-${setsLost}` : '—'}
+      leadDetail={played && (result === undefined ? ui.tie : result ? ui.win : ui.loss)}
+      tone={played ? (result === undefined ? 'text-amber-700' : result ? 'text-emerald-700' : 'text-rose-700') : undefined}
+      wrapTrailing
+      trailing={
+        <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
+          {sets.map(([own, opp], idx) => (
+            <span
+              key={idx}
+              title={`Set ${idx + 1}${ui.colon} ${own}-${opp}`}
+              className={own > opp ? 'font-bold text-slate-900' : 'font-medium text-slate-500'}
+            >
+              {own}-{opp}
+            </span>
+          ))}
+        </div>
+      }
+    >
+      {children}
+    </GameRow>
   );
 }
