@@ -22,7 +22,7 @@
     "express": "^5.1.0",
     "lucide-react": "^0.511.0",
     "multer": "^2.0.0",
-    "pdfjs-dist": "^5.2.133",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
