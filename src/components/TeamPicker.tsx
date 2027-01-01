@@ -170,12 +170,12 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             : ui.chooseToFollow
         }
         onClick={() => (open ? close() : openPanel())}
-        className={`flex min-h-11 w-full min-w-0 items-center gap-3 rounded-2xl border py-1.5 pl-2 pr-3 text-left transition focus:outline-none focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-200 sm:min-w-[240px] sm:max-w-[360px] ${
+        className={`flex min-h-11 w-full min-w-0 items-center gap-3 rounded-xl border py-1.5 pl-2 pr-3 text-left transition focus:outline-none focus-visible:border-gold-bright focus-visible:ring-2 focus-visible:ring-gold-bright/40 sm:min-w-[240px] sm:max-w-[360px] ${
           open
-            ? 'border-sky-300 bg-surface'
+            ? 'border-gold-bright bg-surface shadow-sm dark:bg-slate-100'
             : selectedTeam
-              ? 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-surface'
-              : 'border-sky-300 bg-sky-50 hover:border-sky-400'
+              ? 'border-white/15 bg-slate-50 hover:bg-surface dark:border-slate-200 dark:bg-slate-100 dark:hover:border-slate-300'
+              : 'border-gold bg-slate-50 hover:bg-surface dark:border-gold/70 dark:bg-slate-100'
         }`}
       >
         {selectedTeam ? (
@@ -186,7 +186,7 @@ export function TeamPicker({ groups, currentDivision, selectedTeam, onSelect }: 
             size="sm"
           />
         ) : (
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gold text-[#143e37]">
             <Star className="h-3.5 w-3.5" />
           </span>
         )}

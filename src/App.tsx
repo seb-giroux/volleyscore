@@ -28,7 +28,6 @@ import { PreferencesMenu } from './components/PreferencesMenu.js';
 import { usePreferences } from './preferences.js';
 import { createI18n, LanguageContext } from './i18n.js';
 import { horizontalScroller } from './scrollers.js';
-import { accentTextVars } from './utils.js';
 import {
   buildAdminHref,
   buildHref,
@@ -43,8 +42,6 @@ import {
 
 const STORAGE_DIV = 'volleyscore_division_id';
 const STORAGE_TEAM = 'volleyscore_team_id';
-// Site logo color, same as public/favicon.svg
-const BRAND_COLOR = '#0369a1';
 
 // Keeps the active tab visible when the nav scrolls horizontally (narrow or landscape phones).
 function scrollIntoViewIfNeeded(el: HTMLElement | null) {
@@ -309,9 +306,6 @@ export function App() {
     }
   };
 
-  const accentColor = (viewedTeam ?? savedTeam)?.primaryColor || BRAND_COLOR;
-  const accentText = accentTextVars(accentColor);
-
   // Live example for the name order option: the school shown if its names differ, else
   // preferably a school with a surnom.
   const schoolLabel = (s: School) => s.shortName || s.name;
@@ -380,7 +374,7 @@ export function App() {
   const content = (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-surface/95 backdrop-blur-md short:static">
+      <header className="sticky top-0 z-40 border-b border-black/15 bg-brand text-white shadow-xs dark:border-white/10 short:static">
         <div className="mx-auto max-w-7xl px-gutter">
           <div className="flex flex-wrap items-center gap-3 py-3.5 short:py-2">
             {/* Brand */}
@@ -390,17 +384,14 @@ export function App() {
                 onClick={(e) => handleLinkClick(e, `${BASE_PATH}/`)}
                 className="flex min-w-0 items-center gap-2.5 text-left"
               >
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
-                  style={{ backgroundColor: BRAND_COLOR }}
-                >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-[#143e37] shadow-sm">
                   <Volleyball className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="font-display text-lg font-extrabold leading-none tracking-tight text-slate-900">
+                  <h1 className="font-display text-lg font-extrabold leading-none tracking-tight text-white">
                     {SITE_NAME}
                   </h1>
-                  <div className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
+                  <div className="mt-0.5 truncate text-[11px] font-semibold text-white/70">
                     {data.config.regionName} · {ui.season(data.config.seasonName)}
                   </div>
                 </div>
@@ -444,10 +435,9 @@ export function App() {
                   ref={active ? scrollIntoViewIfNeeded : undefined}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-3 text-sm font-bold transition sm:px-4 ${
                     active
-                      ? 'border-(--accent-light) text-(--accent-light) dark:border-(--accent-dark) dark:text-(--accent-dark)'
-                      : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800'
+                      ? 'border-gold-bright text-gold-bright'
+                      : 'border-transparent text-white/70 hover:border-white/30 hover:text-white'
                   }`}
-                  style={active ? accentText : undefined}
                 >
                   <Icon className="h-4 w-4" />
                   <span>{navLabels[item.id]}</span>

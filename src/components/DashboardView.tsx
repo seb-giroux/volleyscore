@@ -5,9 +5,7 @@ import {
   CalendarClock,
   CalendarDays,
   MapPin,
-  Medal,
   Shield,
-  TrendingUp,
   Trophy,
   Users,
   type LucideIcon,
@@ -107,33 +105,27 @@ export function DashboardView({
   return (
     <div className="space-y-6">
       {/* Team Hero Card */}
-      <section
-        className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm"
-      >
+      <section className="relative overflow-hidden rounded-2xl border border-black/10 bg-hero text-white shadow-md dark:border-white/10">
         <div
-          className="h-3 w-full"
+          className="p-6 sm:p-7"
           style={{
-            background: `linear-gradient(90deg, ${team.primaryColor} 0%, ${team.primaryColor} 72%, ${team.secondaryColor} 72%, ${team.secondaryColor} 100%)`,
-          }}
-        />
-        <div
-          className="p-6 sm:p-8"
-          style={{
-            background: `radial-gradient(circle at top right, ${hexToRgba(team.primaryColor, 0.08)}, transparent 55%)`,
+            background: `radial-gradient(circle at top right, ${hexToRgba(team.primaryColor, 0.16)}, transparent 58%)`,
           }}
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-4">
-              <TeamBadge
-                name={heroName}
-                primaryColor={team.primaryColor}
-                secondaryColor={team.secondaryColor}
-                size="lg"
-              />
-              <div>
+              <div className="rounded-2xl ring-2 ring-gold/60">
+                <TeamBadge
+                  name={heroName}
+                  primaryColor={team.primaryColor}
+                  secondaryColor={team.secondaryColor}
+                  size="lg"
+                />
+              </div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold"
                     style={{ backgroundColor: team.primaryColor, color: textColorOn(team.primaryColor) }}
                   >
                     {ui.division(division.name)}
@@ -142,10 +134,10 @@ export function DashboardView({
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         sectionInfo.movement === 'up'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-[#d8efe2] text-[#114b31]'
                           : sectionInfo.movement === 'down'
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-slate-100 text-slate-800'
+                            ? 'bg-[#f6dcd3] text-[#842617]'
+                            : 'bg-white/15 text-white'
                       }`}
                     >
                       {sectionInfo.movement === 'stay' || !sectionInfo.projectedSection
@@ -156,16 +148,20 @@ export function DashboardView({
                     </span>
                   )}
                   {school?.nickname && !heroName.startsWith(school.nickname) && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white/90">
                       <Shield className="h-3 w-3" />
                       {school.nickname}
                     </span>
                   )}
                 </div>
-                <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-balance break-words text-slate-900 sm:text-3xl">
-                  {heroName}
+                <h2 className="mt-2 flex items-center gap-2 text-2xl font-extrabold tracking-tight text-balance break-words text-white sm:text-3xl">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 rounded-full bg-rose-400"
+                  />
+                  <span>{heroName}</span>
                 </h2>
-                <p className="mt-1.5 text-sm font-medium text-slate-700">
+                <p className="mt-1 text-sm font-medium text-white/75">
                   {school?.name ?? ui.noSchool}
                   {!team.suffix && school?.shortName && school.shortName !== heroName && ` (${school.shortName})`}
                 </p>
@@ -174,69 +170,50 @@ export function DashboardView({
           </div>
 
           {/* KPI Strip */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>{ui.standings}</span>
-                <Trophy className="h-4 w-4 text-amber-500" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-3xl font-extrabold tabular-nums text-slate-900">
+          <div className="mt-6 grid grid-cols-2 gap-4 border-y border-white/15 py-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
+            <div className="sm:pr-6">
+              <div className="text-xs font-semibold text-white/65">{ui.standings}</div>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-extrabold tabular-nums text-white sm:text-[1.75rem]">
                   {standingRow ? ui.ordinal(standingRow.rank) : '—'}
                 </span>
-                <span className="text-sm text-slate-500">
+                <span className="text-sm font-semibold text-white/65">
                   / {standings?.rows.length || division.teamCount}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-white/65">
                 {standings?.label ? ui.afterTournament(standings.label) : ui.noStandings}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4">
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>{ui.setRecord}</span>
-                <TrendingUp className="h-4 w-4 text-emerald-600" />
-              </div>
-              <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-3xl font-extrabold tabular-nums text-slate-900">
-                  {standingRow ? `${standingRow.setsWon}-${standingRow.setsLost}` : '—'}
+            <div className="sm:px-6">
+              <div className="text-xs font-semibold text-white/65">{ui.setRecord}</div>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-extrabold tabular-nums text-white sm:text-[1.75rem]">
+                  {standingRow ? `${standingRow.setsWon}–${standingRow.setsLost}` : '—'}
                 </span>
               </div>
-              <p className="mt-1 text-xs tabular-nums text-slate-500">
+              <p className="mt-1 text-xs tabular-nums text-white/65">
                 {standingRow
                   ? `${ui.pointsRatioAbbr}${ui.colon} ${ui.ratio(standingRow.pointsRatio)}`
                   : ui.noSets}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 bg-surface/90 p-4 max-sm:col-span-2">
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <span>{ui.regionalFinal}</span>
-                <Medal className="h-4 w-4 text-indigo-600" />
-              </div>
-              <div className="mt-2">
+            <div className="max-sm:col-span-2 max-sm:border-t max-sm:border-white/15 max-sm:pt-4 sm:pl-6">
+              <div className="text-xs font-semibold text-white/65">{ui.regionalFinal}</div>
+              <div className="mt-1.5">
                 {standingRow ? (
-                  <span
-                    className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold ${
-                      qualificationDecided
-                        ? isQualified
-                          ? 'border-transparent bg-emerald-100 text-emerald-800'
-                          : 'border-transparent bg-amber-100 text-amber-800'
-                        : isQualified
-                          ? 'border-dashed border-emerald-300 bg-emerald-50 text-emerald-700'
-                          : 'border-dashed border-amber-300 bg-amber-50 text-amber-800'
-                    }`}
-                  >
+                  <span className="text-lg font-extrabold text-white sm:text-xl">
                     {qualificationDecided
                       ? isQualified ? ui.qualified(cutoff) : ui.notQualified
                       : isQualified ? ui.inTop(cutoff) : ui.outside(cutoff)}
                   </span>
                 ) : (
-                  <span className="text-2xl font-bold text-slate-400">—</span>
+                  <span className="text-2xl font-bold text-white/40">—</span>
                 )}
               </div>
-              <p className="mt-1.5 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-white/65">
                 {standingRow && !qualificationDecided && lastRanked?.tournamentNumber
                   ? ui.decidedAfter(
                       ui.ordinal(lastRanked.tournamentNumber),
@@ -251,11 +228,29 @@ export function DashboardView({
         </div>
       </section>
 
+      {/* Court timeline bar linking latest and next tournament */}
+      {latestTournament?.date && nextTournament?.date && (
+        <div
+          aria-hidden="true"
+          className="hidden items-center gap-3 px-2 text-xs font-semibold text-slate-600 lg:flex"
+        >
+          <span className="flex items-center gap-2 whitespace-nowrap">
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-brand bg-surface dark:border-gold-bright" />
+            <span>{ui.shortDate(latestTournament.date)}</span>
+          </span>
+          <span className="h-px flex-1 bg-gold/80" />
+          <span className="flex items-center gap-2 whitespace-nowrap">
+            <span>{ui.shortDate(nextTournament.date)}</span>
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-brand bg-surface dark:border-gold-bright" />
+          </span>
+        </div>
+      )}
+
       {/* Latest and next tournaments, laid out alike: when, where, which section, then the games */}
       <div className="grid gap-6 lg:grid-cols-2">
         <TournamentCard
           icon={Trophy}
-          iconClassName="bg-emerald-50 text-emerald-700"
+          iconClassName="text-emerald-700"
           title={ui.lastTournament}
           footer={
             <CardLink onClick={() => onNavigate('tournaments', latestTournament?.date)}>{ui.fullResults}</CardLink>
@@ -317,7 +312,7 @@ export function DashboardView({
 
         <TournamentCard
           icon={CalendarClock}
-          iconClassName="bg-sky-50 text-sky-700"
+          iconClassName="text-rose-600"
           title={ui.nextTournament}
           footer={
             <CardLink onClick={() => onNavigate('tournaments', nextTournament?.date || undefined)}>
@@ -434,15 +429,13 @@ interface TournamentCardProps {
 
 function TournamentCard({ icon: Icon, iconClassName, title, children, footer }: TournamentCardProps) {
   return (
-    <section className="flex min-w-0 flex-col rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm">
-      <div className="flex items-center gap-2.5">
-        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${iconClassName}`}>
-          <Icon className="h-5 w-5" />
-        </div>
+    <section className="flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-surface p-6 shadow-sm">
+      <div className="flex items-center gap-2.5 border-b border-slate-200/70 pb-3.5">
+        <Icon className={`h-5 w-5 shrink-0 ${iconClassName}`} />
         <h3 className="text-base font-bold text-slate-900">{title}</h3>
       </div>
-      <div className="mt-5 flex-1 space-y-5">{children}</div>
-      <div className="mt-5 flex flex-wrap items-center gap-x-5">{footer}</div>
+      <div className="mt-2 flex-1 space-y-5">{children}</div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 pt-1">{footer}</div>
     </section>
   );
 }
@@ -470,11 +463,7 @@ function EmptyState({ children }: { children: ReactNode }) {
 
 /** When, where and in which section the tournament is played. */
 function InfoBlock({ children }: { children: ReactNode }) {
-  return (
-    <div className="divide-y divide-slate-200/70 rounded-2xl border border-slate-200/70 bg-slate-50 px-4">
-      {children}
-    </div>
-  );
+  return <div className="divide-y divide-slate-200/70 border-b border-slate-200/70">{children}</div>;
 }
 
 function InfoRow({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {

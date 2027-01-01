@@ -292,15 +292,15 @@ export function StandingsView({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-surface shadow-sm">
         <div className="scrollbar-table overflow-x-auto">
           <table className="w-full border-collapse sm:min-w-[740px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold">
+              <tr className="border-b border-slate-200 bg-slate-100/90 text-[11px] font-bold">
                 {renderSortHeader('rank', ui.rank, { className: 'pl-4 pr-2 w-20 max-sm:hidden' })}
                 {renderSortHeader('teamName', ui.team, {
                   align: 'left',
-                  className: 'px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-slate-50',
+                  className: 'px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-slate-100',
                 })}
                 {hasSections &&
                   renderSortHeader('section', ui.section, {
@@ -337,13 +337,13 @@ export function StandingsView({
                 return (
                   <tr
                     key={`${row.rank}-${row.teamName}`}
-                    className={`transition hover:bg-slate-50/90 ${
+                    className={`transition hover:bg-slate-100/45 ${
                       isCutoffBoundary ? 'border-b-2 border-b-emerald-400/70' : ''
                     }`}
                     style={
                       isFollowed && teamObj
                         ? {
-                            backgroundColor: hexToRgba(teamObj.primaryColor, 0.08),
+                            backgroundColor: hexToRgba(teamObj.primaryColor, 0.1),
                           }
                         : undefined
                     }

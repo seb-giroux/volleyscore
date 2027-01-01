@@ -317,7 +317,7 @@ export function TeamChooser({
         </div>
       ) : (
         <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-sm">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold text-[#143e37] shadow-sm">
             <Volleyball className="h-6 w-6" />
           </span>
           <div className="min-w-0">

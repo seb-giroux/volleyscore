@@ -177,10 +177,10 @@ export function TournamentsView({
                 onClick={(ev) => handleLinkClick(ev, href)}
                 aria-current={active ? 'page' : undefined}
                 ref={active ? revealInScroller : undefined}
-                className={`relative flex min-w-[7.25rem] flex-1 shrink-0 flex-col rounded-2xl border px-3 py-2 transition ${
+                className={`relative flex min-w-[7.25rem] flex-1 shrink-0 flex-col rounded-xl border px-3 py-2 transition ${
                   active
                     ? 'border-transparent bg-ink text-white shadow-sm'
-                    : 'border-slate-200 bg-surface text-slate-900 hover:bg-slate-50'
+                    : 'border-slate-200 bg-surface text-slate-900 hover:bg-slate-100/50'
                 }`}
               >
                 <span
@@ -206,7 +206,7 @@ export function TournamentsView({
   return (
     <div className="space-y-6">
       {!selected ? (
-        <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+        <div className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-sm sm:p-6">
           {header}
           <p className="mt-4 border-t border-slate-100 pt-4 text-sm text-slate-500">
             {ui.noneScheduled}
@@ -290,7 +290,7 @@ function UpcomingTournament({
 
   return (
     <>
-      <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-sm sm:p-6">
         {header}
         <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -365,7 +365,7 @@ function UpcomingTournament({
         />
       ) : (
         venues.length > 0 && (
-        <section className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-sm sm:p-6">
           <h3 className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
             <MapPin className="h-4 w-4 text-sky-600" />
             {ui.hosts}
@@ -463,8 +463,8 @@ function SeasonFormat({
   const sectionKeys = Object.keys(division.initialSections).sort();
 
   return (
-    <details className="group rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-6 py-4 transition hover:bg-slate-50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
+    <details className="group rounded-2xl border border-slate-200/90 bg-surface shadow-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-6 py-4 transition hover:bg-slate-100/50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
         <span>
           <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
             <Info className="h-4 w-4 text-sky-600" />

@@ -61,10 +61,10 @@ export function PreferencesMenu({ preferences, onChange, example }: PreferencesM
         aria-label={ui.preferences}
         title={ui.preferences}
         onClick={() => setOpen((v) => !v)}
-        className={`touch-target flex h-11 w-11 items-center justify-center rounded-2xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 ${
+        className={`touch-target flex h-11 w-11 items-center justify-center rounded-xl border transition focus:outline-none focus-visible:border-gold-bright focus-visible:ring-2 focus-visible:ring-gold-bright/40 ${
           open
-            ? 'border-sky-300 bg-surface text-slate-800'
-            : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:bg-surface hover:text-slate-800'
+            ? 'border-gold-bright bg-surface text-slate-900 shadow-sm dark:bg-slate-100'
+            : 'border-white/15 bg-slate-50 text-slate-700 hover:bg-surface hover:text-slate-900 dark:border-slate-200 dark:bg-slate-100 dark:hover:border-slate-300'
         }`}
       >
         <Settings2 className="h-4.5 w-4.5" />

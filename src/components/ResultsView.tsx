@@ -142,7 +142,7 @@ export function ResultsView({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-sm sm:p-6">
         {header}
 
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-slate-100 pt-4 sm:flex sm:gap-4">
@@ -215,7 +215,7 @@ export function ResultsView({
                 return (
                   <div
                     key={f.id}
-                    className="flex min-w-0 flex-col rounded-3xl border border-slate-200/80 bg-surface p-4 shadow-sm sm:p-5"
+                    className="flex min-w-0 flex-col rounded-2xl border border-slate-200/90 bg-surface p-4 shadow-sm sm:p-5"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
                       <Trophy className="h-3.5 w-3.5" />
@@ -243,10 +243,10 @@ export function ResultsView({
                       ].map((side) => (
                         <div
                           key={side.side}
-                          className={`flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 sm:px-3.5 ${
+                          className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 sm:px-3.5 ${
                             side.won
-                              ? 'bg-emerald-50/80 border border-emerald-200'
-                              : 'bg-slate-50 border border-slate-100'
+                              ? 'bg-emerald-50 border border-emerald-200'
+                              : 'bg-slate-100/75 border border-slate-200/70'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -293,8 +293,8 @@ export function ResultsView({
           )}
 
           {/* Preliminary Standings Table */}
-          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
-            <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-surface shadow-sm">
+            <div className="border-b border-slate-200/70 px-5 py-4 sm:px-6">
               <h3 className="text-base font-bold text-slate-900">
                 {ui.prelimStandings}
               </h3>
@@ -302,7 +302,7 @@ export function ResultsView({
             <div className="scrollbar-table overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr className="border-b border-slate-200 bg-slate-100/90 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <th className="py-3 pl-6 pr-2 text-center w-14">{ui.rank}</th>
                     <th className="py-3 px-3">{ui.team}</th>
                     <th className="py-3 px-2 text-center">{ui.wonAbbr}</th>
@@ -394,7 +394,7 @@ export function ResultsView({
           </div>
 
           {/* Preliminary Matches (Cards or RSEQ Matrix) */}
-          <div className="rounded-3xl border border-slate-200/80 bg-surface p-5 shadow-sm sm:p-6">
+          <div className="rounded-2xl border border-slate-200/90 bg-surface p-5 shadow-sm sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-base font-bold text-slate-900">
                 {ui.prelimRound}
@@ -577,8 +577,8 @@ export function ResultsView({
       )}
 
       {/* Tie-break rules */}
-      <details className="group rounded-3xl border border-slate-200/80 bg-surface shadow-sm">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-6 py-4 transition hover:bg-slate-50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
+      <details className="group rounded-2xl border border-slate-200/90 bg-surface shadow-sm">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-6 py-4 transition hover:bg-slate-100/50 group-open:rounded-b-none [&::-webkit-details-marker]:hidden">
           <span>
             <span className="inline-flex items-center gap-2 text-base font-bold text-slate-900">
               <Scale className="h-4 w-4 text-sky-600" />
