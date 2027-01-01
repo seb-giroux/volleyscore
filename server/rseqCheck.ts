@@ -119,14 +119,21 @@ export type IssuePlan =
   | { action: 'update'; number: number; title: string; body: string; comment?: string }
   | { action: 'close'; number: number; comment: string };
 
+/** A fallback scan cannot prove that unseen files were imported (e.g. during a site outage). */
+function isIncompleteScan(scan: RemoteScan): boolean {
+  return scan.method !== 'media-api' || scan.warnings.length > 0;
+}
+
 /**
  * One issue stays open while files are pending. GitHub notifies on creation (the owner is
  * assigned) and on comments, so files found later get a comment; edits alone are silent.
+ * Incomplete scans (media API unreachable / site outage) never close or shrink an open issue.
  */
 export function planIssue(scan: RemoteScan, issue: OpenIssue | undefined): IssuePlan {
   const pending = pendingFiles(scan);
+  const incomplete = isIncompleteScan(scan);
   if (pending.length === 0) {
-    return issue
+    return issue && !incomplete
       ? { action: 'close', number: issue.number, comment: 'Tous les fichiers signalés sont importés.' }
       : { action: 'none' };
   }
@@ -137,7 +144,7 @@ export function planIssue(scan: RemoteScan, issue: OpenIssue | undefined): Issue
   const known = notifiedKeys(issue.body);
   const added = pending.filter((f) => !known.has(fileKey(f)));
   const unchanged = issue.title === title && issue.body.replace(/\r\n/g, '\n').trim() === body.trim();
-  if (added.length === 0 && unchanged) return { action: 'none' };
+  if (added.length === 0 && (unchanged || incomplete)) return { action: 'none' };
   const comment = added.length
     ? [`${countLabel(added.length)} de plus à importer :`, '', ...fileRows(added)].join('\n')
     : undefined;
@@ -208,7 +215,9 @@ export async function syncGithubIssue(scan: RemoteScan, ctx: GithubContext): Pro
   const plan = planIssue(scan, await findOpenIssue(ctx));
   switch (plan.action) {
     case 'none':
-      return 'Issue GitHub : rien à changer.';
+      return isIncompleteScan(scan)
+        ? 'Issue GitHub : vérification incomplète, aucun changement appliqué.'
+        : 'Issue GitHub : rien à changer.';
     case 'create': {
       const created = await github<GithubIssue>(ctx, 'POST', '/issues', {
         title: plan.title,

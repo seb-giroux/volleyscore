@@ -77,3 +77,16 @@ test('updates silently when some files were imported, and closes once all are', 
   assert.equal(partial.comment, undefined);
   assert.equal(planIssue(scanOf({ ...results, status: 'imported' }), issue).action, 'close');
 });
+
+test('does not close or shrink an open issue when the RSEQ scan is incomplete', () => {
+  const issue = openedIssue(scanOf(results, standings));
+  const outage: RemoteScan = {
+    ...scanOf(),
+    method: 'url-probe',
+    warnings: ['Médiathèque RSEQ inaccessible (HTTP 503)'],
+  };
+  assert.deepEqual(planIssue(outage, issue), { action: 'none' });
+
+  const partialFallback: RemoteScan = { ...outage, files: [results] };
+  assert.deepEqual(planIssue(partialFallback, issue), { action: 'none' });
+});
