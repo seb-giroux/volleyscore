@@ -21,9 +21,7 @@ import type {
 import {
   buildGoogleMapsUrl,
   findTeamByIdOrName,
-  hexToRgba,
   teamSheetLabel,
-  textColorOn,
   tournamentVenues,
   venueLabels,
 } from '../utils.js';
@@ -170,8 +168,7 @@ export function ResultsView({
                   </span>
                   {hasMyTeam && (
                     <span
-                      className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
-                      style={{ backgroundColor: followedTeam?.primaryColor || '#38bdf8' }}
+                      className="h-2.5 w-2.5 rounded-full bg-gold-bright ring-2 ring-white/80"
                       title={ui.yourSection}
                     />
                   )}
@@ -327,13 +324,13 @@ export function ResultsView({
                       return (
                         <tr
                           key={st.slot}
-                          style={
-                            isMine && followedTeam
-                              ? { backgroundColor: hexToRgba(followedTeam.primaryColor, 0.08) }
-                              : undefined
-                          }
+                          className={isMine ? 'bg-gold/12 dark:bg-gold/14' : undefined}
                         >
-                          <td className="py-3 pl-6 pr-2 text-center font-extrabold text-slate-900">
+                          <td
+                            className={`py-3 pl-6 pr-2 text-center font-extrabold text-slate-900 ${
+                              isMine ? 'shadow-[inset_3px_0_0_var(--color-gold)]' : ''
+                            }`}
+                          >
                             {ui.ordinal(st.rank)}
                           </td>
                           <td className="py-3 px-3">
@@ -350,13 +347,7 @@ export function ResultsView({
                                     <TeamLink team={teamObj}>{teamObj?.displayName || st.teamName}</TeamLink>
                                   </span>
                                   {isMine && (
-                                    <span
-                                      className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                                      style={{
-                                        backgroundColor: followedTeam?.primaryColor || '#0284c7',
-                                        color: textColorOn(followedTeam?.primaryColor || '#0284c7'),
-                                      }}
-                                    >
+                                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase text-[#143e37] dark:text-[#0e221e]">
                                       {ui.myTeam}
                                     </span>
                                   )}
@@ -437,15 +428,11 @@ export function ResultsView({
                   return (
                     <div
                       key={m.id}
-                      className="min-w-0 rounded-2xl border p-4 transition"
-                      style={
-                        highlight && followedTeam
-                          ? {
-                              borderColor: hexToRgba(followedTeam.primaryColor, 0.45),
-                              backgroundColor: hexToRgba(followedTeam.primaryColor, 0.04),
-                            }
-                          : { borderColor: 'var(--color-slate-200)' }
-                      }
+                      className={`min-w-0 rounded-2xl border p-4 transition ${
+                        highlight
+                          ? 'border-gold/80 bg-gold/10 shadow-[inset_3px_0_0_var(--color-gold)] dark:border-gold-bright/55 dark:bg-gold/12'
+                          : 'border-slate-200'
+                      }`}
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">

@@ -13,7 +13,6 @@ import type {
 import {
   buildGoogleMapsUrl,
   findTeamByIdOrName,
-  hexToRgba,
   schoolForSharedNickname,
   type TeamSectionInfo,
 } from '../utils.js';
@@ -109,8 +108,8 @@ function resolveSide(
   return { name: side };
 }
 
-const highlightStyle = (color?: string): CSSProperties | undefined =>
-  color ? { borderColor: hexToRgba(color, 0.45), backgroundColor: hexToRgba(color, 0.06) } : undefined;
+const HIGHLIGHT_CARD =
+  'border-gold/80 bg-gold/10 shadow-[inset_3px_0_0_var(--color-gold)] dark:border-gold-bright/55 dark:bg-gold/12';
 
 function BestOfThree() {
   const ui = useI18n();
@@ -184,10 +183,10 @@ export function MyScheduleGames({ spot, divisionId, teams }: MyScheduleGamesProp
 }
 
 /**
- * One side of a game in the full schedule: its seed and team, or a section rank. A dot in the
- * team's color marks the followed team, so its name stays readable in narrow cells.
+ * One side of a game in the full schedule: its seed and team, or a section rank. A gold dot
+ * marks the followed team, so its name stays readable in narrow cells.
  */
-function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; color?: string }) {
+function SideLine({ side, mine }: { side: ResolvedSide; mine: boolean }) {
   const ui = useI18n();
   return (
     <div className="flex min-w-0 items-center gap-2">
@@ -209,8 +208,8 @@ function SideLine({ side, mine, color }: { side: ResolvedSide; mine: boolean; co
               <span className="block text-[11px] font-normal text-slate-500">{side.schoolName}</span>
             )}
           </span>
-          {mine && color && (
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} title={ui.myTeam}>
+          {mine && (
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-gold" title={ui.myTeam}>
               <span className="sr-only">{ui.myTeam}</span>
             </span>
           )}
@@ -228,7 +227,6 @@ interface TournamentScheduleViewProps {
   teams: ResolvedTeam[];
   schools: School[];
   spot?: ScheduleSpot;
-  color?: string;
 }
 
 /**
@@ -239,7 +237,6 @@ export function TournamentScheduleView({
   teams,
   schools,
   spot,
-  color,
 }: TournamentScheduleViewProps) {
   const ui = useI18n();
   const [onlyMyTeam, setOnlyMyTeam] = useState(true);
@@ -280,10 +277,9 @@ export function TournamentScheduleView({
                     {host?.name ?? v.venueName}
                   </span>
                 </span>
-                {spot?.venue === v && color && (
+                {spot?.venue === v && (
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-white"
-                    style={{ backgroundColor: color }}
+                    className="h-2.5 w-2.5 shrink-0 rounded-full bg-gold-bright ring-2 ring-white/80"
                     title={ui.yourSchool}
                   />
                 )}
@@ -295,8 +291,9 @@ export function TournamentScheduleView({
 
       {(!spot || filteredSpot) && (
         <div
-          className="mt-4 flex flex-col gap-2 rounded-2xl border border-slate-200/80 p-3.5 sm:flex-row sm:items-center sm:justify-between"
-          style={mySpot ? highlightStyle(color) : undefined}
+          className={`mt-4 flex flex-col gap-2 rounded-2xl border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
+            mySpot ? HIGHLIGHT_CARD : 'border-slate-200/80'
+          }`}
         >
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -318,7 +315,7 @@ export function TournamentScheduleView({
           <MyScheduleGames spot={filteredSpot} divisionId={schedule.divisionId} teams={teams} />
         </div>
       ) : (
-        <VenueSchedule venue={venue} divisionId={schedule.divisionId} teams={teams} mySpot={mySpot} color={color} />
+        <VenueSchedule venue={venue} divisionId={schedule.divisionId} teams={teams} mySpot={mySpot} />
       )}
     </section>
   );
@@ -329,13 +326,11 @@ function VenueSchedule({
   divisionId,
   teams,
   mySpot,
-  color,
 }: {
   venue: ScheduleVenue;
   divisionId: string;
   teams: ResolvedTeam[];
   mySpot?: ScheduleSpot;
-  color?: string;
 }) {
   const ui = useI18n();
   const courts = [...new Set(venue.games.map((g) => g.court ?? ''))].sort((a, b) =>
@@ -365,10 +360,11 @@ function VenueSchedule({
                 return (
                   <li
                     key={entry.seed}
-                    className="-mx-1.5 rounded-lg px-1.5 py-0.5"
-                    style={mine && color ? { backgroundColor: hexToRgba(color, 0.12) } : undefined}
+                    className={`-mx-1.5 rounded-lg px-1.5 py-0.5 ${
+                      mine ? 'bg-gold/15 shadow-[inset_3px_0_0_var(--color-gold)] dark:bg-gold/18' : ''
+                    }`}
                   >
-                    <SideLine side={side} mine={mine} color={color} />
+                    <SideLine side={side} mine={mine} />
                   </li>
                 );
               })}
@@ -402,8 +398,9 @@ function VenueSchedule({
                   return (
                     <div
                       key={`${g.number ?? idx}-${g.court ?? ''}`}
-                      className="min-w-0 rounded-xl border border-slate-200/80 p-2.5"
-                      style={mine ? highlightStyle(color) : undefined}
+                      className={`min-w-0 rounded-xl border p-2.5 ${
+                        mine ? HIGHLIGHT_CARD : 'border-slate-200/80'
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
                         <span className="truncate">
@@ -417,8 +414,8 @@ function VenueSchedule({
                         <div className="mt-1 text-xs font-bold text-amber-700">{ui.placement(...placementRanks(g))}</div>
                       )}
                       <div className="mt-1.5 space-y-1">
-                        <SideLine side={a} mine={mySpot?.entry.seed === g.sideA} color={color} />
-                        <SideLine side={b} mine={mySpot?.entry.seed === g.sideB} color={color} />
+                        <SideLine side={a} mine={mySpot?.entry.seed === g.sideA} />
+                        <SideLine side={b} mine={mySpot?.entry.seed === g.sideB} />
                       </div>
                     </div>
                   );

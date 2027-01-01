@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n.js';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, RotateCcw, Trophy } from 'lucide-react';
 import type {
   Division,
@@ -13,8 +13,6 @@ import {
   computeTeamSections,
   findTeamByIdOrName,
   getQualificationCutoff,
-  hexToRgba,
-  textColorOn,
   type TeamSectionInfo,
 } from '../utils.js';
 import { TeamBadge } from './TeamBadge.js';
@@ -337,28 +335,26 @@ export function StandingsView({
                 return (
                   <tr
                     key={`${row.rank}-${row.teamName}`}
-                    className={`transition hover:bg-slate-100/45 ${
-                      isCutoffBoundary ? 'border-b-2 border-b-emerald-400/70' : ''
-                    }`}
-                    style={
-                      isFollowed && teamObj
-                        ? {
-                            backgroundColor: hexToRgba(teamObj.primaryColor, 0.1),
-                          }
-                        : undefined
-                    }
+                    className={`transition ${
+                      isFollowed
+                        ? 'bg-gold/12 hover:bg-gold/18 dark:bg-gold/14 dark:hover:bg-gold/20'
+                        : 'hover:bg-slate-100/45'
+                    } ${isCutoffBoundary ? 'border-b-2 border-b-emerald-400/70' : ''}`}
                   >
-                    <td className="py-3 pl-4 pr-2 text-center max-sm:hidden">{rankBadge(row.rank)}</td>
+                    <td
+                      className={`py-3 pl-4 pr-2 text-center max-sm:hidden ${
+                        isFollowed ? 'shadow-[inset_3px_0_0_var(--color-gold)]' : ''
+                      }`}
+                    >
+                      {rankBadge(row.rank)}
+                    </td>
                     {/* On phones, this column stays visible while the stats scroll, and shows the rank. */}
                     <td
-                      className="py-3 px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:bg-surface max-sm:bg-(image:--row-tint) max-sm:shadow-[6px_0_6px_-6px_rgb(0_0_0/0.25)]"
-                      style={
-                        isFollowed && teamObj
-                          ? ({
-                              '--row-tint': `linear-gradient(${hexToRgba(teamObj.primaryColor, 0.08)}, ${hexToRgba(teamObj.primaryColor, 0.08)})`,
-                            } as CSSProperties)
-                          : undefined
-                      }
+                      className={`py-3 px-3 max-sm:sticky max-sm:left-0 max-sm:z-10 ${
+                        isFollowed
+                          ? 'max-sm:bg-[color-mix(in_oklab,var(--color-gold)_14%,var(--color-surface))] max-sm:shadow-[inset_3px_0_0_var(--color-gold),6px_0_6px_-6px_rgb(0_0_0/0.25)]'
+                          : 'max-sm:bg-surface max-sm:shadow-[6px_0_6px_-6px_rgb(0_0_0/0.25)]'
+                      }`}
                     >
                       <div className="flex items-center gap-3">
                         <span className="sm:hidden">{rankBadge(row.rank)}</span>
@@ -376,13 +372,7 @@ export function StandingsView({
                               <TeamLink team={teamObj}>{teamObj?.displayName || row.teamName}</TeamLink>
                             </span>
                             {isFollowed && (
-                              <span
-                                className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                                style={{
-                                  backgroundColor: teamObj?.primaryColor || '#0284c7',
-                                  color: textColorOn(teamObj?.primaryColor || '#0284c7'),
-                                }}
-                              >
+                              <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase text-[#143e37] dark:text-[#0e221e]">
                                 {ui.myTeam}
                               </span>
                             )}

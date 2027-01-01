@@ -355,8 +355,7 @@ export function DashboardView({
                                 )}
                                 {isTeamVenue && sectionInfo.projectedSection && (
                                   <span
-                                    className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                                    style={{ backgroundColor: team.primaryColor, color: textColorOn(team.primaryColor) }}
+                                    className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase text-[#143e37] dark:text-[#0e221e]"
                                     title={ui.basedOnProjection(sectionInfo.projectedSection)}
                                   >
                                     {ui.myTeam}

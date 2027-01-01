@@ -26,9 +26,7 @@ import {
   computeTeamSections,
   daysUntil,
   getTodayIso,
-  hexToRgba,
   teamSheetLabel,
-  textColorOn,
   venueSectionLetters,
 } from '../utils.js';
 import { ResultsView } from './ResultsView.js';
@@ -361,7 +359,6 @@ function UpcomingTournament({
           teams={divisionTeams}
           schools={schools}
           spot={spot}
-          color={followedTeam?.primaryColor}
         />
       ) : (
         venues.length > 0 && (
@@ -374,34 +371,28 @@ function UpcomingTournament({
             {venues.map((v, idx) => {
               const hostSchool = v.hostSchoolId ? schoolMap.get(v.hostSchoolId) : undefined;
               const isTbd = /confirmer/i.test(v.hostName);
-              const teamColor =
+              const isTeamVenue = Boolean(
                 followedTeam &&
-                sectionInfo?.projectedSection &&
-                venueSectionLetters(v.sectionsLabel).includes(sectionInfo.projectedSection)
-                  ? followedTeam.primaryColor
-                  : undefined;
+                  sectionInfo?.projectedSection &&
+                  venueSectionLetters(v.sectionsLabel).includes(sectionInfo.projectedSection)
+              );
               return (
                 <div
                   key={idx}
-                  className="flex min-w-0 flex-col justify-between gap-2 rounded-2xl border border-slate-200/80 bg-surface/90 p-3.5"
-                  style={
-                    teamColor
-                      ? {
-                          borderColor: hexToRgba(teamColor, 0.45),
-                          backgroundColor: hexToRgba(teamColor, 0.04),
-                        }
-                      : undefined
-                  }
+                  className={`flex min-w-0 flex-col justify-between gap-2 rounded-2xl border p-3.5 ${
+                    isTeamVenue
+                      ? 'border-gold/80 bg-gold/10 shadow-[inset_3px_0_0_var(--color-gold)] dark:border-gold-bright/55 dark:bg-gold/12'
+                      : 'border-slate-200/80 bg-surface/90'
+                  }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
                         {ui.calendar(v.sectionsLabel)}
                       </span>
-                      {teamColor && sectionInfo?.projectedSection && (
+                      {isTeamVenue && sectionInfo?.projectedSection && (
                         <span
-                          className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
-                          style={{ backgroundColor: teamColor, color: textColorOn(teamColor) }}
+                          className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase text-[#143e37] dark:text-[#0e221e]"
                           title={ui.basedOnProjection(sectionInfo.projectedSection, followedTeam?.displayName)}
                         >
                           {ui.myTeam}
