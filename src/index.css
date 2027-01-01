@@ -94,18 +94,18 @@
  */
 :root {
   color-scheme: light;
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23756b5b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23655c4e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 
   /* Warm hardwood & espresso neutral scale (remaps Tailwind slate-*) */
   --color-slate-50: #f3ead6;
   --color-slate-100: #ece2cc;
   --color-slate-200: #e1d4ba;
   --color-slate-300: #cec0a3;
-  --color-slate-400: #998e7b;
-  --color-slate-500: #756b5b;
-  --color-slate-600: #5c5346;
-  --color-slate-700: #423b31;
-  --color-slate-800: #2b261f;
+  --color-slate-400: #857b6a;
+  --color-slate-500: #655c4e;
+  --color-slate-600: #51493d;
+  --color-slate-700: #3d362d;
+  --color-slate-800: #2a251e;
   --color-slate-900: #1b1814;
   --color-slate-950: #110f0c;
 
@@ -188,7 +188,7 @@
  */
 .dark {
   color-scheme: dark;
-  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239b917c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23aea590' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 
   --color-surface: #132924;
   --color-brand: #0e221e;
@@ -204,12 +204,12 @@
   --color-slate-100: #1a352f;
   --color-slate-200: #24433c;
   --color-slate-300: #34584f;
-  --color-slate-400: #776e5c;
-  --color-slate-500: #9b917c;
-  --color-slate-600: #b8ad96;
-  --color-slate-700: #d2c7b0;
-  --color-slate-800: #e6dcc7;
-  --color-slate-900: #f4ecda;
+  --color-slate-400: #958c78;
+  --color-slate-500: #aea590;
+  --color-slate-600: #c5bba6;
+  --color-slate-700: #d9d0bc;
+  --color-slate-800: #eae1ce;
+  --color-slate-900: #f5eedd;
   --color-slate-950: #fbf6ea;
 
   /* Luminous sage-teal (remaps sky-*) */

@@ -25,7 +25,6 @@ import {
   findTeamByIdOrName,
   findTeamResult,
   getQualificationCutoff,
-  hexToRgba,
   lastRankedTournament,
   textColorOn,
   tournamentVenues,
@@ -106,12 +105,7 @@ export function DashboardView({
     <div className="space-y-6">
       {/* Team Hero Card */}
       <section className="relative overflow-hidden rounded-2xl border border-black/10 bg-hero text-white shadow-md dark:border-white/10">
-        <div
-          className="p-6 sm:p-7"
-          style={{
-            background: `radial-gradient(circle at top right, ${hexToRgba(team.primaryColor, 0.16)}, transparent 58%)`,
-          }}
-        >
+        <div className="p-6 sm:p-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-4">
               <div className="rounded-2xl ring-2 ring-gold/60">
