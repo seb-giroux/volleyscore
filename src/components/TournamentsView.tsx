@@ -90,10 +90,18 @@ function buildSeasonEvents(
   });
 }
 
-/** Without ?tournoi=: today's tournament, else the latest results, else the next one. */
+const UPCOMING_WINDOW_DAYS = 7;
+
+/**
+ * Without ?tournoi=: today's tournament, else the next upcoming one if it is within 7 days,
+ * else the latest results, else the next one.
+ */
 function defaultEvent(events: SeasonEvent[], today: string) {
+  const nextUpcoming = events.find((e) => e.date >= today && !e.result);
+  const nextDays = nextUpcoming ? daysUntil(nextUpcoming.date) : null;
   return (
     events.find((e) => e.date === today) ??
+    (nextUpcoming && nextDays !== null && nextDays <= UPCOMING_WINDOW_DAYS ? nextUpcoming : undefined) ??
     [...events].reverse().find((e) => e.result) ??
     events.find((e) => e.date >= today) ??
     events[0]

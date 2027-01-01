@@ -30,8 +30,8 @@ export function messages(tr: Translate) {
     dark: tr('Sombre', 'Dark', 'Oscuro'),
     system: tr('Système', 'System', 'Sistema'),
     nameOrder: tr('Affichage des équipes', 'Team names', 'Nombres de los equipos'),
-    teamFirst: tr("Nom d'équipe en premier", 'Team name first', 'Primero el equipo'),
-    schoolFirst: tr("Nom d'école en premier", 'School name first', 'Primero la escuela'),
+    schoolWord: tr('École', 'School', 'Escuela'),
+    teamWord: tr('Équipe', 'Team', 'Equipo'),
     adminTabs: {
       import: tr('Importations RSEQ', 'RSEQ imports', 'Importaciones RSEQ'),
       teams,

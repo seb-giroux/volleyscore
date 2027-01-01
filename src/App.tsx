@@ -8,7 +8,7 @@ import {
   Volleyball,
   type LucideIcon,
 } from 'lucide-react';
-import type { AppDataBundle, ResolvedTeam, School } from '../shared/types.js';
+import type { AppDataBundle, ResolvedTeam } from '../shared/types.js';
 import { resolveTeam } from '../shared/normalize.js';
 import { DEFAULT_DIVISION_ID } from '../shared/routes.js';
 import { pageMeta, SITE_NAME, type SeoPage } from '../shared/seo.js';
@@ -306,19 +306,6 @@ export function App() {
     }
   };
 
-  // Live example for the name order option: the school shown if its names differ, else
-  // preferably a school with a surnom.
-  const schoolLabel = (s: School) => s.shortName || s.name;
-  const hasDistinctNames = (s?: School): s is School =>
-    Boolean(s?.nickname && s.nickname !== schoolLabel(s));
-  const exampleSchool = hasDistinctNames(viewedSchool)
-    ? viewedSchool
-    : (data?.schools.find((s) => s.shortName && hasDistinctNames(s)) ??
-      data?.schools.find(hasDistinctNames));
-  const nameExample = exampleSchool
-    ? { team: exampleSchool.nickname!, school: schoolLabel(exampleSchool) }
-    : { team: 'Les Harfangs', school: 'Le Triolet' };
-
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -410,7 +397,6 @@ export function App() {
             <PreferencesMenu
               preferences={preferences}
               onChange={updatePreferences}
-              example={nameExample}
             />
           </div>
 
