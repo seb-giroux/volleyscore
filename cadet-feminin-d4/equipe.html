@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#143e37" />
     <!-- Each page of the public site gets its own tags here, see server/exportPublic.ts -->
     <!-- seo -->
     <title>Équipes · Cadet Féminin D4 — Mon Volley</title>
@@ -35,7 +35,7 @@
         var t = JSON.parse(localStorage.getItem('volleyscore_preferences') || '{}').theme;
         if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="theme-color"]').content = '#101828';
+          document.querySelector('meta[name="theme-color"]').content = '#0e221e';
         }
       } catch (e) {}
       // iOS zooms in when a form field under 16px gets focus. maximum-scale=1 stops that auto-zoom;
@@ -45,10 +45,10 @@
         vp.content += ', maximum-scale=1';
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-u3hHsQcn.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CY4r1aUD.css">
+    <script type="module" crossorigin src="/assets/index-DIvbXx24.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DNUbEpsu.css">
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
