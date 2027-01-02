@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  History,
   Info,
   LayoutDashboard,
   ListOrdered,
@@ -22,6 +23,7 @@ import { StandingsView } from './components/StandingsView.js';
 import { TeamPreviewContext } from './components/TeamLink.js';
 import { TeamPicker } from './components/TeamPicker.js';
 import { TeamPreviewDialog } from './components/TeamPreviewDialog.js';
+import { UpdatesDialog } from './components/UpdatesDialog.js';
 import { FollowConfirmation, FollowPrompt, TeamChooser } from './components/TeamChooser.js';
 import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
@@ -176,6 +178,7 @@ export function App() {
   const [justFollowedId, setJustFollowedId] = useState<string>();
   const [followPromptDismissed, setFollowPromptDismissed] = useState(false);
   const [previewTeamId, setPreviewTeamId] = useState<string>();
+  const [updatesOpen, setUpdatesOpen] = useState(false);
   const previewTeam = divisionTeams.find((team) => team.id === previewTeamId);
 
   useEffect(() => {
@@ -540,13 +543,31 @@ export function App() {
 
       {dataUpdatedAt && (
         <footer className="border-t border-slate-200/80">
-          <p className="mx-auto max-w-7xl px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs text-slate-500 sm:text-left">
-            {ui.updated} <time dateTime={dataUpdatedAt}>{ui.dateTime(dataUpdatedAt)}</time>
-          </p>
+          <div className="mx-auto flex max-w-7xl justify-center px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:justify-start">
+            <button
+              type="button"
+              onClick={() => setUpdatesOpen(true)}
+              title={ui.recentUpdatesHint}
+              className="touch-target inline-flex items-center gap-1.5 rounded-md text-xs text-slate-500 transition hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+            >
+              <History className="h-3.5 w-3.5 shrink-0 opacity-75" aria-hidden="true" />
+              <span>
+                {ui.updated}{' '}
+                <time
+                  dateTime={dataUpdatedAt}
+                  className="underline decoration-slate-300 underline-offset-3 hover:decoration-current"
+                >
+                  {ui.dateTime(dataUpdatedAt)}
+                </time>
+              </span>
+            </button>
+          </div>
         </footer>
       )}
     </div>
   );
+  const updatesFilterDivision =
+    (savedTeam ? data.divisions.find((d) => d.id === savedTeam.divisionId) : undefined) ?? currentDivision;
   return (
     <LanguageContext value={ui}>
       <TeamPreviewContext value={setPreviewTeamId}>
@@ -561,6 +582,14 @@ export function App() {
             standings={divisionStandings}
             tournaments={divisionTournaments}
             onDismiss={() => setPreviewTeamId(undefined)}
+          />
+        )}
+        {updatesOpen && (
+          <UpdatesDialog
+            data={data}
+            filterDivision={updatesFilterDivision}
+            savedTeam={savedTeam}
+            onDismiss={() => setUpdatesOpen(false)}
           />
         )}
       </TeamPreviewContext>

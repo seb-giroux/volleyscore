@@ -438,8 +438,10 @@ export interface AppDataBundle {
   /** Game schedules of the tournaments that have no results yet. */
   schedules: TournamentSchedule[];
   imports: ImportRecord[];
-  /** Most recent results/standings import of the active season (ISO date). */
+  /** Most recent results/standings/schedule/calendar import of the active season (ISO date). */
   dataUpdatedAt?: string;
+  /** Most recent master calendar import of the active season (ISO date). */
+  calendarUpdatedAt?: string;
   /** Set only in the public static site's data.json: when it was generated (ISO date). */
   publishedAt?: string;
 }

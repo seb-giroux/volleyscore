@@ -23,6 +23,22 @@ export function messages(tr: Translate) {
     adminLink: tr('administration', 'administration', 'administración'),
     importCalendar: tr('pour importer votre calendrier maître.', 'to import your master calendar.', 'para importar el calendario general.'),
     updated: tr('Données mises à jour le', 'Last updated:', 'Última actualización:'),
+    recentUpdates: tr('Dernières mises à jour', 'Latest updates', 'Últimas actualizaciones'),
+    recentUpdatesHint: tr('Voir l’historique des dernières mises à jour', 'View recent updates', 'Ver las últimas actualizaciones'),
+    noUpdatesYet: tr('Aucune mise à jour enregistrée.', 'No updates recorded yet.', 'Aún no hay actualizaciones registradas.'),
+    noUpdatesInCategory: tr('Aucune mise à jour récente pour cette catégorie.', 'No recent updates for this category.', 'No hay actualizaciones recientes para esta categoría.'),
+    showingRecentUpdates: (n: number) => tr(
+      `${n} mises à jour les plus récentes affichées`,
+      `Showing the ${n} most recent updates`,
+      `Mostrando las ${n} actualizaciones más recientes`
+    ),
+    updateKinds: {
+      calendar: tr('Calendrier', 'Calendar', 'Calendario'),
+      schedule: tr('Horaire', 'Schedule', 'Horario'),
+      results: tr('Résultats', 'Results', 'Resultados'),
+      standings: tr('Classement', 'Standings', 'Clasificación'),
+    },
+    masterCalendar: tr('Calendrier maître', 'Master calendar', 'Calendario general'),
     preferences: tr('Préférences', 'Preferences', 'Preferencias'),
     languageLabel: tr('Langue', 'Language', 'Idioma'),
     theme: tr('Thème', 'Theme', 'Tema'),

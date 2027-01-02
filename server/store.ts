@@ -365,11 +365,18 @@ export async function getAllData(): Promise<AppDataBundle> {
   const dataUpdatedAt = [
     ...tournaments.map((t) => t.importedAt),
     ...standings.map((s) => s.updatedAt),
+    ...schedules.map((s) => s.importedAt),
     ...imports.map((i) => i.importedAt),
   ].reduce<string | undefined>((latest, iso) => {
     const time = Date.parse(iso);
     return Number.isFinite(time) && (!latest || time > Date.parse(latest)) ? iso : latest;
   }, undefined);
+  const calendarUpdatedAt = imports
+    .filter((i) => i.type === 'calendar')
+    .reduce<string | undefined>((latest, i) => {
+      const time = Date.parse(i.importedAt);
+      return Number.isFinite(time) && (!latest || time > Date.parse(latest)) ? i.importedAt : latest;
+    }, undefined);
   return {
     config: { regionName: config.regionName, seasonId: season.id, seasonName: season.name },
     seasons: index.seasons,
@@ -382,6 +389,7 @@ export async function getAllData(): Promise<AppDataBundle> {
     schedules: schedules.filter((s) => !tournaments.some((t) => t.id === s.id)),
     imports,
     dataUpdatedAt,
+    calendarUpdatedAt,
   };
 }
 
