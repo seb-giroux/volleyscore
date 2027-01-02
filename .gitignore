@@ -3,6 +3,8 @@ dist/
 dist-server/
 dist-public/
 .env
+.dev.vars
+.wrangler/
 data/config.json
 data/history/
 *.log

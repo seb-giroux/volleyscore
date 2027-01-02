@@ -45,6 +45,10 @@ Ce document regroupe la documentation technique, les règles métier, le fonctio
 - Un lien avec `?equipe=` affiche la fiche de cette équipe sans modifier l'équipe suivie (les mentions « Mon équipe » deviennent « Cette équipe »).
 - Cliquer sur le nom d'une équipe n'importe où ouvre une boîte d'aperçu (école, classement général, dernier tournoi et matchs) sans quitter la page.
 
+### Pied de page : historique des mises à jour et formulaire de contact
+- **Dernières mises à jour** (`src/components/UpdatesDialog.tsx`, `src/updates.ts`) : cliquer sur la date de mise à jour dans le pied de page ouvre une modale regroupant les ajouts récents par session (horaires, résultats, classements et calendrier maître via `calendarUpdatedAt`). Par défaut filtrée sur la division suivie/courante (avec bascule vers *Toutes les catégories*), chaque entrée renvoie directement vers la page concernée.
+- **Formulaire « Nous écrire »** (`src/components/FeedbackDialog.tsx`) : accessible depuis le pied de page (*Signaler une erreur / envoyer une idée*) et depuis la page `/a-propos`. Joint automatiquement le contexte courant (page, catégorie, équipe) avec un bouton `×` pour le retirer au besoin, et envoie le message vers le Cloudflare Worker `workers/feedback/` (`feedback.monvolley.ca`) qui le transmet via Cloudflare Email Sending avec le courriel optionnel du visiteur en `Reply-To`. Un lien direct `mailto:contact@monvolley.ca` reste disponible en repli.
+
 ---
 
 ## 2. Administration locale et importation PDF
@@ -82,8 +86,9 @@ src/                     # Frontend React 19 + Vite + Tailwind CSS 4
 ├── App.tsx              # Coquille, en-tête, onglets, résolution des routes
 ├── router.ts            # URL ↔ onglet, division, équipe, tournoi
 ├── api.ts               # /api/* (local) ou data.json (site publié)
-├── site.ts              # IS_STATIC_SITE, BASE_PATH
+├── site.ts              # IS_STATIC_SITE, BASE_PATH, CONTACT_EMAIL, FEEDBACK_ENDPOINT
 ├── seo.ts               # Mise à jour dynamique des balises <head>
+├── updates.ts           # Collecte et regroupement des mises à jour récentes
 ├── utils.ts             # Seuil finale régionale, sections projetées, helpers
 ├── preferences.ts       # Langue, thème, ordre des noms (localStorage)
 ├── i18n.ts              # Contexte React + formats locaux (dates, heures, ratios)
@@ -93,7 +98,8 @@ src/                     # Frontend React 19 + Vite + Tailwind CSS 4
 ├── scrollers.ts         # Défilement horizontal avec fondu latéral
 └── components/          # DashboardView, StandingsView, TournamentsView, ResultsView,
                          # TournamentScheduleView, AboutView, AdminView, RseqImportPanel,
-                         # DataManagementPanel, TeamChooser, TeamPicker, TeamPreviewDialog…
+                         # DataManagementPanel, TeamChooser, TeamPicker, TeamPreviewDialog,
+                         # UpdatesDialog, FeedbackDialog…
 
 server/                  # API Express 5 et outils CLI (tsx)
 ├── index.ts             # Routes /api/data et /api/admin/*, sert dist/ en prod
@@ -119,6 +125,7 @@ tests/                   # Tests unitaires (node:test via tsx)
 docs/                    # ARCHITECTURE.md + audit-volleyball-2026-2027.html
 public/                  # Favicons et og-image.jpg (1200 × 630)
 samples/                 # 3 PDF d'exemple pour npm run seed
+workers/feedback/        # Cloudflare Worker d'envoi de rétroaction (feedback.monvolley.ca)
 .github/workflows/       # rseq-check.yml (vérification planifiée)
 ```
 
@@ -172,6 +179,7 @@ npm run seed
 | `VOLLEYSCORE_DATA_DIR` | `./data` | Dossier des fichiers JSON locaux |
 | `VOLLEYSCORE_HISTORY_LIMIT` | `500` | Nombre maximal de snapshots conservés |
 | `VOLLEYSCORE_SITE_URL` | `https://monvolley.ca/` | URL publique (liens canoniques, sitemap, `CNAME`, base path) |
+| `VITE_FEEDBACK_URL` | `https://feedback.monvolley.ca` | Endpoint du Worker de rétroaction (surcharge utile en dev local) |
 | `RSEQ_BASE_URL` | `https://ce.rseq.ca` | Site régional RSEQ interrogé pour les nouveaux PDF |
 
 ---
@@ -195,8 +203,11 @@ npm run deploy
 ### Vérification automatique RSEQ (GitHub Actions)
 Le workflow `.github/workflows/rseq-check.yml` tourne toutes les 3 heures (`cron: '17 */3 * * *'`) et après chaque push dans `data/` sur `main`. Il exécute `npm run data -- check --issue` :
 - Il n'importe rien automatiquement : s'il détecte de nouveaux PDF ou des mises à jour, il ouvre ou met à jour l'issue GitHub *« Nouveaux PDF du RSEQ à importer »*.
-- Après import dans l'admin local, commit + push de `data/` et `npm run deploy`, la vérification suivante referme l'issue automatiquement.
+- Après import dans l'admin local, commit + push de `data/` et `npm run deploy`, la vérification suivante referme l'issue automatiquement. Si le site RSEQ est temporairement inaccessible (scan incomplet), l'issue ouverte n'est ni fermée ni réduite.
 - Note : GitHub désactive les crons après 60 jours sans activité sur le dépôt (réactivable dans l'onglet **Actions**).
+
+### Worker de rétroaction Cloudflare (`workers/feedback/`)
+Le formulaire *« Nous écrire »* poste en JSON sur `https://feedback.monvolley.ca`, servi par un Cloudflare Worker utilisant le binding `send_email` (forfait gratuit Cloudflare Email Sending vers une adresse de destination vérifiée). Voir [workers/feedback/README.md](../workers/feedback/README.md) pour le déploiement (`npx wrangler deploy` et secret `TO_EMAIL`).
 
 ### Référencement (SEO)
 - Les métadonnées et le nom du site (`SITE_NAME`) se trouvent dans `shared/seo.ts`. L'image d'aperçu social est `public/og-image.jpg` (1200 × 630) ; le [Sharing Debugger Facebook](https://developers.facebook.com/tools/debug/) permet de rafraîchir son cache.

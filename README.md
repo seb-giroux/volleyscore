@@ -19,7 +19,7 @@ PDF officiels du RSEQ (calendrier, horaires, résultats, classements)
 
 - **Frontend** : React 19, TypeScript, Vite et Tailwind CSS 4. Interface multilingue (FR / EN / ES), thèmes clair et sombre, URLs partageables par catégorie/équipe/tournoi et choix d'équipe mémorisé dans le navigateur.
 - **Backend & import PDF** : serveur Express 5 (exécuté avec `tsx`) qui sert l'administration protégée par NIP, interroge le site RSEQ pour détecter les nouveaux PDF, extrait les tableaux par position `(x, y)` sans API externe et écrit les fichiers JSON de façon atomique avec snapshots d'historique.
-- **Publication & veille** : un script d'export génère le site statique sans administration ni serveur (`dist-public/`), tandis qu'une action GitHub vérifie toutes les 3 heures si de nouveaux PDF RSEQ sont à importer.
+- **Publication & veille** : un script d'export génère le site statique sans administration ni serveur (`dist-public/`), un Cloudflare Worker (`workers/feedback/`) achemine les messages du formulaire de rétroaction vers `contact@monvolley.ca`, et une action GitHub vérifie régulièrement si de nouveaux PDF RSEQ sont à importer.
 
 ## Structure du projet
 
@@ -31,6 +31,7 @@ PDF officiels du RSEQ (calendrier, horaires, résultats, classements)
 - `tests/` — Tests unitaires (`node:test`).
 - `docs/` — Documentation détaillée ([ARCHITECTURE.md](docs/ARCHITECTURE.md)) et audit des équipes.
 - `samples/` — Exemples de PDF RSEQ pour tester l'import (`npm run seed`).
+- `workers/feedback/` — Cloudflare Worker recevant les messages du formulaire « Nous écrire » (`feedback.monvolley.ca`).
 - `.github/workflows/` — Veille automatisée des nouveaux PDF sur le site du RSEQ.
 
 ## Démarrage rapide

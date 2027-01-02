@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   ListOrdered,
   Lock,
+  MessageSquarePlus,
   Trophy,
   Volleyball,
   type LucideIcon,
@@ -24,6 +25,7 @@ import { TeamPreviewContext } from './components/TeamLink.js';
 import { TeamPicker } from './components/TeamPicker.js';
 import { TeamPreviewDialog } from './components/TeamPreviewDialog.js';
 import { UpdatesDialog } from './components/UpdatesDialog.js';
+import { FeedbackDialog } from './components/FeedbackDialog.js';
 import { FollowConfirmation, FollowPrompt, TeamChooser } from './components/TeamChooser.js';
 import { TournamentsView } from './components/TournamentsView.js';
 import { PreferencesMenu } from './components/PreferencesMenu.js';
@@ -179,6 +181,7 @@ export function App() {
   const [followPromptDismissed, setFollowPromptDismissed] = useState(false);
   const [previewTeamId, setPreviewTeamId] = useState<string>();
   const [updatesOpen, setUpdatesOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const previewTeam = divisionTeams.find((team) => team.id === previewTeamId);
 
   useEffect(() => {
@@ -439,11 +442,7 @@ export function App() {
 
       {/* Main Content */}
       <LanguageContext value={pageUi}>
-        <main
-          className={`mx-auto w-full max-w-7xl flex-1 px-gutter pt-6 sm:pt-8 ${
-            dataUpdatedAt ? 'pb-6 sm:pb-8' : 'pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-[max(2rem,env(safe-area-inset-bottom))]'
-          }`}
-        >
+        <main className="mx-auto w-full max-w-7xl flex-1 px-gutter py-6 sm:py-8">
           {!IS_STATIC_SITE && activeTab === 'admin' ? (
             <AdminView
               data={data}
@@ -452,7 +451,7 @@ export function App() {
               onRefresh={loadData}
             />
           ) : activeTab === 'about' ? (
-            <AboutView regionName={data.config.regionName} />
+            <AboutView regionName={data.config.regionName} onOpenFeedback={() => setFeedbackOpen(true)} />
           ) : !currentDivision ? (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-surface p-12 text-center">
               <h2 className="text-lg font-extrabold text-slate-900">{ui.noData}</h2>
@@ -541,9 +540,9 @@ export function App() {
         </main>
       </LanguageContext>
 
-      {dataUpdatedAt && (
-        <footer className="border-t border-slate-200/80">
-          <div className="mx-auto flex max-w-7xl justify-center px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:justify-start">
+      <footer className="border-t border-slate-200/80">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-between">
+          {dataUpdatedAt ? (
             <button
               type="button"
               onClick={() => setUpdatesOpen(true)}
@@ -561,9 +560,22 @@ export function App() {
                 </time>
               </span>
             </button>
-          </div>
-        </footer>
-      )}
+          ) : (
+            <span />
+          )}
+
+          <button
+            type="button"
+            onClick={() => setFeedbackOpen(true)}
+            className="touch-target inline-flex items-center gap-1.5 rounded-md text-xs text-slate-500 transition hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+          >
+            <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 opacity-75" aria-hidden="true" />
+            <span className="underline decoration-slate-300 underline-offset-3 hover:decoration-current">
+              {ui.reportOrIdea}
+            </span>
+          </button>
+        </div>
+      </footer>
     </div>
   );
   const updatesFilterDivision =
@@ -590,6 +602,16 @@ export function App() {
             filterDivision={updatesFilterDivision}
             savedTeam={savedTeam}
             onDismiss={() => setUpdatesOpen(false)}
+          />
+        )}
+        {feedbackOpen && (
+          <FeedbackDialog
+            context={{
+              page: window.location.href,
+              division: currentDivision?.name,
+              team: viewedTeam?.displayName ?? savedTeam?.displayName,
+            }}
+            onDismiss={() => setFeedbackOpen(false)}
           />
         )}
       </TeamPreviewContext>

@@ -1,0 +1,20 @@
+{
+  "name": "monvolley-feedback",
+  "main": "index.js",
+  "compatibility_date": "2026-12-31",
+  "send_email": [
+    {
+      "name": "SEND_EMAIL"
+    }
+  ],
+  "vars": {
+    "FROM_EMAIL": "contact@monvolley.ca",
+    "ALLOWED_ORIGINS": "https://monvolley.ca"
+  },
+  "routes": [
+    {
+      "pattern": "feedback.monvolley.ca",
+      "custom_domain": true
+    }
+  ]
+}

@@ -39,6 +39,35 @@ export function messages(tr: Translate) {
       standings: tr('Classement', 'Standings', 'Clasificación'),
     },
     masterCalendar: tr('Calendrier maître', 'Master calendar', 'Calendario general'),
+    reportOrIdea: tr('Signaler une erreur / envoyer une idée', 'Report an issue / share an idea', 'Reportar un error / enviar una idea'),
+    feedbackDialogTitle: tr('Nous écrire', 'Send feedback', 'Escríbenos'),
+    feedbackMessageLabel: tr('Message', 'Message', 'Mensaje'),
+    feedbackMessagePlaceholder: tr(
+      "Signalez une erreur (score, école, horaire…) ou partagez une idée d'amélioration…",
+      'Report an issue (score, school, schedule…) or share an idea…',
+      'Reporta un error (marcador, escuela, horario…) o comparte una idea de mejora…'
+    ),
+    feedbackEmailLabel: tr('Votre courriel (optionnel)', 'Your email (optional)', 'Tu correo electrónico (opcional)'),
+    feedbackEmailPlaceholder: tr('nom@exemple.com', 'name@example.com', 'nombre@ejemplo.com'),
+    feedbackEmailHint: tr('Seulement si vous souhaitez recevoir une réponse.', 'Only if you’d like a reply.', 'Solo si deseas recibir una respuesta.'),
+    feedbackContextAttached: tr('Contexte joint :', 'Context included:', 'Contexto incluido:'),
+    feedbackRemoveContext: tr('Retirer le contexte', 'Remove context', 'Quitar el contexto'),
+    feedbackSend: tr('Envoyer', 'Send', 'Enviar'),
+    feedbackSending: tr('Envoi en cours…', 'Sending…', 'Enviando…'),
+    feedbackSentTitle: tr('Merci pour votre message!', 'Thanks for your message!', '¡Gracias por tu mensaje!'),
+    feedbackSentText: tr(
+      'Votre message a bien été transmis.',
+      'Your message has been sent.',
+      'Tu mensaje se ha enviado correctamente.'
+    ),
+    feedbackError: tr(
+      "Impossible d'envoyer le message pour le moment. Vous pouvez écrire directement à",
+      'Could not send the message right now. You can email us directly at',
+      'No se pudo enviar el mensaje en este momento. Puedes escribir directamente a'
+    ),
+    feedbackDirectEmail: tr('Ou écrivez directement à', 'Or email directly at', 'O escribe directamente a'),
+    feedbackTooShort: tr('Veuillez entrer un message (au moins 5 caractères).', 'Please enter a message (at least 5 characters).', 'Por favor, escribe un mensaje (al menos 5 caracteres).'),
+    feedbackInvalidEmail: tr('Adresse courriel invalide.', 'Invalid email address.', 'Dirección de correo no válida.'),
     preferences: tr('Préférences', 'Preferences', 'Preferencias'),
     languageLabel: tr('Langue', 'Language', 'Idioma'),
     theme: tr('Thème', 'Theme', 'Tema'),
@@ -346,10 +375,11 @@ export function messages(tr: Translate) {
     ),
     feedback: tr('Une demande ou un commentaire?', 'Requests or feedback?', '¿Tienes alguna solicitud o comentario?'),
     feedbackText: tr(
-      "Une erreur dans les données, un bogue ou une idée d'amélioration? Toute demande ou rétroaction peut être faite facilement à partir du dépôt GitHub, en y ouvrant une « issue » (un compte GitHub gratuit est requis).",
-      'Found a data error or a bug, or have an idea for an improvement? Open an issue in the GitHub repository to share a request or feedback. You’ll need a free GitHub account.',
-      '¿Has encontrado un error en los datos o en el sitio? ¿Tienes una idea para mejorarlo? Abre una incidencia en el repositorio de GitHub para enviarnos tu solicitud o comentario. Necesitarás una cuenta gratuita de GitHub.'
+      "Une erreur dans les données, un bogue ou une idée d'amélioration? Envoyez-nous un message directement via le formulaire, écrivez-nous par courriel ou ouvrez une « issue » sur GitHub.",
+      'Found a data error or a bug, or have an idea for an improvement? Send us a message directly using the form, email us, or open an issue on GitHub.',
+      '¿Encontraste un error en los datos o en el sitio, o tienes una idea para mejorarlo? Envíanos un mensaje directamente mediante el formulario, escríbenos por correo electrónico o abre una incidencia en GitHub.'
     ),
+    sendFeedback: tr('Envoyer un message', 'Send a message', 'Enviar un mensaje'),
     request: tr('Faire une demande', 'Submit a request', 'Enviar una solicitud'),
     github: tr('Voir le dépôt GitHub', 'View GitHub repository', 'Ver el repositorio en GitHub'),
   };

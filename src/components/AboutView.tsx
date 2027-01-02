@@ -1,9 +1,9 @@
 import { useI18n } from '../i18n.js';
+import { CONTACT_EMAIL } from '../site.js';
 import type { ReactNode } from 'react';
-import { Database, ExternalLink, Github, Info, MessageSquarePlus, Sparkles, Users } from 'lucide-react';
+import { Database, ExternalLink, Github, Info, Mail, MessageSquarePlus, Sparkles, Users } from 'lucide-react';
 
 const REPO_URL = 'https://github.com/seb-giroux/volleyscore';
-const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
 const RSEQ_VOLLEYBALL_URL = 'https://ce.rseq.ca/secondaire/volleyball/';
 
 const PEOPLE = [
@@ -23,7 +23,13 @@ function Card({ icon, title, children }: { icon: ReactNode; title: string; child
   );
 }
 
-export function AboutView({ regionName }: { regionName: string }) {
+export function AboutView({
+  regionName,
+  onOpenFeedback,
+}: {
+  regionName: string;
+  onOpenFeedback: () => void;
+}) {
   const ui = useI18n();
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -89,14 +95,20 @@ export function AboutView({ regionName }: { regionName: string }) {
           {ui.feedbackText}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <a
-            href={NEW_ISSUE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="touch-target inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
+          <button
+            type="button"
+            onClick={onOpenFeedback}
+            className="touch-target inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-ink-hover"
           >
             <MessageSquarePlus className="h-4 w-4" />
-            {ui.request}
+            {ui.sendFeedback}
+          </button>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="touch-target inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+          >
+            <Mail className="h-4 w-4" />
+            {CONTACT_EMAIL}
           </a>
           <a
             href={REPO_URL}
