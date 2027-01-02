@@ -148,12 +148,8 @@ export function DashboardView({
                     </span>
                   )}
                 </div>
-                <h2 className="mt-2 flex items-center gap-2 text-2xl font-extrabold tracking-tight text-balance break-words text-white sm:text-3xl">
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full bg-rose-400"
-                  />
-                  <span>{heroName}</span>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-balance break-words text-white sm:text-3xl">
+                  {heroName}
                 </h2>
                 <p className="mt-1 text-sm font-medium text-white/75">
                   {school?.name ?? ui.noSchool}
@@ -194,7 +190,7 @@ export function DashboardView({
               </p>
             </div>
 
-            <div className="max-sm:col-span-2 max-sm:border-t max-sm:border-white/15 max-sm:pt-4 sm:pl-6">
+            <div className="max-sm:hidden sm:pl-6">
               <div className="text-xs font-semibold text-white/65">{ui.regionalFinal}</div>
               <div className="mt-1.5">
                 {standingRow ? (
@@ -222,7 +218,7 @@ export function DashboardView({
         </div>
       </section>
 
-      {/* Court timeline bar linking latest and next tournament */}
+      {/* Court timeline bar linking next and latest tournament */}
       {latestTournament?.date && nextTournament?.date && (
         <div
           aria-hidden="true"
@@ -230,80 +226,18 @@ export function DashboardView({
         >
           <span className="flex items-center gap-2 whitespace-nowrap">
             <span className="h-2.5 w-2.5 rounded-full border-2 border-brand bg-surface dark:border-gold-bright" />
-            <span>{ui.shortDate(latestTournament.date)}</span>
+            <span>{ui.shortDate(nextTournament.date)}</span>
           </span>
           <span className="h-px flex-1 bg-gold/80" />
           <span className="flex items-center gap-2 whitespace-nowrap">
-            <span>{ui.shortDate(nextTournament.date)}</span>
+            <span>{ui.shortDate(latestTournament.date)}</span>
             <span className="h-2.5 w-2.5 rounded-full border-2 border-brand bg-surface dark:border-gold-bright" />
           </span>
         </div>
       )}
 
-      {/* Latest and next tournaments, laid out alike: when, where, which section, then the games */}
+      {/* Next and latest tournaments, laid out alike: when, where, which section, then the games */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <TournamentCard
-          icon={Trophy}
-          iconClassName="text-emerald-700"
-          title={ui.lastTournament}
-          footer={
-            <CardLink onClick={() => onNavigate('tournaments', latestTournament?.date)}>{ui.fullResults}</CardLink>
-          }
-        >
-          {latestTournament ? (
-            <>
-              <InfoBlock>
-                <InfoRow icon={CalendarDays}>
-                  <DateLine date={ui.date(latestTournament)} days={daysUntil(latestTournament.date)} />
-                </InfoRow>
-                <InfoRow icon={MapPin}>
-                  <VenueLine
-                    name={latestVenue?.school?.name ?? latestVenue?.name ?? latestTournament.venueName}
-                    school={latestVenue?.school}
-                  />
-                </InfoRow>
-                {latestSection && latestTeamRow && (
-                  <InfoRow icon={Users}>
-                    <InfoLine
-                      aside={
-                        latestPlace !== undefined && (
-                          <StatusChip
-                            title={ui.finalPlaceTitle(latestSection.sectionName)}
-                            tone={MEDAL_TONES[latestPlace]}
-                          >
-                            {ui.finalPlace(ui.ordinal(latestPlace, true))}
-                          </StatusChip>
-                        )
-                      }
-                    >
-                      <SectionChip>
-                        {ui.section} {latestSection.sectionName}
-                      </SectionChip>
-                      {/* Without a final, the preliminary round decided the final position */}
-                      {latestTeamRow.rank > 0 && (latestFinal || latestPlace === undefined) && (
-                        <span className="text-xs font-semibold text-slate-600">
-                          {ui.afterPrelims(ui.ordinal(latestTeamRow.rank))}
-                        </span>
-                      )}
-                    </InfoLine>
-                  </InfoRow>
-                )}
-              </InfoBlock>
-
-              {latestSection && latestTeamRow ? (
-                <div className="space-y-2.5">
-                  <ListHeader title={ui.myResults} />
-                  <PlayedGames team={team} teams={teams} section={latestSection} row={latestTeamRow} />
-                </div>
-              ) : (
-                <EmptyState>{ui.missingTeam}</EmptyState>
-              )}
-            </>
-          ) : (
-            <EmptyState>{ui.noResultsPdf}</EmptyState>
-          )}
-        </TournamentCard>
-
         <TournamentCard
           icon={CalendarClock}
           iconClassName="text-rose-600"
@@ -405,6 +339,68 @@ export function DashboardView({
             </>
           ) : (
             <EmptyState>{ui.noNext}</EmptyState>
+          )}
+        </TournamentCard>
+
+        <TournamentCard
+          icon={Trophy}
+          iconClassName="text-emerald-700"
+          title={ui.lastTournament}
+          footer={
+            <CardLink onClick={() => onNavigate('tournaments', latestTournament?.date)}>{ui.fullResults}</CardLink>
+          }
+        >
+          {latestTournament ? (
+            <>
+              <InfoBlock>
+                <InfoRow icon={CalendarDays}>
+                  <DateLine date={ui.date(latestTournament)} days={daysUntil(latestTournament.date)} />
+                </InfoRow>
+                <InfoRow icon={MapPin}>
+                  <VenueLine
+                    name={latestVenue?.school?.name ?? latestVenue?.name ?? latestTournament.venueName}
+                    school={latestVenue?.school}
+                  />
+                </InfoRow>
+                {latestSection && latestTeamRow && (
+                  <InfoRow icon={Users}>
+                    <InfoLine
+                      aside={
+                        latestPlace !== undefined && (
+                          <StatusChip
+                            title={ui.finalPlaceTitle(latestSection.sectionName)}
+                            tone={MEDAL_TONES[latestPlace]}
+                          >
+                            {ui.finalPlace(ui.ordinal(latestPlace, true))}
+                          </StatusChip>
+                        )
+                      }
+                    >
+                      <SectionChip>
+                        {ui.section} {latestSection.sectionName}
+                      </SectionChip>
+                      {/* Without a final, the preliminary round decided the final position */}
+                      {latestTeamRow.rank > 0 && (latestFinal || latestPlace === undefined) && (
+                        <span className="text-xs font-semibold text-slate-600">
+                          {ui.afterPrelims(ui.ordinal(latestTeamRow.rank))}
+                        </span>
+                      )}
+                    </InfoLine>
+                  </InfoRow>
+                )}
+              </InfoBlock>
+
+              {latestSection && latestTeamRow ? (
+                <div className="space-y-2.5">
+                  <ListHeader title={ui.myResults} />
+                  <PlayedGames team={team} teams={teams} section={latestSection} row={latestTeamRow} />
+                </div>
+              ) : (
+                <EmptyState>{ui.missingTeam}</EmptyState>
+              )}
+            </>
+          ) : (
+            <EmptyState>{ui.noResultsPdf}</EmptyState>
           )}
         </TournamentCard>
       </div>
